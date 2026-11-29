@@ -1,4 +1,16 @@
-import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, ResultadoSincronia, StatusJogo, StatusQuest } from '../shared/types';
+import type {
+  Config,
+  DadosJogo,
+  EstadoSalvo,
+  GrupoNuvem,
+  NotaDiario,
+  Personagem,
+  PersonagemNuvem,
+  ResultadoSincronia,
+  StatusJogo,
+  StatusNuvem,
+  StatusQuest,
+} from '../shared/types';
 
 export interface CorpoCoach {
   nivelTreinado?: number;
@@ -51,4 +63,19 @@ export const api = {
   instalarAddon: () => pedir<{ ok: boolean; destino: string; status: StatusJogo }>('/api/jogo/instalar-addon', { method: 'POST', body: '{}' }),
   atualizarConfig: (dados: Partial<Config>) =>
     pedir<Config>('/api/config', { method: 'PATCH', body: JSON.stringify(dados) }),
+  // Nuvem e dupla (Supabase)
+  nuvem: () => pedir<StatusNuvem>('/api/nuvem'),
+  nuvemConfig: (url: string, chave: string) =>
+    pedir<StatusNuvem>('/api/nuvem/config', { method: 'POST', body: JSON.stringify({ url, chave }) }),
+  nuvemEntrar: (email: string, senha: string, criarConta: boolean) =>
+    pedir<{ precisaConfirmar: boolean; status: StatusNuvem }>('/api/nuvem/entrar', {
+      method: 'POST',
+      body: JSON.stringify({ email, senha, criarConta }),
+    }),
+  nuvemSair: () => pedir<StatusNuvem>('/api/nuvem/sair', { method: 'POST', body: '{}' }),
+  nuvemEnviar: () => pedir<StatusNuvem>('/api/nuvem/enviar', { method: 'POST', body: '{}' }),
+  dupla: () => pedir<{ grupos: GrupoNuvem[]; personagens: PersonagemNuvem[] }>('/api/nuvem/dupla'),
+  duplaCriar: (nome: string) => pedir<{ codigo: string }>('/api/nuvem/dupla/criar', { method: 'POST', body: JSON.stringify({ nome }) }),
+  duplaEntrar: (codigo: string) => pedir<{ nome: string }>('/api/nuvem/dupla/entrar', { method: 'POST', body: JSON.stringify({ codigo }) }),
+  duplaSair: (grupoId: string) => pedir<{ ok: boolean }>('/api/nuvem/dupla/sair', { method: 'POST', body: JSON.stringify({ grupoId }) }),
 };

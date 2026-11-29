@@ -104,5 +104,6 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 | Dados do Wowhead **Classic** | O servidor tem conteúdo Classic (ver CLAUDE.md) |
 
 ## Integrações externas
-- Nenhuma em tempo de uso. O app funciona offline.
+- **Supabase (opcional, Nuvem e dupla):** `server/nuvem.ts` manda uma cópia do progresso depois de cada gravação (`quandoSalvar` em `armazenamento.ts`, espera 8 s) e lê o progresso de quem está na dupla. Endereço em `%APPDATA%\RafonCompanion\nuvem.json` e login em `nuvem-sessao.json` (fora do `progresso.json` e dos backups). Escrita só por funções `security definer` com `auth.uid()`; leitura por RLS (você + colegas de dupla). SQL em `supabase/`.
+- Sem projeto ligado, o app funciona offline como sempre.
 - `scripts/conferir-wowhead.ts` consulta `nether.wowhead.com` (API pública de tooltip) só quando é rodado manualmente.

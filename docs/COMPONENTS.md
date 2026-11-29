@@ -23,6 +23,7 @@
 
 | `Hud` | `src/hud/Hud.tsx` | Modo HUD (desktop). Mostra a barra de arrastar, o XP, o próximo passo com 🟡/✅ e o alerta principal. É aberto quando a URL tem `#hud` | — |
 
+| `NuvemDupla` | `src/componentes/NuvemDupla.tsx` | Config: liga o projeto Supabase, login, envio, criar/entrar em dupla por código e lista dos personagens da dupla | — |
 | `LigacaoJogo` | `src/componentes/LigacaoJogo.tsx` | Seção da Config: status da pasta, do addon e do arquivo; instalar ou atualizar o addon; sincronizar; ligar a sincronização automática; trocar a pasta | — |
 | `IndicadorJogo` | `src/componentes/LigacaoJogo.tsx` | Botão no topo com "🎮 há X min" e o dinheiro. Clique sincroniza (ou leva à Config se ainda não ligou) | — |
 

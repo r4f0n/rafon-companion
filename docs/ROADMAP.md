@@ -51,6 +51,13 @@
 - Mostra o progresso dos objetivos no cartão da quest, "Direto do jogo" no Personagem e as quests fora do mapa.
 - ⚠️ A confirmar: o número `## Interface` do `.toc` (16001 foi deduzido). Peça ao Rafa o resultado de `/dump select(4, GetBuildInfo())`.
 
+## Fase 5: dupla online (Supabase + Vercel)
+- ✅ 5.1 Nuvem: SQL (`supabase/`), login por email e senha, envio automático da cópia, criar/entrar em dupla por código, lista dos personagens da dupla (Config)
+- 5.2 Site na Vercel para ver a dupla de qualquer lugar (celular)
+- 5.3 Tela Dupla: lado a lado, quests em comum, próximo passo da dupla
+- 5.4 Dados de Bruxo (magias, talentos e quests de classe) conferidos no Wowhead
+- ⚠️ A confirmar: o amigo é Bruxo **Anão**? Pelos guias, anão no Forever ganhou Xamã, não Bruxo
+
 ## Fase 4: extras
 - (O "importar por print" foi substituído pelo addon.)
 - Backup, exportar e importar em 1 clique; vários personagens (alts)

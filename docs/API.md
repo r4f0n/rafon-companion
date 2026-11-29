@@ -20,6 +20,15 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `POST /api/jogo/instalar-addon` | `{}` | `{ ok, destino, status }`. Copia o addon para `Interface\AddOns` | Config |
 | `GET /api/jogo/fora-do-mapa` | — | `{ lista, pedido }`: quests do jogo fora do mapa + pedido pronto para o Claude | Personagem |
 | `POST /api/jogo/fora-do-mapa/nomes` | `{}` | busca até 40 nomes no Wowhead (internet só nesse clique) e devolve a lista | Personagem |
+| `GET /api/nuvem` | — | `StatusNuvem`: projeto ligado, logado, email, último envio, erro | Config (Nuvem e dupla) |
+| `POST /api/nuvem/config` | `{ url, chave }` (Project URL `https://xxxx.supabase.co` + chave publishable/anon) | `StatusNuvem`. Grava `nuvem.json` e apaga a sessão antiga | Config |
+| `POST /api/nuvem/entrar` | `{ email, senha, criarConta }` | `{ precisaConfirmar, status }`. Logou = envia o progresso na hora | Config |
+| `POST /api/nuvem/sair` | `{}` | `StatusNuvem` | Config |
+| `POST /api/nuvem/enviar` | `{}` | `StatusNuvem`. Envia já (normalmente vai sozinho 8 s depois de cada gravação) | Config |
+| `GET /api/nuvem/dupla` | — | `{ grupos, personagens }` (o RLS só devolve você e quem está numa dupla com você) | Config |
+| `POST /api/nuvem/dupla/criar` | `{ nome }` | `{ codigo }` (6 letras) | Config |
+| `POST /api/nuvem/dupla/entrar` | `{ codigo }` | `{ nome }` | Config |
+| `POST /api/nuvem/dupla/sair` | `{ grupoId }` | `{ ok }` | Config |
 
 `PATCH /api/config` também aceita `pastaWow` (precisa ter `Wow.exe`) e `sincronizarAuto`.
 
@@ -27,3 +36,4 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 - Concluir uma quest soma `quest.xp`. Sair de "concluída" subtrai.
 - "Concluir anteriores" não mexe no XP.
 - Toda alteração grava em disco antes de responder.
+- **Nuvem:** o servidor fala com o Supabase (`server/nuvem.ts`). O arquivo local é sempre o principal: a nuvem só recebe uma cópia (nível, XP, quests e o resumo do jogo; diário e histórico ficam no PC) e nunca sobrescreve nada aqui. As tabelas e o RLS estão em `supabase/parte-*.sql`.

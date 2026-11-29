@@ -155,6 +155,12 @@ async function fazerBackupDiario(): Promise<void> {
   }
 }
 
+/** Avisado depois de cada gravação (usado para mandar a cópia para a nuvem). */
+let aoSalvar: (() => void) | null = null;
+export function quandoSalvar(fn: () => void) {
+  aoSalvar = fn;
+}
+
 /** Grava o estado atual no disco, em fila, de forma atômica. */
 export function salvarEstado(): Promise<void> {
   const estado = carregarEstado();
@@ -165,6 +171,7 @@ export function salvarEstado(): Promise<void> {
       const tmp = `${arquivo()}.tmp`;
       await fsp.writeFile(tmp, conteudo, 'utf8');
       await fsp.rename(tmp, arquivo());
+      aoSalvar?.();
     })
     .catch((erro) => console.error('[armazenamento] falha ao salvar', erro));
   return filaDeEscrita;

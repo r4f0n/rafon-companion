@@ -13,8 +13,10 @@ import {
   carregarEstado,
   definirQuestAtualInicial,
   pastaDoUsuario,
+  quandoSalvar,
   salvarEstado,
 } from './armazenamento';
+import * as nuvem from './nuvem';
 import { carregarDadosJogo, pastaRaiz } from './dados';
 import { iniciarObservador, instalarAddon, sincronizarComJogo, statusJogo } from './jogo';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
@@ -31,6 +33,9 @@ definirQuestAtualInicial(dados.quests.find((q) => q.id === 'q413' || q.nomeEn ==
 const estado = carregarEstado();
 
 const app = Fastify({ logger: false });
+
+// Cada vez que o progresso é gravado, manda uma cópia para a nuvem (se você estiver logado)
+quandoSalvar(() => nuvem.agendarEnvio(() => estado));
 
 // Proteção: só aceita pedidos endereçados ao próprio PC.
 const HOSTS_OK = new Set([`127.0.0.1:${PORTA}`, `localhost:${PORTA}`, '127.0.0.1:4748', 'localhost:4748']);
@@ -78,6 +83,60 @@ app.patch<{ Body: Partial<Config> }>('/api/config', async (req, reply) => {
   await salvarEstado();
   return c;
 });
+
+// ---------- Nuvem e dupla (Supabase) ----------
+// Erros da nuvem viram 400 com mensagem em PT-BR para a tela mostrar.
+const naNuvem =
+  <T>(fn: (corpo: Record<string, unknown>) => Promise<T>) =>
+  async (req: { body?: unknown }, reply: { code: (n: number) => { send: (x: unknown) => unknown } }) => {
+    try {
+      return await fn((req.body ?? {}) as Record<string, unknown>);
+    } catch (e) {
+      return reply.code(400).send({ erro: (e as Error).message });
+    }
+  };
+const texto = (v: unknown, max = 200) => (typeof v === 'string' ? v.slice(0, max) : '');
+
+app.get('/api/nuvem', naNuvem(() => nuvem.statusNuvem()));
+app.post(
+  '/api/nuvem/config',
+  naNuvem(async (b) => {
+    nuvem.configurarNuvem(texto(b.url), texto(b.chave, 400));
+    return nuvem.statusNuvem();
+  }),
+);
+app.post(
+  '/api/nuvem/entrar',
+  naNuvem(async (b) => {
+    const r = await nuvem.entrar(texto(b.email), texto(b.senha), b.criarConta === true);
+    if (!r.precisaConfirmar) await nuvem.enviarAgora(estado);
+    return { ...r, status: await nuvem.statusNuvem() };
+  }),
+);
+app.post(
+  '/api/nuvem/sair',
+  naNuvem(async () => {
+    await nuvem.sair();
+    return nuvem.statusNuvem();
+  }),
+);
+app.post(
+  '/api/nuvem/enviar',
+  naNuvem(async () => {
+    await nuvem.enviarAgora(estado);
+    return nuvem.statusNuvem();
+  }),
+);
+app.get('/api/nuvem/dupla', naNuvem(() => nuvem.lerDupla()));
+app.post('/api/nuvem/dupla/criar', naNuvem(async (b) => ({ codigo: await nuvem.criarDupla(texto(b.nome, 40)) })));
+app.post('/api/nuvem/dupla/entrar', naNuvem(async (b) => ({ nome: await nuvem.entrarNaDupla(texto(b.codigo, 12)) })));
+app.post(
+  '/api/nuvem/dupla/sair',
+  naNuvem(async (b) => {
+    await nuvem.sairDaDupla(texto(b.grupoId, 60));
+    return { ok: true };
+  }),
+);
 
 // ---------- Ligação com o jogo (addon RafonCompanion) ----------
 app.get('/api/jogo/status', async () => statusJogo(estado));

@@ -1,6 +1,6 @@
 # Rafon Companion
 
-Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo Sacerdote, Aliança), no servidor **WoW Forever**. Tem um mapa mental interativo das quests e um coach que evita erros de iniciante. Roda só no PC do Rafa (Windows), em `http://127.0.0.1:4747`, offline.
+Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo Sacerdote, Aliança), no servidor **WoW Forever**. Tem um mapa mental interativo das quests e um coach que evita erros de iniciante. Roda no PC do Rafa (Windows), em `http://127.0.0.1:4747`, e funciona offline. Opcional: **Nuvem e dupla** (Supabase) manda uma cópia do progresso para jogar com o amigo.
 
 **Versão do jogo:** o conteúdo de quests é o **Classic**. A prova é que "Cerveja Tremeluz" (Shimmer Stout, q413) existe no servidor, e ela foi removida no Cataclysm. O servidor permite Sacerdote gnomo, o que não existe no Classic original. Todos os dados vêm do Wowhead **Classic**.
 
@@ -38,6 +38,7 @@ src/      telas React (mapa, personagem, config)
 data/     quests/*.json (uma zona por arquivo) e meta/ (zonas, cadeias, XP)
 scripts/  validar e conferir os dados
 docs/     documentação detalhada
+supabase/ SQL da Nuvem e dupla (colar no SQL Editor, parte 1 → 2 → 3)
 ```
 
 ## Regras obrigatórias
@@ -54,6 +55,7 @@ docs/     documentação detalhada
 - Sem refatoração desnecessária. Padrões simples e comprovados.
 - Textos da interface sempre em PT-BR simples. Nome em inglês entre parênteses só quando ajudar a pesquisar.
 - Servidor só em 127.0.0.1, com checagem do cabeçalho Host.
+- Nuvem (Supabase): projeto **só do jogo**, nunca o da loja. O arquivo local é o principal; a nuvem só recebe cópia. SQL idempotente em `supabase/`, RLS em tudo, escrita só por função `security definer`.
 - Electron sempre com `contextIsolation`, `sandbox` e sem `nodeIntegration`. A ponte com as telas é só `window.rafonDesktop` (preload), e o IPC confere a origem.
 - Testar o desktop sem tocar no app do usuário: `npx electron . --porta=4750 --pasta-dados=.teste-dados`.
 

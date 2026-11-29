@@ -3,6 +3,7 @@ import type { Config } from '../../shared/types';
 import { desktop, type InfoDesktop } from '../desktop';
 import { useLoja } from '../store';
 import { LigacaoJogo } from '../componentes/LigacaoJogo';
+import { NuvemDupla } from '../componentes/NuvemDupla';
 
 const TAMANHOS: { valor: Config['tamanhoFonte']; nome: string }[] = [
   { valor: 'normal', nome: 'Normal' },
@@ -109,6 +110,8 @@ export function TelaConfig() {
         </section>
 
         <LigacaoJogo />
+
+        <NuvemDupla />
 
         <AppDesktop ligado={config.iniciarComWindows} />
 

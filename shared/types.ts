@@ -391,3 +391,33 @@ export interface EstadoSalvo {
   personagemAtivo: string;
   personagens: Record<string, Personagem>;
 }
+
+// ---------- Nuvem e dupla (Supabase) ----------
+export interface GrupoNuvem {
+  id: string;
+  nome: string;
+  codigo: string;
+}
+
+export interface PersonagemNuvem {
+  user_id: string;
+  id_local: string;
+  nome: string;
+  classe: string | null;
+  raca: string | null;
+  nivel: number;
+  xp_atual: number;
+  zona: string | null;
+  atualizado_em: string;
+  dados: { quests?: Personagem['quests']; jogo?: Personagem['jogo'] };
+  meu: boolean;
+}
+
+export interface StatusNuvem {
+  configurada: boolean;
+  url: string | null;
+  logado: boolean;
+  email: string | null;
+  ultimoEnvio: string | null;
+  erro: string | null;
+}
