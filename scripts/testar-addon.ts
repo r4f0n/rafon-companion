@@ -106,6 +106,22 @@ ok(json<boolean>('RafonCompanionDB.diagnostico.temDados') === true, 'diagnóstic
 rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("resumo")`, 'slash resumo');
 ok(json<string[]>('_SAIDA').some((l) => l.includes('Nível 11')), '/rafon resumo mostra nível');
 
+console.log('\nFase B (painel):');
+rodar(`_rodarTimers() RafonCompanion.atualizarPainel()`, 'painel');
+const nomePainel = json<string>('RafonCompanion.painel.nome._texto') ?? '';
+ok(nomePainel.includes('Uma tarefa do Montanhista Lançatroz'), `próximo passo prioriza quest pronta para entregar (${nomePainel.replace(/\|c\w{8}|\|r/g, '')})`);
+ok((json<string>('RafonCompanion.painel.acao._texto') ?? '').includes('Pronta! Entregar para'), 'mostra para quem entregar com coordenadas');
+ok((json<string>('RafonCompanion.painel.xp._texto') ?? '').includes('Faltam 5.855 XP'), 'mostra XP que falta (com milhar)');
+ok(json<number>('RafonCompanion.xpPorHora()') >= 0, 'calcula XP/hora da sessão');
+const linha1 = json<string>('RafonCompanion.painel.linhas[1].texto._texto') ?? '';
+ok(linha1.includes('Caça ao rato') || linha1.includes('Uma tarefa'), 'lista as quests do diário no painel');
+rodar(`SlashCmdList.RAFONCOMPANION("")`, 'alternar painel');
+ok(json<boolean>('RafonPainel._shown') === false, '/rafon fecha o painel');
+rodar(`SlashCmdList.RAFONCOMPANION("")`, 'alternar painel');
+ok(json<boolean>('RafonPainel._shown') === true, '/rafon abre o painel');
+ok(json<boolean>('RafonCompanionDB.ui.painel.aberto') === true, 'lembra se o painel está aberto');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

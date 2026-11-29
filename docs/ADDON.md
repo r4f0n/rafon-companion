@@ -14,7 +14,11 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 |---|---|
 | `RafonCompanion.toc` | Versão, `SavedVariables: RafonCompanionDB` e a ordem de carga |
 | `RafonCompanion_Dados.lua` | **Gerado** (fora do git) por `server/dadosAddon.ts`. Tem `RafonCompanionDados` com quests, magias, build, estalagens, voos, treinadores e mapas |
-| `RafonCompanion.lua` | Anotações (quests, nível, XP, talentos, magias etc.) e o comando `/rafon` |
+| `RafonCompanion.lua` | **Núcleo**: `RC` (namespace), `RC.ouvir` (eventos protegidos), `RC.seguro`, `RC.erro`, anotações e `/rafon` |
+| `Sessao.lua` | XP/hora, quests e mortes da sessão |
+| `Painel.lua` | Painel no jogo e `RC.proximoPasso()` (roteiro) |
+| `Navegacao.lua`, `Tooltips.lua`, `Coach.lua` | Fases C, D e E |
+| `Bindings.xml` | Atalhos de teclado |
 
 ### `RafonCompanionDados` (gerado)
 - `quests[idWowhead]`, com os campos:
@@ -28,7 +32,9 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 - `mapas`: nome da zona → uiMapID. Dun Morogh 1426, Altaforja 1455, Loch Modan 1432, Pantanal 1437, Ventobravo 1453.
 
 ## Comandos no jogo
-- `/rafon`: resumo e grava as anotações.
+- `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
+- `/rafon resumo`: resumo no chat e grava as anotações.
+- `/rafon reset`: painel volta para a posição inicial.
 - `/rafon dados`: mostra quantos dados do app o addon recebeu.
 
 ## Como o app instala
@@ -49,3 +55,4 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | 1.1.0 | Pontos de voo (ao abrir o mapa do grifo) e tempo jogado (/played) |
 | 1.2.0 | **Fase A:** dados do app no addon (`RafonCompanion_Dados.lua`), `/rafon dados` |
 | 1.2.1 | Núcleo à prova de falhas: eventos protegidos, erros anotados em `RafonCompanionDB.erros` e `diagnostico` com a versão do jogo. Os arquivos das próximas fases já ficam declarados no .toc (depois disso, só `/reload`). Atalhos de teclado (Bindings.xml). `npm run addon:instalar` |
+| 1.3.0 | **Fase B:** painel arrastável e redimensionável (lembra posição, tamanho, minimizado e fixo). Mostra o próximo passo com o progresso ao vivo, o XP que falta, o XP/hora da sessão e o alerta do Coach, mais a lista do diário clicável (muda o alvo da seta). Fica transparente em combate. `Sessao.lua` mede XP, quests e mortes da sessão |
