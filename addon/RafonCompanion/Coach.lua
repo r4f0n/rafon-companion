@@ -430,3 +430,168 @@ RC.comandos.som = function()
   print(RC.COR .. "Rafon Companion|r: som dos avisos " .. (cfg.som and "ligado" or "desligado") .. ".")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon silenciar, /rafon avisos, /rafon som"
+
+-- ---------- /rafon barra: organiza a barra de ações por categoria ----------
+-- Aprovado pelo Rafa (29/11/2026): só roda quando ELE digita o comando, só fora de combate,
+-- guarda a barra antes e /rafon barra desfazer volta tudo. É só arrumação visual:
+-- o addon não usa magia, não ataca e não joga por você.
+
+-- Barra principal (teclas 1 a =) e segunda barra (inferior esquerda, ações 61+)
+local LAYOUT = {
+  { slot = 1, magia = "Palavra Sombria: Dor" },
+  { slot = 2, magia = "Impacto Mental" },
+  { slot = 3, magia = "Punição" },
+  { slot = 4, magiaId = 5019 }, -- Disparar (varinha)
+  { slot = 5, magia = "Palavra de Poder: Escudo" },
+  { slot = 6, magia = "Renovar" },
+  { slot = 7, magia = "Cura Inferior" },
+  { slot = 8, magia = "Grito Psíquico", senao = "Desvanecer" },
+  { slot = 9, magiaId = 20589 }, -- Artista da Fuga (racial de gnomo)
+  { slot = 10, magia = "Palavra de Poder: Fortitude" },
+  { slot = 11, comida = true },
+  { slot = 12, agua = true },
+  { slot = 61, itemId = 6948 }, -- Pedra de Regresso
+  { slot = 62, magia = "Ressurreição" },
+  { slot = 63, magia = "Fogo Interior" },
+  { slot = 64, magia = "Desvanecer", soSeTemGrito = true },
+}
+RC.LAYOUT_BARRA = LAYOUT
+
+local function grauNumero(g)
+  return tonumber(tostring(g or ""):match("(%d+)")) or 0
+end
+
+--- Maior grau conhecido de cada magia, pelo nome (como o jogo mostra)
+local function magiasPorNome()
+  local r = {}
+  for _, m in ipairs(RC.magiasConhecidas() or {}) do
+    local atual = r[m.nome]
+    if not atual or grauNumero(m.grau) > grauNumero(atual.grau) then r[m.nome] = m end
+  end
+  return r
+end
+
+local function pegarMagia(id)
+  if C_Spell and C_Spell.PickupSpell then C_Spell.PickupSpell(id) return true end
+  if PickupSpell then PickupSpell(id) return true end
+  return false
+end
+
+local function pegarItemDaBolsa(bolsa, slot)
+  if C_Container and C_Container.PickupContainerItem then C_Container.PickupContainerItem(bolsa, slot) return true end
+  if PickupContainerItem then PickupContainerItem(bolsa, slot) return true end
+  return false
+end
+
+local function pegarItemPorId(id)
+  if C_Item and C_Item.PickupItem then C_Item.PickupItem(id) return true end
+  if PickupItem then PickupItem(id) return true end
+  return false
+end
+
+--- Acha na bolsa: comida, água ou um item específico
+local function acharNaBolsa(filtro)
+  for bolsa = 0, 4 do
+    for slot = 1, (RC.slotsDaBolsa and RC.slotsDaBolsa(bolsa) or 0) do
+      local id = RC.itemDaBolsa(bolsa, slot)
+      if id and filtro(id) then return bolsa, slot, id end
+    end
+  end
+end
+
+local function tipoConsumivel(id)
+  local magia = GetItemSpell and GetItemSpell(id)
+  magia = magia and magia:lower() or ""
+  if magia:find("beb") or magia:find("drink") then return "agua" end
+  if magia:find("com") or magia:find("food") then return "comida" end
+  return nil
+end
+
+local function colocar(slot)
+  if PlaceAction then PlaceAction(slot) end
+  if ClearCursor then ClearCursor() end -- o que estava no lugar volta para o cursor: descarta
+end
+
+--- Organiza. Devolve quantos lugares foram preenchidos ou nil + motivo.
+function RC.organizarBarra()
+  if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
+  if not (PlaceAction and GetActionInfo) then return nil, "Este cliente não permite arrumar a barra por addon." end
+  local db = RafonCompanionDB
+  db.ui = db.ui or {}
+  -- cópia da barra atual (só dos lugares que vamos mexer)
+  local copia = {}
+  for _, l in ipairs(LAYOUT) do
+    local tipo, id = GetActionInfo(l.slot)
+    copia[l.slot] = { tipo = tipo or "vazio", id = id }
+  end
+  db.ui.barraCopia = { quando = time(), acoes = copia }
+
+  local magias = magiasPorNome()
+  local temGrito = magias["Grito Psíquico"] ~= nil
+  local feitos, faltando = 0, {}
+  if ClearCursor then ClearCursor() end
+  for _, l in ipairs(LAYOUT) do
+    local ok = false
+    if l.magiaId then
+      if RC.conheceMagia(l.magiaId) and pegarMagia(l.magiaId) then ok = true end
+    elseif l.magia then
+      if not l.soSeTemGrito or temGrito then
+        local m = magias[l.magia] or (l.senao and magias[l.senao])
+        if m and m.id and m.id > 0 and pegarMagia(m.id) then ok = true end
+        if not m then faltando[#faltando + 1] = l.magia end
+      end
+    elseif l.itemId then
+      local b, s = acharNaBolsa(function(id) return id == l.itemId end)
+      if b and pegarItemDaBolsa(b, s) then ok = true end
+    elseif l.comida or l.agua then
+      local b, s = acharNaBolsa(function(id) return tipoConsumivel(id) == (l.comida and "comida" or "agua") end)
+      if b and pegarItemDaBolsa(b, s) then ok = true end
+    end
+    if ok then
+      colocar(l.slot)
+      feitos = feitos + 1
+    end
+  end
+  if ClearCursor then ClearCursor() end
+  return feitos, faltando
+end
+
+--- Volta a barra como estava antes do último /rafon barra
+function RC.desfazerBarra()
+  if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
+  local c = RafonCompanionDB.ui and RafonCompanionDB.ui.barraCopia
+  if not c then return nil, "Não há cópia guardada." end
+  if ClearCursor then ClearCursor() end
+  local n = 0
+  for slot, a in pairs(c.acoes) do
+    slot = tonumber(slot)
+    local ok = false
+    if a.tipo == "spell" and a.id then ok = pegarMagia(a.id)
+    elseif a.tipo == "item" and a.id then ok = pegarItemPorId(a.id)
+    elseif a.tipo == "macro" and a.id and PickupMacro then PickupMacro(a.id) ok = true
+    elseif a.tipo == "vazio" and PickupAction then PickupAction(slot) if ClearCursor then ClearCursor() end n = n + 1 end
+    if ok then
+      colocar(slot)
+      n = n + 1
+    end
+  end
+  if ClearCursor then ClearCursor() end
+  return n
+end
+
+RC.comandos.barra = function(resto)
+  if resto == "desfazer" then
+    local n, erro = RC.desfazerBarra()
+    if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
+    print(RC.COR .. "Rafon Companion|r: barra voltou como estava (" .. n .. " lugares).")
+    return
+  end
+  local n, faltando = RC.organizarBarra()
+  if not n then print(RC.COR .. "Rafon Companion|r: " .. faltando) return end
+  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Dano 1-4, defesa/cura 5-7, emergência 8-9, fora de combate 0 - =.")
+  if type(faltando) == "table" and #faltando > 0 then
+    print(RC.CINZA .. "Ainda não aprendidas: " .. table.concat(faltando, ", ") .. ". Rode /rafon barra de novo depois do treinador.|r")
+  end
+  print(RC.CINZA .. "Não gostou? /rafon barra desfazer|r")
+end
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon barra (organizar), /rafon barra desfazer"

@@ -4,6 +4,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ## Regras (não negociáveis)
 - O addon só **mostra** e **anota**. Nada de automatizar movimento, ataque, magia, clique ou compra.
+  - **Única exceção (aprovada pelo Rafa em 29/11/2026):** `/rafon barra` arruma a barra de ações. Só roda quando ele digita, só fora de combate e guarda uma cópia antes; `/rafon barra desfazer` volta tudo. É arrumação visual, permitida pela API (`PlaceAction`).
 - Usa só a API oficial de addons.
 - Os dados de jogo (coordenadas, NPCs, magias, build) vêm do arquivo gerado pelo app, a partir dos JSON conferidos. O que não foi verificado aparece com ⚠️.
 - Visual da Aliança (azul + dourado), discreto, sem atrapalhar o combate.
@@ -34,6 +35,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 ## Comandos no jogo
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
 - `/rafon coach` / `/rafon quest`: abre o painel direto na aba.
+- `/rafon barra`: organiza a barra por categoria. `/rafon barra desfazer` volta como estava.
 - `/rafon resumo`: resumo no chat e grava as anotações.
 - `/rafon reset`: painel volta para a posição inicial.
 - `/rafon seta`: liga/desliga a seta (também tem atalho de teclado).
@@ -99,3 +101,11 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
   - **Coach:** lista "AGORA FAÇA" (`RC.acoesAgora()`), com o que fazer e QUANDO, priorizada: entregar quest perto, talento, treinador (usando a Pedra de Regresso quando o treinador fica lá), bolsa, quest acima do nível, XP descansado, Pedra, voo, comida, seguir o roteiro.
   - O rodapé com XP e XP/h aparece nas duas abas.
   - Os títulos já vêm em maiúsculas, porque o Lua não converte letras acentuadas |
+| 1.13.0 | `/rafon barra` (pedido do Rafa): organiza a barra por categoria.
+  - **Dano:** 1 Dor, 2 Impacto Mental, 3 Punição, 4 varinha.
+  - **Defesa e cura:** 5 Escudo, 6 Renovar, 7 Cura Inferior.
+  - **Emergência:** 8 Grito Psíquico (ou Desvanecer), 9 Artista da Fuga.
+  - **Fora de combate:** 0 Fortitude, - comida, = água.
+  - **2ª barra:** Pedra de Regresso, Ressurreição, Fogo Interior e Desvanecer.
+
+Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.barraCopia`) e não roda em combate |

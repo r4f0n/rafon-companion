@@ -329,6 +329,36 @@ ok(json<boolean>('RafonCompanion.painel.quest._shown') === true && json<boolean>
 ok(json<string>('RafonCompanionDB.ui.painel.aba') === 'quest', 'lembra a aba escolhida');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.13.0 (/rafon barra):');
+rodar(
+  `
+  C_SpellBook.GetSpellBookSkillLineInfo = function() return { itemIndexOffset = 0, numSpellBookItems = 8 } end
+  local lista = {
+    { 589, "Palavra Sombria: Dor", "Grau 1" }, { 594, "Palavra Sombria: Dor", "Grau 2" }, { 8092, "Impacto Mental", "Grau 1" },
+    { 585, "Punição", "Grau 1" }, { 17, "Palavra de Poder: Escudo", "Grau 1" }, { 2053, "Cura Inferior", "Grau 3" },
+    { 5019, "Disparar", "" }, { 1243, "Palavra de Poder: Fortitude", "Grau 1" },
+  }
+  C_SpellBook.GetSpellBookItemInfo = function(slot) local m = lista[slot] return m and { spellID = m[1], name = m[2], subName = m[3] } end
+  IsPlayerSpell = function(id) for _, m in ipairs(lista) do if m[1] == id then return true end end return false end
+  _BOLSA[0] = { 4536, 159, 6948 }
+  GetItemSpell = function(id) if id == 4536 then return "Comer" elseif id == 159 then return "Beber" end end
+  _SAIDA = {}
+  SlashCmdList.RAFONCOMPANION("barra")
+`,
+  'barra',
+);
+const slot = (n: number) => json<[string, number] | null>(`_BARRA[${n}]`);
+ok(slot(1)?.[1] === 594, 'tecla 1: Palavra Sombria: Dor no grau mais alto (2)');
+ok(slot(2)?.[1] === 8092 && slot(4)?.[1] === 5019, 'tecla 2: Impacto Mental · tecla 4: Disparar (varinha)');
+ok(slot(5)?.[1] === 17 && slot(7)?.[1] === 2053 && slot(10)?.[1] === 1243, 'defesa/cura (5-7) e Fortitude (0)');
+ok(slot(11)?.[1] === 4536 && slot(12)?.[1] === 159 && slot(61)?.[1] === 6948, 'comida (-), água (=) e Pedra de Regresso na 2ª barra');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Ainda não aprendidas')), 'avisa as magias que ainda faltam aprender');
+rodar(`SlashCmdList.RAFONCOMPANION("barra desfazer")`, 'desfazer');
+ok(slot(1)?.[0] === 'spell' && slot(1)?.[1] === 585 && slot(2) === null && slot(61)?.[0] === 'macro', '/rafon barra desfazer volta a barra como estava');
+rodar(`InCombatLockdown = function() return true end _SAIDA = {} SlashCmdList.RAFONCOMPANION("barra") InCombatLockdown = function() return false end`, 'combate');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Saia do combate')) && slot(1)?.[1] === 585, 'em combate não mexe em nada');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

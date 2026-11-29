@@ -206,3 +206,15 @@ GetFactionInfo = function(i)
   if i == 1 then return "Aliança", "", 0, 0, 0, 0, false, false, true end
   return "Altaforja", "", 5, 3000, 9000, 4200, false, false, false
 end
+-- ---------- Barra de ações e cursor (/rafon barra) ----------
+_BARRA = { [1] = { "spell", 585 }, [61] = { "macro", 5 } }
+_CURSOR = nil
+GetActionInfo = function(slot) local a = _BARRA[slot] if a then return a[1], a[2] end return nil end
+PickupSpell = function(id) _CURSOR = { "spell", id } end
+PickupItem = function(id) _CURSOR = { "item", id } end
+PickupMacro = function(id) _CURSOR = { "macro", id } end
+PickupAction = function(slot) _CURSOR = _BARRA[slot] _BARRA[slot] = nil end
+PlaceAction = function(slot) local antigo = _BARRA[slot] _BARRA[slot] = _CURSOR _CURSOR = antigo end
+ClearCursor = function() _CURSOR = nil end
+C_Container = C_Container or {}
+C_Container.PickupContainerItem = function(b, s) local id = _BOLSA[b] and _BOLSA[b][s] if id then _CURSOR = { "item", id } end end

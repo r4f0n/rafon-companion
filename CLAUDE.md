@@ -47,6 +47,7 @@ docs/     documentação detalhada
   - O addon (aprovado pelo Rafa em 28/11/2026) só observa, com APIs oficiais.
   - O app só **lê** o SavedVariables.
   - A única escrita na pasta do WoW é instalar ou atualizar o addon, quando o Rafa clica.
+  - Exceção aprovada: `/rafon barra` arruma a barra de ações quando o Rafa digita (fora de combate, com cópia e `desfazer`). Nada além disso mexe no jogo.
   - Mudou o addon? Suba `## Version` no `.toc` e `VERSAO` no `.lua`.
 - **Nunca perder progresso.** Mudou o formato de `EstadoSalvo`? Suba `VERSAO_ESTADO` e crie a migração em `server/armazenamento.ts`.
 - Não inventar regra de negócio: na dúvida, perguntar ao Rafa.
