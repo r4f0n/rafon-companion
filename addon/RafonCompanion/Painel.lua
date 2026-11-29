@@ -140,10 +140,11 @@ local function botaoTexto(pai, texto, largura, aoClicar, dica)
   return b
 end
 
+local conteudoTermos
 local function aplicarLarguras()
   if not painel then return end
   local w = (painel:GetWidth() or 260) - 20
-  for _, fs in ipairs({ conteudoQuest, conteudoCoach, xpTexto, rodape }) do
+  for _, fs in ipairs({ conteudoQuest, conteudoCoach, conteudoTermos, xpTexto, rodape }) do
     if fs then fs:SetWidth(w) end
   end
   if barra then barra:SetWidth(w) end
@@ -156,8 +157,12 @@ local function aplicarVisibilidade()
   if not painel then return end
   local corpo = not db.minimizado
   local quest = abaAtual() == "quest"
+  local termos = abaAtual() == "termos"
   conteudoQuest:SetShown(corpo and quest)
-  conteudoCoach:SetShown(corpo and not quest)
+  conteudoCoach:SetShown(corpo and abaAtual() == "coach")
+  conteudoTermos:SetShown(corpo and termos)
+  painel.paginaAnt:SetShown(corpo and termos)
+  painel.paginaProx:SetShown(corpo and termos)
   for _, l in ipairs(linhasDiario) do l:SetShown(corpo and quest and l.ativa) end
   for _, fs in ipairs({ xpTexto, rodape }) do fs:SetShown(corpo) end
   barra:SetShown(corpo)
@@ -183,6 +188,7 @@ local function criarPainel()
   db.ui.painel = db.ui.painel or { aberto = true }
   db = db.ui.painel
   if (db.h or 0) < 260 then db.h = 300 end -- o painel novo precisa de um pouco mais de altura
+  if (db.w or 0) < 300 then db.w = 300 end -- 3 abas + Seta + botões cabem a partir de 300
 
   painel = CreateFrame("Frame", "RafonPainel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   painel:SetSize(db.w or 300, db.h or 300)
@@ -196,8 +202,8 @@ local function criarPainel()
   end
   painel:SetMovable(true)
   painel:SetResizable(true)
-  if painel.SetResizeBounds then painel:SetResizeBounds(240, 160, 560, 700)
-  elseif painel.SetMinResize then painel:SetMinResize(240, 160) end
+  if painel.SetResizeBounds then painel:SetResizeBounds(300, 160, 560, 700)
+  elseif painel.SetMinResize then painel:SetMinResize(300, 160) end
   painel:EnableMouse(true)
   painel:RegisterForDrag("LeftButton")
   painel:SetScript("OnDragStart", function(self) if not db.fixo then self:StartMoving() end end)
@@ -211,11 +217,14 @@ local function criarPainel()
   abas.coach = botaoTexto(painel, "Coach", 48, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
   abas.coach.rotulo = "Coach"
   abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 4, 0)
+  abas.termos = botaoTexto(painel, "Termos", 50, function() RC.trocarAba("termos") end, "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
+  abas.termos.rotulo = "Termos"
+  abas.termos:SetPoint("LEFT", abas.coach, "RIGHT", 4, 0)
 
   -- Caixinha: liga/desliga a seta que guia até o alvo
   local caixa = CreateFrame("CheckButton", nil, painel, "UICheckButtonTemplate")
   caixa:SetSize(20, 20)
-  caixa:SetPoint("LEFT", abas.coach, "RIGHT", 6, 0)
+  caixa:SetPoint("LEFT", abas.termos, "RIGHT", 4, 0)
   local rotuloCaixa = caixa:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   rotuloCaixa:SetPoint("LEFT", caixa, "RIGHT", 0, 1)
   rotuloCaixa:SetText("Seta")
@@ -299,6 +308,21 @@ local function criarPainel()
   conteudoCoach:SetJustifyV("TOP")
   if conteudoCoach.SetSpacing then conteudoCoach:SetSpacing(2) end
 
+  -- Aba Termos: glossário em páginas (< > ou rodinha do mouse)
+  conteudoTermos = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  conteudoTermos:SetPoint("TOPLEFT", 10, -32)
+  conteudoTermos:SetJustifyH("LEFT")
+  conteudoTermos:SetJustifyV("TOP")
+  if conteudoTermos.SetSpacing then conteudoTermos:SetSpacing(2) end
+  painel.paginaProx = botaoTexto(painel, ">", 16, function() RC.paginaTermos(1) end, "Próxima página")
+  painel.paginaProx:SetPoint("TOPRIGHT", -6, -29)
+  painel.paginaAnt = botaoTexto(painel, "<", 16, function() RC.paginaTermos(-1) end, "Página anterior")
+  painel.paginaAnt:SetPoint("RIGHT", painel.paginaProx, "LEFT", -2, 0)
+  if painel.EnableMouseWheel then painel:EnableMouseWheel(true) end
+  painel:SetScript("OnMouseWheel", function(_, delta)
+    if abaAtual() == "termos" then seguro("rodinha termos", RC.paginaTermos, delta > 0 and -1 or 1) end
+  end)
+
   -- Alça de tamanho
   local grip = CreateFrame("Button", nil, painel)
   grip:SetSize(14, 14)
@@ -313,7 +337,7 @@ local function criarPainel()
   end)
   painel.grip = grip
 
-  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, xp = xpTexto, linhas = linhasDiario }
+  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, termos = conteudoTermos, xp = xpTexto, linhas = linhasDiario }
   aplicarLarguras()
   aplicarVisibilidade()
   painel:SetShown(db.aberto ~= false)
@@ -408,12 +432,83 @@ local function textoCoach()
   return table.concat(b, "\n")
 end
 
+-- ---------- Conteúdo da aba Termos (glossário) ----------
+-- Explicações gerais do jogo, em PT-BR simples. Uma página por assunto.
+local TERMOS = {
+  { "ATRIBUTOS", {
+    { "Intelecto (Int)", "mais mana e mais crítico nas magias. O MAIS IMPORTANTE p/ você." },
+    { "Vigor (Vig)", "mais vida." },
+    { "Espírito (Esp)", "recupera mana. Só depois de 5 s sem lançar magia." },
+    { "Força (For)", "dano corpo a corpo. Não serve p/ você." },
+    { "Agilidade (Agi)", "crítico físico e esquiva. Quase não serve." },
+  }, "Prioridade: Int > Vig > Esp > Dano mágico/Cura.\nNúmero verde na ficha = bônus do equipamento." },
+  { "COMBATE E DEFESA", {
+    { "Crítico", "golpe ou magia com efeito maior (magia: +50%)." },
+    { "Aceleração", "lança magias e ataca mais rápido." },
+    { "Dano mágico / Cura", "somam no dano e na cura das magias." },
+    { "Poder de ataque", "dano físico. Ignore." },
+    { "Longo alcance", "dano de cada tiro da varinha." },
+    { "Armadura", "menos dano físico recebido." },
+    { "Defesa / Esquiva", "menos golpes acertam você. Sobe sozinha." },
+    { "Resistências", "menos dano de magia daquele tipo. Só importa no 60." },
+  } },
+  { "ITENS", {
+    { "Cor do nome", "cinza = lixo (venda), branco = comum, verde = bom, azul = raro, roxo = épico." },
+    { "Pano", "a armadura do Sacerdote e do Bruxo." },
+    { "Cajado", "arma de 2 mãos (a mão secundária fica vazia)." },
+    { "Mão secundária", "orbe ou livro 'segurado'. Só dá atributos. Use com arma de 1 mão." },
+    { "Varinha", "ataque de longe sem gastar mana." },
+    { "Item de missão", "nunca venda: a quest trava." },
+    { "Vinculado", "fica preso a você: não dá para vender a outro jogador." },
+  } },
+  { "GÍRIAS DE LUTA", {
+    { "Mob", "inimigo comum." },
+    { "Aggro", "quem o mob está atacando." },
+    { "Pull", "puxar o mob para lutar (de preferência um por vez)." },
+    { "DoT", "dano que cai aos poucos (ex.: Palavra Sombria: Dor)." },
+    { "HoT", "cura que cai aos poucos (ex.: Renovar)." },
+    { "Buff / Debuff", "efeito bom / efeito ruim em alguém." },
+    { "CC", "controlar o inimigo (ex.: Grito Psíquico)." },
+  } },
+  { "GRUPO E XP", {
+    { "Tank / Healer / DPS", "quem apanha / quem cura / quem causa dano." },
+    { "Descansado", "XP em dobro nos mobs. Enche quando você sai do jogo numa estalagem ou cidade." },
+    { "Respawn", "o mob volta a aparecer depois de um tempo." },
+    { "Quest / mob cinza", "bem abaixo do seu nível: quase não dá XP." },
+    { "Pedra de Regresso", "leva você para a estalagem onde 'vinculou'." },
+  } },
+}
+
+local function paginaAtual()
+  local p = (db and db.paginaTermos) or 1
+  if p < 1 or p > #TERMOS then p = 1 end
+  return p
+end
+
+function RC.paginaTermos(passo)
+  if not db then return end
+  db.paginaTermos = (paginaAtual() - 1 + passo) % #TERMOS + 1
+  if conteudoTermos then conteudoTermos:SetText(RC.textoTermos()) end
+end
+
+function RC.textoTermos()
+  local p = paginaAtual()
+  local pg = TERMOS[p]
+  local b = { TITULO(pg[1]) .. "  " .. RC.CINZA .. "(" .. p .. "/" .. #TERMOS .. ")|r" }
+  for _, t in ipairs(pg[2]) do
+    b[#b + 1] = "|cfff8e7b0" .. t[1] .. ":|r " .. t[2]
+  end
+  if pg[3] then b[#b + 1] = RC.VERDE .. pg[3] .. "|r" end
+  return table.concat(b, "\n")
+end
+
 -- ---------- Atualização ----------
 function RC.atualizarPainel()
   if not painel or not painel:IsShown() then return end
   local passo = RC.proximoPasso()
   conteudoQuest:SetText(textoQuest(passo))
   conteudoCoach:SetText(textoCoach())
+  conteudoTermos:SetText(RC.textoTermos())
 
   local xp, max = UnitXP("player") or 0, UnitXPMax("player") or 1
   barra:SetValue(max > 0 and xp / max or 0)
@@ -464,6 +559,7 @@ end
 RC.comandos.painel = function() RC.alternarPainel() end
 RC.comandos.coach = function() RC.alternarPainel(true) RC.trocarAba("coach") end
 RC.comandos.quest = function() RC.alternarPainel(true) RC.trocarAba("quest") end
+RC.comandos.termos = function() RC.alternarPainel(true) RC.trocarAba("termos") end
 RC.comandos.reset = function()
   if not painel then return end
   painel:ClearAllPoints()
@@ -474,4 +570,4 @@ RC.comandos.reset = function()
   salvarPosicao()
   print(RC.COR .. "Rafon Companion|r: painel voltou para a posição inicial.")
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon reset"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon termos, /rafon reset"

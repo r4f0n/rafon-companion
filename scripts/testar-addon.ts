@@ -416,6 +416,21 @@ ok(json<number>('RafonCompanion.proximoPasso().id') === 273, 'entre duas da rota
 rodar(`RafonCompanionDados.quests = _QUESTS_REAIS C_QuestLog.GetNumQuestLogEntries = _GNQ`, 'restaura 1.15');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.16.0 (aba Termos):');
+rodar(`SlashCmdList.RAFONCOMPANION("termos")`, 'abre termos');
+const t1 = limpa(json<string>('RafonCompanion.painel.termos._texto'));
+ok(t1.startsWith('ATRIBUTOS  (1/5)') && t1.includes('Intelecto (Int):') && t1.includes('Vigor (Vig):') && t1.includes('Espírito (Esp):'), '/rafon termos abre a aba no glossário de atributos');
+ok(json<boolean>('RafonCompanion.painel.termos._shown') === true && json<boolean>('RafonCompanion.painel.coach._shown') === false && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'só a aba Termos aparece');
+rodar(`RafonCompanion.paginaTermos(1)`, 'próxima');
+ok(limpa(json<string>('RafonCompanion.painel.termos._texto')).startsWith('COMBATE E DEFESA  (2/5)'), 'botão > vai para a página 2');
+rodar(`RafonCompanion.paginaTermos(-1) RafonCompanion.paginaTermos(-1)`, 'volta');
+ok(limpa(json<string>('RafonCompanion.painel.termos._texto')).startsWith('GRUPO E XP  (5/5)'), 'botão < na página 1 volta para a última');
+rodar(`RafonCompanion.painel.quadro._scripts.OnMouseWheel(RafonCompanion.painel.quadro, -1)`, 'rodinha');
+ok(limpa(json<string>('RafonCompanion.painel.termos._texto')).startsWith('ATRIBUTOS  (1/5)'), 'a rodinha do mouse troca a página');
+rodar(`RafonCompanion.trocarAba("quest")`, 'volta quest');
+ok(json<boolean>('RafonCompanion.painel.termos._shown') === false && json<boolean>('RafonCompanion.painel.quest._shown') === true, 'voltar para Quest esconde os Termos');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

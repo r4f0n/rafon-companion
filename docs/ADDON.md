@@ -34,7 +34,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ## Comandos no jogo
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
-- `/rafon coach` / `/rafon quest`: abre o painel direto na aba.
+- `/rafon coach` / `/rafon quest` / `/rafon termos`: abre o painel direto na aba (Termos = glossário: Vigor, Intelecto, crítico, aggro...).
 - `/rafon barra`: organiza a barra por categoria. `/rafon barra desfazer` volta como estava.
 - `/rafon resumo`: resumo no chat e grava as anotações.
 - `/rafon reset`: painel volta para a posição inicial.
@@ -115,3 +115,4 @@ Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.b
   - a **distância** aparece no painel, na linha de pegar, entregar ou objetivo;
   - bloco **RECOMPENSA** com XP, dinheiro e todos os itens ("Escolha 1", "boa p/ você"), vindo de `rw`, `din` e `esc` nos dados |
 | 1.15.0 | **Relato do Rafa:** "A ameaça dos troggs" (q267) aparecia como principal, mas é avulsa. Corrigido nos dados. Agora `p` vem da **rota principal** (`shared/rota.ts`): as principais mais tudo o que elas exigem antes, numeradas em `r`. O painel mostra "* ROTA PRINCIPAL - passo N" e, entre quests da rota, escolhe pelo número do passo |
+| 1.16.0 | **Pedido do Rafa:** 3ª aba **Termos** no painel (`/rafon termos`): glossário em 5 páginas (atributos, combate e defesa, itens, gírias de luta, grupo e XP), trocadas com `<` `>` ou a rodinha do mouse (`RC.paginaTermos`). Página salva em `db.paginaTermos`. Largura mínima do painel passou para 300 |
