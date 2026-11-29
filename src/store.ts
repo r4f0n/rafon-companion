@@ -33,6 +33,8 @@ interface Loja {
   pedirMotivoDe: string | null;
 
   carregar: () => Promise<void>;
+  /** Busca só o progresso de novo (sincroniza janela principal e HUD) */
+  sincronizar: () => Promise<void>;
   irPara: (tela: Tela) => void;
   alternarFiltro: (f: keyof Filtros) => void;
   abrirQuest: (id: string | null) => void;
@@ -75,6 +77,18 @@ export const useLoja = create<Loja>((set, get) => ({
       set({ dados, estado, erroCarga: null });
     } catch (e) {
       set({ erroCarga: (e as Error).message });
+    }
+  },
+
+  sincronizar: async () => {
+    try {
+      const estado = await api.estado();
+      if (JSON.stringify(estado) !== JSON.stringify(get().estado)) {
+        document.documentElement.dataset.fonte = estado.config.tamanhoFonte;
+        set({ estado });
+      }
+    } catch {
+      // servidor fora do ar por um instante: tenta de novo no próximo ciclo
     }
   },
 

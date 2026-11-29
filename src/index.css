@@ -94,6 +94,15 @@ body {
   outline-offset: 2px;
 }
 
+/* Janela do HUD (Electron): área de arrastar */
+.arrastavel {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.nao-arrastavel {
+  -webkit-app-region: no-drag;
+}
+
 /* Barra de rolagem discreta */
 * {
   scrollbar-width: thin;

@@ -1,8 +1,8 @@
 // Servidor local do Rafon Companion. Só escuta em 127.0.0.1 (nunca exposto na rede).
 // Não lê nem mexe no jogo: só guarda o que o usuário marca.
+// Este módulo monta o servidor; quem liga é server/cli.ts (navegador) ou electron/main.ts (desktop).
 import fs from 'node:fs';
 import path from 'node:path';
-import { exec } from 'node:child_process';
 import Fastify from 'fastify';
 import fastifyStatic from '@fastify/static';
 import type { Config, DadosJogo, Personagem, StatusQuest } from '../shared/types';
@@ -20,7 +20,6 @@ const HOST = '127.0.0.1';
 // Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
 const argPorta = process.argv.find((a) => a.startsWith('--porta='))?.slice('--porta='.length);
 const PORTA = Number(argPorta ?? process.env.RAFON_PORTA ?? CONFIG_PADRAO.porta);
-const ABRIR_NAVEGADOR = !process.argv.includes('--sem-abrir');
 const URL_APP = `http://${HOST}:${PORTA}`;
 
 let dados: DadosJogo = carregarDadosJogo();
@@ -257,26 +256,29 @@ if (fs.existsSync(pastaTelas)) {
   });
 }
 
-function abrirNoNavegador() {
-  if (!ABRIR_NAVEGADOR || !fs.existsSync(pastaTelas)) return;
-  const comando = process.platform === 'win32' ? `start "" "${URL_APP}"` : `xdg-open "${URL_APP}"`;
-  exec(comando);
+export { URL_APP, PORTA };
+export const temTelas = () => fs.existsSync(pastaTelas);
+export const resumoDados = () => ({ quests: dados.quests.length, pasta: pastaDoUsuario() });
+
+/**
+ * Liga o servidor. Se a porta já estiver em uso por outro Rafon Companion
+ * (ex.: aberto pelo navegador), devolve jaAberto: true e o endereço dele.
+ */
+export async function iniciarServidor(): Promise<{ url: string; jaAberto: boolean }> {
+  try {
+    await app.listen({ host: HOST, port: PORTA });
+    return { url: URL_APP, jaAberto: false };
+  } catch (erro) {
+    if ((erro as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw erro;
+    const saude = await fetch(`${URL_APP}/api/saude`)
+      .then((r) => r.json() as Promise<{ ok?: boolean }>)
+      .catch(() => null);
+    if (saude?.ok) return { url: URL_APP, jaAberto: true };
+    throw new Error(`A porta ${PORTA} está sendo usada por outro programa.`, { cause: erro });
+  }
 }
 
-app
-  .listen({ host: HOST, port: PORTA })
-  .then(() => {
-    console.log(`\n  Rafon Companion rodando em ${URL_APP}`);
-    console.log(`  Progresso salvo em ${pastaDoUsuario()}`);
-    console.log(`  ${dados.quests.length} quests carregadas. Para fechar: Ctrl+C\n`);
-    abrirNoNavegador();
-  })
-  .catch((erro: NodeJS.ErrnoException) => {
-    if (erro.code === 'EADDRINUSE') {
-      console.log(`\n  O Rafon Companion já está aberto em ${URL_APP}. Abrindo no navegador...\n`);
-      abrirNoNavegador();
-      process.exit(0);
-    }
-    console.error(erro);
-    process.exit(1);
-  });
+export async function pararServidor(): Promise<void> {
+  await salvarEstado();
+  await app.close();
+}

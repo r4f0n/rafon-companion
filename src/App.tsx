@@ -12,6 +12,8 @@ import { TelaHoje } from './telas/TelaHoje';
 import { TelaCoach } from './telas/TelaCoach';
 import { TelaDiario } from './telas/TelaDiario';
 import { PainelCoach } from './componentes/PainelCoach';
+import { useNotificacoesCoach, useProximoPassoDaBandeja, useSincronizacao } from './ganchos';
+import { desktop } from './desktop';
 
 const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'mapa', icone: '🗺️', nome: 'Mapa' },
@@ -29,6 +31,9 @@ export function App() {
   useEffect(() => {
     void carregar();
   }, [carregar]);
+  useSincronizacao();
+  useProximoPassoDaBandeja();
+  useNotificacoesCoach();
 
   if (erroCarga) {
     return (
@@ -85,7 +90,18 @@ export function App() {
             </button>
           );
         })}
-        <div className="mt-auto hidden px-2 text-[0.7rem] leading-snug text-texto-suave lg:block">
+        {desktop && (
+          <button
+            onClick={() => void desktop?.alternarHud()}
+            className="mt-auto flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-xs text-texto-suave transition-colors hover:bg-noite-800 hover:text-texto lg:flex-row lg:gap-3 lg:px-3 lg:text-sm"
+            title="Janelinha sempre por cima do jogo (Ctrl+Alt+R mostra/esconde)"
+            aria-label="Modo HUD"
+          >
+            <span className="text-xl">🗔</span>
+            <span>Modo HUD</span>
+          </button>
+        )}
+        <div className={`${desktop ? 'mt-2' : 'mt-auto'} hidden px-2 text-[0.7rem] leading-snug text-texto-suave lg:block`}>
           WoW Forever · conteúdo Classic
           <br />
           Não mexe no jogo 🔒

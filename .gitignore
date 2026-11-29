@@ -5,3 +5,5 @@ dist-server/
 .DS_Store
 .vite/
 .teste-dados/
+dist-electron/
+release/

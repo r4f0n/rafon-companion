@@ -29,15 +29,18 @@
   - 2 pontos da build (níveis 38–39);
   - coordenadas de alguns treinadores.
 
-## Fase 3: desktop
-- Electron:
-  - ícone na Área de Trabalho e no Menu Iniciar;
-  - bandeja perto do relógio (Abrir, Próximo passo, Pausar lembretes, Sair);
-  - opção de iniciar com o Windows;
-  - atalho global `Ctrl+Alt+R`;
-  - notificações do Windows;
-  - modo HUD compacto sempre no topo.
-- `npm run build:desktop` gera o instalador
+## Fase 3: desktop ✅
+- Electron 45:
+  - janela própria sem barra de navegador;
+  - fechar manda para a bandeja, com 1 aviso na primeira vez;
+  - uma instância só.
+- Bandeja perto do relógio: Abrir, 🧭 Próximo passo, Modo HUD, ⏸️ Pausar lembretes 2h, Iniciar com o Windows, Sair.
+- Atalho global `Ctrl+Alt+R` e notificações do Windows para alertas 🔴 novos.
+- Modo HUD: janelinha sempre no topo, com XP, próximo passo (🟡/✅) e alerta principal, sincronizada com a janela principal.
+- `npm run build:desktop` gera o instalador NSIS, com ícone na Área de Trabalho e no Menu Iniciar.
+- ⚠️ Pendências:
+  - sem assinatura digital, então aparece o aviso SmartScreen na 1ª vez;
+  - o HUD não aparece com o WoW em tela cheia exclusiva.
 
 ## Fase 4: extras
 - Backup, exportar e importar em 1 clique; vários personagens (alts)

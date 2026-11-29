@@ -9,7 +9,7 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 - Telas: React 19 + Vite 8 + Tailwind 4 + Framer Motion + React Flow (`@xyflow/react` 13) + Zustand
 - Servidor local: Fastify 5, preso em 127.0.0.1
 - Dados do jogo: JSON versionado em `data/`. Progresso do usuário: JSON em `%APPDATA%\RafonCompanion\`
-- Desktop (Fase 3): Electron reaproveitando o mesmo servidor
+- Desktop: Electron 45 (`electron/`), que liga o mesmo servidor no processo principal. Instalador NSIS via electron-builder
 
 ## Comandos
 | Comando | O que faz |
@@ -18,6 +18,9 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 | `npm start` | Valida os dados, faz o build e abre o app no navegador |
 | `npm run abrir` | Abre sem refazer o build |
 | `npm run dev` | Desenvolvimento: servidor (4747) + telas com hot reload (4748) |
+| `npm run desktop` | Build + abre o app desktop (Electron) sem instalar |
+| `npm run build:desktop` | Gera o instalador em `release/Rafon-Companion-Instalador-<versão>.exe` |
+| `npm run icones` | Gera `build/icon.png` e `build/tray*.png` a partir de `public/icone.svg` |
 | `npm run check` | Tipos + lint + validação dos dados |
 | `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
 | `npm run conferir:wowhead [-- zona ...]` | Confirma nome, objetivo e NPCs em PT-BR de cada quest no Wowhead Classic |
@@ -28,7 +31,8 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 ## Pastas
 ```
 shared/   tipos e regra de XP (usados pelo servidor e pelas telas)
-server/   servidor local (API, salvar progresso, carregar dados)
+server/   servidor local (index.ts monta; cli.ts liga pelo navegador)
+electron/ app desktop: janela, bandeja, atalho, HUD, notificações (main.ts + preload.ts)
 src/      telas React (mapa, personagem, config)
 data/     quests/*.json (uma zona por arquivo) e meta/ (zonas, cadeias, XP)
 scripts/  validar e conferir os dados
@@ -44,6 +48,8 @@ docs/     documentação detalhada
 - Sem refatoração desnecessária. Padrões simples e comprovados.
 - Textos da interface sempre em PT-BR simples. Nome em inglês entre parênteses só quando ajudar a pesquisar.
 - Servidor só em 127.0.0.1, com checagem do cabeçalho Host.
+- Electron sempre com `contextIsolation`, `sandbox` e sem `nodeIntegration`. A ponte com as telas é só `window.rafonDesktop` (preload), e o IPC confere a origem.
+- Testar o desktop sem tocar no app do usuário: `npx electron . --porta=4750 --pasta-dados=.teste-dados`.
 
 ## Convenções
 - Código e nomes em português (`questAberta`, `mudarStatus`, `TelaMapa`).

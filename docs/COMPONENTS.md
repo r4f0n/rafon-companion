@@ -21,6 +21,16 @@
 | `TelaHoje` | `src/telas/TelaHoje.tsx` | Meta do dia (quests até subir de nível), alertas importantes, feito hoje | — |
 | `TelaDiario` | `src/telas/TelaDiario.tsx` | Anotações com tipo (aprendi, deu errado, nota), filtro e apagar com confirmação | — |
 
+| `Hud` | `src/hud/Hud.tsx` | Modo HUD (desktop). Mostra a barra de arrastar, o XP, o próximo passo com 🟡/✅ e o alerta principal. É aberto quando a URL tem `#hud` | — |
+
+## Desktop e sincronia
+- `src/desktop.ts`: `desktop` (a API do preload, ou `undefined` no navegador) e `ehHud()`.
+- `src/ganchos.ts`:
+  - `useSincronizacao()`: busca o progresso de novo (4s, foco e aviso do app).
+  - `useProximoPassoDaBandeja()`: atende o "Próximo passo" do menu do ícone perto do relógio.
+  - `useNotificacoesCoach()`: avisa no Windows quando surge um alerta 🔴 novo.
+- Classes CSS `.arrastavel` e `.nao-arrastavel` controlam a área de arrastar janela sem moldura.
+
 ## Lógica do Coach (`src/logica/coach.ts` e `evolucao.ts`)
 - `calcularAlertas(dados, personagem)`: todos os alertas, em ordem de prioridade.
 - `magiasPendentes`, `pontosDeTalento`, `proximosPassosBuild`, `checklistGrupo`, `formatarCobre`.

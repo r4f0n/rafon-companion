@@ -11,6 +11,26 @@ server/index.ts (Fastify, 127.0.0.1:4747)
 ```
 O servidor também entrega as telas já construídas (`dist/`). Em desenvolvimento, o Vite roda em 4748 e repassa `/api` para 4747.
 
+## App desktop (Electron)
+```
+Rafon Companion.exe (processo principal: electron/main.ts)
+   ├── importa server/index.ts → iniciarServidor() em 127.0.0.1:4747
+   │     (se já houver um Rafon Companion na porta, reaproveita)
+   ├── Janela principal → http://127.0.0.1:4747/   (fechar = esconder na bandeja)
+   ├── HUD (sem moldura, sempre no topo) → http://127.0.0.1:4747/#hud
+   ├── Bandeja: Abrir, Próximo passo, Modo HUD, Pausar 2h, Iniciar com o Windows, Sair
+   ├── Atalho global Ctrl+Alt+R (mostra/esconde a janela ou o HUD)
+   └── Notificações do Windows (pedidas pelas telas via preload)
+```
+- `electron/ambiente.ts` define `RAFON_RAIZ` antes do servidor carregar.
+  - Instalado: `resources/app` (com `dist/` e `data/` via `extraResources`).
+  - Em teste: a pasta do projeto.
+- `electron/preload.ts` expõe `window.rafonDesktop` com `info`, `definirIniciarComWindows`, `alternarHud`, `abrirPrincipal`, `notificar`, `aoPedirProximo` e `aoRecarregar`.
+- Sincronia entre a janela e o HUD: cada uma busca `/api/estado` a cada 4s (quando visível), ao ganhar foco e quando o processo principal manda `rafon:recarregar` (`src/ganchos.ts`).
+- "Iniciar com o Windows" usa `app.setLoginItemSettings({ args: ['--oculto'] })`. Só funciona instalado, e o valor fica salvo também em `config.iniciarComWindows`.
+- Uma instância só (`requestSingleInstanceLock`). Abrir de novo traz a janela para frente.
+- Instalador: `npm run build:desktop`. É NSIS one-click, por usuário, com atalho na Área de Trabalho e no Menu Iniciar e sem assinatura digital (o Windows mostra o aviso SmartScreen).
+
 ## Pastas
 | Pasta | Responsabilidade |
 |---|---|
@@ -61,7 +81,8 @@ O servidor também entrega as telas já construídas (`dist/`). Em desenvolvimen
 |---|---|
 | JSON em vez de SQLite | O SQLite no Windows exige compilador e rebuild no Electron. Com JSON, escrita atômica e backup bastam para 1 usuário |
 | Fastify só em 127.0.0.1 + checagem de Host | Nada exposto na rede. Bloqueia ataque de DNS rebinding |
-| Electron (Fase 3) em vez de Tauri | O Tauri exige Rust instalado. O Electron reaproveita o servidor Node |
+| Electron em vez de Tauri | O Tauri exige Rust instalado. O Electron reaproveita o servidor Node no próprio processo |
+| HUD como 2ª janela carregando `/#hud` | Reaproveita telas, loja e API, sem duplicar código |
 | Fontes empacotadas (`@fontsource`) | Funciona offline |
 | Dados do Wowhead **Classic** | O servidor tem conteúdo Classic (ver CLAUDE.md) |
 

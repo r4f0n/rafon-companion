@@ -1,47 +1,64 @@
 # Rafon Companion 🧙✨
 
-Seu guia de evolução no WoW: um mapa mental das quests que mostra o próximo passo e guarda o seu progresso. Roda só no seu computador e **não mexe no jogo**.
+Seu guia de evolução no WoW: um mapa mental das quests, um coach que avisa o que fazer e o progresso guardado no seu computador. Roda só no seu PC e **não mexe no jogo**.
 
-## Primeira vez (só uma vez)
+## Instalar o app (ícone na Área de Trabalho)
+
+### Gerar o instalador (sempre que houver atualização)
 1. Abra o **PowerShell** dentro desta pasta. No Explorador de Arquivos, clique na barra de endereço, digite `powershell` e aperte Enter.
-2. Rode:
+2. Na primeira vez, rode:
    ```powershell
    npm install
    ```
-   Espere terminar (uns 2 minutos).
+3. Depois rode:
+   ```powershell
+   npm run build:desktop
+   ```
+   Leva uns 2 minutos. O instalador aparece em `release\Rafon-Companion-Instalador-<versão>.exe`.
 
-## Para abrir o app
+### Instalar
+1. Dê dois cliques no instalador. Ele instala sozinho e já abre o app.
+2. Na primeira vez, o Windows pode mostrar **"O Windows protegeu o computador"**. Isso acontece porque o app não tem assinatura paga. Clique em **Mais informações → Executar assim mesmo**.
+3. Ficam um ícone na **Área de Trabalho** e outro no **Menu Iniciar**.
+
+Para atualizar, gere o instalador de novo e instale por cima. **Seu progresso não se perde**, porque fica guardado fora do app.
+
+## Usando o app
+- **Fechar (X):** o app continua rodando no ícone 🛡️ perto do relógio. Clique nele para abrir de novo.
+- **Botão direito no ícone perto do relógio:** abre o menu com Abrir, 🧭 Próximo passo, Modo HUD, ⏸️ Pausar lembretes, Iniciar com o Windows e Sair.
+- **Ctrl+Alt+R** (em qualquer lugar, até dentro do jogo): mostra ou esconde o app. Com o HUD aberto, mostra ou esconde o HUD.
+- **🗔 Modo HUD:** uma janelinha sempre por cima do jogo, com a próxima quest, o XP e o aviso mais importante. Dá para arrastar pela barra de cima.
+  - Para o HUD aparecer por cima do jogo, deixe o WoW em **Modo de exibição: Janela (tela cheia)**. Em "Tela cheia" exclusiva o Windows esconde tudo.
+- **Notificações:** quando aparece um alerta 🔴 novo, como magias novas ao subir de nível, o Windows mostra um aviso discreto.
+- **Iniciar com o Windows:** ligue em ⚙️ Config ou no menu do ícone perto do relógio. O app abre escondido perto do relógio.
+
+## Telas
+- **🗺️ Mapa:** as quests por zona.
+  - Clique numa quest para ver 🎯 📍 ⚔️ 🎁 💡 ⚠️.
+  - Marque o status com A fazer · Fazendo · Feita · Pular.
+  - **"Já fiz todas as anteriores"** marca de uma vez tudo que vem antes.
+  - O painel **🦉 Coach** fica ao lado.
+- **📅 Hoje:** a meta do dia, com as quests até subir de nível.
+- **🦉 Coach:** treinador, talentos (build de Sombra), Pedra de Regresso, voos, "esse item serve?", profissões, ouro e checklist de guild.
+- **🧙 Personagem:** progresso por zona, tempo jogado, 🏆 conquistas e linha do tempo.
+- **📜 Diário:** anote o que aprendeu ou o que deu errado.
+- **Barra de XP** (topo): clique para acertar nível e XP de acordo com o jogo.
+- **⚠️** em algum dado: não foi confirmado. Confira no jogo.
+
+## Sem instalar (pelo navegador)
 ```powershell
 npm start
 ```
-- O navegador abre sozinho em **http://127.0.0.1:4747**.
-- Deixe a janela preta do PowerShell aberta enquanto usa o app. Para fechar, clique nela e aperte **Ctrl+C**.
-- Se o app já foi aberto antes e você não mudou nada, `npm run abrir` é mais rápido.
-
-> Na Fase 3 isso vira um ícone na Área de Trabalho, sem precisar de PowerShell.
-
-## Como usar
-- **🧭 Próximo passo** (botão embaixo): leva você direto à quest que deve fazer agora.
-- **Clique numa quest** para abrir o resumo:
-  - 🎯 objetivo;
-  - 📍 onde pegar e onde entregar;
-  - ⚔️ o que fazer;
-  - 🎁 recompensa (e qual item pegar);
-  - 💡 dica;
-  - ⚠️ cuidado.
-- **Marque o status**: ⬜ não iniciada · 🟡 em andamento · ✅ concluída · ⏭️ pulada (pede o motivo).
-- **"Já fiz todas as anteriores"**: marca de uma vez tudo que vem antes, para alinhar com o jogo.
-- **Barra de XP** (topo): clique para corrigir o nível e o XP de acordo com o jogo.
-- **Filtros**: do meu nível, só importantes, dão equipamento, de Sacerdote, mostrar feitas.
-- **⚠️ em uma quest**: algum dado não foi confirmado. Confira no jogo.
+O app abre em **http://127.0.0.1:4747**. Deixe a janela do PowerShell aberta e use **Ctrl+C** para fechar. Se nada mudou no código, `npm run abrir` é mais rápido.
 
 ## Onde ficam meus dados
 - **Progresso:** `%APPDATA%\RafonCompanion\progresso.json`
 - **Backups:** `%APPDATA%\RafonCompanion\backups\` (1 por dia, guarda 14)
 
-Atualizar o app nunca apaga o seu progresso.
+O app instalado e a versão de navegador usam os mesmos dados.
 
 ## Deu problema?
-- **"npm não é reconhecido"**: instale o Node.js em https://nodejs.org (versão LTS).
-- **"porta em uso"**: o app já está aberto. O comando só abre o navegador nele.
-- **Tela "Não consegui abrir seus dados"**: a janela do PowerShell foi fechada. Rode `npm run abrir` de novo.
+- **"npm não é reconhecido":** instale o Node.js em https://nodejs.org (versão LTS).
+- **O app abriu mas o mapa não carrega:** feche pelo menu do ícone perto do relógio (**Sair**) e abra de novo.
+- **Ctrl+Alt+R não funciona:** outro programa já usa esse atalho. Use o ícone perto do relógio.
+- **"A porta 4747 está sendo usada por outro programa":** feche a versão de navegador (Ctrl+C no PowerShell) e abra o app de novo.

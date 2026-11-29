@@ -1,0 +1,20 @@
+// Ponte mínima e segura entre as telas e o app desktop (contextIsolation + sandbox).
+import { contextBridge, ipcRenderer } from 'electron';
+
+function escutar(canal: string, cb: () => void) {
+  const f = () => cb();
+  ipcRenderer.on(canal, f);
+  return () => {
+    ipcRenderer.removeListener(canal, f);
+  };
+}
+
+contextBridge.exposeInMainWorld('rafonDesktop', {
+  info: () => ipcRenderer.invoke('desktop:info'),
+  definirIniciarComWindows: (ligar: boolean) => ipcRenderer.invoke('desktop:iniciar-com-windows', ligar === true),
+  alternarHud: () => ipcRenderer.invoke('desktop:hud'),
+  abrirPrincipal: () => ipcRenderer.invoke('desktop:abrir-principal'),
+  notificar: (titulo: string, corpo: string) => ipcRenderer.invoke('desktop:notificar', { titulo: String(titulo), corpo: String(corpo) }),
+  aoPedirProximo: (cb: () => void) => escutar('rafon:proximo', cb),
+  aoRecarregar: (cb: () => void) => escutar('rafon:recarregar', cb),
+});
