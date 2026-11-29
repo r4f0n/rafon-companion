@@ -85,12 +85,15 @@ export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
     if (q.nivel < p.nivel - 3) return 1;
     return 0;
   };
+  // Zona onde o personagem está (vem do addon), para preferir quests dali
+  const zonaAtual = p.jogo?.zona ? dados.mundo.zonas.find((z) => normalizar(z.nomePt) === normalizar(p.jogo!.zona))?.id : undefined;
   const peso = (q: Quest) => [
     statusDe(p, q.id) === 'andamento' ? 0 : 1,
     continuaCadeia(q) && faixa(q) === 0 ? 0 : 1,
     faixa(q),
-    ordemZona.get(q.zona) ?? 99,
+    zonaAtual && q.zona === zonaAtual ? 0 : 1,
     q.principal ? 0 : 1,
+    ordemZona.get(q.zona) ?? 99,
     q.ordem,
   ];
   candidatas.sort((a, b) => {

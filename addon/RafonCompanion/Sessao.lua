@@ -13,7 +13,7 @@ local function agora() return (GetTime and GetTime()) or 0 end
 function RC.xpPorHora()
   if not sessao.inicio then return 0 end
   local horas = (agora() - sessao.inicio) / 3600
-  if horas < (1 / 60) then return 0 end -- menos de 1 min: ainda sem média
+  if horas < (5 / 60) then return 0 end -- menos de 5 min: a média ainda engana (uma quest vira "45 mil XP/h")
   return math.floor(sessao.xp / horas)
 end
 

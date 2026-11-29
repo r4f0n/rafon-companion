@@ -78,7 +78,7 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 3. A ordem:
    - as que continuam uma cadeia e estão no nível certo;
    - depois a faixa de nível: no nível (de −3 a +), depois verdes, depois as que ainda não pode pegar, depois as cinzas;
-   - depois a ordem da zona, a cadeia principal e o campo `ordem`.
+   - depois a zona onde o personagem está (vem do addon), a cadeia principal, a ordem da zona e o campo `ordem`.
 4. A tela **Hoje** (`metaDoDia`) repete o próximo passo como se fosse concluindo cada quest, até subir 1 nível.
 
 ### "Já fiz todas as anteriores"

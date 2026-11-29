@@ -92,8 +92,10 @@ function RC.proximoPasso()
         if questDoRoteiro(pre) and not feitas[pre] then liberada = false break end
       end
       if liberada then
+        -- ordem: nível certo > na zona onde você está > cadeia principal > ordem das zonas > ordem
         local faixa = ((q.nv or 1) >= nivel - 3) and 0 or 1
-        local peso = faixa * 1e6 + (q.oz or 99) * 1e4 + (q.p and 0 or 1) * 1e3 + (q.o or 0)
+        local aqui = (mapa and q.da and q.da.m == mapa) and 0 or 1
+        local peso = faixa * 1e8 + aqui * 1e7 + (q.p and 0 or 1) * 1e6 + (q.oz or 99) * 1e3 + (q.o or 0)
         if not melhorPeso or peso < melhorPeso then melhor, melhorPeso = id, peso end
       end
     end
@@ -309,6 +311,7 @@ local function textoQuest(passo)
   local q = passo.q
   local b = {}
   b[#b + 1] = string.format("%s%s|r %s[%d]|r%s", "|cfff8e7b0", q.n, RC.CINZA, q.nv or 0, q.v == false and (" " .. RC.VERMELHO .. "(!)|r") or "")
+  b[#b + 1] = q.p and (RC.COR .. "* CADEIA PRINCIPAL|r") or (RC.CINZA .. "secundária (opcional)|r")
   if passo.acao == "entregar" then
     b[#b + 1] = RC.VERDE .. "PRONTA|r - entregar para " .. (q.rc and q.rc.n or "?") .. RC.CINZA .. " (" .. coords(q.rc) .. ")|r"
   elseif passo.acao == "pegar" then

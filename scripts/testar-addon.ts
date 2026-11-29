@@ -359,6 +359,29 @@ rodar(`InCombatLockdown = function() return true end _SAIDA = {} SlashCmdList.RA
 ok(json<string[]>('_SAIDA').some((l) => l.includes('Saia do combate')) && slot(1)?.[1] === 585, 'em combate não mexe em nada');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.13.1 (principal antes de secundária):');
+rodar(
+  `
+  _QUESTS_REAIS = RafonCompanionDados.quests
+  RafonCompanionDados.quests = {
+    [314] = { n = "Amarre sua cabra", nv = 12, min = 10, oz = 2, o = 20, p = false, da = { m = 1426, x = 63, y = 50 }, pre = {} },
+    [267] = { n = "A ameaça dos troggs", nv = 12, min = 10, oz = 4, o = 6, p = true, da = { m = 1432, x = 37, y = 41 }, pre = {} },
+    [310] = { n = "A guerra das cervejas", nv = 6, min = 4, oz = 2, o = 12, p = true, da = { m = 1426, x = 30, y = 45 }, pre = {} },
+  }
+  _GNQ = C_QuestLog.GetNumQuestLogEntries
+  C_QuestLog.GetNumQuestLogEntries = function() return 0 end
+  _POS.mapa = 1453
+`,
+  'roteiro curto',
+);
+ok(json<number>('RafonCompanion.proximoPasso().id') === 267, 'fora das zonas do roteiro: escolhe a quest PRINCIPAL do seu nível (não a secundária)');
+rodar(`_POS.mapa = 1426`, 'em dun morogh');
+ok(json<number>('RafonCompanion.proximoPasso().id') === 314, 'estando na zona, prefere a quest dali');
+rodar(`_POS.mapa = 1453 RafonCompanion.atualizarPainel()`, 'painel principal');
+ok(limpa(json<string>('RafonCompanion.painel.quest._texto')).includes('* CADEIA PRINCIPAL'), 'painel mostra se é cadeia principal');
+rodar(`RafonCompanionDados.quests = _QUESTS_REAIS C_QuestLog.GetNumQuestLogEntries = _GNQ _POS.mapa = 1432`, 'restaura');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

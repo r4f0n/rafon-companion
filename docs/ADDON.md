@@ -109,3 +109,4 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
   - **2ª barra:** Pedra de Regresso, Ressurreição, Fogo Interior e Desvanecer.
 
 Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.barraCopia`) e não roda em combate |
+| 1.13.1 | **Relato do Rafa:** o painel indicava uma quest secundária de Dun Morogh. Agora, sem quest do roteiro no diário, a escolha segue esta ordem: nível certo > na zona onde você está > **cadeia principal** > ordem das zonas. O app usa a mesma ideia, com a zona do addon. O painel mostra "* CADEIA PRINCIPAL" ou "secundária (opcional)". O XP/h só aparece depois de 5 min de sessão |
