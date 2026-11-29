@@ -17,7 +17,9 @@ import {
 import { carregarDadosJogo, pastaRaiz } from './dados';
 
 const HOST = '127.0.0.1';
-const PORTA = Number(process.env.RAFON_PORTA ?? CONFIG_PADRAO.porta);
+// Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
+const argPorta = process.argv.find((a) => a.startsWith('--porta='))?.slice('--porta='.length);
+const PORTA = Number(argPorta ?? process.env.RAFON_PORTA ?? CONFIG_PADRAO.porta);
 const ABRIR_NAVEGADOR = !process.argv.includes('--sem-abrir');
 const URL_APP = `http://${HOST}:${PORTA}`;
 

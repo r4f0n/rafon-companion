@@ -35,6 +35,12 @@
 - Backup, exportar e importar em 1 clique; vários personagens (alts)
 - Importar por print, polimento visual
 
+## Trechos do mapa
+- ✅ Vale Cristalgida, Dun Morogh e Altaforja (41 quests)
+- ✅ Loch Modan (32 quests, Classic). Inclui "Caça ao rato" e "Uma tarefa do Montanhista Lançatroz"
+  - ⚠️ A ordem das 7 partes de "Uma ameaça sombria à espreita" foi deduzida das descrições
+- Próximo: Pantanal (Wetlands)
+
 ## Pendências de dados
 - Nomes PT-BR de NPCs e coordenadas que estão com ⚠️
 - Próximo trecho: Loch Modan completo, Pantanal

@@ -14,6 +14,7 @@
     "abrir": "node dist-server/index.cjs",
     "validar:dados": "tsx scripts/validar-dados.ts",
     "conferir:wowhead": "tsx scripts/conferir-wowhead.ts",
+    "achar": "tsx scripts/achar-quest.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm run validar:dados"

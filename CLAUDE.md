@@ -20,7 +20,10 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 | `npm run dev` | Desenvolvimento: servidor (4747) + telas com hot reload (4748) |
 | `npm run check` | Tipos + lint + validação dos dados |
 | `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
-| `npm run conferir:wowhead` | Confirma nome e objetivo PT-BR de cada quest no Wowhead Classic |
+| `npm run conferir:wowhead [-- zona ...]` | Confirma nome, objetivo e NPCs em PT-BR de cada quest no Wowhead Classic |
+| `npm run achar -- "Nome da quest"` | Acha a quest no Wowhead (PT ou EN) e diz se já está no mapa |
+
+**Fluxo combinado:** o Rafa manda print das quests que não aparecem no mapa. Use `npm run achar` para identificá-las e encaixe no JSON da zona, seguindo `docs/DADOS.md`.
 
 ## Pastas
 ```

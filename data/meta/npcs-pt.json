@@ -188,5 +188,105 @@
     "id": 1965,
     "tipo": "npc",
     "nomePt": "Montanhista Thalos"
+  },
+  "Vidra Hearthstove": {
+    "id": 1963,
+    "tipo": "npc",
+    "nomePt": "Vidra Fornalenha"
+  },
+  "Mountaineer Stormpike": {
+    "id": 1343,
+    "tipo": "npc",
+    "nomePt": "Montanhista Lançatroz"
+  },
+  "Captain Rugelfuss": {
+    "id": 1092,
+    "tipo": "npc",
+    "nomePt": "Capitão Balbúrdia"
+  },
+  "Mountaineer Cobbleflint": {
+    "id": 1089,
+    "tipo": "npc",
+    "nomePt": "Montanhista Sapatorro"
+  },
+  "Marek Ironheart": {
+    "id": 1154,
+    "tipo": "npc",
+    "nomePt": "Marek Ferrocordis"
+  },
+  "Prospector Ironband": {
+    "id": 1344,
+    "tipo": "npc",
+    "nomePt": "Prospector Bandaferro"
+  },
+  "Huldar": {
+    "id": 2057,
+    "tipo": "npc",
+    "nomePt": "Huldar"
+  },
+  "Miran": {
+    "id": 1379,
+    "tipo": "npc",
+    "nomePt": "Miran"
+  },
+  "Magmar Fellhew": {
+    "id": 1345,
+    "tipo": "npc",
+    "nomePt": "Magmar Machadeiro"
+  },
+  "Mountaineer Gravelgaw": {
+    "id": 1091,
+    "tipo": "npc",
+    "nomePt": "Montanhista Cascalhaça"
+  },
+  "Mountaineer Wallbang": {
+    "id": 1090,
+    "tipo": "npc",
+    "nomePt": "Montanhista Batemuro"
+  },
+  "Daryl the Youngling": {
+    "id": 1187,
+    "tipo": "npc",
+    "nomePt": "Dário, o Novato"
+  },
+  "Furen Longbeard": {
+    "id": 5413,
+    "tipo": "npc",
+    "nomePt": "Furen Barbalonga"
+  },
+  "Chief Engineer Hinderweir VII": {
+    "id": 1093,
+    "tipo": "npc",
+    "nomePt": "Engenheiro-chefe Vedaçude VII"
+  },
+  "Suspicious Barrel": {
+    "id": 257,
+    "tipo": "object",
+    "nomePt": "Barril Suspeito"
+  },
+  "Ashlan Stonesmirk": {
+    "id": 1073,
+    "tipo": "npc",
+    "nomePt": "Ashlan Risadura"
+  },
+  "Explosive Charge": {
+    "id": 1585,
+    "tipo": "object",
+    "nomePt": "Carga Explosiva"
+  },
+  "Magistrate Bluntnose": {
+    "id": 1139,
+    "tipo": "npc",
+    "nomePt": "Magistrado Grã-narina"
+  },
+  "Vyrin Swiftwind": {
+    "id": 1156,
+    "tipo": "npc",
+    "nomePt": "Vyrin Velozvento"
+  },
+  "WANTED": {
+    "id": 164867,
+    "tipo": "object",
+    "nomePt": "PROCURA-SE"
   }
 }

@@ -1,0 +1,67 @@
+[
+  {
+    "zonaInfo": {
+      "nomePt": "Loch Modan",
+      "nomeEn": "Loch Modan",
+      "niveis": [
+        10,
+        20
+      ],
+      "descricao": "Zona de lago e colinas ao leste de Dun Morogh, com Thelsamar como vila principal, cheia de troggs, kobolds e ogros."
+    }
+  },
+  {
+    "id": "loch-modan-escavacao",
+    "zona": "loch-modan",
+    "nomePt": "Escavação de Bandaferro",
+    "principal": true
+  },
+  {
+    "id": "loch-modan-defesa-do-rei",
+    "zona": "loch-modan",
+    "nomePt": "Em defesa das terras do Rei (troggs)",
+    "principal": true
+  },
+  {
+    "id": "loch-modan-lancatroz",
+    "zona": "loch-modan",
+    "nomePt": "Montanhista Lançatroz (torre norte)",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-idolos",
+    "zona": "loch-modan",
+    "nomePt": "Ídolos dos troggs",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-grifos",
+    "zona": "loch-modan",
+    "nomePt": "Alunos brilhantes (voo de grifo)",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-pavilhao",
+    "zona": "loch-modan",
+    "nomePt": "Pavilhão dos Andarilhos",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-bingles",
+    "zona": "loch-modan",
+    "nomePt": "Suprimentos do Gomez",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-represa",
+    "zona": "loch-modan",
+    "nomePt": "Uma ameaça sombria (Represa Stonewrought)",
+    "principal": false
+  },
+  {
+    "id": "loch-modan-avulsas",
+    "zona": "loch-modan",
+    "nomePt": "Thelsamar e arredores (avulsas)",
+    "principal": false
+  }
+]

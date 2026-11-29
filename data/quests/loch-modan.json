@@ -1,0 +1,2172 @@
+[
+  {
+    "id": "q6387",
+    "wowheadId": 6387,
+    "nomePt": "Alunos brilhantes",
+    "nomeEn": "Honor Students",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-grifos",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Brock Buscapedra",
+      "nomeEn": "Brock Stoneseeker",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.02,
+        47.81
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Thorgrum Borrelson",
+      "nomeEn": "Thorgrum Borrelson",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        33.94,
+        50.95
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q6391"
+    ],
+    "xp": 210,
+    "objetivo": "Levar a Lista de Brock para Thorgrum Borrelson, em Thelsamar.",
+    "oQueFazer": "Pegue a Lista com o Brock Buscapedra e entregue ao Thorgrum Borrelson, perto dali. Depois siga com Carona para Altaforja.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "É o começo de uma cadeia curta: voo até Altaforja e volta para o Brock.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6387",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6387",
+      "https://classicdb.ch/?quest=6387",
+      "https://www.wowhead.com/classic/pt/npc=1681",
+      "https://www.wowhead.com/classic/pt/npc=1572"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "restrição de raça (nenhuma encontrada no ClassicDB)"
+    ],
+    "objetivoOficial": "Leve a Lista de Brock para Thorgrum Borrelson, em Thelsamar."
+  },
+  {
+    "id": "q418",
+    "wowheadId": 418,
+    "nomePt": "Chouriço de Thelsamar",
+    "nomeEn": "Thelsamar Blood Sausages",
+    "nivel": 11,
+    "nivelMin": 7,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-avulsas",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Vidra Fornalenha",
+      "nomeEn": "Vidra Hearthstove",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.83,
+        49.28
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Vidra Fornalenha",
+      "nomeEn": "Vidra Hearthstove",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.83,
+        49.28
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 875,
+    "objetivo": "Levar 3 Carnes de Urso, 3 Tripas de Javali e 3 Linfas de Aranha para Vidra Fornalenha.",
+    "oQueFazer": "Mate ursos, javalis e aranhas em Loch Modan até juntar os 9 itens. Volte à Vidra Fornalenha, em Thelsamar.",
+    "recompensas": {
+      "dinheiro": "4 prata",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Chouriço (x5)",
+          "nomeEn": "Blood Sausage",
+          "tipo": "Comida",
+          "bomParaSacerdote": false,
+          "motivo": "comida que recupera vida"
+        },
+        {
+          "nome": "Receita: Chouriço",
+          "nomeEn": "Recipe: Blood Sausage",
+          "tipo": "Receita - Culinária",
+          "bomParaSacerdote": false,
+          "motivo": "só serve a quem tem Culinária"
+        }
+      ]
+    },
+    "dica": "Os javalis estão por toda a zona, mate no caminho de outras quests.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=418",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/418",
+      "https://classicdb.ch/?quest=418",
+      "https://www.wowhead.com/classic/pt/npc=1963"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "onde achar ursos e aranhas"
+    ],
+    "objetivoOficial": "Leve 3 pedaços de Carne de Urso, 3 Tripas de Javali e 3 Linfas de Aranha para Vidra Fornalenha, de Thelsamar. Requirements: - Tripas de Javali x 3 - Carne de Urso x 3 - Linfa de Aranha x 3"
+  },
+  {
+    "id": "q416",
+    "wowheadId": 416,
+    "nomePt": "Caça ao rato",
+    "nomeEn": "Rat Catching",
+    "nivel": 11,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-avulsas",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Kadrell",
+      "nomeEn": "Mountaineer Kadrell",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.19,
+        47.82
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Kadrell",
+      "nomeEn": "Mountaineer Kadrell",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.19,
+        47.82
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 875,
+    "objetivo": "Levar 12 Orelhas de Ratatúnel para o Montanhista Kadrell em Thelsamar.",
+    "oQueFazer": "Mate kobolds Ratatúnel a oeste e noroeste de Thelsamar, até a Mina da Prata. Volte ao Kadrell com 12 orelhas.",
+    "recompensas": {
+      "dinheiro": "4 prata",
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Botas do Fidalgo",
+          "nomeEn": "Cavalier's Boots",
+          "tipo": "Tecido - Pés",
+          "bomParaSacerdote": true,
+          "motivo": "botas de tecido, a armadura certa para Sacerdote"
+        },
+        {
+          "nome": "Braçadeiras de Pelego Queimado",
+          "nomeEn": "Burnt Hide Bracers",
+          "tipo": "Couro - Pulsos",
+          "bomParaSacerdote": false,
+          "motivo": "couro, pior para Sacerdote"
+        }
+      ]
+    },
+    "dica": "Faça junto com Patas nojentas (q307): a Mina da Prata é o mesmo lugar. Pegue as botas de tecido.",
+    "cuidado": "Kobolds vêm em grupos. Puxe um por vez.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=416",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/416",
+      "https://classicdb.ch/?quest=416",
+      "https://www.wowhead.com/classic/pt/npc=1340"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Leve 12 Orelhas de Ratatúnel para o Montanhista Kadrell em Thelsamar. Requirements: - Orelha de Ratatúnel x 12"
+  },
+  {
+    "id": "q1339",
+    "wowheadId": 1339,
+    "nomePt": "Uma tarefa do Montanhista Lançatroz",
+    "nomeEn": "Mountaineer Stormpike's Task",
+    "nivel": 15,
+    "nivelMin": 9,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-lancatroz",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Kadrell",
+      "nomeEn": "Mountaineer Kadrell",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.19,
+        47.82
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Lançatroz",
+      "nomeEn": "Mountaineer Stormpike",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda norte",
+      "coords": [
+        24.76,
+        18.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1338"
+    ],
+    "xp": 550,
+    "objetivo": "Falar com o Montanhista Lançatroz, na torre de guarda norte.",
+    "oQueFazer": "Pegue a quest com o Kadrell, em Thelsamar. Vá até a torre de guarda norte (24,18) e fale com o Lançatroz.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Já pegue Patas nojentas (q307) com o mesmo Lançatroz, a Mina da Prata fica perto.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1339",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1339",
+      "https://classicdb.ch/?quest=1339",
+      "https://www.wowhead.com/classic/pt/npc=1340",
+      "https://www.wowhead.com/classic/pt/npc=1343"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Fale com o Montanhista Lançatroz."
+  },
+  {
+    "id": "q307",
+    "wowheadId": 307,
+    "nomePt": "Patas nojentas",
+    "nomeEn": "Filthy Paws",
+    "nivel": 15,
+    "nivelMin": 9,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-lancatroz",
+    "ordem": 5,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Lançatroz",
+      "nomeEn": "Mountaineer Stormpike",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda norte",
+      "coords": [
+        24.76,
+        18.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Lançatroz",
+      "nomeEn": "Mountaineer Stormpike",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda norte",
+      "coords": [
+        24.76,
+        18.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 1350,
+    "objetivo": "Pegar 4 cargas de Equipamento de Mineração na Mina da Prata.",
+    "oQueFazer": "Entre na Mina da Prata (perto de 35,22) e recolha 4 cargas de Equipamento de Mineração nas caixas. Volte ao Lançatroz.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Veste do Guardião",
+          "nomeEn": "Robe of the Keeper",
+          "tipo": "Tecido - Torso",
+          "bomParaSacerdote": true,
+          "motivo": "veste de tecido com Vigor"
+        },
+        {
+          "nome": "Corrente de Coração Férreo",
+          "nomeEn": "Ironheart Chain",
+          "tipo": "Malha - Torso",
+          "bomParaSacerdote": false,
+          "motivo": "malha, pior para Sacerdote"
+        },
+        {
+          "nome": "Broquel de Placas Férreas",
+          "nomeEn": "Ironplate Buckler",
+          "tipo": "Escudo",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa escudo"
+        }
+      ]
+    },
+    "dica": "Faça junto com Caça ao rato (q416): os kobolds são os mesmos.",
+    "cuidado": "Quest nível 15 e a mina tem muitos kobolds. Em nível 11 é arriscado.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=307",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/307",
+      "https://classicdb.ch/?quest=307",
+      "https://www.wowhead.com/classic/pt/npc=1343"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "nome oficial das caixas"
+    ],
+    "objetivoOficial": "Vá até a Mina da Prata e recolha 4 cargas de Equipamento de Mineração. Fale novamente com o Montanhista Lançatroz. Requirements: - Equipamento de Mineração x 4"
+  },
+  {
+    "id": "q267",
+    "wowheadId": 267,
+    "nomePt": "A ameaça dos troggs",
+    "nomeEn": "The Trogg Threat",
+    "nivel": 12,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-defesa-do-rei",
+    "ordem": 6,
+    "tipo": "coletar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Capitão Balbúrdia",
+      "nomeEn": "Captain Rugelfuss",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.23,
+        73.68
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitão Balbúrdia",
+      "nomeEn": "Captain Rugelfuss",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.23,
+        73.68
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 900,
+    "objetivo": "Levar 8 Dentes de Pedra de Trogg para o Capitão Balbúrdia.",
+    "oQueFazer": "Mate troggs Lascapedra perto da torre de guarda sul até juntar 8 dentes. Entregue ao Capitão Balbúrdia.",
+    "recompensas": {
+      "dinheiro": "5 prata",
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Faça junto com Em defesa das terras do Rei (q224): os troggs são os mesmos.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=267",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/267",
+      "https://classicdb.ch/?quest=267",
+      "https://www.wowhead.com/classic/pt/npc=1092"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Leve 8 Dentes de Pedra de Trogg para o Capitão Balbúrdia na torre de vigia sul. Requirements: - Dente de Pedra de Trogg x 8"
+  },
+  {
+    "id": "q224",
+    "wowheadId": 224,
+    "nomePt": "Em defesa das terras do Rei",
+    "nomeEn": "In Defense of the King's Lands",
+    "nivel": 12,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-defesa-do-rei",
+    "ordem": 7,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Sapatorro",
+      "nomeEn": "Mountaineer Cobbleflint",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        22.07,
+        73.13
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Sapatorro",
+      "nomeEn": "Mountaineer Cobbleflint",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        22.07,
+        73.13
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q237"
+    ],
+    "xp": 900,
+    "objetivo": "Matar 10 Troggs Lascapedra e 10 Batedores Lascapedra.",
+    "oQueFazer": "Mate os troggs na região da torre de guarda sul, de 26 a 35 no mapa. Volte ao Montanhista Sapatorro.",
+    "recompensas": {
+      "dinheiro": "5 prata",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Queijo Azedo de Dalaran (x5)",
+          "nomeEn": "Dalaran Sharp",
+          "tipo": "Comida",
+          "bomParaSacerdote": false,
+          "motivo": "comida que recupera vida"
+        }
+      ]
+    },
+    "dica": "Primeira de 4 partes. Pegue junto com A ameaça dos troggs (q267).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=224",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/224",
+      "https://classicdb.ch/?quest=224",
+      "https://www.wowhead.com/classic/pt/npc=1089"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "O Montanhista Sapatorro, da torre de guarda sul, quer que você mate 10 Troggs Lascapedra e 10 Batedores Lascapedra. Requirements: - Trogg Lascapedra x 10 - Batedor Lascapedra x 10"
+  },
+  {
+    "id": "q385",
+    "wowheadId": 385,
+    "nomePt": "Crocoliscos na mira",
+    "nomeEn": "Crocolisk Hunting",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-pavilhao",
+    "ordem": 8,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Marek Ferrocordis",
+      "nomeEn": "Marek Ironheart",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        81.76,
+        61.66
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Marek Ferrocordis",
+      "nomeEn": "Marek Ironheart",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        81.76,
+        61.66
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 1050,
+    "objetivo": "Levar 5 Carnes de Crocolisco e 6 Peles de Crocolisco para Marek Ferrocordis.",
+    "oQueFazer": "Mate crocoliscos no lago de Loch Modan até juntar 5 carnes e 6 peles. Volte ao Marek, no Pavilhão dos Andarilhos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Receita: Bife de Crocolisco",
+          "nomeEn": "Recipe: Crocolisk Steak",
+          "tipo": "Receita - Culinária",
+          "bomParaSacerdote": false,
+          "motivo": "só serve a quem tem Culinária"
+        },
+        {
+          "nome": "Capa Rústica",
+          "nomeEn": "Rugged Cape",
+          "tipo": "Costas",
+          "bomParaSacerdote": false,
+          "motivo": "capa simples, sem atributos"
+        }
+      ]
+    },
+    "dica": "Crocoliscos andam perto da margem do lago.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=385",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/385",
+      "https://classicdb.ch/?quest=385",
+      "https://www.wowhead.com/classic/pt/npc=1154"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Obtenha 5 peças de Carne de Crocolisco e 6 Peles de Crocolisco para Marek Ferrocordis no Pavilhão dos Andarilhos. Requirements: - Carne de Crocolisco x 5 - Pele de Crocolisco x 6"
+  },
+  {
+    "id": "q298",
+    "wowheadId": 298,
+    "nomePt": "Relatório de progresso da escavação",
+    "nomeEn": "Excavation Progress Report",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-escavacao",
+    "ordem": 9,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Prospector Bandaferro",
+      "nomeEn": "Prospector Ironband",
+      "zona": "Loch Modan",
+      "local": "Sítio de Escavação de Bandaferro",
+      "coords": [
+        65.93,
+        65.62
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Jern Elmocorno",
+      "nomeEn": "Jern Hornhelm",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.24,
+        47.38
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q301"
+    ],
+    "xp": 270,
+    "objetivo": "Levar o Relatório de Progresso de Bandaferro ao Jern Elmocorno, em Thelsamar.",
+    "oQueFazer": "Pegue o relatório com o Prospector Bandaferro no sítio de escavação. Leve ao Jern Elmocorno, em Thelsamar.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Cadeia que segue por Altaforja: Apresente-se a Altaforja (q301).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=298",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/298",
+      "https://classicdb.ch/?quest=298",
+      "https://www.wowhead.com/classic/pt/npc=1344",
+      "https://www.wowhead.com/classic/pt/npc=1105"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Entregue o Relatório de Progresso de Bandaferro para Jern Elmocorno em Thelsamar."
+  },
+  {
+    "id": "q273",
+    "wowheadId": 273,
+    "nomePt": "Suprimentos para o sítio",
+    "nomeEn": "Resupplying the Excavation",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-escavacao",
+    "ordem": 10,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Jern Elmocorno",
+      "nomeEn": "Jern Hornhelm",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.24,
+        47.38
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Huldar",
+      "nomeEn": "Huldar",
+      "zona": "Loch Modan",
+      "coords": [
+        52.19,
+        69.32
+      ]
+    },
+    "preRequisitos": [
+      "q302"
+    ],
+    "proximas": [
+      "q454"
+    ],
+    "xp": 270,
+    "objetivo": "Falar com Huldar.",
+    "oQueFazer": "Pegue a quest com o Jern Elmocorno, em Thelsamar. Encontre o Huldar, em 52,69.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Vem depois de Pólvora para Bandaferro (q302), que você faz em Altaforja.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=273",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/273",
+      "https://classicdb.ch/?quest=273",
+      "https://www.wowhead.com/classic/pt/npc=1105",
+      "https://www.wowhead.com/classic/pt/npc=2057"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Fale com Huldar Requirements: - - Encontre Huldar, Miran e Saean."
+  },
+  {
+    "id": "q454",
+    "wowheadId": 454,
+    "nomePt": "O rescaldo da emboscada",
+    "nomeEn": "After the Ambush",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-escavacao",
+    "ordem": 11,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Huldar",
+      "nomeEn": "Huldar",
+      "zona": "Loch Modan",
+      "coords": [
+        52.19,
+        69.32
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Miran",
+      "nomeEn": "Miran",
+      "zona": "Loch Modan",
+      "coords": [
+        52.21,
+        69.43
+      ]
+    },
+    "preRequisitos": [
+      "q273"
+    ],
+    "proximas": [
+      "q309"
+    ],
+    "xp": 110,
+    "objetivo": "Falar com Miran.",
+    "oQueFazer": "Fale com a Miran, que fica ao lado do Huldar. Depois ela pede a escolta.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=454",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/454",
+      "https://classicdb.ch/?quest=454",
+      "https://www.wowhead.com/classic/pt/npc=2057",
+      "https://www.wowhead.com/classic/pt/npc=1379"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Fale com Miran."
+  },
+  {
+    "id": "q309",
+    "wowheadId": 309,
+    "nomePt": "Em defesa do carregamento",
+    "nomeEn": "Protecting the Shipment",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-escavacao",
+    "ordem": 12,
+    "tipo": "explorar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Miran",
+      "nomeEn": "Miran",
+      "zona": "Loch Modan",
+      "coords": [
+        52.21,
+        69.43
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Prospector Bandaferro",
+      "nomeEn": "Prospector Ironband",
+      "zona": "Loch Modan",
+      "local": "Sítio de Escavação de Bandaferro",
+      "coords": [
+        65.93,
+        65.62
+      ]
+    },
+    "preRequisitos": [
+      "q454"
+    ],
+    "proximas": [],
+    "xp": 1050,
+    "objetivo": "Escoltar a Miran até o sítio de escavação e avisar o Prospector Bandaferro.",
+    "oQueFazer": "Fale com a Miran e vá junto com ela até o sítio de escavação (66,66). Depois fale com o Prospector Bandaferro.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Cinto do Encarregado",
+          "nomeEn": "Foreman Belt",
+          "tipo": "Tecido - Cintura",
+          "bomParaSacerdote": true,
+          "motivo": "cinto de tecido com Vigor e Espírito"
+        },
+        {
+          "nome": "Pisoteadores da Lama",
+          "nomeEn": "Mud Stompers",
+          "tipo": "Malha - Pés",
+          "bomParaSacerdote": false,
+          "motivo": "malha, pior para Sacerdote"
+        }
+      ]
+    },
+    "dica": "Pegue o cinto de tecido.",
+    "cuidado": "É uma escolta. Se a Miran morrer, a quest falha.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=309",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/309",
+      "https://classicdb.ch/?quest=309",
+      "https://www.wowhead.com/classic/pt/npc=1379",
+      "https://www.wowhead.com/classic/pt/npc=1344"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Garanta que Miran e o carregamento cheguem ao sítio de escavação, depois informe ao Prospector Bandaferro. Requirements: - Escolte Miran até o sítio de escavação."
+  },
+  {
+    "id": "q436",
+    "wowheadId": 436,
+    "nomePt": "Sítio de Escavação de Bandaferro",
+    "nomeEn": "Ironband's Excavation",
+    "nivel": 18,
+    "nivelMin": 13,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-idolos",
+    "ordem": 13,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Jern Elmocorno",
+      "nomeEn": "Jern Hornhelm",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.24,
+        47.38
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Magmar Machadeiro",
+      "nomeEn": "Magmar Fellhew",
+      "zona": "Loch Modan",
+      "local": "Sítio de Escavação de Bandaferro",
+      "coords": [
+        64.9,
+        66.66
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q297"
+    ],
+    "xp": 340,
+    "objetivo": "Falar com o Explorador Machadeiro.",
+    "oQueFazer": "Pegue a quest com o Jern Elmocorno, em Thelsamar. Vá até o Magmar Machadeiro no sítio de escavação (65,67).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Boa para pegar junto com Relatório de progresso da escavação (q298).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=436",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/436",
+      "https://classicdb.ch/?quest=436",
+      "https://www.wowhead.com/classic/pt/npc=1105",
+      "https://www.wowhead.com/classic/pt/npc=1345"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Fale com o Explorador Machadeiro."
+  },
+  {
+    "id": "q297",
+    "wowheadId": 297,
+    "nomePt": "Juntando ídolos",
+    "nomeEn": "Gathering Idols",
+    "nivel": 18,
+    "nivelMin": 13,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-idolos",
+    "ordem": 14,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Magmar Machadeiro",
+      "nomeEn": "Magmar Fellhew",
+      "zona": "Loch Modan",
+      "local": "Sítio de Escavação de Bandaferro",
+      "coords": [
+        64.9,
+        66.66
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Magmar Machadeiro",
+      "nomeEn": "Magmar Fellhew",
+      "zona": "Loch Modan",
+      "local": "Sítio de Escavação de Bandaferro",
+      "coords": [
+        64.9,
+        66.66
+      ]
+    },
+    "preRequisitos": [
+      "q436"
+    ],
+    "proximas": [],
+    "xp": 1350,
+    "objetivo": "Levar 8 Ídolos Esculpidos em Pedra para Magmar Machadeiro.",
+    "oQueFazer": "Mate troggs Lascapedra perto do sítio, de 67 a 72 no mapa, até juntar 8 ídolos. Volte ao Magmar.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Vara-lume Enânica",
+          "nomeEn": "Dwarven Flamestick",
+          "tipo": "Varinha",
+          "bomParaSacerdote": true,
+          "motivo": "varinha de fogo, arma de longo alcance do Sacerdote"
+        },
+        {
+          "nome": "Fatiador Trogg",
+          "nomeEn": "Trogg Slicer",
+          "tipo": "Espada de duas mãos",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa espada"
+        },
+        {
+          "nome": "Machado de Thelsamar",
+          "nomeEn": "Thelsamar Axe",
+          "tipo": "Machado de uma mão",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa machado"
+        }
+      ]
+    },
+    "dica": "Pegue a varinha.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=297",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/297",
+      "https://classicdb.ch/?quest=297",
+      "https://www.wowhead.com/classic/pt/npc=1345"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Leve 8 Ídolos Esculpidos em Pedra para Magmar Machadeiro. Requirements: - Ídolo Esculpido em Pedra x 8"
+  },
+  {
+    "id": "q237",
+    "wowheadId": 237,
+    "nomePt": "Em defesa das terras do Rei",
+    "nomeEn": "In Defense of the King's Lands",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-defesa-do-rei",
+    "ordem": 15,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Cascalhaça",
+      "nomeEn": "Mountaineer Gravelgaw",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.54,
+        76.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Cascalhaça",
+      "nomeEn": "Mountaineer Gravelgaw",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.54,
+        76.4
+      ]
+    },
+    "preRequisitos": [
+      "q224"
+    ],
+    "proximas": [
+      "q263"
+    ],
+    "xp": 1050,
+    "objetivo": "Matar 10 Batecrânios Lascapedra e 10 Videntes Lascapedra.",
+    "oQueFazer": "Mate os troggs na região da torre sul, entre 27 e 51 no mapa. Volte ao Montanhista Cascalhaça.",
+    "recompensas": {
+      "dinheiro": "7 prata",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Poção Inferior de Cura (x3)",
+          "nomeEn": "Lesser Healing Potion",
+          "tipo": "Poção",
+          "bomParaSacerdote": true,
+          "motivo": "poções úteis em qualquer nível"
+        }
+      ]
+    },
+    "dica": "Segunda de 4 partes.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=237",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/237",
+      "https://classicdb.ch/?quest=237",
+      "https://www.wowhead.com/classic/pt/npc=1091"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "O Montanhista Cascalhaça, da torre de guarda sul, quer que você mate 10 Batecrânios Lascapedra e 10 Videntes Lascapedra e fale novamente com ele. Requirements: - Batecrânios Lascapedra x 10 - Vidente Lascapedra x 10"
+  },
+  {
+    "id": "q263",
+    "wowheadId": 263,
+    "nomePt": "Em defesa das terras do Rei",
+    "nomeEn": "In Defense of the King's Lands",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-defesa-do-rei",
+    "ordem": 16,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Batemuro",
+      "nomeEn": "Mountaineer Wallbang",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.47,
+        74.51
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Batemuro",
+      "nomeEn": "Mountaineer Wallbang",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.47,
+        74.51
+      ]
+    },
+    "preRequisitos": [
+      "q237"
+    ],
+    "proximas": [
+      "q217"
+    ],
+    "xp": 1050,
+    "objetivo": "Matar 10 Xamãs Lascapedra e 10 Quebraossos Lascapedra.",
+    "oQueFazer": "Mate os troggs perto da torre de guarda sul, entre 33 e 55 no mapa. Volte ao Montanhista Batemuro.",
+    "recompensas": {
+      "dinheiro": "7 prata",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Pedra de Afiar Grosseira (x3)",
+          "nomeEn": "Coarse Sharpening Stone",
+          "tipo": "Consumível",
+          "bomParaSacerdote": false,
+          "motivo": "serve só para armas de lâmina"
+        }
+      ]
+    },
+    "dica": "Terceira de 4 partes. Os Xamãs lançam magia, mate-os primeiro.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=263",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/263",
+      "https://classicdb.ch/?quest=263",
+      "https://www.wowhead.com/classic/pt/npc=1090"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Montanhista Batemuro na torre de vigia sul quer que você mate 10 Xamãs Lascapedra and 10 Quebraossos Lascapedra. Requirements: - Xamã Lascapedra x 10 - Quebraossos Lascapedra x 10"
+  },
+  {
+    "id": "q217",
+    "wowheadId": 217,
+    "nomePt": "Em defesa das terras do Rei",
+    "nomeEn": "In Defense of the King's Lands",
+    "nivel": 17,
+    "nivelMin": 10,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-defesa-do-rei",
+    "ordem": 17,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Capitão Balbúrdia",
+      "nomeEn": "Captain Rugelfuss",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.23,
+        73.68
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitão Balbúrdia",
+      "nomeEn": "Captain Rugelfuss",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda sul",
+      "coords": [
+        23.23,
+        73.68
+      ]
+    },
+    "preRequisitos": [
+      "q263"
+    ],
+    "proximas": [],
+    "xp": 1600,
+    "objetivo": "Matar o trogg Gromug e seus guardas Triscadente e Brigão.",
+    "oQueFazer": "Vá ao covil no sul (35,90) e mate os três. Volte ao Capitão Balbúrdia na torre de guarda sul.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Calças da Sorte",
+          "nomeEn": "Lucky Trousers",
+          "tipo": "Tecido - Pernas",
+          "bomParaSacerdote": true,
+          "motivo": "calças de tecido com Vigor e Espírito"
+        },
+        {
+          "nome": "Culotes da Fronteira",
+          "nomeEn": "Frontier Britches",
+          "tipo": "Couro - Pernas",
+          "bomParaSacerdote": false,
+          "motivo": "couro, pior para Sacerdote"
+        },
+        {
+          "nome": "Defensor Enânico",
+          "nomeEn": "Dwarven Defender",
+          "tipo": "Escudo",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa escudo"
+        }
+      ]
+    },
+    "dica": "Pegue as calças de tecido.",
+    "cuidado": "São 3 inimigos juntos e a quest é nível 17. Deixe para um nível mais alto.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=217",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/217",
+      "https://classicdb.ch/?quest=217",
+      "https://www.wowhead.com/classic/pt/npc=1092"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Mate o líder dos troggs, Gromug, e seus dois guardas, Triscadente e Brigão, e então fale novamente com o Capitão Balbúrdia na torre de guarda sul. Requirements: - Gromug - Triscadente - Brigão"
+  },
+  {
+    "id": "q257",
+    "wowheadId": 257,
+    "nomePt": "Modéstia de Caçador",
+    "nomeEn": "A Hunter's Boast",
+    "nivel": 16,
+    "nivelMin": 11,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-pavilhao",
+    "ordem": 18,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q258"
+    ],
+    "xp": 875,
+    "objetivo": "Matar 6 Urubus Montanheses em 15 minutos.",
+    "oQueFazer": "Pegue a quest com o Dário e mate 6 Urubus Montanheses na região a leste e sul do pavilhão. Volte ao Dário dentro do tempo.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Arco de Caça de Daryl",
+          "nomeEn": "Daryl's Hunting Bow",
+          "tipo": "Arco",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa arco"
+        },
+        {
+          "nome": "Rifle de Caça de Daryl",
+          "nomeEn": "Daryl's Hunting Rifle",
+          "tipo": "Arma de fogo",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa armas de fogo"
+        }
+      ]
+    },
+    "cuidado": "Tem limite de 15 minutos. Aceite só quando estiver perto dos urubus.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=257",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/257",
+      "https://classicdb.ch/?quest=257",
+      "https://www.wowhead.com/classic/pt/npc=1187"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "se a quest é aberta a todas as classes (ClassicDB não mostra restrição)"
+    ],
+    "objetivoOficial": "Mate 6 Urubus Montanheses e fale novamente com Dário, o Novato, no Pavilhão dos Andarilhos, dentro de 15 minutos. Requirements: - Urubu Montanhês x 6"
+  },
+  {
+    "id": "q258",
+    "wowheadId": 258,
+    "nomePt": "Desafio de caçador",
+    "nomeEn": "A Hunter's Challenge",
+    "nivel": 17,
+    "nivelMin": 11,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-pavilhao",
+    "ordem": 19,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "preRequisitos": [
+      "q257"
+    ],
+    "proximas": [
+      "q271"
+    ],
+    "xp": 950,
+    "objetivo": "Matar 5 Javalis Montanheses Anciãos em 12 minutos.",
+    "oQueFazer": "Mate 5 Javalis Montanheses Anciãos na região a leste e norte do pavilhão. Volte ao Dário dentro do tempo.",
+    "recompensas": {
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Camisa de Tecido de Qualidade",
+          "nomeEn": "Fine Cloth Shirt",
+          "tipo": "Camisa",
+          "bomParaSacerdote": false,
+          "motivo": "só aparência, sem atributos"
+        },
+        {
+          "nome": "Espada Curta de Daryl",
+          "nomeEn": "Daryl's Shortsword",
+          "tipo": "Espada de uma mão",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa espada"
+        }
+      ]
+    },
+    "cuidado": "Tem limite de 12 minutos.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=258",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/258",
+      "https://classicdb.ch/?quest=258",
+      "https://www.wowhead.com/classic/pt/npc=1187"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Mate 5 Javalis Montanheses Anciãos e fale novamente com Dário, o Novato, no Pavilhão dos Andarilhos, dentro de 12 minutos. Requirements: - Javali Montanhês Ancião x 5"
+  },
+  {
+    "id": "q2038",
+    "wowheadId": 2038,
+    "nomePt": "Os suprimentos desaparecidos do Gomez",
+    "nomeEn": "Bingles' Missing Supplies",
+    "nivel": 15,
+    "nivelMin": 12,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-bingles",
+    "ordem": 20,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gomez Plosivo",
+      "nomeEn": "Bingles Blastenheimer",
+      "zona": "Loch Modan",
+      "coords": [
+        63.56,
+        47.92
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gomez Plosivo",
+      "nomeEn": "Bingles Blastenheimer",
+      "zona": "Loch Modan",
+      "coords": [
+        63.56,
+        47.92
+      ]
+    },
+    "preRequisitos": [
+      "q2039"
+    ],
+    "proximas": [],
+    "xp": 1050,
+    "objetivo": "Achar as 4 ferramentas do Gomez: Chave de Boca, Chave de Fenda, Martelo e Detona-cuca.",
+    "oQueFazer": "Procure os baldes de ferramentas na região de 48 a 52 e 20 a 30 no mapa, e o Detona-cuca perto de 54,27. Volte ao Gomez.",
+    "recompensas": {
+      "dinheiro": "7 prata",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Luvas de Aviação do Gomez",
+          "nomeEn": "Bingles' Flying Gloves",
+          "tipo": "Couro - Mãos",
+          "bomParaSacerdote": false,
+          "motivo": "couro, mas dá +2 Intelecto"
+        }
+      ]
+    },
+    "dica": "Começa em Cadê o Bingles? (q2039), com o Gnoarn em Altaforja.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2038",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2038",
+      "https://classicdb.ch/?quest=2038",
+      "https://www.wowhead.com/classic/pt/npc=6577"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "coordenadas só do ClassicDB, não conferidas em jogo"
+    ],
+    "objetivoOficial": "Encontre e devolva os suprimentos do Gomez: Chave de Boca do Gomez, Chave de Fenda do Gomez, Martelo do Gomez e Detona-cuca do Gomez. Requirements: - Chave de Boca do Gomez - Chave de Fenda do Gomez - Martelo do Gomez - Detona-cuca do Gomez"
+  },
+  {
+    "id": "q1338",
+    "wowheadId": 1338,
+    "nomePt": "Ordens dos Lançatroz",
+    "nomeEn": "Stormpike's Order",
+    "nivel": 14,
+    "nivelMin": 9,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-lancatroz",
+    "ordem": 21,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Lançatroz",
+      "nomeEn": "Mountaineer Stormpike",
+      "zona": "Loch Modan",
+      "local": "Torre de guarda norte",
+      "coords": [
+        24.76,
+        18.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Furen Barbalonga",
+      "nomeEn": "Furen Longbeard",
+      "zona": "Ventobravo",
+      "coords": [
+        58.09,
+        16.53
+      ]
+    },
+    "preRequisitos": [
+      "q1339"
+    ],
+    "proximas": [],
+    "xp": 975,
+    "objetivo": "Levar o Pedido de Lançatroz para Furen Barbalonga, em Ventobravo.",
+    "oQueFazer": "Pegue o Pedido com o Montanhista Lançatroz e leve ao Furen Barbalonga, em Ventobravo.",
+    "recompensas": {
+      "dinheiro": "6 prata",
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Faça quando for a Ventobravo. Altaforja liga a Ventobravo pelo metrô subterrâneo.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1338",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1338",
+      "https://classicdb.ch/?quest=1338",
+      "https://www.wowhead.com/classic/pt/npc=1343",
+      "https://www.wowhead.com/classic/pt/npc=5413"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Entregue o Pedido de Lançatroz para Furen Barbalonga em Ventobravo."
+  },
+  {
+    "id": "q250",
+    "wowheadId": 250,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 22,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Barril Suspeito",
+      "nomeEn": "Suspicious Barrel",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        56.05,
+        13.24
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q199"
+    ],
+    "xp": 675,
+    "objetivo": "Achar uma pista dos Anões Ferro Negro perto da rampa leste da represa.",
+    "oQueFazer": "Pegue a quest com o Engenheiro-chefe Vedaçude, na Represa Stonewrought. Vá até a rampa leste e abra o Barril Suspeito (56,13).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Primeira de 7 partes. Só a partir do nível 16.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=250",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/250",
+      "https://classicdb.ch/?quest=250",
+      "https://www.wowhead.com/classic/pt/npc=1093",
+      "https://www.wowhead.com/classic/pt/object=257"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "Investigue a área próxima à rampa leste do Dique e dê ao Engenheiro-chefe Vedaçude uma pista que possa indicar o que os Anões Ferro Negro estão tramando."
+  },
+  {
+    "id": "q199",
+    "wowheadId": 199,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 23,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barril Suspeito",
+      "nomeEn": "Suspicious Barrel",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        56.05,
+        13.24
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "preRequisitos": [
+      "q250"
+    ],
+    "proximas": [
+      "q161"
+    ],
+    "xp": 1350,
+    "objetivo": "Mostrar a pista ao Engenheiro-chefe Vedaçude.",
+    "oQueFazer": "Leve o pó que você achou no barril de volta ao Engenheiro-chefe Vedaçude.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=199",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/199",
+      "https://classicdb.ch/?quest=199",
+      "https://www.wowhead.com/classic/pt/object=257",
+      "https://www.wowhead.com/classic/pt/npc=1093"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "Fale novamente com o Engenheiro-chefe Vedaçude e mostre a ele a pista que você descobriu."
+  },
+  {
+    "id": "q161",
+    "wowheadId": 161,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 24,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Ashlan Risadura",
+      "nomeEn": "Ashlan Stonesmirk",
+      "zona": "Pantanal",
+      "local": "Dun Modr",
+      "coords": [
+        50.05,
+        18.16
+      ]
+    },
+    "preRequisitos": [
+      "q199"
+    ],
+    "proximas": [
+      "q274"
+    ],
+    "xp": 1350,
+    "objetivo": "Levar o pó para Ashlan Risadura, em Dun Modr.",
+    "oQueFazer": "Leve o pó com cheiro estranho até Ashlan Risadura, em Dun Modr, no Pantanal (50,18).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "A entrega fica fora de Loch Modan, no Pantanal.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=161",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/161",
+      "https://classicdb.ch/?quest=161",
+      "https://www.wowhead.com/classic/pt/npc=1093",
+      "https://www.wowhead.com/classic/pt/npc=1073"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "O Engenheiro-chefe Vedaçude quer que você leve o pó com cheiro estranho para Ashlan Risadura, o perito em explosivos, em Dun Modr."
+  },
+  {
+    "id": "q274",
+    "wowheadId": 274,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 25,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ashlan Risadura",
+      "nomeEn": "Ashlan Stonesmirk",
+      "zona": "Pantanal",
+      "local": "Dun Modr",
+      "coords": [
+        50.05,
+        18.16
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "preRequisitos": [
+      "q161"
+    ],
+    "proximas": [
+      "q278"
+    ],
+    "xp": 340,
+    "objetivo": "Voltar ao Engenheiro-chefe Vedaçude e avisar da descoberta.",
+    "oQueFazer": "Pegue o Colóide de Desarme com a Ashlan Risadura. Volte ao Engenheiro-chefe Vedaçude, na represa.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Começa em Dun Modr, no Pantanal, não em Loch Modan.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=274",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/274",
+      "https://classicdb.ch/?quest=274",
+      "https://www.wowhead.com/classic/pt/npc=1073",
+      "https://www.wowhead.com/classic/pt/npc=1093"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "Ashlan Risadura quer que você fale novamente com o Engenheiro-chefe Vedaçude e avise-o sobre a nova descoberta."
+  },
+  {
+    "id": "q278",
+    "wowheadId": 278,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 26,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "preRequisitos": [
+      "q274"
+    ],
+    "proximas": [
+      "q280"
+    ],
+    "xp": 1350,
+    "objetivo": "Levar Peçonha de Tocaieiro, um Cristal Mo'grosh e uma Lágrima de Crocolisco ao Engenheiro-chefe Vedaçude.",
+    "oQueFazer": "Mate tocaieiros (aranhas), ogros Mo'grosh e crocoliscos do lago para pegar os 3 itens. Volte ao Vedaçude.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Quest de grupo. Os ogros Mo'grosh são fortes.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=278",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/278",
+      "https://classicdb.ch/?quest=278",
+      "https://www.wowhead.com/classic/pt/npc=1093"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "de qual inimigo cai cada item",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "Level 18 O Engenheiro-chefe Vedaçude quer que você colete Peçonha de Tocaieiro, um Cristal Mo'grosh e uma Lágrima de Crocolisco. Requirements: - Peçonha de Tocaieiro - Cristal Mo'grosh - Lágrima de Crocolisco"
+  },
+  {
+    "id": "q280",
+    "wowheadId": 280,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 18,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 27,
+    "tipo": "usar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Carga Explosiva",
+      "nomeEn": "Explosive Charge",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        50.58,
+        14.3
+      ]
+    },
+    "preRequisitos": [
+      "q278"
+    ],
+    "proximas": [
+      "q283"
+    ],
+    "xp": 675,
+    "objetivo": "Usar a Mistura de Desarme na Carga Explosiva, na base da represa.",
+    "oQueFazer": "Nade até a base da represa (50,14) e use a Mistura de Desarme na Carga Explosiva.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Você precisa nadar sob a água. Vigie o fôlego.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=280",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/280",
+      "https://classicdb.ch/?quest=280",
+      "https://www.wowhead.com/classic/pt/npc=1093",
+      "https://www.wowhead.com/classic/pt/object=1585"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "O Engenheiro-chefe Vedaçude quer que você nade até a base da represa, localize o barril de pólvora e espalhe a Mistura de Desarme para evitar uma explosão."
+  },
+  {
+    "id": "q283",
+    "wowheadId": 283,
+    "nomePt": "Uma ameaça sombria à espreita",
+    "nomeEn": "A Dark Threat Looms",
+    "nivel": 20,
+    "nivelMin": 16,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-represa",
+    "ordem": 28,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Carga Explosiva",
+      "nomeEn": "Explosive Charge",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        50.58,
+        14.3
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Engenheiro-chefe Vedaçude VII",
+      "nomeEn": "Chief Engineer Hinderweir VII",
+      "zona": "Loch Modan",
+      "local": "Represa Stonewrought",
+      "coords": [
+        46.05,
+        13.61
+      ]
+    },
+    "preRequisitos": [
+      "q280"
+    ],
+    "proximas": [],
+    "xp": 1950,
+    "objetivo": "Avisar o Engenheiro-chefe Vedaçude que a carga foi desarmada.",
+    "oQueFazer": "Volte ao Engenheiro-chefe Vedaçude e conte a boa notícia. Escolha a recompensa.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Lâmina Espinhosa",
+          "nomeEn": "Thornblade",
+          "tipo": "Adaga",
+          "bomParaSacerdote": true,
+          "motivo": "adaga de 1 mão que o Sacerdote pode usar, sem Intelecto"
+        },
+        {
+          "nome": "Cortador de Árvore Enânico",
+          "nomeEn": "Dwarven Tree Chopper",
+          "tipo": "Machado de duas mãos",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa machado"
+        }
+      ]
+    },
+    "dica": "Última parte da cadeia.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=283",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/283",
+      "https://classicdb.ch/?quest=283",
+      "https://www.wowhead.com/classic/pt/object=1585",
+      "https://www.wowhead.com/classic/pt/npc=1093"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "ordem entre as 7 partes (deduzida das descrições)"
+    ],
+    "objetivoOficial": "A Mistura de Desarme parece ter surtido efeito. Fale novamente com o Engenheiro-chefe Vedaçude para dar a boa notícia."
+  },
+  {
+    "id": "q255",
+    "wowheadId": 255,
+    "nomePt": "Mercenários",
+    "nomeEn": "Mercenaries",
+    "nivel": 19,
+    "nivelMin": 15,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-avulsas",
+    "ordem": 29,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Magistrado Grã-narina",
+      "nomeEn": "Magistrate Bluntnose",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.6,
+        44.47
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Magistrado Grã-narina",
+      "nomeEn": "Magistrate Bluntnose",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.6,
+        44.47
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 1800,
+    "objetivo": "Matar 4 Ogros Mo'grosh, 4 Brutamontes Mo'grosh e 4 Impositores Mo'grosh.",
+    "oQueFazer": "Vá ao nordeste do lago (65 a 80 e 14 a 34 no mapa) e mate os ogros. Volte ao Magistrado Grã-narina.",
+    "recompensas": {
+      "dinheiro": "11 prata",
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Quest de grupo. Ogros são fortes para nível 11.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=255",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/255",
+      "https://classicdb.ch/?quest=255",
+      "https://www.wowhead.com/classic/pt/npc=1139"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Level 19 O Magistrado Grã-narina de Thelsamar contratou você para matar 4 Ogros Mo'grosh, 4 Brutamontes Mo'grosh e 4 Impositores Mo'grosh. Requirements: - Ogro Mo'grosh x 4 - Brutamontes Mo'grosh x 4 - Impositor Mo'grosh x 4"
+  },
+  {
+    "id": "q271",
+    "wowheadId": 271,
+    "nomePt": "A vingança de Vyrin",
+    "nomeEn": "Vyrin's Revenge",
+    "nivel": 20,
+    "nivelMin": 15,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-pavilhao",
+    "ordem": 30,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Vyrin Velozvento",
+      "nomeEn": "Vyrin Swiftwind",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        81.73,
+        64.14
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "preRequisitos": [
+      "q258"
+    ],
+    "proximas": [
+      "q531"
+    ],
+    "xp": 775,
+    "objetivo": "Matar o Velho Fumaça e mostrar a cabeça ao Dário, o Novato.",
+    "oQueFazer": "Mate o Velho Fumaça (43,65). Leve a cabeça ao Dário, no Pavilhão dos Andarilhos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Quest de grupo.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=271",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/271",
+      "https://classicdb.ch/?quest=271",
+      "https://www.wowhead.com/classic/pt/npc=1156",
+      "https://www.wowhead.com/classic/pt/npc=1187"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Level 20 Mate o Velho Fumaça e mostre sua proeza a Dário, o Novato, no Pavilhão dos Andarilhos. Requirements: - Cabeça do Velho Fumaça"
+  },
+  {
+    "id": "q531",
+    "wowheadId": 531,
+    "nomePt": "A vingança de Vyrin",
+    "nomeEn": "Vyrin's Revenge",
+    "nivel": 20,
+    "nivelMin": 15,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-pavilhao",
+    "ordem": 31,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dário, o Novato",
+      "nomeEn": "Daryl the Youngling",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        83.47,
+        65.46
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Vyrin Velozvento",
+      "nomeEn": "Vyrin Swiftwind",
+      "zona": "Loch Modan",
+      "local": "Pavilhão dos Andarilhos",
+      "coords": [
+        81.73,
+        64.14
+      ]
+    },
+    "preRequisitos": [
+      "q271"
+    ],
+    "proximas": [],
+    "xp": 1550,
+    "objetivo": "Levar a Cabeça do Velho Fumaça para Vyrin Velozvento.",
+    "oQueFazer": "Pegue a cabeça com o Dário e entregue ao Vyrin Velozvento, no mesmo pavilhão.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Saco de Munição de Caça",
+          "nomeEn": "Hunting Ammo Sack",
+          "tipo": "Bornal de munição",
+          "bomParaSacerdote": false,
+          "motivo": "só para caçador"
+        },
+        {
+          "nome": "Aljava de Caça",
+          "nomeEn": "Hunting Quiver",
+          "tipo": "Aljava",
+          "bomParaSacerdote": false,
+          "motivo": "só para caçador"
+        }
+      ]
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=531",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/531",
+      "https://classicdb.ch/?quest=531",
+      "https://www.wowhead.com/classic/pt/npc=1187",
+      "https://www.wowhead.com/classic/pt/npc=1156"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Level 20 Entregue a Cabeça do Velho Fumaça para Vyrin Velozvento no Pavilhão dos Andarilhos."
+  },
+  {
+    "id": "q256",
+    "wowheadId": 256,
+    "nomePt": "PROCURA-SE: Chok'sul",
+    "nomeEn": "WANTED: Chok'sul",
+    "nivel": 22,
+    "nivelMin": 17,
+    "zona": "loch-modan",
+    "cadeia": "loch-modan-avulsas",
+    "ordem": 32,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "PROCURA-SE",
+      "nomeEn": "WANTED",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.3,
+        46.52
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Magistrado Grã-narina",
+      "nomeEn": "Magistrate Bluntnose",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        34.6,
+        44.47
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 1750,
+    "objetivo": "Matar Chok'sul e levar a cabeça ao Magistrado Grã-narina, em Thelsamar.",
+    "oQueFazer": "Leia o quadro PROCURA-SE em Thelsamar. Mate Chok'sul (80,15) e entregue a cabeça ao Magistrado.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Botas Kimbra",
+          "nomeEn": "Kimbra Boots",
+          "tipo": "Tecido - Pés",
+          "bomParaSacerdote": true,
+          "motivo": "botas de tecido com Espírito"
+        },
+        {
+          "nome": "Omoplatas Encadeadas Duráveis",
+          "nomeEn": "Durable Chain Shoulders",
+          "tipo": "Malha - Ombros",
+          "bomParaSacerdote": false,
+          "motivo": "malha, pior para Sacerdote"
+        },
+        {
+          "nome": "Anel de Canalização Menor",
+          "nomeEn": "Minor Channeling Ring",
+          "tipo": "Anel",
+          "bomParaSacerdote": true,
+          "motivo": "item fixo, vem além da escolha: +2 Intelecto e +4 Espírito"
+        }
+      ]
+    },
+    "dica": "Você escolhe as botas ou as omoplatas e ainda recebe o anel.",
+    "cuidado": "Quest de grupo, nível 22.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=256",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/256",
+      "https://classicdb.ch/?quest=256",
+      "https://www.wowhead.com/classic/pt/object=164867",
+      "https://www.wowhead.com/classic/pt/npc=1139"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Level 22 Mate Chok'sul e entregue a cabeça para o Magistrado Grã-narina, em Thelsamar. Requirements: - Cabeça de Chok'sul"
+  }
+]

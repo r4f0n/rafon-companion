@@ -4,8 +4,8 @@
     {
       "name": "rafon-teste",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["dist-server/index.cjs", "--sem-abrir", "--pasta-dados=.teste-dados"],
-      "port": 4747
+      "runtimeArgs": ["dist-server/index.cjs", "--sem-abrir", "--pasta-dados=.teste-dados", "--porta=4749"],
+      "port": 4749
     }
   ]
 }

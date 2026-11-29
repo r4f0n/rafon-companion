@@ -32,7 +32,12 @@
 | `naoVerificado` | Detalhes pendentes (coordenadas, XP, itens). Aparecem com ⚠️ dentro do cartão |
 | `objetivoOficial` | Texto do Wowhead PT-BR, preenchido pelo `conferir:wowhead` |
 
-## Como adicionar o próximo trecho (ex.: Loch Modan)
+## Encaixar uma quest que o Rafa mandou por print
+1. Rode `npm run achar -- "Nome no print"`. Ele mostra o id, o objetivo oficial e se a quest já está no mapa.
+2. Se estiver fora, adicione-a ao JSON da zona certa, ligando `preRequisitos`/`proximas`.
+3. Rode `npm run conferir:wowhead -- <zona>` e depois `npm run validar:dados`.
+
+## Como adicionar o próximo trecho (ex.: Pantanal)
 1. Crie `data/quests/loch-modan.json` (lista de `Quest`) e `data/meta/cadeias-loch-modan.json`.
 2. A zona já existe em `mundo.json`. Para uma zona nova, adicione-a lá com `ordem`.
 3. Rode `npm run conferir:wowhead` para confirmar os nomes PT-BR.
