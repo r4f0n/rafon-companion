@@ -1,0 +1,55 @@
+# Design System
+
+Tema dark fantasy da **Aliança**: azul profundo + dourado, com textura sutil de pedra. Os tokens ficam em `src/index.css` (`@theme` do Tailwind 4).
+
+## Cores
+| Token | Hex | Uso |
+|---|---|---|
+| `noite-950` | #060a14 | Fundo da página |
+| `noite-900` / `850` / `800` | #0a1122 / #0d1530 / #111b38 | Painéis, menus |
+| `noite-700` / `600` / `500` | #1a2749 / #263661 / #3a4c7d | Hover, bordas, item ativo |
+| `ouro-200` → `600` | #f8e7b0 → #9c7a26 | Títulos, destaques, botão principal (`ouro-500`) |
+| `alianca-300` → `600` | #8fb3ff → #2b55ae | Links, XP, chips de navegação |
+| `texto` / `texto-suave` | #e6e9f2 / #a8b0c6 | Texto normal / secundário |
+| `st-andamento` | #f2b84b | 🟡 em andamento, ⚠️ não verificado |
+| `st-concluida` | #4fbf86 | ✅ concluída |
+| `st-pulada` | #8b93a7 | ⏭️ pulada |
+| `st-perigo` | #ef6b6b | Erros |
+
+**Cores das cadeias** (`layoutMapa.ts → corDaCadeia`):
+- principal: dourado #e3bd5c
+- Sacerdote: branco #e9edf5
+- secundárias: rotação de 8 cores
+
+**Cor do nível** (`corDoNivel`), igual ao jogo: vermelho ≥ +5, laranja ≥ +3, amarelo −2 a +2, verde −5 a −3, cinza abaixo disso.
+
+## Tipografia
+- Títulos: **Cinzel** (`font-titulo`), 500/700
+- Corpo: **Inter Variable** (`font-corpo`)
+- Tamanho ajustável: `:root[data-fonte=normal|grande|enorme]` = 16/18/20px. Tudo em `rem`
+
+## Classes utilitárias próprias
+- `.moldura`: painel com gradiente escuro, borda dourada e sombra
+- `.texto-ouro`: texto com gradiente dourado
+- `.brilho-atual`: brilho pulsante dourado (próximo passo). Desliga com `prefers-reduced-motion`
+
+## Ícones
+Emojis, sem biblioteca:
+- tipos: ⚔️ 📦 🗣️ 🧭 🏰 🛠️
+- status: ⬜ 🟡 ✅ ⏭️
+- seções do cartão: 🎯 📍 ⚔️ 🎁 💡 ⚠️ 🔗
+
+## Padrões
+- **Raios:** botões `rounded-lg`, cartões `rounded-2xl`, blocos de zona `rounded-3xl`.
+- **Botão principal:** `bg-ouro-500 text-noite-950 font-bold hover:bg-ouro-400`.
+- **Chips de filtro:** `rounded-full`. Quando ativo, `border-ouro-400 bg-ouro-500/20`.
+- **Estados:**
+  - carregando: spinner dourado + "Abrindo o mapa…";
+  - erro: cartão com "Tentar de novo";
+  - vazio: cartão com 🗺️ e a dica;
+  - sucesso: toast verde.
+- **Animação:** Framer Motion de 150 a 200 ms. Confete só ao concluir, e nada disso com `prefers-reduced-motion`.
+- **Acessibilidade:**
+  - `aria-pressed` nos toggles e `aria-live` nos avisos;
+  - foco visível dourado;
+  - contraste alto no fundo escuro.

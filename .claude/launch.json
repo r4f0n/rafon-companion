@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rafon-teste",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["dist-server/index.cjs", "--sem-abrir", "--pasta-dados=.teste-dados"],
+      "port": 4747
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Arquitetura
+
+## Visão geral
+```
+Navegador / (Fase 3: janela Electron)
+        │  fetch /api/*
+        ▼
+server/index.ts (Fastify, 127.0.0.1:4747)
+   ├── server/dados.ts          → lê data/ (quests, zonas, cadeias, XP)
+   └── server/armazenamento.ts  → lê/grava %APPDATA%\RafonCompanion\progresso.json
+```
+O servidor também entrega as telas já construídas (`dist/`). Em desenvolvimento, o Vite roda em 4748 e repassa `/api` para 4747.
+
+## Pastas
+| Pasta | Responsabilidade |
+|---|---|
+| `shared/types.ts` | Todos os tipos: `Quest`, `Zona`, `Cadeia`, `TabelaXp`, `Personagem`, `EstadoSalvo` |
+| `shared/xp.ts` | Regra de XP: somar e subtrair XP, subir e descer de nível |
+| `server/index.ts` | Rotas da API, proteção de Host, servir `dist/`, abrir o navegador |
+| `server/dados.ts` | Junta `mundo.json` + `cadeias-*.json` + `quests/*.json` + `xp-cata.json` |
+| `server/armazenamento.ts` | Progresso: escrita atômica, backup diário (guarda 14) e migrações |
+| `src/store.ts` | Estado das telas (Zustand) e ações que chamam a API |
+| `src/logica/quests.ts` | Próximo passo, status, cor de nível, quest serve para a classe/raça |
+| `src/logica/layoutMapa.ts` | Monta os nós e as ligações do mapa (Região → Zona → Cadeia → Quest) |
+| `src/mapa/` | Tela do mapa, nós e cartão da quest aberta |
+| `src/telas/` | Personagem, Config, telas "em breve" |
+| `src/componentes/` | Barra do personagem, avisos (toasts), modal de motivo |
+| `scripts/` | `validar-dados.ts` e `conferir-wowhead.ts` |
+
+## Fluxos principais
+
+### Marcar uma quest como concluída
+1. O usuário abre a quest no mapa e clica ✅.
+2. `store.mudarStatus` faz `PUT /api/personagens/:id/quests/:questId`.
+3. O servidor soma o XP da quest (`aplicarXp`), sobe de nível se passar do limite, registra no histórico e grava em disco.
+4. As telas recebem o personagem atualizado. O próximo passo é recalculado, e aparecem confete e som (opcionais).
+5. Desmarcar uma quest concluída subtrai o XP.
+
+### Próximo passo (`proximoPasso`)
+1. Primeiro, quests **em andamento**.
+2. Depois, quests liberadas (todos os pré-requisitos concluídos ou pulados). Pré-requisitos fora do trecho atual contam como feitos.
+3. A ordem: as que continuam uma cadeia (algum pré-requisito concluído), depois as que não estão cinza (nível > personagem − 6), depois nível mínimo ≤ nível do personagem, depois a ordem da zona, depois a cadeia principal, depois `ordem`.
+
+### "Já fiz todas as anteriores"
+`POST .../concluir-anteriores` marca todos os pré-requisitos (recursivo) como concluídos **sem somar XP**. Serve para alinhar o app com o jogo de uma vez.
+
+### Layout do mapa
+- Zonas empilhadas de cima para baixo, na ordem de `mundo.json`.
+- Dentro da zona, cada cadeia é uma faixa horizontal: a principal primeiro, depois a ordem da 1ª quest.
+- A coluna de cada quest é a profundidade dos pré-requisitos dentro da cadeia. Quests soltas seguem a `ordem`.
+- O cartão aberto fica por cima (posição absoluta, zIndex 1000) e não empurra os outros nós.
+
+## Decisões técnicas
+| Decisão | Por quê |
+|---|---|
+| JSON em vez de SQLite | O SQLite no Windows exige compilador e rebuild no Electron. Com JSON, escrita atômica e backup bastam para 1 usuário |
+| Fastify só em 127.0.0.1 + checagem de Host | Nada exposto na rede. Bloqueia ataque de DNS rebinding |
+| Electron (Fase 3) em vez de Tauri | O Tauri exige Rust instalado. O Electron reaproveita o servidor Node |
+| Fontes empacotadas (`@fontsource`) | Funciona offline |
+| Dados do Wowhead **Classic** | O servidor tem conteúdo Classic (ver CLAUDE.md) |
+
+## Integrações externas
+- Nenhuma em tempo de uso. O app funciona offline.
+- `scripts/conferir-wowhead.ts` consulta `nether.wowhead.com` (API pública de tooltip) só quando é rodado manualmente.

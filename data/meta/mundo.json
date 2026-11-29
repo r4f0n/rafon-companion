@@ -1,0 +1,42 @@
+{
+  "regioes": [{ "id": "reinos-do-leste", "nomePt": "Reinos do Leste", "nomeEn": "Eastern Kingdoms" }],
+  "zonas": [
+    {
+      "id": "vale-cristalgida",
+      "nomePt": "Vale Cristalgida",
+      "nomeEn": "Coldridge Valley",
+      "regiao": "reinos-do-leste",
+      "niveis": [1, 6],
+      "ordem": 1,
+      "descricao": "Vale de neve onde anões e gnomos começam a jornada."
+    },
+    {
+      "id": "dun-morogh",
+      "nomePt": "Dun Morogh",
+      "nomeEn": "Dun Morogh",
+      "regiao": "reinos-do-leste",
+      "niveis": [5, 12],
+      "ordem": 2,
+      "descricao": "Terra gelada de Kharanos, com saída para Altaforja e Loch Modan."
+    },
+    {
+      "id": "altaforja",
+      "nomePt": "Altaforja",
+      "nomeEn": "Ironforge",
+      "regiao": "reinos-do-leste",
+      "niveis": [1, 60],
+      "ordem": 3,
+      "descricao": "Capital dos anões e sua base: treinadores, banco, leilão e grifos."
+    },
+    {
+      "id": "loch-modan",
+      "nomePt": "Loch Modan",
+      "nomeEn": "Loch Modan",
+      "regiao": "reinos-do-leste",
+      "niveis": [10, 20],
+      "ordem": 4,
+      "descricao": "Próxima zona depois de Dun Morogh, com a vila de Thelsamar."
+    }
+  ],
+  "cadeias": []
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "zonaInfo": {
+      "nomePt": "Altaforja",
+      "nomeEn": "Ironforge",
+      "niveis": [
+        1,
+        60
+      ],
+      "descricao": "Capital dos anões, com treinadores, banco, leilões, grifos e o Bonde Abissal para Ventobravo."
+    },
+    "pontosUteis": [
+      {
+        "nome": "Treinador de Sacerdote: Sumo Sacerdote Rohan (Bairro Místico)",
+        "nomeEn": "High Priest Rohan",
+        "local": "Bairro Místico (Mystic Ward)",
+        "coords": [
+          25,
+          8.4
+        ],
+        "fonte": "https://www.wowhead.com/classic/pt/quest=5639",
+        "verificado": true
+      },
+      {
+        "nome": "Outros treinadores de Sacerdote: Theodrus Frostbeard, Braenna Flintcrag, Toldren Deepiron",
+        "nomeEn": "Theodrus Frostbeard, Braenna Flintcrag, Toldren Deepiron",
+        "local": "Bairro Místico (Mystic Ward)",
+        "coords": null,
+        "fonte": "https://warcraft.wiki.gg/wiki/Priest_trainer",
+        "verificado": false
+      },
+      {
+        "nome": "Treinador de Sacerdote para iniciantes: Maxan Anvol (Kharanos, Dun Morogh)",
+        "nomeEn": "Maxan Anvol",
+        "local": "Destilaria Cervevada, Kharanos",
+        "coords": null,
+        "fonte": "https://warcraft.wiki.gg/wiki/Priest_trainer",
+        "verificado": false
+      },
+      {
+        "nome": "Mestre de voo (grifos): Grif Trovino",
+        "nomeEn": "Gryth Thurden",
+        "local": "Altaforja, perto do centro",
+        "coords": [
+          55.8,
+          48
+        ],
+        "fonte": "https://www.wowhead.com/classic/pt/quest=6388",
+        "verificado": true
+      },
+      {
+        "nome": "Estalajadeiro: Innkeeper Firebrew (Taverna Fogo-de-Pedra)",
+        "nomeEn": "Innkeeper Firebrew - Stonefire Tavern",
+        "local": "Praça Central (Commons)",
+        "coords": [
+          18.6,
+          51.6
+        ],
+        "fonte": "https://warcraft.wiki.gg/wiki/Innkeeper_Firebrew",
+        "verificado": false
+      },
+      {
+        "nome": "Guilda de Mineração Montanhas Profundas (Golnir Topadão)",
+        "nomeEn": "Deep Mountain Mining Guild - Golnir Bouldertoe",
+        "local": "Distrito da Grande Forja",
+        "coords": [
+          51,
+          26
+        ],
+        "fonte": "https://www.wowhead.com/classic/pt/quest=6391",
+        "verificado": true
+      },
+      {
+        "nome": "Vila dos Engenheiros e Bonde Abissal (para Ventobravo)",
+        "nomeEn": "Tinker Town and Deeprun Tram",
+        "local": "Vila dos Engenheiros (Tinker Town)",
+        "coords": null,
+        "fonte": "https://warcraft.wiki.gg/wiki/Deeprun_Tram",
+        "verificado": false
+      },
+      {
+        "nome": "Banco e Casa de Leilões",
+        "nomeEn": "Bank and Auction House",
+        "local": "Praça Central (Commons)",
+        "coords": null,
+        "fonte": "https://warcraft.wiki.gg/wiki/Ironforge",
+        "verificado": false
+      }
+    ]
+  },
+  {
+    "id": "altaforja-brock",
+    "zona": "altaforja",
+    "nomePt": "Picaretas de honra do Brock (anões e gnomos)",
+    "principal": true
+  },
+  {
+    "id": "altaforja-exploradores",
+    "zona": "altaforja",
+    "nomePt": "Pólvora para o Bandaferro",
+    "principal": false
+  },
+  {
+    "id": "altaforja-bingles",
+    "zona": "altaforja",
+    "nomePt": "Procurando o Bingles",
+    "principal": false
+  }
+]

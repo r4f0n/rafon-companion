@@ -1,0 +1,57 @@
+# Rafon Companion
+
+Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo Sacerdote, Aliança), no servidor **WoW Forever**. Tem um mapa mental interativo das quests e um coach que evita erros de iniciante. Roda só no PC do Rafa (Windows), em `http://127.0.0.1:4747`, offline.
+
+**Versão do jogo:** o conteúdo de quests é o **Classic**. A prova é que "Cerveja Tremeluz" (Shimmer Stout, q413) existe no servidor, e ela foi removida no Cataclysm. O servidor permite Sacerdote gnomo, o que não existe no Classic original. Todos os dados vêm do Wowhead **Classic**.
+
+## Stack
+- Node 20+ (o PC tem o 24) + TypeScript 6
+- Telas: React 19 + Vite 8 + Tailwind 4 + Framer Motion + React Flow (`@xyflow/react` 13) + Zustand
+- Servidor local: Fastify 5, preso em 127.0.0.1
+- Dados do jogo: JSON versionado em `data/`. Progresso do usuário: JSON em `%APPDATA%\RafonCompanion\`
+- Desktop (Fase 3): Electron reaproveitando o mesmo servidor
+
+## Comandos
+| Comando | O que faz |
+|---|---|
+| `npm install` | Instala as dependências (1ª vez) |
+| `npm start` | Valida os dados, faz o build e abre o app no navegador |
+| `npm run abrir` | Abre sem refazer o build |
+| `npm run dev` | Desenvolvimento: servidor (4747) + telas com hot reload (4748) |
+| `npm run check` | Tipos + lint + validação dos dados |
+| `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
+| `npm run conferir:wowhead` | Confirma nome e objetivo PT-BR de cada quest no Wowhead Classic |
+
+## Pastas
+```
+shared/   tipos e regra de XP (usados pelo servidor e pelas telas)
+server/   servidor local (API, salvar progresso, carregar dados)
+src/      telas React (mapa, personagem, config)
+data/     quests/*.json (uma zona por arquivo) e meta/ (zonas, cadeias, XP)
+scripts/  validar e conferir os dados
+docs/     documentação detalhada
+```
+
+## Regras obrigatórias
+- **Protocolo 7R:** listar as ações → pedir OK → só então executar.
+- **Nunca inventar dado de jogo.** O que não foi confirmado fica com `verificado: false` e `naoVerificado: [...]`, e aparece com ⚠️ na tela.
+- **Nunca interagir com o cliente do jogo.** Nada de ler memória, injetar código, automatizar ações ou usar bots.
+- **Nunca perder progresso.** Mudou o formato de `EstadoSalvo`? Suba `VERSAO_ESTADO` e crie a migração em `server/armazenamento.ts`.
+- Não inventar regra de negócio: na dúvida, perguntar ao Rafa.
+- Sem refatoração desnecessária. Padrões simples e comprovados.
+- Textos da interface sempre em PT-BR simples. Nome em inglês entre parênteses só quando ajudar a pesquisar.
+- Servidor só em 127.0.0.1, com checagem do cabeçalho Host.
+
+## Convenções
+- Código e nomes em português (`questAberta`, `mudarStatus`, `TelaMapa`).
+- Ids de quest: `"q" + id do Wowhead Classic`. Ids de zona e cadeia em kebab-case (`dun-morogh-cervejaria`).
+- Componentes em `src/`: um por arquivo, nome em PascalCase.
+
+## Índice dos docs (leia antes de mexer)
+- Antes de mexer em arquitetura, servidor ou fluxo → `docs/ARCHITECTURE.md`
+- Antes de adicionar ou corrigir quests, zonas ou XP → `docs/DADOS.md`
+- Antes de mexer em rotas do servidor → `docs/API.md`
+- Antes de criar ou mudar tela → `docs/DESIGN_SYSTEM.md` e `docs/COMPONENTS.md`
+- Plano de fases e o que falta → `docs/ROADMAP.md`
+
+**Mudou algo? Atualize o doc correspondente no mesmo trabalho.**

@@ -1,0 +1,37 @@
+[
+  {
+    "zonaInfo": {
+      "nomePt": "Vale Cristalgida",
+      "nomeEn": "Coldridge Valley",
+      "niveis": [
+        1,
+        5
+      ],
+      "descricao": "Vale inicial de anões e gnomos em Dun Morogh, de onde se segue pelo túnel até Kharanos."
+    }
+  },
+  {
+    "id": "vale-cristalgida-principal",
+    "zona": "vale-cristalgida",
+    "nomePt": "A caverna dos trolls e o aviso para Kharanos",
+    "principal": true
+  },
+  {
+    "id": "vale-cristalgida-correio",
+    "zona": "vale-cristalgida",
+    "nomePt": "Correio do vale",
+    "principal": false
+  },
+  {
+    "id": "vale-cristalgida-cervejaria",
+    "zona": "vale-cristalgida",
+    "nomePt": "Entrega de rabo-de-galo",
+    "principal": false
+  },
+  {
+    "id": "vale-cristalgida-avulsas",
+    "zona": "vale-cristalgida",
+    "nomePt": "Quests avulsas do vale",
+    "principal": false
+  }
+]

@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "q2160",
+    "wowheadId": 2160,
+    "nomePt": "Suprimentos para Tannok",
+    "nomeEn": "Supplies to Tannok",
+    "nivel": 5,
+    "nivelMin": 1,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Mãos Rodamola",
+      "nomeEn": "Hands Springsprocket",
+      "zona": "Dun Morogh",
+      "local": "Passagem de Coldridge",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Tannok Marrãogélido",
+      "nomeEn": "Tannok Frosthammer",
+      "zona": "Dun Morogh",
+      "local": "Estalagem de Kharanos",
+      "coords": [
+        47.2,
+        52.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 110,
+    "objetivo": "Entregar o Engradado de Suprimentos a Tannok Marrãogélido na estalagem de Kharanos.",
+    "oQueFazer": "Quem vem de Coldridge entrega o engradado na estalagem de Kharanos. Aproveite para definir sua Pedra de Regresso com o estalajadeiro Belm.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Carne seca dura",
+          "nomeEn": "Tough Jerky",
+          "tipo": "Comida",
+          "bomParaSacerdote": false
+        },
+        {
+          "nome": "Água de nascente refrescante",
+          "nomeEn": "Refreshing Spring Water",
+          "tipo": "Bebida",
+          "bomParaSacerdote": false
+        }
+      ]
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Supplies_to_Tannok",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2160",
+      "https://www.wowhead.com/classic/pt/npc=6782",
+      "https://www.wowhead.com/classic/pt/npc=6806"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nome PT dos itens",
+      "coords de Hands Springsprocket"
+    ],
+    "objetivoOficial": "Entregue um Caixote com Provisões para Estalagem a Tannok Marrãogélido, em Kharanos."
+  },
+  {
+    "id": "q384",
+    "wowheadId": 384,
+    "nomePt": "Costelinhas de javali na cerveja",
+    "nomeEn": "Beer Basted Boar Ribs",
+    "nivel": 6,
+    "nivelMin": 1,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ragnar Cervaforte",
+      "nomeEn": "Ragnar Thunderbrew",
+      "zona": "Dun Morogh",
+      "local": "Em frente à estalagem, Kharanos",
+      "coords": [
+        46.8,
+        52.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Ragnar Cervaforte",
+      "nomeEn": "Ragnar Thunderbrew",
+      "zona": "Dun Morogh",
+      "local": "Em frente à estalagem, Kharanos",
+      "coords": [
+        46.8,
+        52.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 550,
+    "objetivo": "Levar a Ragnar 4 Costelas Macias de Javali e 1 Malte Rhapsody.",
+    "oQueFazer": "Mate javalis da região para pegar as costelas e compre o Malte Rhapsody do estalajadeiro Belm. Volte para Ragnar.",
+    "recompensas": {
+      "dinheiro": "1 prata 25 cobre",
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Costelinhas de javali na cerveja (x5)",
+          "nomeEn": "Beer Basted Boar Ribs",
+          "tipo": "Comida",
+          "bomParaSacerdote": false
+        },
+        {
+          "nome": "Receita de costelinhas",
+          "nomeEn": "Recipe: Beer Basted Boar Ribs",
+          "tipo": "Receita de Culinária",
+          "bomParaSacerdote": false
+        }
+      ]
+    },
+    "dica": "Os javalis ficam na estrada perto de Kharanos. Dá para fazer enquanto sobe de nível.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Beer_Basted_Boar_Ribs_(quest)",
+      "https://www.wowhead.com/pt/quest=384/costelinhas-de-javali-na-cerveja",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/384",
+      "https://www.wowhead.com/classic/pt/npc=1267"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel (a quest é 1-30; 6 é estimativa dos guias)",
+      "quantidade de costelas (4 ou 6 conforme a versão)"
+    ],
+    "objetivoOficial": "Ragnar Cervaforte, em Kharanos, quer que você lhe traga 6 Costeletas de Rochetusco e uma caneca de Malte Rapsódia. Requirements: - Costeleta de Rochetusco x 6 - Malte Rapsódia"
+  },
+  {
+    "id": "q400",
+    "wowheadId": 400,
+    "nomePt": "Ferramentas para Gradaço",
+    "nomeEn": "Tools for Steelgrill",
+    "nivel": 5,
+    "nivelMin": 2,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tharek Pedranegra",
+      "nomeEn": "Tharek Blackstone",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        46,
+        51.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Beldin Gradaço",
+      "nomeEn": "Beldin Steelgrill",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49,
+        48
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q317",
+      "q313",
+      "q5541"
+    ],
+    "xp": 110,
+    "objetivo": "Entregar as Ferramentas de Steelgrill a Beldin Gradaço.",
+    "oQueFazer": "Pegue as ferramentas com Tharek em Kharanos e leve ao Depósito de Steelgrill, a nordeste. Lá você pega mais 3 missões.",
+    "recompensas": {
+      "dinheiro": "25 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Tools_for_Steelgrill",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/400",
+      "https://www.wowhead.com/classic/pt/npc=1872",
+      "https://www.wowhead.com/classic/pt/npc=1376"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coords exatas de Beldin"
+    ],
+    "objetivoOficial": "Entregue as Ferramentas do Gradaço para Beldin Gradaço."
+  },
+  {
+    "id": "q317",
+    "wowheadId": 317,
+    "nomePt": "Provisões para a Vaporeta",
+    "nomeEn": "Stocking Jetsteam",
+    "nivel": 6,
+    "nivelMin": 2,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 4,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Piloto Urrabolha",
+      "nomeEn": "Pilot Bellowfiz",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.4,
+        48.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Piloto Urrabolha",
+      "nomeEn": "Pilot Bellowfiz",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.4,
+        48.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q318"
+    ],
+    "xp": 675,
+    "objetivo": "Levar 4 pedaços de carne de javali e 2 peles grossas de urso ao Piloto Urrabolha.",
+    "oQueFazer": "Mate javalis e ursos na neve ao redor e leve o material ao Piloto Urrabolha.",
+    "recompensas": {
+      "dinheiro": "2 prata 50 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Stocking_Jetsteam",
+      "https://www.wowhead.com/pt/quest=384/costelinhas-de-javali-na-cerveja",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/317",
+      "https://www.wowhead.com/classic/pt/npc=1378"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nome PT confirmado só por resumo de busca"
+    ],
+    "objetivoOficial": "Junte 4 Nacos de Carne de Javali e 2 Pelames Grossos de Urso e entregue tudo para o Piloto Urrabolha na Garagem do Gradaço. Requirements: - Naco de Carne de Javali x 4 - Pele Grossa de Urso x 2"
+  },
+  {
+    "id": "q313",
+    "wowheadId": 313,
+    "nomePt": "O Covil Cinzento",
+    "nomeEn": "The Grizzled Den",
+    "nivel": 7,
+    "nivelMin": 4,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 5,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Piloto Marchapedra",
+      "nomeEn": "Pilot Stonegear",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.6,
+        48.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Piloto Marchapedra",
+      "nomeEn": "Pilot Stonegear",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.6,
+        48.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 625,
+    "objetivo": "Levar 8 Crinas de Wendigo ao Piloto Marchapedra.",
+    "oQueFazer": "Vá à Toca dos Grisalhos (Grizzled Den), a sudoeste de Kharanos, e mate wendigos até pegar 8 crinas.",
+    "recompensas": {
+      "dinheiro": "1 prata 75 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "No Wowhead atual o ID 313 é outra missão (Forced to Watch from Afar). Esta é a versão Classic/Forever.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/The_Grizzled_Den_(quest)",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/313",
+      "https://www.wowhead.com/classic/pt/npc=1377"
+    ],
+    "verificado": true,
+    "objetivoOficial": "Colete 8 Crinas de Wendigo e leve-as para Piloto Marchapedra. Requirements: - Crina de Wendigo x 8"
+  },
+  {
+    "id": "q5541",
+    "wowheadId": 5541,
+    "nomePt": "Sem munição não tem negócio",
+    "nomeEn": "Ammo for Rumbleshot",
+    "nivel": 6,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Loslor Rudge",
+      "nomeEn": "Loslor Rudge",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        50.1,
+        49.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Hegnar Estremetiro",
+      "nomeEn": "Hegnar Rumbleshot",
+      "zona": "Dun Morogh",
+      "local": "Sul de Kharanos",
+      "coords": [
+        40,
+        65
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 550,
+    "objetivo": "Levar a Munição de Rumbleshot a Hegnar Estremetiro.",
+    "oQueFazer": "Pegue a caixa de munição no acampamento destruído ao sul de Kharanos (cerca de 44,56) e leve a Hegnar.",
+    "recompensas": {
+      "dinheiro": "1 prata 25 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Ammo_for_Rumbleshot",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/5541",
+      "https://www.wowhead.com/classic/pt/npc=1694",
+      "https://www.wowhead.com/classic/pt/npc=1243"
+    ],
+    "verificado": true,
+    "objetivoOficial": "Entregue a Munição do Estremetiro para Hegnar Estremetiro em Dun Morogh. Requirements: - Munição do Estremetiro"
+  },
+  {
+    "id": "q318",
+    "wowheadId": 318,
+    "nomePt": "Sempre-aceso",
+    "nomeEn": "Evershine",
+    "nivel": 7,
+    "nivelMin": 3,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 7,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Piloto Urrabolha",
+      "nomeEn": "Pilot Bellowfiz",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.4,
+        48.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "preRequisitos": [
+      "q317"
+    ],
+    "proximas": [
+      "q319"
+    ],
+    "xp": 160,
+    "objetivo": "Pegar um barril de Evershine com Rejold Cervevada na Aldeia da Cevada.",
+    "oQueFazer": "Vá Aldeia da Cevada (noroeste de Kharanos, cerca de 30,45) e fale com Rejold.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Evershine",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/318",
+      "https://www.wowhead.com/classic/pt/npc=1378",
+      "https://www.wowhead.com/classic/pt/npc=1374"
+    ],
+    "verificado": true,
+    "objetivoOficial": "Pegue um barril de Sempre-aceso com o Rejold Cervevada na Aldeia da Cevada."
+  },
+  {
+    "id": "q319",
+    "wowheadId": 319,
+    "nomePt": "Tudo pela Sempre-aceso",
+    "nomeEn": "A Favor for Evershine",
+    "nivel": 8,
+    "nivelMin": 6,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 8,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "preRequisitos": [
+      "q318"
+    ],
+    "proximas": [
+      "q320"
+    ],
+    "xp": 525,
+    "objetivo": "Matar 6 Ursos Garra-de-Gelo, 8 Javalis Anciões e 8 Leopardos da Neve.",
+    "oQueFazer": "Cace os animais ao redor Aldeia da Cevada e volte para Rejold.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/A_Favor_for_Evershine",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/319",
+      "https://www.wowhead.com/classic/pt/npc=1374"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nomes PT dos animais"
+    ],
+    "objetivoOficial": "Mate 6 Ursos Garra de Gelo, 8 Rochetuscos Adultos e 8 Leopardos da Neve. Em seguida, fale novamente com Rejold Cervevada na Aldeia da Cevada. Requirements: - Urso Garra de Gelo x 6 - Rochetusco Ancião x 8 - Leopardo da Neve x 8"
+  },
+  {
+    "id": "q320",
+    "wowheadId": 320,
+    "nomePt": "Fale novamente com Urrabolha",
+    "nomeEn": "Return to Bellowfiz",
+    "nivel": 8,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-steelgrill",
+    "ordem": 9,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Piloto Urrabolha",
+      "nomeEn": "Pilot Bellowfiz",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.4,
+        48.4
+      ]
+    },
+    "preRequisitos": [
+      "q319"
+    ],
+    "proximas": [
+      "q415"
+    ],
+    "xp": 880,
+    "objetivo": "Entregar o Barril de Evershine ao Piloto Urrabolha.",
+    "oQueFazer": "Leve o barril de volta ao Depósito de Steelgrill. Lá você pega a próxima missão da cerveja.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Machado Afiado",
+          "nomeEn": "Sharp Axe",
+          "tipo": "Arma",
+          "bomParaSacerdote": false
+        },
+        {
+          "nome": "Cajado Curto Nodoso",
+          "nomeEn": "Gnarled Short Staff",
+          "tipo": "Cajado",
+          "bomParaSacerdote": true,
+          "motivo": "cajado é arma boa para Sacerdote"
+        },
+        {
+          "nome": "Faca de Acampamento",
+          "nomeEn": "Camping Knife",
+          "tipo": "Adaga",
+          "bomParaSacerdote": false,
+          "motivo": "adaga serve, mas é fraca"
+        }
+      ]
+    },
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Return_to_Bellowfiz",
+      "https://www.wowhead.com/pt/quest=320/fale-novamente-com-urrabolha",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/320",
+      "https://www.wowhead.com/classic/pt/npc=1374",
+      "https://www.wowhead.com/classic/pt/npc=1378"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nome PT dos itens",
+      "XP (a fonte mostra 875 e 880)"
+    ],
+    "objetivoOficial": "Entregue o barrilete de Sempre-aceso para o Piloto Urrabolha na Garagem do Gradaço."
+  },
+  {
+    "id": "q287",
+    "wowheadId": 287,
+    "nomePt": "A Fortaleza Jubafria",
+    "nomeEn": "Frostmane Hold",
+    "nivel": 9,
+    "nivelMin": 7,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 10,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Senir Barbabranca",
+      "nomeEn": "Senir Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        46.7,
+        53.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Senir Barbabranca",
+      "nomeEn": "Senir Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        46.7,
+        53.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q291"
+    ],
+    "xp": 600,
+    "objetivo": "Explorar a Fortaleza Jubafria e matar 5 Caçadores de Cabeças Jubafria.",
+    "oQueFazer": "Vá até a caverna dos trolls a sudoeste Aldeia da Cevada (cerca de 25,50) e mate 5 caçadores de cabeças lá dentro. Volte a Senir.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Escudo de Pedra",
+          "nomeEn": "Stone Buckler",
+          "tipo": "Escudo",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa escudo"
+        },
+        {
+          "nome": "Manto de Inverno Quente",
+          "nomeEn": "Warm Winter Robe",
+          "tipo": "Tecido - Peito",
+          "bomParaSacerdote": true,
+          "motivo": "túnica de tecido; atributos não confirmados"
+        }
+      ]
+    },
+    "cuidado": "Os trolls ficam em grupo dentro da caverna. Puxe um de cada vez.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Frostmane_Hold_(quest)",
+      "https://www.wowhead.com/pt/quest=287/a-fortaleza-jubafria",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/287",
+      "https://www.wowhead.com/classic/pt/npc=1252"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nome PT dos itens",
+      "atributos da túnica"
+    ],
+    "objetivoOficial": "Percorra a Fortaleza Jubafria e mate 5 Caçadores de Cabeças Jubafria a pedido de Senir Barbabranca em Kharanos. Requirements: - Caçador de Cabeças Jubafria x 5 - Serraria Alther - Percorra toda a Fortaleza Jubafria"
+  },
+  {
+    "id": "q315",
+    "wowheadId": 315,
+    "nomePt": "Em busca da cerveja perfeita",
+    "nomeEn": "The Perfect Stout",
+    "nivel": 9,
+    "nivelMin": 1,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 11,
+    "tipo": "coletar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 200,
+    "objetivo": "Levar 7 Ervas-Tremeluz (Shimmerweed) a Rejold Cervevada.",
+    "oQueFazer": "Pegue as ervas nas cestas dos trolls Jubafria em Shimmer Ridge (cerca de 37,42) e volte para Rejold.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Braçadeiras de Hera Trançada",
+          "nomeEn": "Ivy-Weave Bracers",
+          "tipo": "Pulsos",
+          "bomParaSacerdote": false,
+          "motivo": "tipo de armadura não confirmado"
+        },
+        {
+          "nome": "Botas de Ervatremeluz",
+          "nomeEn": "Shimmerweed Boots",
+          "tipo": "Botas",
+          "bomParaSacerdote": false,
+          "motivo": "tipo de armadura não confirmado"
+        }
+      ]
+    },
+    "cuidado": "As cestas ficam dentro de acampamentos de trolls. Vá com a vida cheia.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/The_Perfect_Stout",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/315",
+      "https://www.wowhead.com/classic/pt/npc=1374"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel",
+      "tipo dos itens"
+    ],
+    "objetivoOficial": "Entregue 6 ramos de Tremulerva para Rejold Cervevada na Aldeia da Cevada. Requirements: - Tremulerva x 6"
+  },
+  {
+    "id": "q310",
+    "wowheadId": 310,
+    "nomePt": "A guerra das cervejas",
+    "nomeEn": "Bitter Rivals",
+    "nivel": 6,
+    "nivelMin": 2,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 12,
+    "tipo": "usar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Marleth Cervevada",
+      "nomeEn": "Marleth Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Barril de Cerveja do Trovão Desprotegido",
+      "nomeEn": "Unguarded Thunder Ale Barrel",
+      "zona": "Dun Morogh",
+      "local": "Porão da cervejaria Thunderbrew, Kharanos",
+      "coords": [
+        47.7,
+        52.7
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q311"
+    ],
+    "xp": 140,
+    "objetivo": "Trocar o barril de Cerveja do Trovão pelo Barril de Cervevada no porão da cervejaria em Kharanos.",
+    "oQueFazer": "Distraia o guarda Jarven (veja Distraindo Jarven) e faça a troca dos barris no porão da estalagem de Kharanos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Bitter_Rivals",
+      "https://www.wowhead.com/forever/quest=310/bitter-rivals",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/310",
+      "https://www.wowhead.com/classic/pt/npc=1375",
+      "https://www.wowhead.com/classic/pt/object=270"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coords exatas do barril"
+    ],
+    "objetivoOficial": "Troque um barril de Cerveja do Trovão por um barril de Grogue Cervevada no porão da Destilaria Cervaforte, que fica em Kharanos."
+  },
+  {
+    "id": "q308",
+    "wowheadId": 308,
+    "nomePt": "Distraindo Jarven",
+    "nomeEn": "Distracting Jarven",
+    "nivel": 7,
+    "nivelMin": 7,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 13,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Jarven Cervaforte",
+      "nomeEn": "Jarven Thunderbrew",
+      "zona": "Dun Morogh",
+      "local": "Porão da estalagem de Kharanos",
+      "coords": [
+        47.7,
+        52.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Jarven Cervaforte",
+      "nomeEn": "Jarven Thunderbrew",
+      "zona": "Dun Morogh",
+      "local": "Porão da estalagem de Kharanos",
+      "coords": [
+        47.7,
+        52.7
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Levar 1 Cerveja do Trovão a Jarven.",
+    "oQueFazer": "Compre uma Cerveja do Trovão com o estalajadeiro Belm e entregue a Jarven no porão. Isso o distrai para você trocar os barris.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Faça junto com Bitter Rivals, pois é o mesmo porão.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Distracting_Jarven",
+      "https://www.wowhead.com/cata/quest=308/distracting-jarven",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/308",
+      "https://www.wowhead.com/classic/pt/npc=1373"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "xp",
+      "recompensas",
+      "coords exatas",
+      "nível mínimo (wiki diz 7)"
+    ],
+    "objetivoOficial": "Humpf! Toda essa bebida dando sopa e eu com ordens expressas de não tocar em nada... Ai se eu pudesse tirar uma provinha dessa Cerveja do Trovão... Ia me deixar mais esperto, sem brincadeira! Requirements: - Cerveja do Trovão"
+  },
+  {
+    "id": "q311",
+    "wowheadId": 311,
+    "nomePt": "Fale novamente com Marleth",
+    "nomeEn": "Return to Marleth",
+    "nivel": 7,
+    "nivelMin": 4,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 14,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barril de Cerveja do Trovão Desprotegido",
+      "nomeEn": "Unguarded Thunder Ale Barrel",
+      "zona": "Dun Morogh",
+      "local": "Porão da cervejaria Thunderbrew, Kharanos",
+      "coords": [
+        47.7,
+        52.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Marleth Cervevada",
+      "nomeEn": "Marleth Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "preRequisitos": [
+      "q310"
+    ],
+    "proximas": [],
+    "xp": 625,
+    "objetivo": "Levar o Barril de Cerveja do Trovão a Marleth Cervevada.",
+    "oQueFazer": "Volte Aldeia da Cevada e entregue o barril a Marleth.",
+    "recompensas": {
+      "dinheiro": "1 prata 75 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Return_to_Marleth",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/311",
+      "https://www.wowhead.com/classic/pt/object=270",
+      "https://www.wowhead.com/classic/pt/npc=1375"
+    ],
+    "verificado": true,
+    "objetivoOficial": "Entregue o barril de Cerveja do Trovão para Marleth Cervevada na Aldeia da Cevada."
+  },
+  {
+    "id": "q412",
+    "wowheadId": 412,
+    "nomePt": "Operação remendão",
+    "nomeEn": "Operation Recombobulation",
+    "nivel": 10,
+    "nivelMin": 7,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 15,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Razzle Molavivaz",
+      "nomeEn": "Razzle Sprysprocket",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        45,
+        49
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Razzle Molavivaz",
+      "nomeEn": "Razzle Sprysprocket",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        45,
+        49
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 450,
+    "objetivo": "Levar a Razzle as peças de gnomos leprosos (Engrenagens de Giromecânico e peças de reestabilização).",
+    "oQueFazer": "Mate os gnomos leprosos fora de Gnomeregan para pegar as peças. Volte para Razzle em Kharanos.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Cinto de Engrenagens",
+          "nomeEn": "Cog Belt",
+          "tipo": "Cinto",
+          "bomParaSacerdote": false,
+          "motivo": "tipo de armadura não confirmado"
+        },
+        {
+          "nome": "Luvas Manchadas de Óleo",
+          "nomeEn": "Oil-Stained Gloves",
+          "tipo": "Luvas",
+          "bomParaSacerdote": false,
+          "motivo": "tipo de armadura não confirmado"
+        }
+      ]
+    },
+    "cuidado": "Não entre na masmorra Gnomeregan. As peças caem dos gnomos leprosos do lado de fora.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Operation_Recombobulation",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/412",
+      "https://www.wowhead.com/classic/pt/npc=1269"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel",
+      "itens de recompensa e peças pedidas (fontes divergem)"
+    ],
+    "objetivoOficial": "Leve 8 Rodas de Reestabilização e 8 Equipamentos Giromecânicos para Razzle Molavivaz em Kharanos. Requirements: - Roda de Reestabilização x 8 - Equipamento Giromecânico x 8"
+  },
+  {
+    "id": "q291",
+    "wowheadId": 291,
+    "nomePt": "Os relatórios",
+    "nomeEn": "The Reports",
+    "nivel": 10,
+    "nivelMin": 7,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-kharanos",
+    "ordem": 16,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Senir Barbabranca",
+      "nomeEn": "Senir Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        46.7,
+        53.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Senador Barin Itarrubra",
+      "nomeEn": "Senator Barin Redstone",
+      "zona": "Altaforja",
+      "local": "Sala do Trono",
+      "coords": null
+    },
+    "preRequisitos": [
+      "q287"
+    ],
+    "proximas": [],
+    "xp": 420,
+    "objetivo": "Entregar o relatório de Senir ao Senador Barin Itarrubra em Altaforja.",
+    "oQueFazer": "Siga a estrada ao norte de Kharanos até Altaforja e entregue o relatório no salão do trono.",
+    "recompensas": {
+      "dinheiro": "1 prata 75 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Boa hora para pegar o ponto de voo de Altaforja e visitar o treinador de Sacerdote.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/The_Reports",
+      "https://www.wowhead.com/pt/quest=291/os-relatórios",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/291",
+      "https://www.wowhead.com/classic/pt/npc=1252",
+      "https://www.wowhead.com/classic/pt/npc=1274"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coords do NPC em Altaforja"
+    ],
+    "objetivoOficial": "Entregue o relatório de Senir ao Senador Barin Itarrubra em Altaforja."
+  },
+  {
+    "id": "q415",
+    "wowheadId": 415,
+    "nomePt": "A nova cerveja do Rejold",
+    "nomeEn": "Rejold's New Brew",
+    "nivel": 10,
+    "nivelMin": 8,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 17,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Piloto Urrabolha",
+      "nomeEn": "Pilot Bellowfiz",
+      "zona": "Dun Morogh",
+      "local": "Depósito de Steelgrill",
+      "coords": [
+        49.4,
+        48.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "preRequisitos": [
+      "q320"
+    ],
+    "proximas": [
+      "q413"
+    ],
+    "xp": 85,
+    "objetivo": "Falar com Rejold Cervevada na Aldeia da Cevada.",
+    "oQueFazer": "Volte Aldeia da Cevada e fale com Rejold. Ele vai pedir que você leve um barril ao irmão dele.",
+    "recompensas": {
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Caneca de Cerveja Tremeluz",
+          "nomeEn": "Mug of Shimmer Stout",
+          "tipo": "Consumível",
+          "bomParaSacerdote": false
+        }
+      ]
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Rejold's_New_Brew",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/415",
+      "https://www.wowhead.com/classic/pt/npc=1378",
+      "https://www.wowhead.com/classic/pt/npc=1374"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "pré-requisito (a wiki não lista; ordem vem do guia wow-pro)"
+    ],
+    "objetivoOficial": "Fale com Rejold Cervevada."
+  },
+  {
+    "id": "q413",
+    "wowheadId": 413,
+    "nomePt": "Cerveja Tremeluz",
+    "nomeEn": "Shimmer Stout",
+    "nivel": 10,
+    "nivelMin": 8,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 18,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rejold Cervevada",
+      "nomeEn": "Rejold Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Aldeia da Cevada",
+      "coords": [
+        30,
+        45
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Cervevada",
+      "nomeEn": "Mountaineer Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Torre de guarda sul / South Gate Outpost, na divisa com Loch Modan",
+      "coords": [
+        86,
+        48
+      ]
+    },
+    "preRequisitos": [
+      "q415"
+    ],
+    "proximas": [
+      "q414"
+    ],
+    "xp": 420,
+    "objetivo": "Entregar o Barril de Cerveja Tremeluz ao Montanhista Cervevada na torre de guarda sul, na divisa com Loch Modan.",
+    "oQueFazer": "Pegue o barril com Rejold na Aldeia da Cevada e leve até a torre de guarda sul (cerca de 86,48), perto do túnel para Loch Modan. A torre ainda fica em Dun Morogh.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Em inglês o nome é Shimmer Stout. Na torre você pega a próxima, Cerveja para Kadrell, que leva a Loch Modan.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Shimmer_Stout_(quest)",
+      "https://www.wowhead.com/pt/quest=413/cerveja-tremeluz",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/413",
+      "https://www.wowhead.com/classic/pt/npc=1374",
+      "https://www.wowhead.com/classic/pt/npc=1959"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coordenadas exatas (wiki 86,48; outro guia 86.3,48.8)",
+      "reputação varia entre versões (50 a 75)"
+    ],
+    "objetivoOficial": "Entregue o Barril de Cerveja Tremeluz para o Montanhista Cervevada."
+  },
+  {
+    "id": "q414",
+    "wowheadId": 414,
+    "nomePt": "Cerveja para Kadrell",
+    "nomeEn": "Stout to Kadrell",
+    "nivel": 10,
+    "nivelMin": 8,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-cervejaria",
+    "ordem": 19,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Cervevada",
+      "nomeEn": "Mountaineer Barleybrew",
+      "zona": "Dun Morogh",
+      "local": "Torre de guarda sul / South Gate Outpost, na divisa com Loch Modan",
+      "coords": [
+        86,
+        48
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Kadrell",
+      "nomeEn": "Mountaineer Kadrell",
+      "zona": "Loch Modan",
+      "local": "Estrada de Thelsamar",
+      "coords": null
+    },
+    "preRequisitos": [
+      "q413"
+    ],
+    "proximas": [],
+    "xp": 625,
+    "objetivo": "Levar o Barril de Cerveja Tremeluz ao Montanhista Kadrell, que patrulha a estrada de Thelsamar em Loch Modan.",
+    "oQueFazer": "Siga o túnel a leste da torre de guarda até Loch Modan e vá pela estrada até Thelsamar.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "É a passagem de Dun Morogh para Loch Modan.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Stout_to_Kadrell",
+      "https://www.wowhead.com/pt/quest=414/cerveja-para-kadrell",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/414",
+      "https://www.wowhead.com/classic/pt/npc=1959",
+      "https://www.wowhead.com/classic/pt/npc=1340"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coords de Kadrell (ele patrulha)"
+    ],
+    "objetivoOficial": "Entregue o Barril de Cerveja Tremeluz para o Montanhista Kadrell."
+  },
+  {
+    "id": "q314",
+    "wowheadId": 314,
+    "nomePt": "Amarre sua cabra pois Ragash está solto",
+    "nomeEn": "Protecting the Herd",
+    "nivel": 12,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-rancho",
+    "ordem": 20,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rudra Ambarmanso",
+      "nomeEn": "Rudra Amberstill",
+      "zona": "Dun Morogh",
+      "local": "Rancho Amberstill",
+      "coords": [
+        63,
+        50
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rudra Ambarmanso",
+      "nomeEn": "Rudra Amberstill",
+      "zona": "Dun Morogh",
+      "local": "Rancho Amberstill",
+      "coords": [
+        63,
+        50
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 700,
+    "objetivo": "Matar Vagash e trazer a Presa de Vagash.",
+    "oQueFazer": "Suba o caminho acima do rancho (cerca de 59,50) e mate o iéti Vagash. Volte a Rudra com a presa.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Calças de Rancheiro",
+          "nomeEn": "Rancher's Trousers",
+          "tipo": "Calça",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Túnica de Couro Duro",
+          "nomeEn": "Hard Leather Tunic",
+          "tipo": "Couro",
+          "bomParaSacerdote": false
+        },
+        {
+          "nome": "Peitoral de Vagash",
+          "nomeEn": "Vagash Breastplate",
+          "tipo": "Peito",
+          "bomParaSacerdote": false
+        },
+        {
+          "nome": "Colete Resgate de Carneiro",
+          "nomeEn": "Ram Rescue Vest",
+          "tipo": "Peito",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        }
+      ]
+    },
+    "cuidado": "Vagash é forte e pode ser elite. Vá no nível 11 ou 12, ou com ajuda.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Protecting_the_Herd",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/314",
+      "https://www.wowhead.com/classic/pt/npc=1265"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel",
+      "tipo dos itens",
+      "pré-requisito/breadcrumb"
+    ],
+    "objetivoOficial": "Level 12 Rudra Ambarmanso quer que você mate Ragash e leve sua presa para ela no rancho dos carneiros. Requirements: - Presa de Ragash"
+  },
+  {
+    "id": "q432",
+    "wowheadId": 432,
+    "nomePt": "Malditos troggs!",
+    "nomeEn": "Those Blasted Troggs!",
+    "nivel": 10,
+    "nivelMin": 1,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-pedreira",
+    "ordem": 21,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Encarregado Pedracenho",
+      "nomeEn": "Foreman Stonebrow",
+      "zona": "Dun Morogh",
+      "local": "Pedreira Gol'Bolar",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Encarregado Pedracenho",
+      "nomeEn": "Foreman Stonebrow",
+      "zona": "Dun Morogh",
+      "local": "Pedreira Gol'Bolar",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Matar Rockjaw Skullthumpers e Rockjaw Bonesnappers na Pedreira Gol'Bolar e na mina.",
+    "oQueFazer": "Mate os troggs na pedreira e na caverna a leste. Volte ao capataz.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Those_Blasted_Troggs!",
+      "https://www.wow-pro.com/bostons-1-12-dun-morogh-leveling-guide-dwarf-gnome/",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/432",
+      "https://www.wowhead.com/classic/pt/npc=1254"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel",
+      "xp (fonte mostra 780 e 200)",
+      "coords (fontes divergem)",
+      "quantidades (6 ou 8)",
+      "pré-requisito Help for the Quarry (id 25933) não incluído"
+    ],
+    "objetivoOficial": "Mate 6 Batecrânios Pedraqueixo para o Encarregado Pedracenho na Pedreira Gol'Bolar. Requirements: - Batecrânios Pedraqueixo x 6"
+  },
+  {
+    "id": "q433",
+    "wowheadId": 433,
+    "nomePt": "O funcionário público",
+    "nomeEn": "The Public Servant",
+    "nivel": 11,
+    "nivelMin": 1,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-pedreira",
+    "ordem": 22,
+    "tipo": "usar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Senador Mehr Sacrapetra",
+      "nomeEn": "Senator Mehr Stonehallow",
+      "zona": "Dun Morogh",
+      "local": "Pedreira Gol'Bolar",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Senador Mehr Sacrapetra",
+      "nomeEn": "Senator Mehr Stonehallow",
+      "zona": "Dun Morogh",
+      "local": "Pedreira Gol'Bolar",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregar Runas de Retorno a 7 Mineiros Presos na mina da Pedreira Gol'Bolar.",
+    "oQueFazer": "Entre na mina e use as runas nos mineiros presos. Volte ao senador.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Cinto de Mineiro Gol'Bolar",
+          "nomeEn": "Gol'Bolar Miner's Belt",
+          "tipo": "Cinto",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Calças Dignas do Senador",
+          "nomeEn": "Senator's Dignified Pants",
+          "tipo": "Calça",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Braçadeiras de Stonehallow",
+          "nomeEn": "Stonehallow's Arm Bands",
+          "tipo": "Pulsos",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Perneiras Belas do Senador",
+          "nomeEn": "Senator's Handsome Leggings",
+          "tipo": "Calça",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Punhos Prensados de Stonehallow",
+          "nomeEn": "Stonehallow's Pressed Cuffs",
+          "tipo": "Pulsos",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        }
+      ]
+    },
+    "dica": "Faça junto com Those Blasted Troggs!. Confira se algum item é de tecido.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/The_Public_Servant",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/433",
+      "https://www.wowhead.com/classic/pt/npc=1977"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nivel",
+      "xp (650 vs 840)",
+      "coords",
+      "tipo dos itens (pode haver tecido para Sacerdote)"
+    ],
+    "objetivoOficial": "Mate 10 Quebraossos Pedraqueixo para o Senador Mehr Sacrapetra na Pedreira Gol'Bolar. Requirements: - Quebraossos Pedraqueixo x 10"
+  },
+  {
+    "id": "q312",
+    "wowheadId": 312,
+    "nomePt": "Por baixo da carne-seca",
+    "nomeEn": "Tundra MacGrann's Stolen Stash",
+    "nivel": 12,
+    "nivelMin": 7,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-diversas",
+    "ordem": 23,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tundra MacGrann",
+      "nomeEn": "Tundra MacGrann",
+      "zona": "Dun Morogh",
+      "local": "Colina perto do rio congelado",
+      "coords": [
+        35,
+        52
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tundra MacGrann",
+      "nomeEn": "Tundra MacGrann",
+      "zona": "Dun Morogh",
+      "local": "Colina perto do rio congelado",
+      "coords": [
+        35,
+        52
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 900,
+    "objetivo": "Pegar a carne seca de Tundra no armário da caverna do urso Old Icebeard.",
+    "oQueFazer": "Entre na caverna (cerca de 38,54), espere o iéti elite sair e pegue a carne no baú.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Braçadeiras de Ferro Forjado",
+          "nomeEn": "Ironwrought Bracers",
+          "tipo": "Pulsos",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        },
+        {
+          "nome": "Luvas de Lã",
+          "nomeEn": "Wooly Mittens",
+          "tipo": "Luvas",
+          "bomParaSacerdote": false,
+          "motivo": "tipo não confirmado"
+        }
+      ]
+    },
+    "cuidado": "Old Icebeard é um iéti elite de nível 11. Não lute contra ele; espere ele sair da caverna.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://warcraft.wiki.gg/wiki/Tundra_MacGrann's_Stolen_Stash",
+      "https://warcraft.wiki.gg/wiki/Dun_Morogh_questing_guide",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/312",
+      "https://www.wowhead.com/classic/pt/npc=1266"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "tipo dos itens"
+    ],
+    "objetivoOficial": "Pegue de volta a carne-seca do Tundra MacGrann do armário de carnes roubado, na caverna do Velho Barbafria. Requirements: - Carne-seca do MacGrann"
+  }
+]

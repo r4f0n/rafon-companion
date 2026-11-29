@@ -1,0 +1,107 @@
+import type { DadosJogo, Personagem, Quest, StatusQuest, TipoQuest } from '../../shared/types';
+
+export const ICONE_TIPO: Record<TipoQuest, string> = {
+  matar: '⚔️',
+  coletar: '📦',
+  falar: '🗣️',
+  explorar: '🧭',
+  masmorra: '🏰',
+  usar: '🛠️',
+};
+
+export const NOME_TIPO: Record<TipoQuest, string> = {
+  matar: 'Matar',
+  coletar: 'Coletar',
+  falar: 'Falar / entregar',
+  explorar: 'Explorar',
+  masmorra: 'Masmorra',
+  usar: 'Usar objeto',
+};
+
+export const STATUS_INFO: Record<StatusQuest, { icone: string; nome: string; cor: string }> = {
+  nao_iniciada: { icone: '⬜', nome: 'Não iniciada', cor: 'var(--color-texto-suave)' },
+  andamento: { icone: '🟡', nome: 'Em andamento', cor: 'var(--color-st-andamento)' },
+  concluida: { icone: '✅', nome: 'Concluída', cor: 'var(--color-st-concluida)' },
+  pulada: { icone: '⏭️', nome: 'Pulada de propósito', cor: 'var(--color-st-pulada)' },
+};
+
+export function statusDe(p: Personagem | undefined, questId: string): StatusQuest {
+  return p?.quests[questId]?.status ?? 'nao_iniciada';
+}
+
+const racaDoPersonagem = (p: Personagem) =>
+  p.raca
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+
+/** A quest serve para este personagem? (classe e raça) */
+export function questServe(q: Quest, p: Personagem): boolean {
+  if (q.classe && q.classe !== p.classe.toLowerCase()) return false;
+  if (q.raca && q.raca !== racaDoPersonagem(p)) return false;
+  return true;
+}
+
+/** Quest cinza: nível bem abaixo do personagem (dá pouca ou nenhuma XP) */
+export function questCinza(q: Quest, nivel: number): boolean {
+  return q.nivel <= nivel - 6;
+}
+
+/** Cor da quest pela diferença de nível, como no jogo */
+export function corDoNivel(nivelQuest: number, nivel: number): string {
+  const d = nivelQuest - nivel;
+  if (d >= 5) return '#ef6b6b'; // vermelho
+  if (d >= 3) return '#f39a4a'; // laranja
+  if (d >= -2) return '#f2d04b'; // amarelo
+  if (d >= -5) return '#5fd07a'; // verde
+  return '#9aa1b2'; // cinza
+}
+
+const concluidaOuPulada = (s: StatusQuest) => s === 'concluida' || s === 'pulada';
+
+/**
+ * Próximo passo: o que fazer agora.
+ * 1º quests em andamento; depois as liberadas (pré-requisitos feitos),
+ * preferindo as que não estão cinza, na ordem do roteiro (zona → principal → ordem).
+ */
+export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
+  const ordemZona = new Map(dados.mundo.zonas.map((z) => [z.id, z.ordem]));
+  const ids = new Set(dados.quests.map((q) => q.id));
+  const candidatas = dados.quests.filter((q) => {
+    if (!questServe(q, p)) return false;
+    const s = statusDe(p, q.id);
+    if (concluidaOuPulada(s)) return false;
+    if (s === 'andamento') return true;
+    return q.preRequisitos.every((id) => !ids.has(id) || concluidaOuPulada(statusDe(p, id)));
+  });
+
+  // Continuação natural: quest liberada por uma que acabou de ser concluída
+  const continuaCadeia = (q: Quest) => q.preRequisitos.some((id) => statusDe(p, id) === 'concluida');
+  const peso = (q: Quest) => [
+    statusDe(p, q.id) === 'andamento' ? 0 : 1,
+    continuaCadeia(q) ? 0 : 1,
+    questCinza(q, p.nivel) ? 1 : 0,
+    q.nivelMin > p.nivel ? 1 : 0,
+    ordemZona.get(q.zona) ?? 99,
+    q.principal ? 0 : 1,
+    q.ordem,
+  ];
+  candidatas.sort((a, b) => {
+    const pa = peso(a);
+    const pb = peso(b);
+    for (let i = 0; i < pa.length; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
+    return 0;
+  });
+  return candidatas[0] ?? null;
+}
+
+export function normalizar(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+}
+
+export function formatarCoords(c: [number, number] | null): string {
+  return c ? `${c[0].toFixed(1)}, ${c[1].toFixed(1)}` : '⚠️ coordenadas não verificadas';
+}

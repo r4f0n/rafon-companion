@@ -1,0 +1,49 @@
+[
+  {
+    "zonaInfo": {
+      "nomePt": "Dun Morogh",
+      "nomeEn": "Dun Morogh",
+      "niveis": [
+        5,
+        12
+      ],
+      "descricao": "Terra fria dos anões e gnomos, com Kharanos como cidade principal e saída para Altaforja e Loch Modan."
+    }
+  },
+  {
+    "id": "dun-morogh-kharanos",
+    "zona": "dun-morogh",
+    "nomePt": "Kharanos e arredores",
+    "principal": false
+  },
+  {
+    "id": "dun-morogh-steelgrill",
+    "zona": "dun-morogh",
+    "nomePt": "Depósito de Steelgrill",
+    "principal": false
+  },
+  {
+    "id": "dun-morogh-cervejaria",
+    "zona": "dun-morogh",
+    "nomePt": "Cervejaria (Brewnall até Loch Modan)",
+    "principal": true
+  },
+  {
+    "id": "dun-morogh-pedreira",
+    "zona": "dun-morogh",
+    "nomePt": "Pedreira Gol'Bolar",
+    "principal": false
+  },
+  {
+    "id": "dun-morogh-rancho",
+    "zona": "dun-morogh",
+    "nomePt": "Rancho Amberstill",
+    "principal": false
+  },
+  {
+    "id": "dun-morogh-diversas",
+    "zona": "dun-morogh",
+    "nomePt": "Missões avulsas",
+    "principal": false
+  }
+]

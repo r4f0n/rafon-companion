@@ -1,0 +1,192 @@
+{
+  "Jern Hornhelm": {
+    "id": 1105,
+    "tipo": "npc",
+    "nomePt": "Jern Elmocorno"
+  },
+  "Prospector Stormpike": {
+    "id": 1356,
+    "tipo": "npc",
+    "nomePt": "Prospector Lançatroz"
+  },
+  "Gnoarn": {
+    "id": 6569,
+    "tipo": "npc",
+    "nomePt": "Gnoarn"
+  },
+  "Bingles Blastenheimer": {
+    "id": 6577,
+    "tipo": "npc",
+    "nomePt": "Gomez Plosivo"
+  },
+  "Thorgrum Borrelson": {
+    "id": 1572,
+    "tipo": "npc",
+    "nomePt": "Thorgrum Borrelson"
+  },
+  "Golnir Bouldertoe": {
+    "id": 4256,
+    "tipo": "npc",
+    "nomePt": "Golnir Topadão"
+  },
+  "Gryth Thurden": {
+    "id": 1573,
+    "tipo": "npc",
+    "nomePt": "Grif Trovino"
+  },
+  "Brock Stoneseeker": {
+    "id": 1681,
+    "tipo": "npc",
+    "nomePt": "Brock Buscapedra"
+  },
+  "Hands Springsprocket": {
+    "id": 6782,
+    "tipo": "npc",
+    "nomePt": "Mãos Rodamola"
+  },
+  "Tannok Frosthammer": {
+    "id": 6806,
+    "tipo": "npc",
+    "nomePt": "Tannok Marrãogélido"
+  },
+  "Ragnar Thunderbrew": {
+    "id": 1267,
+    "tipo": "npc",
+    "nomePt": "Ragnar Cervaforte"
+  },
+  "Tharek Blackstone": {
+    "id": 1872,
+    "tipo": "npc",
+    "nomePt": "Tharek Pedranegra"
+  },
+  "Beldin Steelgrill": {
+    "id": 1376,
+    "tipo": "npc",
+    "nomePt": "Beldin Gradaço"
+  },
+  "Pilot Bellowfiz": {
+    "id": 1378,
+    "tipo": "npc",
+    "nomePt": "Piloto Urrabolha"
+  },
+  "Pilot Stonegear": {
+    "id": 1377,
+    "tipo": "npc",
+    "nomePt": "Piloto Marchapedra"
+  },
+  "Loslor Rudge": {
+    "id": 1694,
+    "tipo": "npc",
+    "nomePt": "Loslor Rudge"
+  },
+  "Hegnar Rumbleshot": {
+    "id": 1243,
+    "tipo": "npc",
+    "nomePt": "Hegnar Estremetiro"
+  },
+  "Rejold Barleybrew": {
+    "id": 1374,
+    "tipo": "npc",
+    "nomePt": "Rejold Cervevada"
+  },
+  "Senir Whitebeard": {
+    "id": 1252,
+    "tipo": "npc",
+    "nomePt": "Senir Barbabranca"
+  },
+  "Marleth Barleybrew": {
+    "id": 1375,
+    "tipo": "npc",
+    "nomePt": "Marleth Cervevada"
+  },
+  "Unguarded Thunder Ale Barrel": {
+    "id": 270,
+    "tipo": "object",
+    "nomePt": "Barril de Cerveja do Trovão Desprotegido"
+  },
+  "Jarven Thunderbrew": {
+    "id": 1373,
+    "tipo": "npc",
+    "nomePt": "Jarven Cervaforte"
+  },
+  "Razzle Sprysprocket": {
+    "id": 1269,
+    "tipo": "npc",
+    "nomePt": "Razzle Molavivaz"
+  },
+  "Senator Barin Redstone": {
+    "id": 1274,
+    "tipo": "npc",
+    "nomePt": "Senador Barin Itarrubra"
+  },
+  "Mountaineer Barleybrew": {
+    "id": 1959,
+    "tipo": "npc",
+    "nomePt": "Montanhista Cervevada"
+  },
+  "Mountaineer Kadrell": {
+    "id": 1340,
+    "tipo": "npc",
+    "nomePt": "Montanhista Kadrell"
+  },
+  "Rudra Amberstill": {
+    "id": 1265,
+    "tipo": "npc",
+    "nomePt": "Rudra Ambarmanso"
+  },
+  "Foreman Stonebrow": {
+    "id": 1254,
+    "tipo": "npc",
+    "nomePt": "Encarregado Pedracenho"
+  },
+  "Senator Mehr Stonehallow": {
+    "id": 1977,
+    "tipo": "npc",
+    "nomePt": "Senador Mehr Sacrapetra"
+  },
+  "Tundra MacGrann": {
+    "id": 1266,
+    "tipo": "npc",
+    "nomePt": "Tundra MacGrann"
+  },
+  "Sten Stoutarm": {
+    "id": 658,
+    "tipo": "npc",
+    "nomePt": "Sten Braçoforte"
+  },
+  "Balir Frosthammer": {
+    "id": 713,
+    "tipo": "npc",
+    "nomePt": "Balir Gelomarra"
+  },
+  "Talin Keeneye": {
+    "id": 714,
+    "tipo": "npc",
+    "nomePt": "Talin Olhobom"
+  },
+  "Grelin Whitebeard": {
+    "id": 786,
+    "tipo": "npc",
+    "nomePt": "Grolin Barbabranca"
+  },
+  "Felix Whindlebolt": {
+    "id": 8416,
+    "tipo": "npc",
+    "nomePt": "Félix Reclamofuso"
+  },
+  "Nori Pridedrift": {
+    "id": 12738,
+    "tipo": "npc",
+    "nomePt": "Nóri Fluiorgulho"
+  },
+  "Durnan Furcutter": {
+    "id": 836,
+    "tipo": "npc",
+    "nomePt": "Durnan Cortapelo"
+  },
+  "Mountaineer Thalos": {
+    "id": 1965,
+    "tipo": "npc",
+    "nomePt": "Montanhista Thalos"
+  }
+}

@@ -1,0 +1,825 @@
+[
+  {
+    "id": "q179",
+    "wowheadId": 179,
+    "nomePt": "Provedores enânicos",
+    "nomeEn": "Dwarven Outfitters",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-avulsas",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sten Braçoforte",
+      "nomeEn": "Sten Stoutarm",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.8,
+        71.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sten Braçoforte",
+      "nomeEn": "Sten Stoutarm",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.8,
+        71.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 80,
+    "objetivo": "Levar 8 pedaços de Carne Dura de Lobo para Sten Braçoforte.",
+    "oQueFazer": "Mate lobos perto de Anvilmar até juntar 8 Carnes Duras de Lobo. Volte para o Sten e escolha as luvas.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Luvas do Tratador de Coelhos",
+          "nomeEn": "Rabbit Handler Gloves",
+          "tipo": "Tecido - Mãos",
+          "bomParaSacerdote": true,
+          "motivo": "luvas de tecido, a armadura certa para Sacerdote"
+        },
+        {
+          "nome": "Luvas do Tratador de Lobos",
+          "nomeEn": "Wolf Handler Gloves",
+          "tipo": "Couro - Mãos",
+          "bomParaSacerdote": false,
+          "motivo": "couro, pior para Sacerdote"
+        },
+        {
+          "nome": "Luvas do Tratador de Javalis",
+          "nomeEn": "Boar Handler Gloves",
+          "tipo": "Malha - Mãos",
+          "bomParaSacerdote": false,
+          "motivo": "malha, pior para Sacerdote"
+        }
+      ]
+    },
+    "dica": "Pegue as luvas de coelho: são de tecido.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=179",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/179",
+      "https://www.wowhead.com/classic/pt/npc=658"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Sten Braçoforte quer 8 pedaços de Carne Dura de Lobo. Requirements: - Carne Dura de Lobo x 8"
+  },
+  {
+    "id": "q170",
+    "wowheadId": 170,
+    "nomePt": "Uma nova ameaça",
+    "nomeEn": "A New Threat",
+    "nivel": 2,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-avulsas",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Balir Gelomarra",
+      "nomeEn": "Balir Frosthammer",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.6,
+        71.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Balir Gelomarra",
+      "nomeEn": "Balir Frosthammer",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.6,
+        71.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 170,
+    "objetivo": "Matar 6 Troggs Pedraqueixo e 6 Troggs Pedraqueixo Parrudos.",
+    "oQueFazer": "Procure os troggs nas colinas ao redor e perto do lago congelado. Mate 6 de cada tipo e volte ao Balir.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Xale de Urso",
+          "nomeEn": "Bear Shawl",
+          "tipo": "Costas",
+          "bomParaSacerdote": true,
+          "motivo": "capa serve para qualquer classe"
+        },
+        {
+          "nome": "Cinto Rústico",
+          "nomeEn": "Rustic Belt",
+          "tipo": "Malha - Cintura",
+          "bomParaSacerdote": false,
+          "motivo": "malha, pior para Sacerdote"
+        },
+        {
+          "nome": "Botas de Neve",
+          "nomeEn": "Snow Boots",
+          "tipo": "Tecido - Pés",
+          "bomParaSacerdote": true,
+          "motivo": "botas de tecido"
+        }
+      ]
+    },
+    "dica": "Escolha as Botas de Neve (tecido) ou o Xale de Urso (capa).",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=170",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/170",
+      "https://www.wowhead.com/classic/pt/npc=713"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Balir Gelomarra quer que você mate 6 Troggs Pedraqueixo e 6 Troggs Pedraqueixo Parrudos. Requirements: - Trogg Pedraqueixo x 6 - Trogg Pedraqueixo Parrudo x 6"
+  },
+  {
+    "id": "q233",
+    "wowheadId": 233,
+    "nomePt": "Correio de Vale Cristálgida",
+    "nomeEn": "Coldridge Valley Mail Delivery",
+    "nivel": 3,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-correio",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sten Braçoforte",
+      "nomeEn": "Sten Stoutarm",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.8,
+        71.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Talin Olhobom",
+      "nomeEn": "Talin Keeneye",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, perto do lago congelado",
+      "coords": [
+        22.6,
+        71.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q234"
+    ],
+    "xp": 190,
+    "objetivo": "Entregar a Pilha de Cartas para Talin Olhobom.",
+    "oQueFazer": "Pegue as cartas com o Sten e leve para o Talin, a oeste, ao lado do lago congelado.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=233",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/233",
+      "https://www.wowhead.com/classic/pt/npc=658",
+      "https://www.wowhead.com/classic/pt/npc=714"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Entregue a Pilha de Cartas para Talin Olhobom."
+  },
+  {
+    "id": "q183",
+    "wowheadId": 183,
+    "nomePt": "Caçando javali",
+    "nomeEn": "The Boar Hunter",
+    "nivel": 3,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-avulsas",
+    "ordem": 4,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Talin Olhobom",
+      "nomeEn": "Talin Keeneye",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, perto do lago congelado",
+      "coords": [
+        22.6,
+        71.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Talin Olhobom",
+      "nomeEn": "Talin Keeneye",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, perto do lago congelado",
+      "coords": [
+        22.6,
+        71.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 250,
+    "objetivo": "Matar 12 Rochetuscos Pequenos.",
+    "oQueFazer": "Mate 12 javalis pequenos perto do acampamento do Talin e volte para ele.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Culotes Enânicos de Tecido",
+          "nomeEn": "Dwarven Cloth Britches",
+          "tipo": "Tecido - Pernas",
+          "bomParaSacerdote": true,
+          "motivo": "calça de tecido"
+        },
+        {
+          "nome": "Calças de Couro Enânicas",
+          "nomeEn": "Dwarven Leather Pants",
+          "tipo": "Couro - Pernas",
+          "bomParaSacerdote": false,
+          "motivo": "couro, pior para Sacerdote"
+        }
+      ]
+    },
+    "dica": "Pegue os Culotes de tecido. Faça junto com a entrega de cartas, pois o Talin está no mesmo lugar.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=183",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/183",
+      "https://www.wowhead.com/classic/pt/npc=714"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Talin Olhobom quer que você mate 12 Rochetuscos Pequenos. Requirements: - Rochetusco Pequeno x 12"
+  },
+  {
+    "id": "q234",
+    "wowheadId": 234,
+    "nomePt": "Correio de Vale Cristálgida",
+    "nomeEn": "Coldridge Valley Mail Delivery",
+    "nivel": 4,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-correio",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Talin Olhobom",
+      "nomeEn": "Talin Keeneye",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, perto do lago congelado",
+      "coords": [
+        22.6,
+        71.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "preRequisitos": [
+      "q233"
+    ],
+    "proximas": [],
+    "xp": 270,
+    "objetivo": "Entregar a Carta para Grolin Barbabranca.",
+    "oQueFazer": "Siga a estrada para sudeste até o acampamento do Grolin e entregue a carta.",
+    "recompensas": {
+      "dinheiro": "7 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=234",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/234",
+      "https://www.wowhead.com/classic/pt/npc=714",
+      "https://www.wowhead.com/classic/pt/npc=786"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Entregue a Carta para Grolin Barbabranca."
+  },
+  {
+    "id": "q182",
+    "wowheadId": 182,
+    "nomePt": "A caverna dos trolls",
+    "nomeEn": "The Troll Cave",
+    "nivel": 4,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-principal",
+    "ordem": 6,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q218"
+    ],
+    "xp": 355,
+    "objetivo": "Matar 14 Jovens Trolls Jubafria.",
+    "oQueFazer": "Os trolls ficam na caverna mais ao sul. Mate 14 Jovens Trolls Jubafria e volte ao Grolin.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Machado Pequeno de Sidermar",
+          "nomeEn": "Anvilmar Hand Axe",
+          "tipo": "Machado de uma mão",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa machado"
+        },
+        {
+          "nome": "Martelo de Sidermar",
+          "nomeEn": "Anvilmar Hammer",
+          "tipo": "Maça de uma mão",
+          "bomParaSacerdote": true,
+          "motivo": "maça de uma mão, arma de Sacerdote"
+        },
+        {
+          "nome": "Faca de Sidermar",
+          "nomeEn": "Anvilmar Knife",
+          "tipo": "Adaga",
+          "bomParaSacerdote": true,
+          "motivo": "adaga, arma de Sacerdote"
+        },
+        {
+          "nome": "Marreta de Sidermar",
+          "nomeEn": "Anvilmar Sledge",
+          "tipo": "Maça de duas mãos",
+          "bomParaSacerdote": true,
+          "motivo": "maça de duas mãos, Sacerdote pode usar"
+        },
+        {
+          "nome": "Erva Curativa",
+          "nomeEn": "Healing Herb",
+          "tipo": "Consumível",
+          "bomParaSacerdote": false,
+          "motivo": "você recebe 3 além do item escolhido"
+        }
+      ]
+    },
+    "dica": "Vá com vida cheia e use a Erva Curativa sentado para se curar.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=182",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/182",
+      "https://www.wowhead.com/classic/pt/npc=786"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Grolin Barbabranca quer que você mate 14 Jovens Trolls Jubafria. Requirements: - Jovem Troll Jubafria x 14"
+  },
+  {
+    "id": "q3361",
+    "wowheadId": 3361,
+    "nomePt": "Um dia na vida de um refugiado",
+    "nomeEn": "A Refugee's Quandary",
+    "nivel": 3,
+    "nivelMin": 3,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-avulsas",
+    "ordem": 7,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Félix Reclamofuso",
+      "nomeEn": "Felix Whindlebolt",
+      "zona": "Dun Morogh",
+      "local": "Sidermar (Anvilmar)",
+      "coords": [
+        28.4,
+        67.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Félix Reclamofuso",
+      "nomeEn": "Felix Whindlebolt",
+      "zona": "Dun Morogh",
+      "local": "Sidermar (Anvilmar)",
+      "coords": [
+        28.4,
+        67.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": 250,
+    "objetivo": "Recuperar a Caixa, o Baú e o Balde de Parafusos do Félix e levar a ele.",
+    "oQueFazer": "Os itens estão no acampamento dos trolls, a sudoeste de Sidermar. Pegue os três e volte ao Félix.",
+    "recompensas": {
+      "dinheiro": "50 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Faça junto com A caverna dos trolls, pois a caverna é a mesma.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3361",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3361",
+      "https://www.wowhead.com/classic/pt/npc=8416"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetos",
+      "disponibilidade confirmada para gnomo (a página não mostra restrição de raça)"
+    ],
+    "objetivoOficial": "Leve a Caixa do Félix, o Baú do Félix e o Balde de Parafusos do Félix para Félix Reclamofuso em Sidermar. Requirements: - Caixa do Félix - Baú do Félix - Balde de Parafusos do Félix"
+  },
+  {
+    "id": "q3364",
+    "wowheadId": 3364,
+    "nomePt": "Rabo-de-galo em domicílio",
+    "nomeEn": "Scalding Mornbrew Delivery",
+    "nivel": 5,
+    "nivelMin": 4,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-cervejaria",
+    "ordem": 8,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Nóri Fluiorgulho",
+      "nomeEn": "Nori Pridedrift",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Durnan Cortapelo",
+      "nomeEn": "Durnan Furcutter",
+      "zona": "Dun Morogh",
+      "local": "Sidermar (Anvilmar)",
+      "coords": [
+        28.8,
+        66.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q3365"
+    ],
+    "xp": 225,
+    "objetivo": "Levar o Rabo-de-Galo Escaldante para Durnan Cortapelo em Sidermar em 5 minutos.",
+    "oQueFazer": "Pegue a bebida com a Nóri e corra até o Durnan em Sidermar antes que esfrie.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "cuidado": "Tem tempo limite de 5 minutos. Vá direto, sem lutar com ninguém.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3364",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3364",
+      "https://www.wowhead.com/classic/pt/npc=12738",
+      "https://www.wowhead.com/classic/pt/npc=836"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Leve um Rabo-de-Galo Escaldante para Durnan Cortapelo em Sidermar em cinco minutos, antes que esfrie!"
+  },
+  {
+    "id": "q3365",
+    "wowheadId": 3365,
+    "nomePt": "Devolva a caneca",
+    "nomeEn": "Bring Back the Mug",
+    "nivel": 5,
+    "nivelMin": 4,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-cervejaria",
+    "ordem": 9,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Durnan Cortapelo",
+      "nomeEn": "Durnan Furcutter",
+      "zona": "Dun Morogh",
+      "local": "Sidermar (Anvilmar)",
+      "coords": [
+        28.8,
+        66.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Nóri Fluiorgulho",
+      "nomeEn": "Nori Pridedrift",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "preRequisitos": [
+      "q3364"
+    ],
+    "proximas": [],
+    "xp": 450,
+    "objetivo": "Devolver a Caneca da Nóri para Nóri Fluiorgulho.",
+    "oQueFazer": "Leve a caneca de volta para a Nóri, no acampamento do Grolin.",
+    "recompensas": {
+      "dinheiro": "50 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3365",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3365",
+      "https://www.wowhead.com/classic/pt/npc=836",
+      "https://www.wowhead.com/classic/pt/npc=12738"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Devolva a Caneca de Nóri para Nóri Fluiorgulho."
+  },
+  {
+    "id": "q218",
+    "wowheadId": 218,
+    "nomePt": "O diário roubado",
+    "nomeEn": "The Stolen Journal",
+    "nivel": 5,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-principal",
+    "ordem": 10,
+    "tipo": "matar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "preRequisitos": [
+      "q182"
+    ],
+    "proximas": [
+      "q282"
+    ],
+    "xp": 560,
+    "objetivo": "Matar Grik'nir, o Frio, e recuperar o diário do Grolin.",
+    "oQueFazer": "Entre na caverna dos trolls, mate o Grik'nir e pegue o diário. Leve de volta ao Grolin.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Escudo Ogival Enânico",
+          "nomeEn": "Dwarven Kite Shield",
+          "tipo": "Escudo",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa escudo"
+        },
+        {
+          "nome": "Cajado Liso de Viagem",
+          "nomeEn": "Smooth Walking Staff",
+          "tipo": "Cajado de duas mãos",
+          "bomParaSacerdote": true,
+          "motivo": "cajado, arma de Sacerdote"
+        }
+      ]
+    },
+    "dica": "Pegue o Cajado Liso de Viagem.",
+    "cuidado": "Grik'nir é mais forte que os outros trolls. Ataque com vida cheia.",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=218",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/218",
+      "https://www.wowhead.com/classic/pt/npc=786"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Grolin Barbabranca quer que você mate Grik'nir, o Frio, e recupere seu diário. Requirements: - Diário de Grolin Barbabranca"
+  },
+  {
+    "id": "q282",
+    "wowheadId": 282,
+    "nomePt": "Observações de Senir",
+    "nomeEn": "Senir's Observations",
+    "nivel": 5,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-principal",
+    "ordem": 11,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Grolin Barbabranca",
+      "nomeEn": "Grelin Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, acampamento a sudeste",
+      "coords": [
+        25,
+        75.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Thalos",
+      "nomeEn": "Mountaineer Thalos",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, entrada do túnel para Kharanos",
+      "coords": [
+        33.4,
+        71.8
+      ]
+    },
+    "preRequisitos": [
+      "q218"
+    ],
+    "proximas": [
+      "q420"
+    ],
+    "xp": 335,
+    "objetivo": "Falar com o Montanhista Thalos.",
+    "oQueFazer": "Leve o relatório do Grolin até o Montanhista Thalos, na entrada do túnel para Kharanos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=282",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/282",
+      "https://www.wowhead.com/classic/pt/npc=786",
+      "https://www.wowhead.com/classic/pt/npc=1965"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos"
+    ],
+    "objetivoOficial": "Fale com o Montanhista Thalos."
+  },
+  {
+    "id": "q420",
+    "wowheadId": 420,
+    "nomePt": "Observações de Senir",
+    "nomeEn": "Senir's Observations",
+    "nivel": 5,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-principal",
+    "ordem": 12,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Thalos",
+      "nomeEn": "Mountaineer Thalos",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida, entrada do túnel para Kharanos",
+      "coords": [
+        33.4,
+        71.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Senir Barbabranca",
+      "nomeEn": "Senir Whitebeard",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        46.6,
+        53.8
+      ]
+    },
+    "preRequisitos": [
+      "q282"
+    ],
+    "proximas": [],
+    "xp": 335,
+    "objetivo": "Entregar o relatório do Grolin para Senir Barbabranca em Kharanos.",
+    "oQueFazer": "Atravesse o túnel e siga a estrada até Kharanos. Entregue o relatório ao Senir.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Em Kharanos, o Senir também oferece a quest A Fortaleza Jubafria (q287) a partir do nível 7.",
+    "cuidado": "Os troggs do túnel atacam quem passa. Vá com vida cheia.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=420",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/420",
+      "https://www.wowhead.com/classic/pt/npc=1965",
+      "https://www.wowhead.com/classic/pt/npc=1252"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "texto dos passos (resumido da descrição)",
+      "local exato dos objetivos",
+      "se q287 exige esta quest como pré-requisito"
+    ],
+    "objetivoOficial": "Entregue o relatório de Grolin para Senir Barbabranca em Kharanos."
+  }
+]

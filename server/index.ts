@@ -1,0 +1,199 @@
+// Servidor local do Rafon Companion. Só escuta em 127.0.0.1 (nunca exposto na rede).
+// Não lê nem mexe no jogo: só guarda o que o usuário marca.
+import fs from 'node:fs';
+import path from 'node:path';
+import { exec } from 'node:child_process';
+import Fastify from 'fastify';
+import fastifyStatic from '@fastify/static';
+import type { Config, DadosJogo, Personagem, StatusQuest } from '../shared/types';
+import { aplicarXp, NIVEL_MAXIMO, xpParaProximo } from '../shared/xp';
+import {
+  CONFIG_PADRAO,
+  carregarEstado,
+  definirQuestAtualInicial,
+  pastaDoUsuario,
+  salvarEstado,
+} from './armazenamento';
+import { carregarDadosJogo, pastaRaiz } from './dados';
+
+const HOST = '127.0.0.1';
+const PORTA = Number(process.env.RAFON_PORTA ?? CONFIG_PADRAO.porta);
+const ABRIR_NAVEGADOR = !process.argv.includes('--sem-abrir');
+const URL_APP = `http://${HOST}:${PORTA}`;
+
+let dados: DadosJogo = carregarDadosJogo();
+// Quest que estava no diário quando o projeto começou: Cerveja Tremeluz (Shimmer Stout).
+definirQuestAtualInicial(dados.quests.find((q) => q.id === 'q413' || q.nomeEn === 'Shimmer Stout')?.id ?? null);
+const estado = carregarEstado();
+
+const app = Fastify({ logger: false });
+
+// Proteção: só aceita pedidos endereçados ao próprio PC.
+const HOSTS_OK = new Set([`127.0.0.1:${PORTA}`, `localhost:${PORTA}`, '127.0.0.1:4748', 'localhost:4748']);
+app.addHook('onRequest', async (req, reply) => {
+  if (!HOSTS_OK.has(req.headers.host ?? '')) {
+    return reply.code(403).send({ erro: 'Acesso permitido só deste computador.' });
+  }
+});
+
+function buscarPersonagem(id: string): Personagem {
+  const p = estado.personagens[id];
+  if (!p) throw Object.assign(new Error('Personagem não encontrado.'), { statusCode: 404 });
+  return p;
+}
+
+const STATUS_VALIDOS: StatusQuest[] = ['nao_iniciada', 'andamento', 'concluida', 'pulada'];
+
+app.get('/api/saude', async () => ({ ok: true, pasta: pastaDoUsuario() }));
+
+app.get('/api/dados', async () => dados);
+
+app.post('/api/dados/recarregar', async () => {
+  dados = carregarDadosJogo();
+  return { ok: true, quests: dados.quests.length };
+});
+
+app.get('/api/estado', async () => estado);
+
+app.patch<{ Body: Partial<Config> }>('/api/config', async (req) => {
+  const permitido: (keyof Config)[] = ['tamanhoFonte', 'sons', 'iniciarComWindows'];
+  for (const chave of permitido) {
+    if (req.body && chave in req.body) (estado.config as unknown as Record<string, unknown>)[chave] = req.body[chave];
+  }
+  await salvarEstado();
+  return estado.config;
+});
+
+app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number } }>(
+  '/api/personagens/:id',
+  async (req, reply) => {
+    const p = buscarPersonagem(req.params.id);
+    const { nivel, xpAtual } = req.body ?? {};
+    if (nivel !== undefined) {
+      if (!Number.isInteger(nivel) || nivel < 1 || nivel > NIVEL_MAXIMO) {
+        return reply.code(400).send({ erro: `Nível precisa ser de 1 a ${NIVEL_MAXIMO}.` });
+      }
+      if (nivel !== p.nivel) {
+        p.historico.push({ quando: new Date().toISOString(), tipo: 'nivel', texto: `Nível ajustado de ${p.nivel} para ${nivel}.` });
+      }
+      p.nivel = nivel;
+    }
+    if (xpAtual !== undefined) {
+      const limite = xpParaProximo(dados.xp, p.nivel);
+      if (!Number.isInteger(xpAtual) || xpAtual < 0 || (limite > 0 && xpAtual >= limite)) {
+        return reply.code(400).send({ erro: `XP precisa ser de 0 a ${Math.max(0, limite - 1)} no nível ${p.nivel}.` });
+      }
+      p.xpAtual = xpAtual;
+    }
+    await salvarEstado();
+    return p;
+  },
+);
+
+app.put<{ Params: { id: string; questId: string }; Body: { status: StatusQuest; motivo?: string } }>(
+  '/api/personagens/:id/quests/:questId',
+  async (req, reply) => {
+    const p = buscarPersonagem(req.params.id);
+    const quest = dados.quests.find((q) => q.id === req.params.questId);
+    if (!quest) return reply.code(404).send({ erro: 'Quest não encontrada.' });
+    const { status, motivo } = req.body ?? ({} as { status: StatusQuest; motivo?: string });
+    if (!STATUS_VALIDOS.includes(status)) return reply.code(400).send({ erro: 'Status inválido.' });
+    if (status === 'pulada' && !motivo?.trim()) {
+      return reply.code(400).send({ erro: 'Diga o motivo de pular esta quest.' });
+    }
+
+    const antes = p.quests[quest.id]?.status ?? 'nao_iniciada';
+    const agora = new Date().toISOString();
+    let niveis = 0;
+
+    if (antes !== 'concluida' && status === 'concluida' && quest.xp) niveis = aplicarXp(p, dados.xp, quest.xp);
+    if (antes === 'concluida' && status !== 'concluida' && quest.xp) niveis = aplicarXp(p, dados.xp, -quest.xp);
+
+    if (status === 'nao_iniciada') delete p.quests[quest.id];
+    else p.quests[quest.id] = { status, motivo: status === 'pulada' ? motivo!.trim() : undefined, atualizadoEm: agora };
+
+    if (status === 'concluida' && antes !== 'concluida') {
+      p.historico.push({ quando: agora, tipo: 'quest', texto: `Concluiu "${quest.nomePt}".` });
+    }
+    if (niveis > 0) p.historico.push({ quando: agora, tipo: 'nivel', texto: `Subiu para o nível ${p.nivel}!` });
+    if (niveis < 0) p.historico.push({ quando: agora, tipo: 'nivel', texto: `Voltou para o nível ${p.nivel} (quest desmarcada).` });
+
+    await salvarEstado();
+    return { personagem: p, niveisGanhos: niveis };
+  },
+);
+
+/** Marca como concluídas todas as quests que vêm antes desta na cadeia (sem somar XP). */
+app.post<{ Params: { id: string; questId: string } }>(
+  '/api/personagens/:id/quests/:questId/concluir-anteriores',
+  async (req, reply) => {
+    const p = buscarPersonagem(req.params.id);
+    const porId = new Map(dados.quests.map((q) => [q.id, q]));
+    const inicio = porId.get(req.params.questId);
+    if (!inicio) return reply.code(404).send({ erro: 'Quest não encontrada.' });
+
+    const visitadas = new Set<string>();
+    const pilha = [...inicio.preRequisitos];
+    while (pilha.length) {
+      const id = pilha.pop()!;
+      if (visitadas.has(id)) continue;
+      visitadas.add(id);
+      const q = porId.get(id);
+      if (q) pilha.push(...q.preRequisitos);
+    }
+    const agora = new Date().toISOString();
+    let marcadas = 0;
+    for (const id of visitadas) {
+      if (!porId.has(id)) continue;
+      const atual = p.quests[id]?.status;
+      if (atual === 'concluida' || atual === 'pulada') continue;
+      p.quests[id] = { status: 'concluida', atualizadoEm: agora };
+      marcadas += 1;
+    }
+    if (marcadas > 0) {
+      p.historico.push({ quando: agora, tipo: 'quest', texto: `Marcou ${marcadas} quests anteriores a "${inicio.nomePt}" como concluídas.` });
+    }
+    await salvarEstado();
+    return { personagem: p, marcadas };
+  },
+);
+
+app.setErrorHandler((erro: Error & { statusCode?: number }, _req, reply) => {
+  const codigo = erro.statusCode ?? 500;
+  if (codigo >= 500) console.error(erro);
+  reply.code(codigo).send({ erro: codigo >= 500 ? 'Algo deu errado no servidor local.' : erro.message });
+});
+
+// Telas já construídas (npm run build)
+const pastaTelas = path.join(pastaRaiz(), 'dist');
+if (fs.existsSync(pastaTelas)) {
+  app.register(fastifyStatic, { root: pastaTelas });
+  app.setNotFoundHandler((req, reply) => {
+    if (req.url.startsWith('/api/')) return reply.code(404).send({ erro: 'Rota não encontrada.' });
+    return reply.sendFile('index.html');
+  });
+}
+
+function abrirNoNavegador() {
+  if (!ABRIR_NAVEGADOR || !fs.existsSync(pastaTelas)) return;
+  const comando = process.platform === 'win32' ? `start "" "${URL_APP}"` : `xdg-open "${URL_APP}"`;
+  exec(comando);
+}
+
+app
+  .listen({ host: HOST, port: PORTA })
+  .then(() => {
+    console.log(`\n  Rafon Companion rodando em ${URL_APP}`);
+    console.log(`  Progresso salvo em ${pastaDoUsuario()}`);
+    console.log(`  ${dados.quests.length} quests carregadas. Para fechar: Ctrl+C\n`);
+    abrirNoNavegador();
+  })
+  .catch((erro: NodeJS.ErrnoException) => {
+    if (erro.code === 'EADDRINUSE') {
+      console.log(`\n  O Rafon Companion já está aberto em ${URL_APP}. Abrindo no navegador...\n`);
+      abrirNoNavegador();
+      process.exit(0);
+    }
+    console.error(erro);
+    process.exit(1);
+  });

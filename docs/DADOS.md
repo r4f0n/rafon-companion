@@ -1,0 +1,58 @@
+# Dados do jogo e do progresso
+
+## Onde fica cada coisa
+| Arquivo | Conteúdo |
+|---|---|
+| `data/meta/mundo.json` | Regiões, zonas (com `ordem` no roteiro) e cadeias extras |
+| `data/meta/cadeias-<zona>.json` | Cadeias da zona. O 1º item pode ser `{ zonaInfo }` (e `pontosUteis` em Altaforja) |
+| `data/quests/<zona>.json` | Lista de quests da zona (tipo `Quest`) |
+| `data/meta/xp-cata.json` | XP necessário para passar de cada nível ao próximo (1 a 59 iguais ao Classic) |
+| `data/meta/npcs-pt.json` | Cache do conferidor: nome EN do NPC → id do Wowhead + nome PT-BR oficial |
+| `%APPDATA%\RafonCompanion\progresso.json` | Progresso do usuário (tipo `EstadoSalvo`) |
+| `%APPDATA%\RafonCompanion\backups\` | Cópia diária automática (últimas 14) |
+
+## Campos da quest (`shared/types.ts → Quest`)
+| Campo | Uso |
+|---|---|
+| `id` | `"q"` + id do Wowhead **Classic** |
+| `nomePt` / `nomeEn` | Nome no cliente PT-BR / em inglês |
+| `nivel` / `nivelMin` | Nível da quest / nível mínimo para pegar |
+| `zona` / `cadeia` / `ordem` | Onde aparece no mapa e a ordem sugerida |
+| `tipo` | `matar`, `coletar`, `falar`, `explorar`, `masmorra`, `usar` (define o ícone) |
+| `principal` | Cadeia principal (`true`) ou secundária |
+| `classe` / `raca` | `null` = todos; `"sacerdote"` = só Sacerdote |
+| `quemDa` / `quemRecebe` | NPC, zona, local e `coords` (`null` se não confirmadas) |
+| `preRequisitos` / `proximas` | Ids que ligam as quests (podem apontar para outras zonas) |
+| `xp` | XP no nível certo (`null` se não confirmado) |
+| `objetivo`, `oQueFazer`, `dica`, `cuidado` | Textos curtos em PT-BR |
+| `recompensas` | Dinheiro, `escolha` (escolher 1 ou receber todos) e itens com `bomParaSacerdote` |
+| `equipamentoUtil` | Dá equipamento útil para Sacerdote (usado no filtro 🛡️) |
+| `fonte` | URLs consultadas (obrigatório) |
+| `verificado` | `true` = núcleo confirmado: existe no Classic, nome PT-BR oficial e NPCs certos. Se `false`, o nó mostra ⚠️ |
+| `naoVerificado` | Detalhes pendentes (coordenadas, XP, itens). Aparecem com ⚠️ dentro do cartão |
+| `objetivoOficial` | Texto do Wowhead PT-BR, preenchido pelo `conferir:wowhead` |
+
+## Como adicionar o próximo trecho (ex.: Loch Modan)
+1. Crie `data/quests/loch-modan.json` (lista de `Quest`) e `data/meta/cadeias-loch-modan.json`.
+2. A zona já existe em `mundo.json`. Para uma zona nova, adicione-a lá com `ordem`.
+3. Rode `npm run conferir:wowhead` para confirmar os nomes PT-BR.
+4. Rode `npm run validar:dados`. Erros (❌) param o build; avisos (⚠️) só informam.
+5. `npm start`. O progresso do usuário não é tocado.
+
+## Regras de verificação
+- **Nunca inventar.** Na dúvida, use `null` e liste em `naoVerificado`.
+- Fontes, em ordem de preferência:
+  1. `https://www.wowhead.com/classic/pt/quest=ID`
+  2. A API de tooltip `https://nether.wowhead.com/classic/pt/tooltip/quest/ID`
+  3. warcraft.wiki.gg
+- Quest que não existe no Classic: o conferidor marca com `naoVerificado: ["existe no Classic?"]`.
+
+## Progresso e migrações
+- `EstadoSalvo.versao` diz o formato do arquivo. A versão atual fica em `VERSAO_ESTADO` (`server/armazenamento.ts`).
+- Para mudar o formato: suba `VERSAO_ESTADO` e adicione `MIGRACOES[versãoAntiga] = (e) => ({ ...e, versao: nova, ... })`.
+- A gravação é atômica (`.tmp` + renomear). Um arquivo corrompido vira uma cópia `.corrompido-<data>.json`, e o original nunca é apagado.
+- Status de quest: `nao_iniciada` (ausente do mapa `quests`), `andamento`, `concluida`, `pulada` (exige `motivo`).
+
+## ⚠️ A confirmar com Rafa
+- Nível máximo e tabela de XP do WoW Forever. Hoje usamos a tabela do Classic/Cata (1 a 59 iguais).
+- Se as quests de outras raças aparecem para o gnomo no servidor.

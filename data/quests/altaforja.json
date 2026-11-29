@@ -1,0 +1,361 @@
+[
+  {
+    "id": "q301",
+    "wowheadId": 301,
+    "nomePt": "Apresente-se a Altaforja",
+    "nomeEn": "Report to Ironforge",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-exploradores",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Jern Elmocorno",
+      "nomeEn": "Jern Hornhelm",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.2,
+        47.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Prospector Lançatroz",
+      "nomeEn": "Prospector Stormpike",
+      "zona": "Altaforja",
+      "local": "Assembleia dos Exploradores",
+      "coords": [
+        74.4,
+        12
+      ]
+    },
+    "preRequisitos": [
+      "q298"
+    ],
+    "proximas": [
+      "q302"
+    ],
+    "xp": 540,
+    "objetivo": "Entregar o relatório de progresso do Bandaferro ao Prospector Lançatroz.",
+    "oQueFazer": "Vá de Thelsamar até Altaforja, entre na Assembleia dos Exploradores e entregue o relatório ao Prospector Lançatroz.",
+    "recompensas": {
+      "dinheiro": "1 prata 75 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=301",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/301",
+      "https://nether.wowhead.com/classic/tooltip/quest/301",
+      "https://www.wowhead.com/classic/pt/npc=1105",
+      "https://www.wowhead.com/classic/pt/npc=1356"
+    ],
+    "verificado": true,
+    "dica": "Quest de nível 15 que só aparece a partir do nível 10.",
+    "naoVerificado": [
+      "pré-requisito exato (q298 inferido pela lista de série do Wowhead)"
+    ],
+    "objetivoOficial": "Entregue o Relatório de Progresso de Bandaferro para o Prospector Lançatroz."
+  },
+  {
+    "id": "q302",
+    "wowheadId": 302,
+    "nomePt": "Pólvora para Bandaferro",
+    "nomeEn": "Powder to Ironband",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-exploradores",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Prospector Lançatroz",
+      "nomeEn": "Prospector Stormpike",
+      "zona": "Altaforja",
+      "local": "Assembleia dos Exploradores",
+      "coords": [
+        74.4,
+        12
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Jern Elmocorno",
+      "nomeEn": "Jern Hornhelm",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37.2,
+        47.4
+      ]
+    },
+    "preRequisitos": [
+      "q301"
+    ],
+    "proximas": [
+      "q273"
+    ],
+    "xp": 270,
+    "objetivo": "Voltar a Thelsamar e falar com Jern Elmocorno sobre a pólvora.",
+    "oQueFazer": "Volte a Thelsamar, em Loch Modan, e fale com Jern Elmocorno. Ele vai preparar a pólvora para o Bandaferro.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=302",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/302",
+      "https://nether.wowhead.com/classic/tooltip/quest/302",
+      "https://www.wowhead.com/classic/pt/npc=1356",
+      "https://www.wowhead.com/classic/pt/npc=1105"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "quest seguinte exata (q273 inferida pela lista de série do Wowhead)"
+    ],
+    "objetivoOficial": "Fale com Jern Elmocorno em Thelsamar."
+  },
+  {
+    "id": "q2039",
+    "wowheadId": 2039,
+    "nomePt": "Cadê o Bingles?",
+    "nomeEn": "Find Bingles",
+    "nivel": 15,
+    "nivelMin": 12,
+    "zona": "altaforja",
+    "cadeia": "altaforja-bingles",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gnoarn",
+      "nomeEn": "Gnoarn",
+      "zona": "Altaforja",
+      "local": "Vila dos Engenheiros",
+      "coords": [
+        69.4,
+        50.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gomez Plosivo",
+      "nomeEn": "Bingles Blastenheimer",
+      "zona": "Loch Modan",
+      "coords": [
+        63.4,
+        47.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q2038"
+    ],
+    "xp": 270,
+    "objetivo": "Achar o Bingles em Loch Modan.",
+    "oQueFazer": "Vá a Loch Modan e fale com o gnomo Gomez Plosivo (o Bingles), nas coordenadas indicadas.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2039",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2039",
+      "https://nether.wowhead.com/classic/tooltip/quest/2039",
+      "https://www.wowhead.com/classic/pt/npc=6569",
+      "https://www.wowhead.com/classic/pt/npc=6577"
+    ],
+    "verificado": true,
+    "dica": "Dá reputação com os Exilados de Gnomeregan.",
+    "cuidado": "É uma quest de nível 15, mas você pode pegar a partir do nível 12.",
+    "objetivoOficial": "Encontre Gomez Plosivo em Loch Modan."
+  },
+  {
+    "id": "q6391",
+    "wowheadId": 6391,
+    "nomePt": "Carona para Altaforja",
+    "nomeEn": "Ride to Ironforge",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-brock",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Thorgrum Borrelson",
+      "nomeEn": "Thorgrum Borrelson",
+      "zona": "Loch Modan",
+      "local": "Thelsamar, mestre de grifos",
+      "coords": [
+        33.8,
+        50.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Golnir Topadão",
+      "nomeEn": "Golnir Bouldertoe",
+      "zona": "Altaforja",
+      "local": "Guilda de Mineração Montanhas Profundas",
+      "coords": [
+        51,
+        26
+      ]
+    },
+    "preRequisitos": [
+      "q6387"
+    ],
+    "proximas": [
+      "q6388"
+    ],
+    "xp": 420,
+    "objetivo": "Voar de grifo até Altaforja e entregar a lista do Brock ao Golnir Topadão.",
+    "oQueFazer": "Pague o voo de grifo com Thorgrum, em Thelsamar, até Altaforja. Entregue a lista ao Golnir na Guilda de Mineração.",
+    "recompensas": {
+      "dinheiro": "1 prata 75 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6391",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6391",
+      "https://nether.wowhead.com/classic/tooltip/quest/6391",
+      "https://www.wowhead.com/classic/pt/npc=1572",
+      "https://www.wowhead.com/classic/pt/npc=4256"
+    ],
+    "verificado": true,
+    "dica": "Só para anões e gnomos. A quest anterior, q6387, é do Brock em Thelsamar.",
+    "objetivoOficial": "Compre um voo de grifo para Altaforja do mestre de grifos Thorgrum Borrelson. Chegando lá, entregue a Lista de Brock para Golnir Topadão."
+  },
+  {
+    "id": "q6388",
+    "wowheadId": 6388,
+    "nomePt": "Grif Trovino",
+    "nomeEn": "Gryth Thurden",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-brock",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Golnir Topadão",
+      "nomeEn": "Golnir Bouldertoe",
+      "zona": "Altaforja",
+      "local": "Guilda de Mineração Montanhas Profundas",
+      "coords": [
+        51,
+        26
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Grif Trovino",
+      "nomeEn": "Gryth Thurden",
+      "zona": "Altaforja",
+      "local": "Mestre de grifos",
+      "coords": [
+        55.8,
+        48
+      ]
+    },
+    "preRequisitos": [
+      "q6391"
+    ],
+    "proximas": [
+      "q6392"
+    ],
+    "xp": 210,
+    "objetivo": "Levar as picaretas de honra ao mestre de grifos Grif Trovino.",
+    "oQueFazer": "Pegue as picaretas com o Golnir e leve ao Grif Trovino, o mestre de grifos de Altaforja.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6388",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6388",
+      "https://nether.wowhead.com/classic/tooltip/quest/6388",
+      "https://www.wowhead.com/classic/pt/npc=4256",
+      "https://www.wowhead.com/classic/pt/npc=1573"
+    ],
+    "verificado": true,
+    "dica": "Só para anões e gnomos.",
+    "objetivoOficial": "Entregue as Picaretas Honorárias para Grif Trovino em Altaforja."
+  },
+  {
+    "id": "q6392",
+    "wowheadId": 6392,
+    "nomePt": "Fale novamente com Brock",
+    "nomeEn": "Return to Brock",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-brock",
+    "ordem": 7,
+    "tipo": "falar",
+    "principal": true,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Grif Trovino",
+      "nomeEn": "Gryth Thurden",
+      "zona": "Altaforja",
+      "local": "Mestre de grifos",
+      "coords": [
+        55.8,
+        48
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Brock Buscapedra",
+      "nomeEn": "Brock Stoneseeker",
+      "zona": "Loch Modan",
+      "local": "Thelsamar",
+      "coords": [
+        37,
+        47.8
+      ]
+    },
+    "preRequisitos": [
+      "q6388"
+    ],
+    "proximas": [],
+    "xp": 1050,
+    "objetivo": "Voar de grifo a Thelsamar e entregar as picaretas ao Brock Buscapedra.",
+    "oQueFazer": "Pague o voo de grifo com o Grif Trovino até Thelsamar. Entregue as picaretas ao Brock Buscapedra.",
+    "recompensas": {
+      "dinheiro": "3 prata 50 cobre",
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6392",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6392",
+      "https://nether.wowhead.com/classic/tooltip/quest/6392",
+      "https://www.wowhead.com/classic/pt/npc=1573",
+      "https://www.wowhead.com/classic/pt/npc=1681"
+    ],
+    "verificado": true,
+    "dica": "Rende muito XP para o nível. Só para anões e gnomos.",
+    "cuidado": "O grifo só leva você a cidades onde você já falou com o mestre de grifos. Fale com o Thorgrum em Thelsamar antes.",
+    "objetivoOficial": "Compre um voo de grifo para Thelsamar do mestre de grifos Grif Trovino. Chegando lá, entregue as Picaretas Honorárias para Brock Buscapedra."
+  }
+]
