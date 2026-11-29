@@ -77,11 +77,18 @@ export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
 
   // Continuação natural: quest liberada por uma que acabou de ser concluída
   const continuaCadeia = (q: Quest) => q.preRequisitos.some((id) => statusDe(p, id) === 'concluida');
+  // Faixa de nível: 0 = no seu nível (amarela/laranja), 1 = um pouco baixa (verde),
+  // 2 = ainda não pode pegar, 3 = cinza (quase sem XP)
+  const faixa = (q: Quest) => {
+    if (questCinza(q, p.nivel)) return 3;
+    if (q.nivelMin > p.nivel) return 2;
+    if (q.nivel < p.nivel - 3) return 1;
+    return 0;
+  };
   const peso = (q: Quest) => [
     statusDe(p, q.id) === 'andamento' ? 0 : 1,
-    continuaCadeia(q) ? 0 : 1,
-    questCinza(q, p.nivel) ? 1 : 0,
-    q.nivelMin > p.nivel ? 1 : 0,
+    continuaCadeia(q) && faixa(q) === 0 ? 0 : 1,
+    faixa(q),
     ordemZona.get(q.zona) ?? 99,
     q.principal ? 0 : 1,
     q.ordem,

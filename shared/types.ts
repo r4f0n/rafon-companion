@@ -137,6 +137,123 @@ export interface DadosJogo {
   mundo: Mundo;
   quests: Quest[];
   xp: TabelaXp;
+  /** Magias, talentos e guia da região (null se os arquivos ainda não existirem) */
+  coach: DadosCoach | null;
+}
+
+// ---------- Dados do Coach (data/meta/*.json) ----------
+
+/** data/meta/sacerdote-magias.json */
+export interface MagiaSacerdote {
+  /** Nível em que fica disponível no treinador */
+  nivel: number;
+  nomePt: string;
+  nomeEn: string;
+  /** Grau (Rank) da magia, ou null se não tiver */
+  grau: number | null;
+  /** Custo no treinador, texto curto (ex.: "10 prata") ou null se não confirmado */
+  custo: string | null;
+  /** Custo em cobre para somar (1 ouro = 10000, 1 prata = 100) ou null */
+  custoCobre: number | null;
+  /** id da magia no Wowhead Classic */
+  spellId: number | null;
+  /** 1 frase simples do que faz */
+  descricao: string;
+  /** true = muito importante para subir solo de Magia Sombria */
+  essencial: boolean;
+  /** true = aprendida por talento ou quest, não no treinador */
+  naoTreinador?: boolean;
+  fonte: string[];
+  verificado: boolean;
+}
+export interface DadosMagias {
+  versaoJogo: string;
+  treinadores: LocalNpc[];
+  magias: MagiaSacerdote[];
+  fonte: string[];
+  verificado: boolean;
+  observacoes?: string;
+}
+
+/** data/meta/sacerdote-talentos.json */
+export interface Talento {
+  /** id curto em kebab-case, ex.: "drenar-espirito" */
+  id: string;
+  arvore: 'disciplina' | 'sagrado' | 'sombra';
+  nomePt: string;
+  nomeEn: string;
+  /** Linha da árvore (1 = topo) */
+  linha: number;
+  maxPontos: number;
+  /** 1 frase simples do que faz */
+  descricao: string;
+  spellId: number | null;
+}
+export interface PassoBuild {
+  /** Nível do personagem em que gastar o ponto */
+  nivel: number;
+  talentoId: string;
+  /** Qual ponto deste talento (1, 2, 3...) */
+  ponto: number;
+  motivo?: string;
+}
+export interface DadosTalentos {
+  versaoJogo: string;
+  /** Nível em que ganha o 1º ponto */
+  nivelPrimeiroPonto: number;
+  talentos: Talento[];
+  /** Build solo de Magia Sombria, ponto a ponto */
+  buildSolo: PassoBuild[];
+  /** Resumo da build de cura para grupo/guild */
+  buildCura: { titulo: string; passos: string[] };
+  reset: { onde: string; custos: string[]; observacao: string };
+  fonte: string[];
+  verificado: boolean;
+  naoVerificado?: string[];
+}
+
+/** data/meta/guia-regiao.json */
+export interface PontoDeVoo {
+  id: string;
+  nome: string;
+  zona: string;
+  /** id da zona do mapa, se existir */
+  zonaId: string | null;
+  npc: LocalNpc;
+  fonte: string[];
+  verificado: boolean;
+}
+export interface Estalagem {
+  id: string;
+  nome: string;
+  zona: string;
+  zonaId: string | null;
+  npc: LocalNpc;
+  fonte: string[];
+  verificado: boolean;
+}
+export interface Profissao {
+  id: string;
+  nomePt: string;
+  nomeEn: string;
+  tipo: 'principal' | 'secundaria';
+  recomendada: boolean;
+  motivo: string;
+  treinador: LocalNpc | null;
+  fonte: string[];
+}
+export interface GuiaRegiao {
+  pontosDeVoo: PontoDeVoo[];
+  estalagens: Estalagem[];
+  profissoes: Profissao[];
+  dicasGold: string[];
+  fonte: string[];
+}
+
+export interface DadosCoach {
+  magias: DadosMagias;
+  talentos: DadosTalentos;
+  guia: GuiaRegiao;
 }
 
 // ---------- Progresso (salvo no PC do usuário) ----------
@@ -169,6 +286,34 @@ export interface Personagem {
   quests: Record<string, ProgressoQuest>;
   historico: EventoHistorico[];
   criadoEm: string;
+  /** Estado do Coach (desde a versão 2 do arquivo) */
+  coach: EstadoCoach;
+  /** Anotações do Diário */
+  diario: NotaDiario[];
+  /** Tempo jogado informado pelo usuário, em minutos */
+  tempoJogadoMin: number;
+}
+
+export interface EstadoCoach {
+  /** Último nível em que passou no treinador */
+  nivelTreinado: number;
+  /** Pontos de talento já gastos */
+  talentosGastos: number;
+  /** id da estalagem onde está a Pedra de Regresso, ou null */
+  pedraRegresso: string | null;
+  /** ids dos pontos de voo já descobertos */
+  pontosDeVoo: string[];
+  /** Avisos/dicas dispensados e itens de checklist feitos: chave → quando */
+  feitos: Record<string, string>;
+  /** Pausa os lembretes até esta data (ISO) */
+  pausadoAte: string | null;
+}
+
+export interface NotaDiario {
+  id: string;
+  quando: string;
+  texto: string;
+  tipo: 'aprendi' | 'errei' | 'nota';
 }
 
 export interface Config {

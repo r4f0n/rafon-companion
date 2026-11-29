@@ -15,6 +15,17 @@
 | `TelaPersonagem` | `src/telas/TelaPersonagem.tsx` | Cartões de resumo, progresso por zona, linha do tempo | — |
 | `TelaConfig` | `src/telas/TelaConfig.tsx` | Tamanho do texto, sons, informações dos dados | — |
 | `EmBreve` | `src/telas/EmBreve.tsx` | Tela temporária para as fases futuras | `{ nome, icone, fase }` |
+| `PainelCoach` | `src/componentes/PainelCoach.tsx` | Coluna "Rafon Coach" ao lado do mapa, com alertas, botão de recolher (lembrado no navegador) e pausa de 2h | — |
+| `ListaAlertas` | `src/componentes/ListaAlertas.tsx` | Lista de alertas 🔴🟡🟢 com botões de ação. A 1ª ação fica em dourado | `{ alertas, compacto? }` |
+| `TelaCoach` | `src/telas/TelaCoach.tsx` | Alertas, treinador, build de talentos, Pedra/voos, avaliador de item, profissões, ouro, checklist de guild | — |
+| `TelaHoje` | `src/telas/TelaHoje.tsx` | Meta do dia (quests até subir de nível), alertas importantes, feito hoje | — |
+| `TelaDiario` | `src/telas/TelaDiario.tsx` | Anotações com tipo (aprendi, deu errado, nota), filtro e apagar com confirmação | — |
+
+## Lógica do Coach (`src/logica/coach.ts` e `evolucao.ts`)
+- `calcularAlertas(dados, personagem)`: todos os alertas, em ordem de prioridade.
+- `magiasPendentes`, `pontosDeTalento`, `proximosPassosBuild`, `checklistGrupo`, `formatarCobre`.
+- `metaDoDia`: simula o "próximo passo" até subir 1 nível (de 3 a 8 quests).
+- `calcularConquistas`, `avaliarItem`, `TIPOS_ITEM`, `ATRIBUTOS`.
 
 ## Funções úteis (`src/logica/quests.ts`)
 - `proximoPasso(dados, personagem)`: devolve a quest que o usuário deve fazer agora.

@@ -9,7 +9,10 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `POST /api/dados/recarregar` | — | `{ ok, quests }`: relê `data/` sem reiniciar | desenvolvimento |
 | `GET /api/estado` | — | `EstadoSalvo` | `store.carregar` |
 | `PATCH /api/config` | `{ tamanhoFonte?, sons?, iniciarComWindows? }` | `Config` | Tela Config |
-| `PATCH /api/personagens/:id` | `{ nivel?, xpAtual? }` | `Personagem`. 400 se fora dos limites | Barra do personagem |
+| `PATCH /api/personagens/:id` | `{ nivel?, xpAtual?, tempoJogadoMin? }` | `Personagem`. 400 se fora dos limites | Barra do personagem, tela Personagem |
+| `PATCH /api/personagens/:id/coach` | `{ nivelTreinado?, talentosGastos?, pedraRegresso?, pontoDeVoo?: {id, tem}, marcarFeito?, desmarcarFeito?, pausarHoras? }` | `Personagem` | Alertas do Coach, tela Coach |
+| `POST /api/personagens/:id/diario` | `{ texto, tipo: 'aprendi' \| 'errei' \| 'nota' }` | `Personagem` | Tela Diário |
+| `DELETE /api/personagens/:id/diario/:notaId` | — | `Personagem` | Tela Diário |
 | `PUT /api/personagens/:id/quests/:questId` | `{ status, motivo? }` (`motivo` obrigatório se `pulada`) | `{ personagem, niveisGanhos }` | Cartão da quest |
 | `POST /api/personagens/:id/quests/:questId/concluir-anteriores` | — | `{ personagem, marcadas }` | Cartão da quest |
 

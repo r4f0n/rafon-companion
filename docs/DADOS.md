@@ -7,6 +7,9 @@
 | `data/meta/cadeias-<zona>.json` | Cadeias da zona. O 1º item pode ser `{ zonaInfo }` (e `pontosUteis` em Altaforja) |
 | `data/quests/<zona>.json` | Lista de quests da zona (tipo `Quest`) |
 | `data/meta/xp-cata.json` | XP necessário para passar de cada nível ao próximo (1 a 59 iguais ao Classic) |
+| `data/meta/sacerdote-magias.json` | Magias do treinador por nível (`DadosMagias`). Os custos ainda estão `null` (⚠️ não confirmados) |
+| `data/meta/sacerdote-talentos.json` | Talentos, build solo de Sombra ponto a ponto, build de cura e custo de reset (`DadosTalentos`) |
+| `data/meta/guia-regiao.json` | Pontos de voo, estalagens (Pedra de Regresso), profissões e dicas de ouro (`GuiaRegiao`) |
 | `data/meta/npcs-pt.json` | Cache do conferidor: nome EN do NPC → id do Wowhead + nome PT-BR oficial |
 | `%APPDATA%\RafonCompanion\progresso.json` | Progresso do usuário (tipo `EstadoSalvo`) |
 | `%APPDATA%\RafonCompanion\backups\` | Cópia diária automática (últimas 14) |
@@ -57,6 +60,14 @@
 - Para mudar o formato: suba `VERSAO_ESTADO` e adicione `MIGRACOES[versãoAntiga] = (e) => ({ ...e, versao: nova, ... })`.
 - A gravação é atômica (`.tmp` + renomear). Um arquivo corrompido vira uma cópia `.corrompido-<data>.json`, e o original nunca é apagado.
 - Status de quest: `nao_iniciada` (ausente do mapa `quests`), `andamento`, `concluida`, `pulada` (exige `motivo`).
+- Histórico de versões:
+  - **v1:** a Fase 1.
+  - **v2:** a Fase 2, que adicionou `coach`, `diario` e `tempoJogadoMin` em cada personagem. A migração 1→2 só acrescenta campos.
+- `coach` (`EstadoCoach`):
+  - `nivelTreinado` e `talentosGastos` controlam os alertas 🔴.
+  - `pedraRegresso` e `pontosDeVoo` guardam os ids de `guia-regiao.json`.
+  - `feitos` registra avisos dispensados e itens do checklist de guild (`guild:*`, `dica:*`, `cinzas:<nível>`, `pedra:<zona>`).
+  - `pausadoAte` é a pausa dos lembretes.
 
 ## ⚠️ A confirmar com Rafa
 - Nível máximo e tabela de XP do WoW Forever. Hoje usamos a tabela do Classic/Cata (1 a 59 iguais).

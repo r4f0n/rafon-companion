@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import type { Config, DadosJogo, EstadoSalvo, Personagem, StatusQuest } from '../shared/types';
-import { api } from './api';
+import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, StatusQuest } from '../shared/types';
+import { api, type CorpoCoach } from './api';
 import { comemorar, tocarSom } from './efeitos';
 
 export type Tela = 'mapa' | 'hoje' | 'coach' | 'personagem' | 'diario' | 'config';
@@ -41,6 +41,10 @@ interface Loja {
   concluirAnteriores: (questId: string) => Promise<void>;
   atualizarPersonagem: (d: { nivel?: number; xpAtual?: number }) => Promise<boolean>;
   atualizarConfig: (d: Partial<Config>) => Promise<void>;
+  coach: (d: CorpoCoach, aviso?: string) => Promise<void>;
+  anotar: (texto: string, tipo: NotaDiario['tipo']) => Promise<boolean>;
+  apagarNota: (notaId: string) => Promise<void>;
+  atualizarTempo: (minutos: number) => Promise<void>;
   avisar: (tipo: Aviso['tipo'], texto: string) => void;
   fecharAviso: (id: number) => void;
   setPedirMotivo: (questId: string | null) => void;
@@ -138,6 +142,54 @@ export const useLoja = create<Loja>((set, get) => ({
       const config = await api.atualizarConfig(d);
       document.documentElement.dataset.fonte = config.tamanhoFonte;
       set({ estado: { ...estado, config } });
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+    }
+  },
+
+  coach: async (d, aviso) => {
+    const { estado, avisar } = get();
+    if (!estado) return;
+    try {
+      const p = await api.coach(estado.personagemAtivo, d);
+      set({ estado: trocarPersonagem(estado, p) });
+      if (aviso) avisar('sucesso', aviso);
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+    }
+  },
+
+  anotar: async (texto, tipo) => {
+    const { estado, avisar } = get();
+    if (!estado) return false;
+    try {
+      const p = await api.anotar(estado.personagemAtivo, texto, tipo);
+      set({ estado: trocarPersonagem(estado, p) });
+      return true;
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+      return false;
+    }
+  },
+
+  apagarNota: async (notaId) => {
+    const { estado, avisar } = get();
+    if (!estado) return;
+    try {
+      const p = await api.apagarNota(estado.personagemAtivo, notaId);
+      set({ estado: trocarPersonagem(estado, p) });
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+    }
+  },
+
+  atualizarTempo: async (minutos) => {
+    const { estado, avisar } = get();
+    if (!estado) return;
+    try {
+      const p = await api.atualizarPersonagem(estado.personagemAtivo, { tempoJogadoMin: minutos });
+      set({ estado: trocarPersonagem(estado, p) });
+      avisar('sucesso', 'Tempo jogado atualizado.');
     } catch (e) {
       avisar('erro', (e as Error).message);
     }

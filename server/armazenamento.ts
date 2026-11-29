@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { Config, EstadoSalvo, Personagem } from '../shared/types';
+import type { Config, EstadoCoach, EstadoSalvo, Personagem } from '../shared/types';
 
-export const VERSAO_ESTADO = 1;
+export const VERSAO_ESTADO = 2;
 const MAX_BACKUPS = 14;
 
 export function pastaDoUsuario(): string {
@@ -52,6 +52,9 @@ function personagemInicial(): Personagem {
     quests,
     historico: [{ quando: agora, tipo: 'nota', texto: 'Rafon Companion começou a acompanhar o Rafon Bruxo no nível 10.' }],
     criadoEm: agora,
+    coach: coachInicial(),
+    diario: [],
+    tempoJogadoMin: 0,
   };
 }
 
@@ -65,9 +68,20 @@ export function estadoInicial(): EstadoSalvo {
   };
 }
 
+export function coachInicial(): EstadoCoach {
+  return { nivelTreinado: 0, talentosGastos: 0, pedraRegresso: null, pontosDeVoo: [], feitos: {}, pausadoAte: null };
+}
+
 /** Migrações: chave = versão de origem. Cada função leva o estado para a versão seguinte. */
 const MIGRACOES: Record<number, (e: Record<string, unknown>) => Record<string, unknown>> = {
-  // Exemplo futuro: 1: (e) => ({ ...e, versao: 2, novoCampo: ... }),
+  // v1 → v2: Coach, Diário e tempo jogado em cada personagem (nada é apagado).
+  1: (e) => {
+    const personagens = { ...((e.personagens as Record<string, Record<string, unknown>>) ?? {}) };
+    for (const [id, p] of Object.entries(personagens)) {
+      personagens[id] = { coach: coachInicial(), diario: [], tempoJogadoMin: 0, ...p };
+    }
+    return { ...e, versao: 2, personagens };
+  },
 };
 
 export function migrar(bruto: Record<string, unknown>): EstadoSalvo {
@@ -90,6 +104,12 @@ export function migrar(bruto: Record<string, unknown>): EstadoSalvo {
   if (!estado.personagens[estado.personagemAtivo]) {
     estado.personagemAtivo = Object.keys(estado.personagens)[0];
   }
+  // Garante campos novos sem sobrescrever o que já existe
+  for (const p of Object.values(estado.personagens)) {
+    p.coach = { ...coachInicial(), ...(p.coach ?? {}) };
+    p.diario ??= [];
+    p.tempoJogadoMin ??= 0;
+  }
   return estado;
 }
 
@@ -103,7 +123,9 @@ export function carregarEstado(): EstadoSalvo {
   const caminho = arquivo();
   if (fs.existsSync(caminho)) {
     try {
-      const bruto = JSON.parse(fs.readFileSync(caminho, 'utf8')) as Record<string, unknown>;
+      // Remove o BOM caso o arquivo tenha sido salvo por outro programa (ex.: Bloco de Notas)
+      const texto = fs.readFileSync(caminho, 'utf8').replace(/^\uFEFF/, '');
+      const bruto = JSON.parse(texto) as Record<string, unknown>;
       estadoEmMemoria = migrar(bruto);
     } catch (erro) {
       // Arquivo corrompido: guarda uma cópia e começa do zero sem apagar o original.

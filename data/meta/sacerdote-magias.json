@@ -1,0 +1,900 @@
+{
+  "versaoJogo": "Classic Era",
+  "treinadores": [
+    {
+      "nome": "Sumo Sacerdote Rohan",
+      "nomeEn": "High Priest Rohan",
+      "zona": "Altaforja",
+      "local": "Bairro Místico",
+      "coords": [
+        25,
+        8.4
+      ]
+    },
+    {
+      "nome": "Theodrus Gelabarba",
+      "nomeEn": "Theodrus Frostbeard",
+      "zona": "Altaforja",
+      "local": "Bairro Místico",
+      "coords": null
+    },
+    {
+      "nome": "Braenna Rochassílex",
+      "nomeEn": "Braenna Flintcrag",
+      "zona": "Altaforja",
+      "local": "Bairro Místico",
+      "coords": null
+    },
+    {
+      "nome": "Toldren Ferrofundo",
+      "nomeEn": "Toldren Deepiron",
+      "zona": "Altaforja",
+      "local": "Bairro Místico",
+      "coords": null
+    },
+    {
+      "nome": "Maxan Begurno",
+      "nomeEn": "Maxan Anvol",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": null
+    },
+    {
+      "nome": "Branstock Khalder",
+      "nomeEn": "Branstock Khalder",
+      "zona": "Dun Morogh",
+      "coords": null
+    }
+  ],
+  "magias": [
+    {
+      "nivel": 1,
+      "nomePt": "Cura Inferior",
+      "nomeEn": "Lesser Heal",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2050,
+      "descricao": "Cura simples e barata em você ou em aliados.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2050"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 1,
+      "nomePt": "Palavra de Poder: Fortitude",
+      "nomeEn": "Power Word: Fortitude",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 1243,
+      "descricao": "Aumenta o Vigor (vida) de um aliado ou seu por muito tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1243"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 1,
+      "nomePt": "Punição",
+      "nomeEn": "Smite",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 585,
+      "descricao": "Ataque sagrado de longe, dano básico de quem não tem muito mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=585"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 4,
+      "nomePt": "Cura Inferior",
+      "nomeEn": "Lesser Heal",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2052,
+      "descricao": "Cura simples e barata em você ou em aliados.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2052"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 4,
+      "nomePt": "Palavra Sombria: Dor",
+      "nomeEn": "Shadow Word: Pain",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 589,
+      "descricao": "Dano de Sombra contínuo que não quebra com o dano que o monstro causa; a base do Sacerdote Sombrio solo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=589"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 6,
+      "nomePt": "Palavra de Poder: Escudo",
+      "nomeEn": "Power Word: Shield",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 17,
+      "descricao": "Cria um escudo que absorve dano por 30 segundos e deixa você fraco por um tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 6,
+      "nomePt": "Punição",
+      "nomeEn": "Smite",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 591,
+      "descricao": "Ataque sagrado de longe, dano básico de quem não tem muito mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=591"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 8,
+      "nomePt": "Desvanecer",
+      "nomeEn": "Fade",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 586,
+      "descricao": "Reduz a ameaça que você causa nos monstros por alguns segundos.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=586"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 8,
+      "nomePt": "Renovar",
+      "nomeEn": "Renew",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 139,
+      "descricao": "Cura o alvo aos poucos durante 15 segundos, ótima entre uma luta e outra.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=139"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Cura Inferior",
+      "nomeEn": "Lesser Heal",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2053,
+      "descricao": "Cura simples e barata em você ou em aliados.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2053"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Impacto Mental",
+      "nomeEn": "Mind Blast",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8092,
+      "descricao": "Dano de Sombra forte e instantâneo-ish, que recarrega em alguns segundos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8092"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Palavra Sombria: Dor",
+      "nomeEn": "Shadow Word: Pain",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 594,
+      "descricao": "Dano de Sombra contínuo que não quebra com o dano que o monstro causa; a base do Sacerdote Sombrio solo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=594"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Ressurreição",
+      "nomeEn": "Resurrection",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2006,
+      "descricao": "Traz de volta à vida um jogador morto, fora de combate.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2006"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Fogo Interior",
+      "nomeEn": "Inner Fire",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 588,
+      "descricao": "Aumenta sua armadura por um tempo, com cargas que se gastam ao ser atacado.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=588"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Palavra de Poder: Escudo",
+      "nomeEn": "Power Word: Shield",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 592,
+      "descricao": "Cria um escudo que absorve dano por 30 segundos e deixa você fraco por um tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=592"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Palavra de Poder: Fortitude",
+      "nomeEn": "Power Word: Fortitude",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 1244,
+      "descricao": "Aumenta o Vigor (vida) de um aliado ou seu por muito tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1244"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Curar Doença",
+      "nomeEn": "Cure Disease",
+      "grau": null,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 528,
+      "descricao": "Remove uma doença de um aliado.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=528"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Grito Psíquico",
+      "nomeEn": "Psychic Scream",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8122,
+      "descricao": "Faz os inimigos próximos fugirem de medo, bom para escapar de grupos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8122"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Punição",
+      "nomeEn": "Smite",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 598,
+      "descricao": "Ataque sagrado de longe, dano básico de quem não tem muito mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=598"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Renovar",
+      "nomeEn": "Renew",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6074,
+      "descricao": "Cura o alvo aos poucos durante 15 segundos, ótima entre uma luta e outra.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6074"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 16,
+      "nomePt": "Cura",
+      "nomeEn": "Heal",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2054,
+      "descricao": "Cura mais forte, de conjuração lenta, para ficar de pé depois de lutas difíceis.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2054"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 16,
+      "nomePt": "Impacto Mental",
+      "nomeEn": "Mind Blast",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8102,
+      "descricao": "Dano de Sombra forte e instantâneo-ish, que recarrega em alguns segundos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8102"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Dissipar Magia",
+      "nomeEn": "Dispel Magic",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 527,
+      "descricao": "Remove efeitos de magia de um aliado ou de um inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=527"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Palavra de Poder: Escudo",
+      "nomeEn": "Power Word: Shield",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 600,
+      "descricao": "Cria um escudo que absorve dano por 30 segundos e deixa você fraco por um tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=600"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Palavra Sombria: Dor",
+      "nomeEn": "Shadow Word: Pain",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 970,
+      "descricao": "Dano de Sombra contínuo que não quebra com o dano que o monstro causa; a base do Sacerdote Sombrio solo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=970"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Açoite Mental",
+      "nomeEn": "Mind Flay",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 15407,
+      "descricao": "Canaliza dano de Sombra por 3 segundos e reduz a velocidade do alvo; vem da árvore de talentos Sombra.",
+      "essencial": true,
+      "naoTreinador": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=15407"
+      ],
+      "verificado": false
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Agrilhoar Morto-vivo",
+      "nomeEn": "Shackle Undead",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 9484,
+      "descricao": "Prende um morto-vivo no lugar por um tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=9484"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Cura Célere",
+      "nomeEn": "Flash Heal",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2061,
+      "descricao": "Cura rápida para emergências, gasta bastante mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2061"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Desvanecer",
+      "nomeEn": "Fade",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 9578,
+      "descricao": "Reduz a ameaça que você causa nos monstros por alguns segundos.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=9578"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Fogo Interior",
+      "nomeEn": "Inner Fire",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 7128,
+      "descricao": "Aumenta sua armadura por um tempo, com cargas que se gastam ao ser atacado.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7128"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Fogo Sagrado",
+      "nomeEn": "Holy Fire",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 14914,
+      "descricao": "Dano Sagrado forte com um pouco de dano contínuo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=14914"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Proteção contra Medo",
+      "nomeEn": "Fear Ward",
+      "grau": null,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6346,
+      "descricao": "Protege um aliado contra o próximo efeito de medo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6346"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Reconforto Mental",
+      "nomeEn": "Mind Soothe",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 453,
+      "descricao": "Diminui a distância em que monstros percebem você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=453"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Renovar",
+      "nomeEn": "Renew",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6075,
+      "descricao": "Cura o alvo aos poucos durante 15 segundos, ótima entre uma luta e outra.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6075"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Cura",
+      "nomeEn": "Heal",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2055,
+      "descricao": "Cura mais forte, de conjuração lenta, para ficar de pé depois de lutas difíceis.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2055"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Impacto Mental",
+      "nomeEn": "Mind Blast",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8103,
+      "descricao": "Dano de Sombra forte e instantâneo-ish, que recarrega em alguns segundos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8103"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Punição",
+      "nomeEn": "Smite",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 984,
+      "descricao": "Ataque sagrado de longe, dano básico de quem não tem muito mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=984"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Ressurreição",
+      "nomeEn": "Resurrection",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2010,
+      "descricao": "Traz de volta à vida um jogador morto, fora de combate.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2010"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Visão da Mente",
+      "nomeEn": "Mind Vision",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 2096,
+      "descricao": "Deixa você ver pelos olhos de um alvo inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2096"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Fogo Sagrado",
+      "nomeEn": "Holy Fire",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 15262,
+      "descricao": "Dano Sagrado forte com um pouco de dano contínuo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=15262"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Palavra de Poder: Escudo",
+      "nomeEn": "Power Word: Shield",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 3747,
+      "descricao": "Cria um escudo que absorve dano por 30 segundos e deixa você fraco por um tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=3747"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Palavra de Poder: Fortitude",
+      "nomeEn": "Power Word: Fortitude",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 1245,
+      "descricao": "Aumenta o Vigor (vida) de um aliado ou seu por muito tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1245"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Cura Célere",
+      "nomeEn": "Flash Heal",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 9472,
+      "descricao": "Cura rápida para emergências, gasta bastante mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=9472"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Palavra Sombria: Dor",
+      "nomeEn": "Shadow Word: Pain",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 992,
+      "descricao": "Dano de Sombra contínuo que não quebra com o dano que o monstro causa; a base do Sacerdote Sombrio solo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=992"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Renovar",
+      "nomeEn": "Renew",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6076,
+      "descricao": "Cura o alvo aos poucos durante 15 segundos, ótima entre uma luta e outra.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6076"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Cura",
+      "nomeEn": "Heal",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6063,
+      "descricao": "Cura mais forte, de conjuração lenta, para ficar de pé depois de lutas difíceis.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6063"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Grito Psíquico",
+      "nomeEn": "Psychic Scream",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8124,
+      "descricao": "Faz os inimigos próximos fugirem de medo, bom para escapar de grupos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8124"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Impacto Mental",
+      "nomeEn": "Mind Blast",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 8104,
+      "descricao": "Dano de Sombra forte e instantâneo-ish, que recarrega em alguns segundos.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8104"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Controle Mental",
+      "nomeEn": "Mind Control",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 605,
+      "descricao": "Toma o controle de um humanoide inimigo por um tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=605"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Desvanecer",
+      "nomeEn": "Fade",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 9579,
+      "descricao": "Reduz a ameaça que você causa nos monstros por alguns segundos.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=9579"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Fogo Interior",
+      "nomeEn": "Inner Fire",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 602,
+      "descricao": "Aumenta sua armadura por um tempo, com cargas que se gastam ao ser atacado.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=602"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Fogo Sagrado",
+      "nomeEn": "Holy Fire",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 15263,
+      "descricao": "Dano Sagrado forte com um pouco de dano contínuo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=15263"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Palavra de Poder: Escudo",
+      "nomeEn": "Power Word: Shield",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 6065,
+      "descricao": "Cria um escudo que absorve dano por 30 segundos e deixa você fraco por um tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6065"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Prece de Cura",
+      "nomeEn": "Prayer of Healing",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 596,
+      "descricao": "Cura todos os membros do seu grupo ao mesmo tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=596"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Proteção Sombria",
+      "nomeEn": "Shadow Protection",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 976,
+      "descricao": "Aumenta a resistência a Sombra de um aliado.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=976"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Punição",
+      "nomeEn": "Smite",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": null,
+      "spellId": 1004,
+      "descricao": "Ataque sagrado de longe, dano básico de quem não tem muito mana.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1004"
+      ],
+      "verificado": true
+    }
+  ],
+  "fonte": [
+    "https://nether.wowhead.com/classic/pt/tooltip/spell/",
+    "https://www.wowhead.com/classic/pt/npc=11406",
+    "https://www.wowhead.com/classic/pt/npc=1226",
+    "https://www.wowhead.com/classic/pt/npc=837"
+  ],
+  "verificado": false,
+  "observacoes": "Nomes PT-BR e nível exigido vêm do tooltip oficial do Wowhead PT-BR. Os nomes oficiais diferem dos usados na conversa: Impacto Mental (Mind Blast), Punição (Smite), Cura Inferior (Lesser Heal), Cura Célere (Flash Heal). Custos do treinador não puderam ser confirmados (null). Graus (Rank) seguem a ordem dos níveis. Gnomo não tem magia racial de Sacerdote. Nenhum treinador de Sacerdote confirmado vale Cristalgida (Anvilmar). Nível mínimo do Açoite Mental (talento, 11º ponto) não confirmado. Coordenadas só confirmadas para Rohan; local de Khalder em Dun Morogh não confirmado."
+}

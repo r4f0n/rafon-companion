@@ -8,13 +8,17 @@ import { ModalMotivo } from './componentes/ModalMotivo';
 import { TelaPersonagem } from './telas/TelaPersonagem';
 import { TelaConfig } from './telas/TelaConfig';
 import { EmBreve } from './telas/EmBreve';
+import { TelaHoje } from './telas/TelaHoje';
+import { TelaCoach } from './telas/TelaCoach';
+import { TelaDiario } from './telas/TelaDiario';
+import { PainelCoach } from './componentes/PainelCoach';
 
 const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'mapa', icone: '🗺️', nome: 'Mapa' },
-  { tela: 'hoje', icone: '📅', nome: 'Hoje', fase: 2 },
-  { tela: 'coach', icone: '🦉', nome: 'Coach', fase: 2 },
+  { tela: 'hoje', icone: '📅', nome: 'Hoje' },
+  { tela: 'coach', icone: '🦉', nome: 'Coach' },
   { tela: 'personagem', icone: '🧙', nome: 'Personagem' },
-  { tela: 'diario', icone: '📜', nome: 'Diário', fase: 2 },
+  { tela: 'diario', icone: '📜', nome: 'Diário' },
   { tela: 'config', icone: '⚙️', nome: 'Config' },
 ];
 
@@ -102,7 +106,17 @@ export function App() {
               transition={{ duration: 0.15 }}
               className="absolute inset-0"
             >
-              {tela === 'mapa' && <TelaMapa />}
+              {tela === 'mapa' && (
+                <div className="flex h-full">
+                  <div className="relative min-w-0 flex-1">
+                    <TelaMapa />
+                  </div>
+                  <PainelCoach />
+                </div>
+              )}
+              {tela === 'hoje' && <TelaHoje />}
+              {tela === 'coach' && <TelaCoach />}
+              {tela === 'diario' && <TelaDiario />}
               {tela === 'personagem' && <TelaPersonagem />}
               {tela === 'config' && <TelaConfig />}
               {item.fase && <EmBreve nome={item.nome} icone={item.icone} fase={item.fase} />}

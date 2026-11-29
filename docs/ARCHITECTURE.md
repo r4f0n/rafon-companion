@@ -39,7 +39,11 @@ O servidor também entrega as telas já construídas (`dist/`). Em desenvolvimen
 ### Próximo passo (`proximoPasso`)
 1. Primeiro, quests **em andamento**.
 2. Depois, quests liberadas (todos os pré-requisitos concluídos ou pulados). Pré-requisitos fora do trecho atual contam como feitos.
-3. A ordem: as que continuam uma cadeia (algum pré-requisito concluído), depois as que não estão cinza (nível > personagem − 6), depois nível mínimo ≤ nível do personagem, depois a ordem da zona, depois a cadeia principal, depois `ordem`.
+3. A ordem:
+   - as que continuam uma cadeia e estão no nível certo;
+   - depois a faixa de nível: no nível (de −3 a +), depois verdes, depois as que ainda não pode pegar, depois as cinzas;
+   - depois a ordem da zona, a cadeia principal e o campo `ordem`.
+4. A tela **Hoje** (`metaDoDia`) repete o próximo passo como se fosse concluindo cada quest, até subir 1 nível.
 
 ### "Já fiz todas as anteriores"
 `POST .../concluir-anteriores` marca todos os pré-requisitos (recursivo) como concluídos **sem somar XP**. Serve para alinhar o app com o jogo de uma vez.

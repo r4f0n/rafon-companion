@@ -1,7 +1,18 @@
 // Carrega os dados do jogo (quests, zonas, cadeias, tabela de XP) da pasta data/.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Cadeia, DadosJogo, Mundo, Quest, TabelaXp, Zona } from '../shared/types';
+import type {
+  Cadeia,
+  DadosCoach,
+  DadosJogo,
+  DadosMagias,
+  DadosTalentos,
+  GuiaRegiao,
+  Mundo,
+  Quest,
+  TabelaXp,
+  Zona,
+} from '../shared/types';
 
 export function pastaRaiz(): string {
   return process.env.RAFON_RAIZ ?? process.cwd();
@@ -51,5 +62,20 @@ export function carregarDadosJogo(): DadosJogo {
     mundo: { regioes: mundo.regioes, zonas: zonas.sort((a, b) => a.ordem - b.ordem), cadeias },
     quests,
     xp,
+    coach: carregarDadosCoach(pastaMeta),
+  };
+}
+
+function carregarDadosCoach(pastaMeta: string): DadosCoach | null {
+  const arquivos = {
+    magias: path.join(pastaMeta, 'sacerdote-magias.json'),
+    talentos: path.join(pastaMeta, 'sacerdote-talentos.json'),
+    guia: path.join(pastaMeta, 'guia-regiao.json'),
+  };
+  if (!Object.values(arquivos).every((a) => fs.existsSync(a))) return null;
+  return {
+    magias: lerJson<DadosMagias>(arquivos.magias),
+    talentos: lerJson<DadosTalentos>(arquivos.talentos),
+    guia: lerJson<GuiaRegiao>(arquivos.guia),
   };
 }

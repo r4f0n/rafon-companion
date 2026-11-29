@@ -1,25 +1,33 @@
 # Roadmap
 
-## Fase 1: esqueleto e mapa ✅ (em teste)
+## Fase 1: esqueleto e mapa ✅
 - Tema da Aliança, menu lateral, barra do personagem com XP
 - Mapa mental até **Cerveja Tremeluz** (Vale Cristalgida → Dun Morogh → Altaforja): 41 quests, todas com nome, objetivo e NPCs conferidos no Wowhead Classic PT-BR
 - ⚠️ A confirmar se faltam: "The Lost Pilot" / "A Pilot's Revenge" (a pesquisa achou que começam em Loch Modan)
 - Marcar status (⬜🟡✅⏭️), próximo passo, filtros, busca, minimapa
 - Progresso salvo em `%APPDATA%`, com backup diário e migrações
 
-## Fase 2: Coach + evolução
-- Painel "Rafon Coach" com alertas 🔴🟡🟢:
-  - magias novas no treinador;
-  - ponto de talento;
-  - Pedra de Regresso;
-  - pontos de voo;
-  - bolsa cheia;
-  - comida e bebida;
-  - XP de descansado;
-  - quests que vão ficar obsoletas.
-- Build de Magia Sombria ponto a ponto e custo de reset para ir para grupo
-- Avaliação de item para Sacerdote, profissões, dicas de gold, checklist de guild
-- Telas Hoje (metas do dia) e Diário
+## Fase 2: Coach + evolução ✅
+- Painel "Rafon Coach" ao lado do mapa, com alertas 🔴🟡🟢:
+  - 🔴 magias novas no treinador; pontos de talento sobrando, com a próxima escolha da build;
+  - 🟡 Pedra de Regresso (onde está e quando trocar); pontos de voo; quests que ficaram cinzas;
+  - 🟢 dicas: item de quest, combo de Sombra, comida/bebida, XP descansado, bolsas, tecido, varinha;
+  - pausa de 2h.
+- Tela Coach:
+  - treinador (magias por nível);
+  - build de Sombra ponto a ponto (guia do Wowhead Classic) e build de cura;
+  - custo do reset de talentos;
+  - Pedra de Regresso e voos;
+  - avaliador "esse item serve?";
+  - profissões, dicas de ouro e checklist de guild/grupo.
+- Tela Hoje: meta do dia (quests até subir de nível), alertas importantes, feito hoje
+- Tela Diário: anotações (aprendi, deu errado, nota)
+- Personagem: tempo jogado e 🏆 conquistas
+- Progresso migrado para a versão 2 sem perder nada
+- ⚠️ Pendências:
+  - preço das magias no treinador (os dados estão `null`);
+  - 2 pontos da build (níveis 38–39);
+  - coordenadas de alguns treinadores.
 
 ## Fase 3: desktop
 - Electron:
@@ -42,5 +50,5 @@
 - Próximo: Pantanal (Wetlands)
 
 ## Pendências de dados
-- Nomes PT-BR de NPCs e coordenadas que estão com ⚠️
-- Próximo trecho: Loch Modan completo, Pantanal
+- Coordenadas e detalhes que estão com ⚠️ dentro das quests
+- Próximo trecho: Pantanal

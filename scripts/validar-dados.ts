@@ -39,6 +39,36 @@ for (const q of dados.quests) {
   }
 }
 
+// ---------- Dados do Coach ----------
+if (!dados.coach) {
+  avisos.push('Dados do Coach ausentes (sacerdote-magias.json, sacerdote-talentos.json ou guia-regiao.json)');
+} else {
+  const { magias, talentos, guia } = dados.coach;
+  for (const m of magias.magias) {
+    if (!m.nomePt || !Number.isInteger(m.nivel)) erros.push(`Magia inválida: ${JSON.stringify(m).slice(0, 80)}`);
+  }
+  const idsTalento = new Set(talentos.talentos.map((t) => t.id));
+  talentos.buildSolo.forEach((ps, i) => {
+    if (!idsTalento.has(ps.talentoId)) erros.push(`Build solo, passo ${i + 1}: talento "${ps.talentoId}" não existe`);
+  });
+  const contagem = new Map<string, number>();
+  for (const ps of talentos.buildSolo) {
+    const n = (contagem.get(ps.talentoId) ?? 0) + 1;
+    contagem.set(ps.talentoId, n);
+    const max = talentos.talentos.find((t) => t.id === ps.talentoId)?.maxPontos ?? 0;
+    if (n > max) erros.push(`Build solo: "${ps.talentoId}" passou do máximo (${max})`);
+  }
+  for (const lista of [guia.pontosDeVoo, guia.estalagens]) {
+    const vistos = new Set<string>();
+    for (const x of lista) {
+      if (vistos.has(x.id)) erros.push(`Guia: id repetido ${x.id}`);
+      vistos.add(x.id);
+      if (x.zonaId && !zonas.has(x.zonaId)) erros.push(`Guia: ${x.id} aponta para zona "${x.zonaId}" que não existe`);
+    }
+  }
+  console.log(`Coach: ${magias.magias.length} magias, ${talentos.talentos.length} talentos, build de ${talentos.buildSolo.length} pontos, ${guia.pontosDeVoo.length} voos, ${guia.estalagens.length} estalagens.`);
+}
+
 const xpNiveis = Object.keys(dados.xp.xpParaProximo ?? {}).length;
 if (xpNiveis < 20) erros.push(`Tabela de XP incompleta (${xpNiveis} níveis)`);
 

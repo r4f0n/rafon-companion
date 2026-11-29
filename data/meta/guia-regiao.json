@@ -1,0 +1,215 @@
+{
+  "pontosDeVoo": [
+    {
+      "id": "voo-altaforja",
+      "nome": "Ponto de voo de Altaforja",
+      "zona": "Altaforja",
+      "zonaId": "altaforja",
+      "npc": { "nome": "Grif Trovino", "nomeEn": "Gryth Thurden", "zona": "Altaforja", "coords": [55.5, 47.7] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/1573", "https://classicdb.ch/?npc=1573"],
+      "verificado": true
+    },
+    {
+      "id": "voo-thelsamar",
+      "nome": "Ponto de voo de Thelsamar",
+      "zona": "Loch Modan",
+      "zonaId": "loch-modan",
+      "npc": { "nome": "Thorgrum Borrelson", "nomeEn": "Thorgrum Borrelson", "zona": "Loch Modan", "local": "Thelsamar", "coords": [33.9, 51.0] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/1572", "https://classicdb.ch/?npc=1572"],
+      "verificado": true
+    },
+    {
+      "id": "voo-menethil",
+      "nome": "Ponto de voo do Porto de Menethil",
+      "zona": "Pantanal",
+      "zonaId": null,
+      "npc": { "nome": "Sula Brondir", "nomeEn": "Shellei Brondir", "zona": "Pantanal", "local": "Porto de Menethil", "coords": [9.5, 59.7] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/1571", "https://classicdb.ch/?npc=1571"],
+      "verificado": true
+    },
+    {
+      "id": "voo-ventobravo",
+      "nome": "Ponto de voo de Ventobravo",
+      "zona": "Ventobravo",
+      "zonaId": null,
+      "npc": { "nome": "Dungar Tragolongo", "nomeEn": "Dungar Longdrink", "zona": "Ventobravo", "coords": [66.3, 62.1] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/352", "https://classicdb.ch/?npc=352"],
+      "verificado": true
+    }
+  ],
+  "estalagens": [
+    {
+      "id": "estalagem-kharanos",
+      "nome": "Estalagem de Kharanos (Destilaria Cervaforte)",
+      "zona": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "npc": { "nome": "Estalajadeiro Belm", "nomeEn": "Innkeeper Belm", "zona": "Dun Morogh", "local": "Kharanos, Destilaria Cervaforte", "coords": [47.4, 52.5] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/1247", "https://classicdb.ch/?npc=1247"],
+      "verificado": true
+    },
+    {
+      "id": "estalagem-altaforja",
+      "nome": "Estalagem de Altaforja",
+      "zona": "Altaforja",
+      "zonaId": "altaforja",
+      "npc": { "nome": "Estalajadeiro Aguardente", "nomeEn": "Innkeeper Firebrew", "zona": "Altaforja", "coords": [18.2, 51.5] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/5111", "https://classicdb.ch/?npc=5111"],
+      "verificado": true
+    },
+    {
+      "id": "estalagem-thelsamar",
+      "nome": "Estalagem de Thelsamar",
+      "zona": "Loch Modan",
+      "zonaId": "loch-modan",
+      "npc": { "nome": "Estalajadeiro Fornalenha", "nomeEn": "Innkeeper Hearthstove", "zona": "Loch Modan", "local": "Thelsamar", "coords": [35.5, 48.4] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/6734", "https://classicdb.ch/?npc=6734"],
+      "verificado": true
+    },
+    {
+      "id": "estalagem-menethil",
+      "nome": "Estalagem do Porto de Menethil",
+      "zona": "Pantanal",
+      "zonaId": null,
+      "npc": { "nome": "Estalajadeiro Inféretro", "nomeEn": "Innkeeper Helbrek", "zona": "Pantanal", "local": "Porto de Menethil", "coords": [10.7, 61.0] },
+      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/1464", "https://classicdb.ch/?npc=1464"],
+      "verificado": true
+    }
+  ],
+  "profissoes": [
+    {
+      "id": "alfaiataria",
+      "nomePt": "Alfaiataria",
+      "nomeEn": "Tailoring",
+      "tipo": "principal",
+      "recomendada": true,
+      "motivo": "Faz roupas de tecido e bolsas para o Sacerdote, que usa só tecido.",
+      "treinador": { "nome": "Uthrar Threx", "nomeEn": "Uthrar Threx", "zona": "Altaforja", "coords": [43.8, 27.9] },
+      "fonte": ["https://classicdb.ch/?npc=1703", "https://nether.wowhead.com/classic/pt/tooltip/npc/1703"]
+    },
+    {
+      "id": "encantamento",
+      "nomePt": "Encantamento",
+      "nomeEn": "Enchanting",
+      "tipo": "principal",
+      "recomendada": true,
+      "motivo": "Combina com Alfaiataria: você desencanta os itens verdes que sobram e melhora seu equipamento.",
+      "treinador": { "nome": "Gimbo Cardunça", "nomeEn": "Gimble Thistlefuzz", "zona": "Altaforja", "coords": [59.8, 45.5] },
+      "fonte": ["https://classicdb.ch/?npc=5157", "https://nether.wowhead.com/classic/pt/tooltip/npc/5157"]
+    },
+    {
+      "id": "herborismo",
+      "nomePt": "Herborismo",
+      "nomeEn": "Herbalism",
+      "tipo": "principal",
+      "recomendada": true,
+      "motivo": "Boa para juntar ervas enquanto joga e vender no leilão para fazer ouro.",
+      "treinador": { "nome": "Reyna Galhopétreo", "nomeEn": "Reyna Stonebranch", "zona": "Altaforja", "coords": [55.9, 59.1] },
+      "fonte": ["https://classicdb.ch/?npc=5137", "https://nether.wowhead.com/classic/pt/tooltip/npc/5137"]
+    },
+    {
+      "id": "mineracao",
+      "nomePt": "Mineração",
+      "nomeEn": "Mining",
+      "tipo": "principal",
+      "recomendada": true,
+      "motivo": "Junte minérios no caminho e venda; combina bem com Herborismo para ganhar ouro.",
+      "treinador": { "nome": "Geofram Digisseixo", "nomeEn": "Geofram Bouldertoe", "zona": "Altaforja", "coords": [50.0, 26.3] },
+      "fonte": ["https://classicdb.ch/?npc=4254", "https://nether.wowhead.com/classic/pt/tooltip/npc/4254"]
+    },
+    {
+      "id": "esfolamento",
+      "nomePt": "Esfolamento",
+      "nomeEn": "Skinning",
+      "tipo": "principal",
+      "recomendada": true,
+      "motivo": "Você esfola as criaturas que mata e ganha couro para vender, sem gastar tempo extra.",
+      "treinador": { "nome": "Balthus Esfolapedra", "nomeEn": "Balthus Stoneflayer", "zona": "Altaforja", "coords": [39.9, 32.5] },
+      "fonte": ["https://classicdb.ch/?npc=6291", "https://nether.wowhead.com/classic/pt/tooltip/npc/6291"]
+    },
+    {
+      "id": "alquimia",
+      "nomePt": "Alquimia",
+      "nomeEn": "Alchemy",
+      "tipo": "principal",
+      "recomendada": false,
+      "motivo": "Faz poções úteis, mas gasta muitas ervas e dinheiro no começo.",
+      "treinador": { "nome": "Vosur Brakthel", "nomeEn": "Vosur Brakthel", "zona": "Altaforja", "coords": [66.3, 55.7] },
+      "fonte": ["https://classicdb.ch/?npc=1246", "https://nether.wowhead.com/classic/pt/tooltip/npc/1246"]
+    },
+    {
+      "id": "ferraria",
+      "nomePt": "Ferraria",
+      "nomeEn": "Blacksmithing",
+      "tipo": "principal",
+      "recomendada": false,
+      "motivo": "Faz armas e armaduras de metal que o Sacerdote não usa.",
+      "treinador": { "nome": "Bengus Baixaforja", "nomeEn": "Bengus Deepforge", "zona": "Altaforja", "coords": [52.6, 41.5] },
+      "fonte": ["https://classicdb.ch/?npc=4258", "https://nether.wowhead.com/classic/pt/tooltip/npc/4258"]
+    },
+    {
+      "id": "engenharia",
+      "nomePt": "Engenharia",
+      "nomeEn": "Engineering",
+      "tipo": "principal",
+      "recomendada": false,
+      "motivo": "Divertida, mas cara de subir e exige muito minério.",
+      "treinador": { "nome": "Carretemola Fungrenagem", "nomeEn": "Springspindle Fizzlegear", "zona": "Altaforja", "coords": [68.5, 43.5] },
+      "fonte": ["https://classicdb.ch/?npc=5174", "https://nether.wowhead.com/classic/pt/tooltip/npc/5174"]
+    },
+    {
+      "id": "couraria",
+      "nomePt": "Couraria",
+      "nomeEn": "Leatherworking",
+      "tipo": "principal",
+      "recomendada": false,
+      "motivo": "Faz armadura de couro, que o Sacerdote não pode usar.",
+      "treinador": { "nome": "Gretta Fusofino", "nomeEn": "Gretta Finespindle", "zona": "Altaforja", "coords": [38.8, 32.9] },
+      "fonte": ["https://classicdb.ch/?npc=1466", "https://nether.wowhead.com/classic/pt/tooltip/npc/1466"]
+    },
+    {
+      "id": "primeiros-socorros",
+      "nomePt": "Primeiros Socorros",
+      "nomeEn": "First Aid",
+      "tipo": "secundaria",
+      "recomendada": true,
+      "motivo": "Faixas curam sem gastar mana e são baratas de fazer com pano.",
+      "treinador": { "nome": "Nissa Pederneira", "nomeEn": "Nissa Firestone", "zona": "Altaforja", "coords": [55.1, 58.3] },
+      "fonte": ["https://classicdb.ch/?npc=5150", "https://nether.wowhead.com/classic/pt/tooltip/npc/5150"]
+    },
+    {
+      "id": "culinaria",
+      "nomePt": "Culinária",
+      "nomeEn": "Cooking",
+      "tipo": "secundaria",
+      "recomendada": true,
+      "motivo": "Comida que recupera vida enquanto você descansa, assim você bebe e come menos.",
+      "treinador": { "nome": "Daryl Ricinum", "nomeEn": "Daryl Riknussun", "zona": "Altaforja", "coords": [60.1, 36.4] },
+      "fonte": ["https://classicdb.ch/?npc=5159", "https://nether.wowhead.com/classic/pt/tooltip/npc/5159"]
+    },
+    {
+      "id": "pesca",
+      "nomePt": "Pesca",
+      "nomeEn": "Fishing",
+      "tipo": "secundaria",
+      "recomendada": true,
+      "motivo": "Os peixes viram comida de graça e dá para vender o que sobrar.",
+      "treinador": { "nome": "Grimnur Marcapedra", "nomeEn": "Grimnur Stonebrand", "zona": "Altaforja", "coords": [48.1, 6.9] },
+      "fonte": ["https://classicdb.ch/?npc=5161", "https://nether.wowhead.com/classic/pt/tooltip/npc/5161"]
+    }
+  ],
+  "dicasGold": [
+    "Venda todos os itens cinza para os vendedores: eles não servem para mais nada e rendem dinheiro rápido.",
+    "Não gaste ouro em bolsas caras cedo. Compre ou ganhe bolsas baratas de 6 casas; a Alfaiataria pode fazer bolsas melhores depois.",
+    "Guarde dinheiro para a montaria: no nível 40 você precisa aprender a montar e comprar o animal, o que custa cerca de 100 ouros no total no Classic.",
+    "Quando estiver sem dinheiro, treine só as magias essenciais para subir de nível e deixe as outras para depois.",
+    "Não venda itens verdes e azuis no vendedor sem olhar antes: muitos valem mais no Leilão ou podem ser desencantados.",
+    "Junte ervas, minérios e couro enquanto joga e venda no Leilão de Altaforja ou Ventobravo; costuma render mais do que o vendedor.",
+    "Faça todas as quests de cada região antes de sair dela: o dinheiro e o XP das quests somam bastante.",
+    "Vincule a Pedra de Regresso perto de onde você joga, para voltar de graça e não gastar ouro em voos longos."
+  ],
+  "fonte": [
+    "https://classicdb.ch/",
+    "https://nether.wowhead.com/classic/pt/tooltip/npc/1573",
+    "https://www.wowhead.com/classic/search/suggestions-template"
+  ]
+}

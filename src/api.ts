@@ -1,4 +1,14 @@
-import type { Config, DadosJogo, EstadoSalvo, Personagem, StatusQuest } from '../shared/types';
+import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, StatusQuest } from '../shared/types';
+
+export interface CorpoCoach {
+  nivelTreinado?: number;
+  talentosGastos?: number;
+  pedraRegresso?: string | null;
+  pontoDeVoo?: { id: string; tem: boolean };
+  marcarFeito?: string;
+  desmarcarFeito?: string;
+  pausarHoras?: number | null;
+}
 
 async function pedir<T>(url: string, opcoes?: RequestInit): Promise<T> {
   let resposta: Response;
@@ -28,8 +38,14 @@ export const api = {
       `/api/personagens/${personagemId}/quests/${questId}/concluir-anteriores`,
       { method: 'POST' },
     ),
-  atualizarPersonagem: (personagemId: string, dados: { nivel?: number; xpAtual?: number }) =>
+  atualizarPersonagem: (personagemId: string, dados: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number }) =>
     pedir<Personagem>(`/api/personagens/${personagemId}`, { method: 'PATCH', body: JSON.stringify(dados) }),
+  coach: (personagemId: string, dados: CorpoCoach) =>
+    pedir<Personagem>(`/api/personagens/${personagemId}/coach`, { method: 'PATCH', body: JSON.stringify(dados) }),
+  anotar: (personagemId: string, texto: string, tipo: NotaDiario['tipo']) =>
+    pedir<Personagem>(`/api/personagens/${personagemId}/diario`, { method: 'POST', body: JSON.stringify({ texto, tipo }) }),
+  apagarNota: (personagemId: string, notaId: string) =>
+    pedir<Personagem>(`/api/personagens/${personagemId}/diario/${notaId}`, { method: 'DELETE' }),
   atualizarConfig: (dados: Partial<Config>) =>
     pedir<Config>('/api/config', { method: 'PATCH', body: JSON.stringify(dados) }),
 };

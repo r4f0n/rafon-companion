@@ -66,11 +66,17 @@ app.patch<{ Body: Partial<Config> }>('/api/config', async (req) => {
   return estado.config;
 });
 
-app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number } }>(
+app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number } }>(
   '/api/personagens/:id',
   async (req, reply) => {
     const p = buscarPersonagem(req.params.id);
-    const { nivel, xpAtual } = req.body ?? {};
+    const { nivel, xpAtual, tempoJogadoMin } = req.body ?? {};
+    if (tempoJogadoMin !== undefined) {
+      if (!Number.isInteger(tempoJogadoMin) || tempoJogadoMin < 0 || tempoJogadoMin > 1_000_000) {
+        return reply.code(400).send({ erro: 'Tempo jogado inválido.' });
+      }
+      p.tempoJogadoMin = tempoJogadoMin;
+    }
     if (nivel !== undefined) {
       if (!Number.isInteger(nivel) || nivel < 1 || nivel > NIVEL_MAXIMO) {
         return reply.code(400).send({ erro: `Nível precisa ser de 1 a ${NIVEL_MAXIMO}.` });
@@ -124,6 +130,81 @@ app.put<{ Params: { id: string; questId: string }; Body: { status: StatusQuest; 
     return { personagem: p, niveisGanhos: niveis };
   },
 );
+
+// ---------- Coach ----------
+interface CorpoCoach {
+  nivelTreinado?: number;
+  talentosGastos?: number;
+  pedraRegresso?: string | null;
+  pontoDeVoo?: { id: string; tem: boolean };
+  marcarFeito?: string;
+  desmarcarFeito?: string;
+  pausarHoras?: number | null;
+}
+
+app.patch<{ Params: { id: string }; Body: CorpoCoach }>('/api/personagens/:id/coach', async (req, reply) => {
+  const p = buscarPersonagem(req.params.id);
+  const c = p.coach;
+  const b = req.body ?? {};
+  const inteiroOk = (n: unknown) => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= NIVEL_MAXIMO;
+  if (b.nivelTreinado !== undefined) {
+    if (!inteiroOk(b.nivelTreinado)) return reply.code(400).send({ erro: 'Nível treinado inválido.' });
+    c.nivelTreinado = b.nivelTreinado;
+  }
+  if (b.talentosGastos !== undefined) {
+    if (!inteiroOk(b.talentosGastos)) return reply.code(400).send({ erro: 'Pontos de talento inválidos.' });
+    c.talentosGastos = b.talentosGastos;
+  }
+  if (b.pedraRegresso !== undefined) {
+    const valida = b.pedraRegresso === null || dados.coach?.guia.estalagens.some((e) => e.id === b.pedraRegresso);
+    if (!valida) return reply.code(400).send({ erro: 'Estalagem desconhecida.' });
+    c.pedraRegresso = b.pedraRegresso;
+  }
+  if (b.pontoDeVoo) {
+    const { id, tem } = b.pontoDeVoo;
+    if (!dados.coach?.guia.pontosDeVoo.some((v) => v.id === id)) return reply.code(400).send({ erro: 'Ponto de voo desconhecido.' });
+    c.pontosDeVoo = tem ? [...new Set([...c.pontosDeVoo, id])] : c.pontosDeVoo.filter((x) => x !== id);
+  }
+  const chaveOk = (k: unknown) => typeof k === 'string' && k.length > 0 && k.length <= 120;
+  if (b.marcarFeito !== undefined) {
+    if (!chaveOk(b.marcarFeito)) return reply.code(400).send({ erro: 'Item inválido.' });
+    c.feitos[b.marcarFeito] = new Date().toISOString();
+  }
+  if (b.desmarcarFeito !== undefined) {
+    if (!chaveOk(b.desmarcarFeito)) return reply.code(400).send({ erro: 'Item inválido.' });
+    delete c.feitos[b.desmarcarFeito];
+  }
+  if (b.pausarHoras !== undefined) {
+    c.pausadoAte = b.pausarHoras ? new Date(Date.now() + Math.min(b.pausarHoras, 72) * 3_600_000).toISOString() : null;
+  }
+  await salvarEstado();
+  return p;
+});
+
+// ---------- Diário ----------
+const TIPOS_NOTA = ['aprendi', 'errei', 'nota'] as const;
+
+app.post<{ Params: { id: string }; Body: { texto: string; tipo?: (typeof TIPOS_NOTA)[number] } }>(
+  '/api/personagens/:id/diario',
+  async (req, reply) => {
+    const p = buscarPersonagem(req.params.id);
+    const texto = req.body?.texto?.trim();
+    const tipo = req.body?.tipo ?? 'nota';
+    if (!texto) return reply.code(400).send({ erro: 'Escreva alguma coisa no diário.' });
+    if (texto.length > 2000) return reply.code(400).send({ erro: 'Texto muito longo (máximo 2000 letras).' });
+    if (!TIPOS_NOTA.includes(tipo)) return reply.code(400).send({ erro: 'Tipo de anotação inválido.' });
+    p.diario.unshift({ id: `n${Date.now().toString(36)}`, quando: new Date().toISOString(), texto, tipo });
+    await salvarEstado();
+    return p;
+  },
+);
+
+app.delete<{ Params: { id: string; notaId: string } }>('/api/personagens/:id/diario/:notaId', async (req) => {
+  const p = buscarPersonagem(req.params.id);
+  p.diario = p.diario.filter((n) => n.id !== req.params.notaId);
+  await salvarEstado();
+  return p;
+});
 
 /** Marca como concluídas todas as quests que vêm antes desta na cadeia (sem somar XP). */
 app.post<{ Params: { id: string; questId: string } }>(
