@@ -1,4 +1,343 @@
--- Rafon Companion: Fase C: seta e marcadores no mapa
--- Só MOSTRA e ANOTA. Nada de automatizar.
+-- Rafon Companion: NAVEGAÇÃO (Fase C)
+-- Seta na tela apontando para o próximo alvo (com distância), marcadores no mapa-múndi
+-- e no minimapa. Só MOSTRA: não anda nem vira o personagem.
+-- Coordenadas vêm de RafonCompanionDados (conferidas no app). Sem coordenada = sem seta.
 local _, RC = ...
 if not RC then return end
+
+local seguro = RC.seguro
+local CHEGOU_JARDAS = 8
+
+-- ---------- Geometria (coordenadas do mapa -> mundo, em jardas) ----------
+local function vetor(x, y)
+  if CreateVector2D then return CreateVector2D(x, y) end
+  return { x = x, y = y, GetXY = function(self) return self.x, self.y end }
+end
+
+--- Posição no mundo (continente, x norte, y oeste) a partir de mapa + coordenada 0-100
+function RC.mundoDe(mapa, x, y)
+  if not (C_Map and C_Map.GetWorldPosFromMapPos and mapa and x and y) then return nil end
+  local continente, pos = C_Map.GetWorldPosFromMapPos(mapa, vetor(x / 100, y / 100))
+  if not pos then return nil end
+  local wx, wy = pos:GetXY()
+  return continente, wx, wy
+end
+
+function RC.mundoDoJogador()
+  if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition) then return nil end
+  local mapa = C_Map.GetBestMapForUnit("player")
+  if not mapa then return nil end
+  local pos = C_Map.GetPlayerMapPosition(mapa, "player")
+  if not pos then return nil end
+  local x, y = pos:GetXY()
+  if not x or (x == 0 and y == 0) then return nil end
+  return RC.mundoDe(mapa, x * 100, y * 100)
+end
+
+--- Distância (jardas) e ângulo relativo à frente do personagem (radianos, anti-horário)
+function RC.direcaoPara(l)
+  if not l or not l.m or not l.x then return nil end
+  local cj, jx, jy = RC.mundoDoJogador()
+  local ca, ax, ay = RC.mundoDe(l.m, l.x, l.y)
+  if not cj or not ca then return nil end
+  if cj ~= ca then return nil, nil, "outro continente" end
+  local dx, dy = ax - jx, ay - jy -- dx = norte, dy = oeste
+  local dist = math.sqrt(dx * dx + dy * dy)
+  local rumo = math.atan2 and math.atan2(dy, dx) or math.atan(dy, dx)
+  local frente = GetPlayerFacing and GetPlayerFacing()
+  if not frente then return dist, nil end
+  return dist, rumo - frente, nil, dx, dy
+end
+
+-- ---------- Alvo ----------
+local alvoManual -- { id, tipo }
+
+local function localDoAlvo(id, tipo)
+  local q = RC.questDoRoteiro(id)
+  if not q then return nil end
+  return tipo == "rc" and q.rc or q.da
+end
+
+--- Alvo automático: segue o próximo passo
+local function alvoAutomatico()
+  local passo = RC.proximoPasso and RC.proximoPasso()
+  if not passo then return nil end
+  if passo.acao == "pegar" then return { id = passo.id, tipo = "da" } end
+  if passo.acao == "entregar" then return { id = passo.id, tipo = "rc" } end
+  return { id = passo.id, tipo = "objetivo" } -- fazendo: sem coordenada do objetivo
+end
+
+function RC.alvoInfo()
+  local a = alvoManual or alvoAutomatico()
+  if not a then return nil end
+  local q = RC.questDoRoteiro(a.id)
+  if not q then return nil end
+  return { id = a.id, tipo = a.tipo, q = q, l = (a.tipo ~= "objetivo") and localDoAlvo(a.id, a.tipo) or nil, manual = alvoManual ~= nil }
+end
+
+function RC.alvoAtual()
+  local a = alvoManual or alvoAutomatico()
+  return a and a.id
+end
+
+--- Clicar numa quest do painel: entregar se estiver pronta/no diário, senão pegar
+function RC.definirAlvo(id)
+  local tipo = "da"
+  for _, d in ipairs(RC.diarioDeQuests() or {}) do
+    if d.id == id then tipo = "rc" break end
+  end
+  if alvoManual and alvoManual.id == id then
+    alvoManual = nil -- clicar de novo volta ao automático
+  else
+    alvoManual = { id = id, tipo = tipo }
+  end
+  if RC.atualizarPainel then RC.atualizarPainel() end
+  if RC.mostrarSeta then RC.mostrarSeta(true) end
+end
+RC.ouvir("QUEST_TURNED_IN", function() alvoManual = nil end)
+RC.ouvir("QUEST_ACCEPTED", function() alvoManual = nil end)
+
+-- ---------- Seta ----------
+local seta, setaTex, setaTexto, setaNome
+local dbSeta
+
+local function criarSeta()
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.seta = RafonCompanionDB.ui.seta or { ativa = true }
+  dbSeta = RafonCompanionDB.ui.seta
+
+  seta = CreateFrame("Frame", "RafonSeta", UIParent)
+  seta:SetSize(56, 76)
+  seta:SetPoint(dbSeta.ponto or "TOP", UIParent, dbSeta.pontoRel or "TOP", dbSeta.x or 0, dbSeta.y or -120)
+  seta:SetMovable(true)
+  seta:EnableMouse(true)
+  seta:RegisterForDrag("LeftButton")
+  seta:SetClampedToScreen(true)
+  seta:SetScript("OnDragStart", function(self) self:StartMoving() end)
+  seta:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local p, _, pr, x, y = self:GetPoint()
+    dbSeta.ponto, dbSeta.pontoRel, dbSeta.x, dbSeta.y = p, pr, x, y
+  end)
+
+  setaTex = seta:CreateTexture(nil, "ARTWORK")
+  setaTex:SetSize(42, 42)
+  setaTex:SetPoint("TOP")
+  setaTex:SetTexture("Interface\\Minimap\\MinimapArrow")
+  setaTex:SetVertexColor(0.95, 0.8, 0.35)
+
+  setaTexto = seta:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+  setaTexto:SetPoint("TOP", setaTex, "BOTTOM", 0, -1)
+  setaNome = seta:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  setaNome:SetPoint("TOP", setaTexto, "BOTTOM", 0, -1)
+  setaNome:SetWidth(200)
+
+  seta:SetScript("OnEnter", function(self)
+    local info = RC.alvoInfo()
+    if not info then return end
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    GameTooltip:AddLine(info.q.n, 0.89, 0.74, 0.36)
+    if info.l then GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1) end
+    GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel para trocar o alvo.", 0.66, 0.69, 0.78, true)
+    GameTooltip:Show()
+  end)
+  seta:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+  local acumulado = 0
+  seta:SetScript("OnUpdate", function(_, dt)
+    acumulado = acumulado + (dt or 0)
+    if acumulado < 0.05 then return end
+    acumulado = 0
+    seguro("seta", RC.atualizarSeta)
+  end)
+  RC.seta = { quadro = seta, textura = setaTex, texto = setaTexto, nome = setaNome }
+end
+
+function RC.atualizarSeta()
+  if not seta then return end
+  if not dbSeta.ativa then seta:Hide() return end
+  local info = RC.alvoInfo()
+  if not info then seta:Hide() return end
+  if not info.l then
+    -- Fazendo a quest: não temos coordenada do objetivo
+    setaTex:Hide()
+    setaTexto:SetText(RC.CINZA .. "Faça o objetivo|r")
+    setaNome:SetText(info.q.n)
+    seta:Show()
+    return
+  end
+  local dist, angulo, motivo = RC.direcaoPara(info.l)
+  setaNome:SetText((info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
+  if motivo == "outro continente" then
+    setaTex:Hide()
+    setaTexto:SetText(RC.CINZA .. "Em " .. (info.l.zn or "outra região") .. "|r")
+    seta:Show()
+    return
+  end
+  if not dist then seta:Hide() return end
+  if dist <= CHEGOU_JARDAS then
+    setaTex:Hide()
+    setaTexto:SetText(RC.VERDE .. "Chegou!|r")
+    seta:Show()
+    return
+  end
+  setaTex:Show()
+  if angulo and setaTex.SetRotation then setaTex:SetRotation(angulo) end
+  setaTexto:SetText(string.format("%s%d jardas|r", RC.COR, math.floor(dist)))
+  seta:Show()
+end
+
+function RC.mostrarSeta(ligar)
+  if not dbSeta then return end
+  dbSeta.ativa = ligar
+  RC.atualizarSeta()
+end
+function RC.alternarSeta()
+  if not dbSeta then return end
+  RC.mostrarSeta(not dbSeta.ativa)
+  print(RC.COR .. "Rafon Companion|r: seta " .. (dbSeta.ativa and "ligada" or "desligada") .. ".")
+end
+RC.comandos.seta = function() RC.alternarSeta() end
+
+-- ---------- Marcadores (mapa-múndi e minimapa) ----------
+local ICONES = {
+  pegar = "Interface\\GossipFrame\\AvailableQuestIcon",
+  entregar = "Interface\\GossipFrame\\ActiveQuestIcon",
+  estalagem = "Interface\\Minimap\\Tracking\\Innkeeper",
+  voo = "Interface\\Minimap\\Tracking\\FlightMaster",
+  treinador = "Interface\\Minimap\\Tracking\\Class",
+}
+
+--- Lista de marcadores do roteiro: { tipo, l (local), titulo, sub }
+function RC.marcadores()
+  local lista = {}
+  local d = RafonCompanionDados
+  if not d then return lista end
+  local nivel = UnitLevel("player") or 1
+  local feitas = RC.concluidas()
+  local noDiario = {}
+  for _, e in ipairs(RC.roteiroNoDiario()) do noDiario[e.id] = e end
+  for id, q in pairs(d.quests or {}) do
+    if noDiario[id] then
+      if q.rc and q.rc.x then lista[#lista + 1] = { tipo = "entregar", l = q.rc, titulo = q.n, sub = "Entregar para " .. (q.rc.n or "?") } end
+    elseif not feitas[id] and (q.min or 1) <= nivel + 1 and (q.nv or 1) > nivel - 6 then
+      local liberada = true
+      for _, pre in ipairs(q.pre or {}) do
+        if RC.questDoRoteiro(pre) and not feitas[pre] then liberada = false break end
+      end
+      if liberada and q.da and q.da.x then lista[#lista + 1] = { tipo = "pegar", l = q.da, titulo = q.n, sub = "Pegar com " .. (q.da.n or "?") } end
+    end
+  end
+  for _, e in ipairs(d.estalagens or {}) do
+    if e.npc and e.npc.x then lista[#lista + 1] = { tipo = "estalagem", l = e.npc, titulo = e.n, sub = e.npc.n } end
+  end
+  for _, v in ipairs(d.voos or {}) do
+    if v.npc and v.npc.x then lista[#lista + 1] = { tipo = "voo", l = v.npc, titulo = v.n, sub = v.npc.n } end
+  end
+  for _, t in ipairs(d.treinadores or {}) do
+    if t.x then lista[#lista + 1] = { tipo = "treinador", l = t, titulo = "Treinador de Sacerdote", sub = t.n } end
+  end
+  return lista
+end
+
+local function novoPino(pai, tamanho)
+  local b = CreateFrame("Frame", nil, pai)
+  b:SetSize(tamanho, tamanho)
+  local t = b:CreateTexture(nil, "OVERLAY")
+  t:SetAllPoints()
+  b.icone = t
+  b:EnableMouse(true)
+  b:SetScript("OnEnter", function(self)
+    if not self.dados then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(self.dados.titulo, 0.89, 0.74, 0.36)
+    GameTooltip:AddLine(self.dados.sub, 1, 1, 1)
+    GameTooltip:AddLine(RC.coordsTexto(self.dados.l), 0.66, 0.69, 0.78)
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  return b
+end
+
+-- Mapa-múndi: pinos filhos da tela do mapa, posicionados pela coordenada
+local pinosMapa = {}
+function RC.atualizarMapaMundi()
+  if not WorldMapFrame or not WorldMapFrame.ScrollContainer or not WorldMapFrame.ScrollContainer.Child then return end
+  local tela = WorldMapFrame.ScrollContainer.Child
+  local mapa = WorldMapFrame.GetMapID and WorldMapFrame:GetMapID()
+  for _, p in ipairs(pinosMapa) do p:Hide() end
+  if not mapa then return end
+  local w, h = tela:GetWidth() or 0, tela:GetHeight() or 0
+  if w == 0 or h == 0 then return end
+  local n = 0
+  for _, m in ipairs(RC.marcadores()) do
+    if m.l.m == mapa then
+      n = n + 1
+      local p = pinosMapa[n] or novoPino(tela, 18)
+      pinosMapa[n] = p
+      p.dados = m
+      p.icone:SetTexture(ICONES[m.tipo])
+      p:ClearAllPoints()
+      p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100, -h * m.l.y / 100)
+      p:SetFrameLevel((tela:GetFrameLevel() or 1) + 20)
+      p:Show()
+    end
+  end
+  RC.pinosMapaVisiveis = n
+end
+
+-- Minimapa: só o que está por perto
+local pinosMini = {}
+local RAIO_MINI = { [0] = 233, 200, 167, 133, 100, 67 } -- jardas por zoom (ao ar livre)
+function RC.atualizarMinimapa()
+  if not Minimap then return end
+  for _, p in ipairs(pinosMini) do p:Hide() end
+  local cj, jx, jy = RC.mundoDoJogador()
+  if not cj then return end
+  local raio = RAIO_MINI[(Minimap.GetZoom and Minimap:GetZoom()) or 0] or 233
+  local meio = (Minimap:GetWidth() or 140) / 2
+  local girar = GetCVar and GetCVar("rotateMinimap") == "1"
+  local frente = girar and GetPlayerFacing and GetPlayerFacing() or 0
+  local n = 0
+  for _, m in ipairs(RC.marcadores()) do
+    local c, ax, ay = RC.mundoDe(m.l.m, m.l.x, m.l.y)
+    if c == cj then
+      local dn, dw = ax - jx, ay - jy -- norte, oeste
+      local dist = math.sqrt(dn * dn + dw * dw)
+      if dist < raio * 0.95 and n < 15 then
+        local sx, sy = -dw, dn -- tela: direita = leste, cima = norte
+        if girar and frente ~= 0 then
+          local c2, s2 = math.cos(-frente), math.sin(-frente)
+          sx, sy = sx * c2 - sy * s2, sx * s2 + sy * c2
+        end
+        n = n + 1
+        local p = pinosMini[n] or novoPino(Minimap, 14)
+        pinosMini[n] = p
+        p.dados = m
+        p.icone:SetTexture(ICONES[m.tipo])
+        p:ClearAllPoints()
+        p:SetPoint("CENTER", Minimap, "CENTER", sx / raio * meio, sy / raio * meio)
+        p:Show()
+      end
+    end
+  end
+  RC.pinosMiniVisiveis = n
+end
+
+-- ---------- Ligações ----------
+RC.ouvir("PLAYER_LOGIN", function()
+  seguro("criar seta", criarSeta)
+  if WorldMapFrame then
+    if WorldMapFrame.HookScript then WorldMapFrame:HookScript("OnShow", function() seguro("mapa", RC.atualizarMapaMundi) end) end
+    if hooksecurefunc and WorldMapFrame.OnMapChanged then
+      hooksecurefunc(WorldMapFrame, "OnMapChanged", function() seguro("mapa", RC.atualizarMapaMundi) end)
+    end
+  end
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(0.25, function() seguro("minimapa", RC.atualizarMinimapa) end)
+  end
+end)
+RC.ouvir("QUEST_LOG_UPDATE", function()
+  if WorldMapFrame and WorldMapFrame:IsShown() then RC.atualizarMapaMundi() end
+end)
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon seta"

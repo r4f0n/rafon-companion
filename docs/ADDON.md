@@ -35,6 +35,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
 - `/rafon resumo`: resumo no chat e grava as anotações.
 - `/rafon reset`: painel volta para a posição inicial.
+- `/rafon seta`: liga/desliga a seta (também tem atalho de teclado).
 - `/rafon dados`: mostra quantos dados do app o addon recebeu.
 
 ## Como o app instala
@@ -56,3 +57,4 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | 1.2.0 | **Fase A:** dados do app no addon (`RafonCompanion_Dados.lua`), `/rafon dados` |
 | 1.2.1 | Núcleo à prova de falhas: eventos protegidos, erros anotados em `RafonCompanionDB.erros` e `diagnostico` com a versão do jogo. Os arquivos das próximas fases já ficam declarados no .toc (depois disso, só `/reload`). Atalhos de teclado (Bindings.xml). `npm run addon:instalar` |
 | 1.3.0 | **Fase B:** painel arrastável e redimensionável (lembra posição, tamanho, minimizado e fixo). Mostra o próximo passo com o progresso ao vivo, o XP que falta, o XP/hora da sessão e o alerta do Coach, mais a lista do diário clicável (muda o alvo da seta). Fica transparente em combate. `Sessao.lua` mede XP, quests e mortes da sessão |
+| 1.4.0 | **Fase C:** a seta aponta o próximo alvo (pegar ou entregar), com a distância em jardas, e avisa "Chegou!". Ela pode ser arrastada. Quando você está fazendo o objetivo, mostra "Faça o objetivo", porque os dados não têm a coordenada dele. Clicar numa quest do painel troca o alvo, e clicar de novo volta ao automático. O mapa-múndi ganha pinos de pegar, entregar, estalagem, voo e treinador da zona aberta. O minimapa mostra até 15 pinos por perto. A conversão usa `C_Map.GetWorldPosFromMapPos` e `GetPlayerFacing` |

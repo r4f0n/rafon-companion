@@ -122,6 +122,27 @@ ok(json<boolean>('RafonPainel._shown') === true, '/rafon abre o painel');
 ok(json<boolean>('RafonCompanionDB.ui.painel.aberto') === true, 'lembra se o painel está aberto');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\nFase C (navegação):');
+rodar(`_rodarTimers() RafonCompanion.atualizarSeta()`, 'seta');
+ok(json<boolean>('RafonSeta._shown') === true, 'seta aparece com alvo');
+const textoSeta = json<string>('RafonCompanion.seta.texto._texto') ?? '';
+ok(/\d+ jardas/.test(textoSeta), `seta mostra a distância (${textoSeta.replace(/\|c\w{8}|\|r/g, '')})`);
+ok((json<string>('RafonCompanion.seta.nome._texto') ?? '').startsWith('Entregar: Montanhista Lançatroz'), 'alvo automático = entregar a quest pronta');
+rodar(`RafonCompanion.definirAlvo(416) RafonCompanion.atualizarSeta()`, 'definir alvo');
+ok((json<string>('RafonCompanion.seta.nome._texto') ?? '').startsWith('Entregar: Montanhista Kadrell'), 'clicar numa quest do painel muda o alvo');
+rodar(`_POS.x = 0.342 _POS.y = 0.478 RafonCompanion.atualizarSeta()`, 'chegar');
+ok((json<string>('RafonCompanion.seta.texto._texto') ?? '').includes('Chegou!'), 'seta avisa ao chegar');
+rodar(`_POS.x = 0.30 _POS.y = 0.45 _FRENTE = 1.0 RafonCompanion.atualizarSeta()`, 'girar');
+ok(json<number>('#RafonCompanion.marcadores()') > 5, 'gera marcadores do roteiro, estalagens, voos e treinadores');
+rodar(`RafonCompanion.atualizarMapaMundi() RafonCompanion.atualizarMinimapa()`, 'pinos');
+ok(json<number>('RafonCompanion.pinosMapaVisiveis') > 0, 'coloca pinos no mapa-múndi da zona aberta');
+ok(json<number>('RafonCompanion.pinosMiniVisiveis') >= 0, 'minimapa calcula pinos por perto sem erro');
+rodar(`SlashCmdList.RAFONCOMPANION("seta")`, 'seta off');
+rodar(`RafonCompanion.atualizarSeta()`, 'seta off');
+ok(json<boolean>('RafonSeta._shown') === false, '/rafon seta desliga a seta');
+rodar(`SlashCmdList.RAFONCOMPANION("seta")`, 'seta on');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

@@ -156,3 +156,19 @@ GetSpellBookItemInfo = function(slot) return "SPELL", _MAGIAS[slot][1] end
 IsSpellKnown = function(id) for _, m in ipairs(_MAGIAS) do if m[1] == id then return true end end return false end
 GetNumSkillLines = function() return 2 end
 GetSkillLineInfo = function(i) if i == 1 then return "Profissões", true end return "Primeiros Socorros", false, nil, 45, 0, 0, 75 end
+
+-- ---------- Mapa e posição (Fase C) ----------
+CreateVector2D = function(x, y) return { x = x, y = y, GetXY = function(self) return self.x, self.y end } end
+_POS = { mapa = 1432, x = 0.30, y = 0.45 }
+_FRENTE = 0
+C_Map = {
+  GetBestMapForUnit = function() return _POS.mapa end,
+  GetPlayerMapPosition = function(m) return CreateVector2D(_POS.x, _POS.y) end,
+  -- conversão simples: norte diminui quando y cresce; oeste diminui quando x cresce
+  GetWorldPosFromMapPos = function(m, v) local x, y = v:GetXY() return 0, CreateVector2D((1 - y) * 3000, (1 - x) * 2000) end,
+}
+GetPlayerFacing = function() return _FRENTE end
+GetCVar = function(k) return "0" end
+hooksecurefunc = function(t, nome, fn) end
+WorldMapFrame.GetMapID = function() return 1432 end
+WorldMapFrame.IsShown = function() return true end
