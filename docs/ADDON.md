@@ -36,6 +36,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 - `/rafon resumo`: resumo no chat e grava as anotações.
 - `/rafon reset`: painel volta para a posição inicial.
 - `/rafon seta`: liga/desliga a seta (também tem atalho de teclado).
+- `/rafon silenciar`: avisos do Coach calados por 2h · `/rafon avisos`: volta · `/rafon som`: liga/desliga o som.
 - `/rafon dados`: mostra quantos dados do app o addon recebeu.
 
 ## Como o app instala
@@ -59,3 +60,12 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | 1.3.0 | **Fase B:** painel arrastável e redimensionável (lembra posição, tamanho, minimizado e fixo). Mostra o próximo passo com o progresso ao vivo, o XP que falta, o XP/hora da sessão e o alerta do Coach, mais a lista do diário clicável (muda o alvo da seta). Fica transparente em combate. `Sessao.lua` mede XP, quests e mortes da sessão |
 | 1.4.0 | **Fase C:** a seta aponta o próximo alvo (pegar ou entregar), com a distância em jardas, e avisa "Chegou!". Ela pode ser arrastada. Quando você está fazendo o objetivo, mostra "Faça o objetivo", porque os dados não têm a coordenada dele. Clicar numa quest do painel troca o alvo, e clicar de novo volta ao automático. O mapa-múndi ganha pinos de pegar, entregar, estalagem, voo e treinador da zona aberta. O minimapa mostra até 15 pinos por perto. A conversão usa `C_Map.GetWorldPosFromMapPos` e `GetPlayerFacing` |
 | 1.5.0 | **Fase D:** tooltips. Itens: "não serve, venda" (Sacerdote usa tecido, diversos, cajado, varinha, maça de 1 mão e adaga) ou a comparação com o que você veste (Int, Esp, Vig e armadura; anéis e berloques contra o mais fraco). Também avisa "lugar vazio", o nível exigido e "item de missão: não venda". NPCs: "Dá" (só as quests liberadas), "Recebe" ou "Entregar", e se é estalagem, voo ou treinador. Usa `TooltipDataProcessor` quando existe; se não, `HookScript` |
+| 1.6.0 | **Fase E:** Coach no jogo. Avisos discretos no topo da tela (8s, em fila, esperam o fim do combate, som opcional). Avisa:
+  - magias que faltam no treinador (`IsSpellKnown` contra `Dados.magias`);
+  - ponto de talento, com o passo certo da build;
+  - bolsa com 2 ou menos espaços livres;
+  - Pedra de Regresso longe das quests, sugerindo a estalagem da zona;
+  - mestre de voo novo a menos de 150 jardas;
+  - sem comida ou água a partir do nível 5.
+
+`RC.alertaPrincipal()` alimenta o painel. O botão "silenciar 2h" fica no próprio aviso |

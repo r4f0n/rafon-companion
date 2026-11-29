@@ -188,3 +188,10 @@ end
 GetItemStats = function(link) return _ITENS[link] and _ITENS[link][8] or {} end
 _VESTIDO = { [5] = "item:robeVelha" }
 GetInventoryItemLink = function(u, slot) return _VESTIDO[slot] end
+-- ---------- Bolsas (Fase E) ----------
+_LIVRES = 10
+_BOLSA = { [0] = { 4536, nil, 2672 } } -- pão (comida), vazio, item qualquer
+GetContainerNumFreeSlots = function(b) if b == 0 then return _LIVRES end return 0 end
+GetContainerNumSlots = function(b) return b == 0 and #_BOLSA[0] or 0 end
+GetContainerItemID = function(b, s) return _BOLSA[b] and _BOLSA[b][s] end
+GetItemSpell = function(id) if id == 4536 then return "Comer", 433 end return nil end

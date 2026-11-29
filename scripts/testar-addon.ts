@@ -164,6 +164,24 @@ const tLanca = linhasTooltip(`RafonCompanion.tooltipNpc(GameTooltip, "Montanhist
 ok(tLanca.includes('Entregar: Uma tarefa do Montanhista Lançatroz'), `NPC Lançatroz (pronta): "${tLanca.slice(0, 120)}"`);
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\nFase E (coach no jogo):');
+rodar(`_disparar("PLAYER_LEVEL_UP", 11) _rodarTimers() _rodarTimers()`, 'subiu de nível');
+const limpa = (s: string | null) => (s ?? '').replace(/\|T[^|]+\|t ?|\|c\w{8}|\|r/g, '');
+ok(limpa(json<string>('RafonCompanion.aviso.texto._texto')).startsWith('Magias novas no treinador'), `aviso de magias: "${limpa(json<string>('RafonCompanion.aviso.texto._texto')).slice(0, 90)}"`);
+ok(json<number>('RafonCompanion.avisosMostrados') >= 2, 'também avisa o ponto de talento (fila)');
+const tal = json<{ t: string; p: number }>('RafonCompanion.proximoTalento()');
+ok(tal?.t === 'Especialização em Varinha' && tal.p === 2, `talento certo da build: ${tal?.t} (${tal?.p})`);
+ok(limpa(json<string>('RafonCompanion.alertaPrincipal().texto')).startsWith('Treinador:'), 'alerta principal no painel');
+ok((json<string>('(RafonCompanion.verificarPedra())') ?? '').includes('Vincule com Estalajadeiro Fornalenha'), 'pedra longe: sugere a estalagem de Thelsamar');
+const antes = json<number>('RafonCompanion.avisosMostrados');
+rodar(`_LIVRES = 1 _disparar("BAG_UPDATE", 0) _rodarTimers()`, 'bolsa');
+ok(json<number>('RafonCompanion.avisosMostrados') === antes + 1, 'avisa bolsa quase cheia');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("silenciar")`, 'silenciar');
+ok(json<boolean>('RafonCompanion.avisar("teste", "x")') === false, '/rafon silenciar bloqueia avisos por 2h');
+rodar(`SlashCmdList.RAFONCOMPANION("avisos")`, 'religar');
+ok(json<boolean>('RafonCompanion.avisar("teste2", "x")') === true, '/rafon avisos religa');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
