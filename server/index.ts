@@ -88,7 +88,7 @@ app.post('/api/jogo/sincronizar', async () => {
 });
 
 app.post('/api/jogo/instalar-addon', async () => {
-  const destino = instalarAddon(estado);
+  const destino = instalarAddon(estado, dados);
   return { ok: true, destino, status: statusJogo(estado) };
 });
 

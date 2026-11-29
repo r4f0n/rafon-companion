@@ -5,7 +5,7 @@
 -- quando você dá /reload, desloga ou fecha o jogo.
 
 local NOME_ADDON = ...
-local VERSAO = "1.1.0"
+local VERSAO = "1.2.0"
 
 RafonCompanionDB = RafonCompanionDB or {}
 
@@ -237,9 +237,22 @@ local function dinheiroTexto(cobre)
 end
 
 SLASH_RAFONCOMPANION1 = "/rafon"
-SlashCmdList["RAFONCOMPANION"] = function()
-  local p = registrar("/rafon")
+SlashCmdList["RAFONCOMPANION"] = function(msg)
   local cor = "|cffe3bd5c"
+  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  if msg == "dados" then
+    local d = RafonCompanionDados
+    if not d then
+      print(cor .. "Rafon Companion|r: dados do app não carregados. Use \"Instalar addon\" no app e reabra o jogo.")
+      return
+    end
+    local nq = 0
+    for _ in pairs(d.quests or {}) do nq = nq + 1 end
+    print(cor .. "Rafon Companion|r - dados do app (" .. (d.versao or "?") .. ")")
+    print(string.format("%d quests, %d magias do treinador, %d passos de talento, %d estalagens, %d voos", nq, #(d.magias or {}), #(d.build or {}), #(d.estalagens or {}), #(d.voos or {})))
+    return
+  end
+  local p = registrar("/rafon")
   print(cor .. "Rafon Companion|r v" .. VERSAO)
   print(string.format("Nível %d - %d/%d XP - descansado: %d", p.nivel, p.xp, p.xpMax, p.descansado))
   print(string.format("Quests concluídas: %d - no diário: %d - magias: %d", #p.concluidas, #p.diario, #p.magias))

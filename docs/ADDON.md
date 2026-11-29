@@ -1,0 +1,50 @@
+# Addon RafonCompanion (dentro do WoW)
+
+Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interface: 16001` (⚠️ deduzido; confirmar com `/dump select(4, GetBuildInfo())`).
+
+## Regras (não negociáveis)
+- O addon só **mostra** e **anota**. Nada de automatizar movimento, ataque, magia, clique ou compra.
+- Usa só a API oficial de addons.
+- Os dados de jogo (coordenadas, NPCs, magias, build) vêm do arquivo gerado pelo app, a partir dos JSON conferidos. O que não foi verificado aparece com ⚠️.
+- Visual da Aliança (azul + dourado), discreto, sem atrapalhar o combate.
+- Escreva em Lua 5.1: nada de `//`, `goto` nem operadores de bits. Use `math.floor` antes de `%d`.
+
+## Arquivos (`addon/RafonCompanion/`)
+| Arquivo | Conteúdo |
+|---|---|
+| `RafonCompanion.toc` | Versão, `SavedVariables: RafonCompanionDB` e a ordem de carga |
+| `RafonCompanion_Dados.lua` | **Gerado** (fora do git) por `server/dadosAddon.ts`. Tem `RafonCompanionDados` com quests, magias, build, estalagens, voos, treinadores e mapas |
+| `RafonCompanion.lua` | Anotações (quests, nível, XP, talentos, magias etc.) e o comando `/rafon` |
+
+### `RafonCompanionDados` (gerado)
+- `quests[idWowhead]`, com os campos:
+  - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` principal, `t` tipo, `ob` objetivo;
+  - `da` (quem dá) e `rc` (quem recebe), cada um com `{n, zn, m, x, y, l}`, onde `m` é o uiMapID;
+  - `pre` e `prox` (listas de ids), `xp`, `item` (melhor item para Sacerdote) e `v` (verificado).
+- `magias[]`: `{nv, n, g, id, e}`.
+- `build[]`: `{nv, t, p, m}`.
+- `estalagens[]` e `voos[]`: `{id, n, npc}`.
+- `treinadores[]`.
+- `mapas`: nome da zona → uiMapID. Dun Morogh 1426, Altaforja 1455, Loch Modan 1432, Pantanal 1437, Ventobravo 1453.
+
+## Comandos no jogo
+- `/rafon`: resumo e grava as anotações.
+- `/rafon dados`: mostra quantos dados do app o addon recebeu.
+
+## Como o app instala
+`POST /api/jogo/instalar-addon` faz três coisas: gera `RafonCompanion_Dados.lua`, confere o arquivo lendo de volta e copia o resto do addon para `_forever_\Interface\AddOns\RafonCompanion`.
+
+**Addon novo ou arquivo novo só aparece depois de fechar e abrir o WoW de novo.** O `/reload` não basta.
+
+## Testes fora do jogo
+`npm run addon:testar`, que também roda dentro do `npm run check`:
+- roda os arquivos na ordem do `.toc` no **fengari** (Lua em JS), com a imitação da API em `scripts/addon-teste/wow-falso.lua`;
+- dispara eventos e confere as anotações e cada fase;
+- para testar coisa nova, acrescente na imitação a função da API que falta e as conferências em `scripts/testar-addon.ts`.
+
+## Histórico
+| Versão | O que mudou |
+|---|---|
+| 1.0.0 | Anotações: quests, diário, nível, XP, dinheiro, pedra, talentos, magias, profissões |
+| 1.1.0 | Pontos de voo (ao abrir o mapa do grifo) e tempo jogado (/played) |
+| 1.2.0 | **Fase A:** dados do app no addon (`RafonCompanion_Dados.lua`), `/rafon dados` |

@@ -7,3 +7,4 @@ dist-server/
 .teste-dados/
 dist-electron/
 release/
+addon/RafonCompanion/RafonCompanion_Dados.lua

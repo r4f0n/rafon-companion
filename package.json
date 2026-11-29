@@ -21,9 +21,11 @@
     "validar:dados": "tsx scripts/validar-dados.ts",
     "conferir:wowhead": "tsx scripts/conferir-wowhead.ts",
     "achar": "tsx scripts/achar-quest.ts",
+    "addon:dados": "tsx scripts/gerar-dados-addon.ts",
+    "addon:testar": "tsx scripts/testar-addon.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
-    "check": "npm run typecheck && npm run lint && npm run validar:dados"
+    "check": "npm run typecheck && npm run lint && npm run validar:dados && npm run addon:testar"
   },
   "engines": {
     "node": ">=20"
@@ -40,10 +42,27 @@
       "package.json"
     ],
     "extraResources": [
-      { "from": "dist", "to": "app/dist" },
-      { "from": "data", "to": "app/data" },
-      { "from": "addon", "to": "app/addon" },
-      { "from": "build", "to": "icones", "filter": ["icon.png", "tray.png", "tray@2x.png"] }
+      {
+        "from": "dist",
+        "to": "app/dist"
+      },
+      {
+        "from": "data",
+        "to": "app/data"
+      },
+      {
+        "from": "addon",
+        "to": "app/addon"
+      },
+      {
+        "from": "build",
+        "to": "icones",
+        "filter": [
+          "icon.png",
+          "tray.png",
+          "tray@2x.png"
+        ]
+      }
     ],
     "win": {
       "target": "nsis",
@@ -81,6 +100,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "fastify": "^5.12.8",
+    "fengari": "^0.1.5",
     "framer-motion": "^14.14.0",
     "globals": "^17.14.0",
     "react": "^19.3.1",

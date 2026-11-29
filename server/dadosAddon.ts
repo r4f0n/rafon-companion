@@ -1,0 +1,110 @@
+// Gera RafonCompanion_Dados.lua: os dados conferidos do app (quests, magias, build,
+// estalagens, voos) num arquivo Lua que o addon carrega dentro do jogo.
+// Só dados do projeto, nada inventado: o que não foi verificado vai marcado (v = false).
+import type { DadosJogo, LocalNpc, Quest } from '../shared/types';
+import { lerSavedVariables } from './luaSavedVariables';
+
+/** uiMapID do Classic para cada zona (C_Map). Usado pela seta e pelos marcadores. */
+export const MAPAS: Record<string, number> = {
+  'Dun Morogh': 1426,
+  'Vale Cristalgida': 1426,
+  Altaforja: 1455,
+  'Loch Modan': 1432,
+  Pantanal: 1437,
+  Ventobravo: 1453,
+  'Floresta de Elwynn': 1429,
+};
+
+// ---------- Serialização Lua ----------
+function luaTexto(s: string): string {
+  return `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n')}"`;
+}
+
+type ValorLua = string | number | boolean | null | undefined | ValorLua[] | { [k: string]: ValorLua };
+
+function luaValor(v: ValorLua, nivel = 1): string {
+  if (v === null || v === undefined) return 'nil';
+  if (typeof v === 'string') return luaTexto(v);
+  if (typeof v === 'number') return Number.isFinite(v) ? String(Math.round(v * 100) / 100) : 'nil';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  const recuo = '\t'.repeat(nivel);
+  if (Array.isArray(v)) {
+    if (!v.length) return '{}';
+    return `{\n${v.map((x) => `${recuo}${luaValor(x, nivel + 1)},`).join('\n')}\n${'\t'.repeat(nivel - 1)}}`;
+  }
+  const chaves = Object.entries(v).filter(([, x]) => x !== undefined && x !== null);
+  if (!chaves.length) return '{}';
+  return `{\n${chaves
+    .map(([k, x]) => `${recuo}${/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? k : `[${/^\d+$/.test(k) ? k : luaTexto(k)}]`} = ${luaValor(x, nivel + 1)},`)
+    .join('\n')}\n${'\t'.repeat(nivel - 1)}}`;
+}
+
+// ---------- Montagem ----------
+const local = (l: LocalNpc) => ({
+  n: l.nome,
+  zn: l.zona,
+  m: MAPAS[l.zona] ?? null,
+  x: l.coords?.[0] ?? null,
+  y: l.coords?.[1] ?? null,
+  l: l.local ?? null,
+});
+
+const servePara = (q: Quest) => (!q.classe || q.classe === 'sacerdote') && (!q.raca || q.raca === 'gnomo');
+const wid = (q: Quest) => q.wowheadId ?? Number(q.id.slice(1));
+const idsParaNumeros = (ids: string[]) => ids.map((i) => Number(i.slice(1))).filter((n) => Number.isFinite(n));
+
+export function montarDadosAddon(dados: DadosJogo) {
+  const ordemZona = new Map(dados.mundo.zonas.map((z) => [z.id, z.ordem]));
+  const quests: Record<string, ValorLua> = {};
+  for (const q of dados.quests.filter(servePara)) {
+    const melhor = q.recompensas.itens.find((i) => i.bomParaSacerdote);
+    quests[String(wid(q))] = {
+      n: q.nomePt,
+      nv: q.nivel,
+      min: q.nivelMin,
+      z: q.zona,
+      oz: ordemZona.get(q.zona) ?? 99,
+      o: q.ordem,
+      p: q.principal,
+      t: q.tipo,
+      ob: q.objetivo,
+      da: local(q.quemDa),
+      rc: local(q.quemRecebe),
+      pre: idsParaNumeros(q.preRequisitos),
+      prox: idsParaNumeros(q.proximas),
+      xp: q.xp,
+      item: melhor ? melhor.nome : null,
+      v: q.verificado,
+    };
+  }
+  const coach = dados.coach;
+  return {
+    versao: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    mapas: MAPAS,
+    zonas: dados.mundo.zonas.map((z) => ({ id: z.id, n: z.nomePt, o: z.ordem })),
+    quests,
+    magias: (coach?.magias.magias ?? [])
+      .filter((m) => !m.naoTreinador)
+      .map((m) => ({ nv: m.nivel, n: m.nomePt, g: m.grau, id: m.spellId, e: m.essencial, v: m.verificado })),
+    build: (coach?.talentos.buildSolo ?? []).map((ps) => ({
+      nv: ps.nivel,
+      t: coach?.talentos.talentos.find((t) => t.id === ps.talentoId)?.nomePt ?? ps.talentoId,
+      p: ps.ponto,
+      m: ps.motivo ?? null,
+    })),
+    nivelPrimeiroTalento: coach?.talentos.nivelPrimeiroPonto ?? 10,
+    estalagens: (coach?.guia.estalagens ?? []).map((e) => ({ id: e.id, n: e.nome, npc: local(e.npc), v: e.verificado })),
+    voos: (coach?.guia.pontosDeVoo ?? []).map((v) => ({ id: v.id, n: v.nome, npc: local(v.npc), v: v.verificado })),
+    treinadores: (coach?.magias.treinadores ?? []).map(local),
+  };
+}
+
+/** Texto completo do arquivo RafonCompanion_Dados.lua, já conferido. */
+export function gerarLuaDadosAddon(dados: DadosJogo): string {
+  const conteudo = montarDadosAddon(dados) as unknown as ValorLua;
+  const lua = `-- Gerado pelo app Rafon Companion. NÃO edite: é refeito a cada "Instalar addon".\n-- Fonte: data/quests e data/meta do projeto (conferidos no Wowhead Classic).\nRafonCompanionDados = ${luaValor(conteudo)}\n`;
+  // Autoconferência: se não der para ler de volta, não instala.
+  const lido = lerSavedVariables(lua).RafonCompanionDados as Record<string, unknown> | undefined;
+  if (!lido || typeof lido.quests !== 'object') throw new Error('Falha ao gerar os dados do addon (conferência).');
+  return lua;
+}

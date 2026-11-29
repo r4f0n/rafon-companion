@@ -65,6 +65,7 @@ docs/     documentação detalhada
 - Antes de mexer em arquitetura, servidor ou fluxo → `docs/ARCHITECTURE.md`
 - Antes de adicionar ou corrigir quests, zonas ou XP → `docs/DADOS.md`
 - Antes de mexer em rotas do servidor → `docs/API.md`
+- Antes de mexer no addon do WoW (`addon/`) → `docs/ADDON.md` (rode `npm run addon:testar`)
 - Antes de criar ou mudar tela → `docs/DESIGN_SYSTEM.md` e `docs/COMPONENTS.md`
 - Plano de fases e o que falta → `docs/ROADMAP.md`
 

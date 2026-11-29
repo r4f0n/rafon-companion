@@ -6,6 +6,7 @@ import path from 'node:path';
 import type { DadosJogo, EstadoSalvo, InfoJogo, Personagem, ResultadoSincronia, StatusJogo } from '../shared/types';
 import { comoLista, lerSavedVariables } from './luaSavedVariables';
 import { pastaRaiz } from './dados';
+import { gerarLuaDadosAddon } from './dadosAddon';
 
 const NOME_ADDON = 'RafonCompanion';
 
@@ -65,19 +66,28 @@ export function statusJogo(estado: EstadoSalvo): StatusJogo {
   };
 }
 
-/** Copia o addon do app para Interface\AddOns do WoW (instala ou atualiza). */
-export function instalarAddon(estado: EstadoSalvo): string {
+/**
+ * Instala ou atualiza o addon em Interface\AddOns do WoW:
+ * gera RafonCompanion_Dados.lua com os dados atuais do app e copia o resto.
+ */
+export function instalarAddon(estado: EstadoSalvo, dados: DadosJogo): string {
   const wow = pastaWow(estado);
   if (!wow) throw Object.assign(new Error('Não achei a pasta do WoW. Informe o caminho nas Configurações.'), { statusCode: 400 });
   const origem = pastaAddonNoApp();
   if (!fs.existsSync(origem)) throw new Error('Os arquivos do addon não estão no app.');
+  const luaDados = gerarLuaDadosAddon(dados); // gera e confere ANTES de mexer na pasta do jogo
   const destino = pastaAddonNoJogo(wow);
   fs.mkdirSync(destino, { recursive: true });
   for (const nome of fs.readdirSync(origem)) {
-    fs.copyFileSync(path.join(origem, nome), path.join(destino, nome));
+    if (nome === ARQUIVO_DADOS) continue;
+    const de = path.join(origem, nome);
+    if (fs.statSync(de).isFile()) fs.copyFileSync(de, path.join(destino, nome));
   }
+  fs.writeFileSync(path.join(destino, ARQUIVO_DADOS), luaDados, 'utf8');
   return destino;
 }
+
+const ARQUIVO_DADOS = 'RafonCompanion_Dados.lua';
 
 // ---------- Leitura e aplicação ----------
 interface FotoAddon {

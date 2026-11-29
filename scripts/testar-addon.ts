@@ -1,0 +1,108 @@
+// Testa o addon fora do jogo: roda os arquivos Lua (na ordem do .toc) no fengari,
+// com uma imitação da API do WoW, dispara eventos e confere o resultado.
+// Uso: npm run addon:testar
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { carregarDadosJogo } from '../server/dados';
+import { gerarLuaDadosAddon } from '../server/dadosAddon';
+
+const require = createRequire(import.meta.url);
+const { lua, lauxlib, lualib, to_luastring } = require('fengari') as typeof import('fengari');
+
+const raiz = process.cwd();
+const pastaAddon = path.join(raiz, 'addon', 'RafonCompanion');
+const L = lauxlib.luaL_newstate();
+lualib.luaL_openlibs(L);
+
+function rodar(codigo: string, nome: string) {
+  const r = lauxlib.luaL_loadbuffer(L, to_luastring(codigo), null, to_luastring(nome));
+  if (r !== lua.LUA_OK) throw new Error(`Erro de sintaxe em ${nome}: ${lua.lua_tojsstring(L, -1)}`);
+  if (lua.lua_pcall(L, 0, 1, 0) !== lua.LUA_OK) throw new Error(`Erro ao rodar ${nome}: ${lua.lua_tojsstring(L, -1)}`);
+  const v = lua.lua_isstring(L, -1) ? lua.lua_tojsstring(L, -1) : null;
+  lua.lua_pop(L, 1);
+  return v;
+}
+
+const JSON_LUA = `
+function _json(v, d)
+  d = d or 0
+  if d > 12 then return "null" end
+  local t = type(v)
+  if t == "nil" then return "null" end
+  if t == "boolean" or t == "number" then return tostring(v) end
+  if t == "string" then return '"' .. v:gsub('\\\\', '\\\\\\\\'):gsub('"', '\\\\"'):gsub('\\n', '\\\\n') .. '"' end
+  if t == "table" then
+    local n = #v
+    local partes = {}
+    if n > 0 then
+      for i = 1, n do partes[#partes + 1] = _json(v[i], d + 1) end
+      return "[" .. table.concat(partes, ",") .. "]"
+    end
+    for k, x in pairs(v) do
+      if type(x) ~= "function" and type(k) ~= "table" then partes[#partes + 1] = '"' .. tostring(k) .. '":' .. _json(x, d + 1) end
+    end
+    return "{" .. table.concat(partes, ",") .. "}"
+  end
+  return "null"
+end`;
+
+const falhas: string[] = [];
+const ok = (cond: unknown, msg: string) => {
+  if (cond) console.log(`  ✅ ${msg}`);
+  else {
+    console.log(`  ❌ ${msg}`);
+    falhas.push(msg);
+  }
+};
+const json = <T>(expr: string): T => JSON.parse(rodar(`return _json(${expr})`, 'consulta') ?? 'null') as T;
+
+// 1) Ambiente falso + dados do app + arquivos do addon na ordem do .toc
+rodar(fs.readFileSync(path.join(raiz, 'scripts', 'addon-teste', 'wow-falso.lua'), 'utf8'), 'wow-falso.lua');
+rodar(JSON_LUA, 'json');
+const toc = fs.readFileSync(path.join(pastaAddon, 'RafonCompanion.toc'), 'utf8');
+const arquivos = toc
+  .split(/\r?\n/)
+  .map((l) => l.trim())
+  .filter((l) => l && !l.startsWith('#'));
+const dadosLua = gerarLuaDadosAddon(carregarDadosJogo());
+for (const arq of arquivos) {
+  const codigo = arq === 'RafonCompanion_Dados.lua' ? dadosLua : fs.readFileSync(path.join(pastaAddon, arq), 'utf8');
+  // O WoW passa (nomeDoAddon, tabelaDoAddon) como "..." para cada arquivo
+  if (codigo.includes(']=====]')) throw new Error(`${arq} contém ]=====]`);
+  rodar(`_ADDON_NS = _ADDON_NS or {}\nlocal f = assert(load([=====[${codigo}]=====], "=${arq}"))\nreturn f("RafonCompanion", _ADDON_NS)`, arq);
+}
+console.log(`\nAddon carregado: ${arquivos.join(', ')}`);
+
+// 2) Eventos de uma sessão
+rodar(`_disparar("ADDON_LOADED", "RafonCompanion") _disparar("PLAYER_LOGIN") _disparar("PLAYER_ENTERING_WORLD", true, false) _rodarTimers()`, 'login');
+rodar(`_XP = 2845 _disparar("PLAYER_XP_UPDATE", "player") _rodarTimers()`, 'xp');
+rodar(`_disparar("PLAYER_LOGOUT")`, 'logout');
+
+// 3) Conferências
+type Qualquer = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const db = json<Qualquer>('RafonCompanionDB');
+const p = Object.values(db.personagens ?? {})[0] as Qualquer;
+console.log('\nFase base (anotações):');
+ok(p?.nome === 'Rafon', 'anota o personagem');
+ok(p?.nivel === 11 && p?.xp === 2845, 'anota nível e XP atualizados');
+ok(Array.isArray(p?.concluidas) && p.concluidas.length === 5, 'anota quests concluídas');
+ok(p?.diario?.length === 2 && p.diario[0].id === 416 && p.diario[0].objetivos[0].texto.includes('7/12'), 'anota diário com objetivos');
+ok(p?.magias?.length === 4, 'anota magias conhecidas');
+
+console.log('\nFase A (dados do app no addon):');
+const nQuests = json<number>('(function() local n = 0 for _ in pairs(RafonCompanionDados.quests) do n = n + 1 end return n end)()');
+ok(nQuests > 50, `RafonCompanionDados tem ${nQuests} quests`);
+ok(json<string>('RafonCompanionDados.quests[416].n') === 'Caça ao rato', 'quest 416 com nome PT-BR');
+ok(json<number>('RafonCompanionDados.quests[416].da.m') === 1432, 'quest 416 com mapa de Loch Modan');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("dados")`, 'slash dados');
+const saida = json<string[]>('_SAIDA');
+ok(saida.some((l) => /\d+ quests, \d+ magias/.test(l)), '/rafon dados mostra o resumo');
+
+// ---- (testes das fases seguintes entram aqui) ----
+
+if (falhas.length) {
+  console.log(`\n❌ ${falhas.length} falha(s)`);
+  process.exit(1);
+}
+console.log('\n✅ Addon OK no teste simulado');
