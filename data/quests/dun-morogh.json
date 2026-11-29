@@ -1510,5 +1510,135 @@
       "tipo dos itens"
     ],
     "objetivoOficial": "Pegue de volta a carne-seca do Tundra MacGrann do armário de carnes roubado, na caverna do Velho Barbafria. Requirements: - Carne-seca do MacGrann"
+  },
+  {
+    "id": "q5626",
+    "wowheadId": 5626,
+    "nomePt": "Em favor da Luz",
+    "nomeEn": "In Favor of the Light",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-sacerdote",
+    "ordem": 0.5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "sacerdote",
+    "raca": null,
+    "quemDa": {
+      "nome": "Branstock Khalder",
+      "nomeEn": "Branstock Khalder",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida (Altabigorna)",
+      "coords": [
+        28.6,
+        66.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Maxan Begurno",
+      "nomeEn": "Maxan Anvol",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        47.3,
+        52.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q5625"
+    ],
+    "xp": 90,
+    "objetivo": "Falar com Maxan Begurno, o treinador de Sacerdote em Kharanos.",
+    "oQueFazer": "Pegue a quest com Branstock Khalder no Vale Cristalgida e atravesse o túnel até Kharanos para falar com Maxan Begurno.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "É a quest de classe que libera a sua primeira toga de Sacerdote.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=5626",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/5626",
+      "https://classicdb.ch/?quest=5626",
+      "https://www.wowhead.com/classic/pt/npc=837",
+      "https://www.wowhead.com/classic/pt/npc=1226"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "nível (classicdb mostra nível 4 e exige nível 5)"
+    ],
+    "objetivoOficial": "Fale com Maxan Begurno em Dun Morogh."
+  },
+  {
+    "id": "q5625",
+    "wowheadId": 5625,
+    "nomePt": "Vestes da Luz",
+    "nomeEn": "Garments of the Light",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-sacerdote",
+    "ordem": 0.6,
+    "tipo": "usar",
+    "principal": false,
+    "classe": "sacerdote",
+    "raca": null,
+    "quemDa": {
+      "nome": "Maxan Begurno",
+      "nomeEn": "Maxan Anvol",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        47.3,
+        52.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Maxan Begurno",
+      "nomeEn": "Maxan Anvol",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": [
+        47.3,
+        52.2
+      ]
+    },
+    "preRequisitos": [
+      "q5626"
+    ],
+    "proximas": [],
+    "xp": 270,
+    "objetivo": "Curar o Montanhista Dolf com Cura Inferior (Grau 2) e dar Fortitude nele.",
+    "oQueFazer": "Ache o Montanhista Dolf ferido ao sul de Kharanos, use Cura Inferior (Grau 2) e depois Palavra de Poder: Fortitude nele. Volte ao Maxan.",
+    "recompensas": {
+      "escolha": false,
+      "itens": [
+        {
+          "nome": "Vestes de Luz do Frei",
+          "nomeEn": "Friar's Robes of the Light",
+          "tipo": "Tecido - Peito",
+          "bomParaSacerdote": true,
+          "motivo": "Toga de Sacerdote: +1 Espírito e 10 de armadura."
+        }
+      ]
+    },
+    "dica": "Precisa de Cura Inferior Grau 2 (nível 4 no treinador).",
+    "equipamentoUtil": true,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=5625",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/5625",
+      "https://classicdb.ch/?quest=5625",
+      "https://nether.wowhead.com/classic/pt/tooltip/item/16605",
+      "https://nether.wowhead.com/classic/pt/tooltip/npc/12427",
+      "https://www.wowhead.com/classic/pt/npc=1226"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "coordenadas do Montanhista Dolf (\"ao sul de Kharanos\")",
+      "nível (classicdb mostra nível 4 e exige nível 5)"
+    ],
+    "objetivoOficial": "Encontre o Montanhista Dolf e cure suas feridas usando Cura Inferior (Grau 2). Depois disso, conceda a ele Palavra de Poder: Fortitude e fale novamente com Maxan Begurno em Kharanos. Requirements: - Curar e fortificar o Montanhista Dolf"
   }
 ]

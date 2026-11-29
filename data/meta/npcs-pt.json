@@ -288,5 +288,15 @@
     "id": 164867,
     "tipo": "object",
     "nomePt": "PROCURA-SE"
+  },
+  "Branstock Khalder": {
+    "id": 837,
+    "tipo": "npc",
+    "nomePt": "Branstock Khalder"
+  },
+  "Maxan Anvol": {
+    "id": 1226,
+    "tipo": "npc",
+    "nomePt": "Maxan Begurno"
   }
 }

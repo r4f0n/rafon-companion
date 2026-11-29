@@ -12,6 +12,8 @@ export interface QuestForaDoMapa {
   objetivo: string | null;
   nivel: number | null;
   origem: 'diario' | 'concluida';
+  /** Buscada no Wowhead e sem página: quest interna do WoW Forever (marcador invisível) */
+  semPagina?: boolean;
 }
 
 interface Cache {
@@ -43,7 +45,7 @@ export function listarForaDoMapa(estado: EstadoSalvo, idsNoMapa: Set<number>): Q
   }
   for (const id of j.concluidasForaDoMapa) {
     if (vistos.has(id)) continue;
-    lista.push({ id, nome: cache[id]?.nome ?? null, objetivo: cache[id]?.objetivo ?? null, nivel: null, origem: 'concluida' });
+    lista.push({ id, nome: cache[id]?.nome ?? null, objetivo: cache[id]?.objetivo ?? null, nivel: null, origem: 'concluida', semPagina: String(id) in cache && cache[id] === null });
   }
   return lista;
 }
@@ -77,6 +79,7 @@ export async function buscarNomes(ids: number[], limite = 40): Promise<number> {
 /** Texto pronto para pedir ao Claude o próximo trecho do mapa */
 export function pedidoProximoTrecho(lista: QuestForaDoMapa[], nivel: number): string {
   const linhas = lista
+    .filter((q) => !q.semPagina)
     .slice(0, 60)
     .map((q) => `- q${q.id}${q.nome ? ` "${q.nome}"` : ''}${q.nivel ? ` [${q.nivel}]` : ''}${q.origem === 'diario' ? ' (no diário agora)' : ' (já concluída)'}`);
   return [

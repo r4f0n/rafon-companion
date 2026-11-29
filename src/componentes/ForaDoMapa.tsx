@@ -7,6 +7,7 @@ interface Item {
   objetivo: string | null;
   nivel: number | null;
   origem: 'diario' | 'concluida';
+  semPagina?: boolean;
 }
 
 async function pedir<T>(url: string, metodo = 'GET'): Promise<T> {
@@ -35,11 +36,13 @@ export function ForaDoMapa() {
   }, []);
   useEffect(carregar, [carregar, p?.jogo?.sincronizadoEm]);
 
-  if (!p?.jogo || lista.length === 0) return null;
+  const internas = lista.filter((q) => q.semPagina);
+  const uteis = lista.filter((q) => !q.semPagina);
+  if (!p?.jogo || uteis.length === 0) return null;
 
-  const semNome = lista.filter((q) => !q.nome).length;
-  const doDiario = lista.filter((q) => q.origem === 'diario');
-  const concluidas = lista.filter((q) => q.origem === 'concluida');
+  const semNome = uteis.filter((q) => !q.nome).length;
+  const doDiario = uteis.filter((q) => q.origem === 'diario');
+  const concluidas = uteis.filter((q) => q.origem === 'concluida');
   const visiveis = todas ? concluidas : concluidas.slice(0, 12);
 
   const buscarNomes = async () => {
@@ -78,7 +81,7 @@ export function ForaDoMapa() {
   return (
     <section className="moldura rounded-2xl p-5 md:col-span-3">
       <h2 className="font-titulo text-lg font-bold text-ouro-200">
-        🗺️ O mapa pode crescer <span className="font-corpo text-sm font-normal text-texto-suave">({lista.length} quests do jogo ainda fora do mapa)</span>
+        🗺️ O mapa pode crescer <span className="font-corpo text-sm font-normal text-texto-suave">({uteis.length} quests do jogo ainda fora do mapa)</span>
       </h2>
       <div className="mt-3 grid gap-5 md:grid-cols-2">
         <div>
@@ -128,6 +131,11 @@ export function ForaDoMapa() {
               📋 Copiar pedido para o Claude
             </button>
           </div>
+          {internas.length > 0 && (
+            <p className="mt-3 text-xs text-texto-suave">
+              🔒 {internas.length} quests internas do WoW Forever (sem página no Wowhead, provavelmente marcadores invisíveis do jogo) foram deixadas de fora.
+            </p>
+          )}
           <details className="mt-3">
             <summary className="cursor-pointer text-xs text-texto-suave">Ver o pedido</summary>
             <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-noite-950 p-3 text-xs whitespace-pre-wrap text-texto-suave">{pedido}</pre>

@@ -61,7 +61,7 @@ Esses dados são preenchidos pela sincronização com o addon:
 - o diário do jogo, com o progresso dos objetivos;
 - os talentos;
 - as magias conhecidas;
-- `concluidasForaDoMapa`: ids de quests concluídas no jogo que o mapa ainda não tem. Use essa lista para montar o próximo trecho do mapa, com `npm run achar` ou a API de tooltip do Wowhead.
+- `concluidasForaDoMapa`: ids de quests concluídas no jogo que o mapa ainda não tem. Use essa lista para montar o próximo trecho do mapa, com `npm run achar` ou a API de tooltip do Wowhead. **Atenção:** o WoW Forever tem quests internas, com ids a partir de ~95000, que não têm página no Wowhead (são marcadores invisíveis). O app as marca como `semPagina` e as deixa fora do pedido. Não as coloque no mapa.
 
 São campos opcionais, então não precisaram de migração.
 

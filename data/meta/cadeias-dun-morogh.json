@@ -45,5 +45,11 @@
     "zona": "dun-morogh",
     "nomePt": "Missões avulsas",
     "principal": false
+  },
+  {
+    "id": "dun-morogh-sacerdote",
+    "zona": "dun-morogh",
+    "nomePt": "Sacerdote (quest de classe)",
+    "principal": false
   }
 ]
