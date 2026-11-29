@@ -16,15 +16,19 @@ const ROTULO_CURTO: Record<StatusQuest, string> = {
 };
 
 export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQuest>>) {
-  const { quest, cor, ehProximo } = data;
+  const { quest, cor, ehProximo, passo } = data;
   const p = usePersonagem();
   const aberta = useLoja((s) => s.questAberta === quest.id);
   const status = statusDe(p, quest.id);
-  const feita = status === 'concluida' || status === 'pulada';
+  const feita = status === 'concluida';
+  const pulada = status === 'pulada';
   const nivel = p?.nivel ?? 1;
-  const principal = quest.principal;
+  // "Rota" = principal ou pré-requisito de uma principal (shared/rota.ts)
+  const principal = passo !== null && !pulada;
   const premio = resumoRecompensa(quest);
   const destaque = aberta || ehProximo;
+  // Visuais: feita (verde), rota a fazer (dourado forte), secundária ou pulada (apagada)
+  const apagada = !destaque && ((!feita && !principal) || pulada);
 
   const marcar = (e: React.MouseEvent, s: StatusQuest) => {
     e.stopPropagation(); // não abre/fecha o cartão
@@ -37,25 +41,35 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
     <div className="relative" style={{ width: NODE_W, height: NODE_H }}>
       <Handle type="target" position={Position.Left} />
       <div
-        className={`flex h-full flex-col gap-1.5 rounded-xl border px-3 pt-2 pb-2 transition-[transform,background-color,opacity] duration-200 hover:-translate-y-0.5 ${
+        className={`flex h-full flex-col gap-1.5 rounded-xl border px-3 pt-2 pb-2 transition-[transform,background-color,opacity] duration-200 hover:-translate-y-0.5 hover:opacity-100 ${
           ehProximo ? 'brilho-atual' : ''
-        }`}
+        } ${apagada ? 'opacity-45' : feita && !aberta ? 'opacity-90' : 'opacity-100'}`}
         style={{
           background: feita
-            ? 'linear-gradient(180deg, rgb(17 27 56 / 0.75), rgb(10 17 34 / 0.85))'
+            ? 'linear-gradient(180deg, rgb(24 70 46 / 0.95), rgb(12 36 28 / 0.95))'
             : principal
-              ? 'linear-gradient(180deg, rgb(54 46 28 / 0.98), rgb(19 22 40 / 0.98) 55%)'
-              : 'linear-gradient(180deg, rgb(26 39 73 / 0.98), rgb(13 21 48 / 0.98))',
-          borderColor: destaque ? 'var(--color-ouro-300)' : principal ? 'rgb(227 189 92 / 0.75)' : `${cor}66`,
-          borderLeft: `4px solid ${principal ? '#e3bd5c' : cor}`,
-          boxShadow: principal && !feita && !ehProximo ? '0 0 14px rgb(227 189 92 / 0.18)' : undefined,
-          opacity: feita && !aberta ? 0.7 : 1,
+              ? 'linear-gradient(180deg, rgb(74 60 26 / 0.98), rgb(24 24 38 / 0.98) 60%)'
+              : 'linear-gradient(180deg, rgb(22 30 52 / 0.95), rgb(13 19 38 / 0.95))',
+          borderColor: destaque
+            ? 'var(--color-ouro-300)'
+            : feita
+              ? 'rgb(95 208 122 / 0.55)'
+              : principal
+                ? 'rgb(227 189 92 / 0.95)'
+                : 'rgb(80 96 130 / 0.45)',
+          borderLeft: `4px solid ${feita ? '#5fd07a' : principal ? '#e3bd5c' : `${cor}80`}`,
+          boxShadow: principal && !feita && !ehProximo ? '0 0 18px rgb(227 189 92 / 0.35)' : undefined,
         }}
-        title={`${quest.nomePt} (${quest.nomeEn})`}
+        title={`${quest.nomePt} (${quest.nomeEn})${principal ? ` · Rota principal, passo ${passo}` : ' · Secundária (opcional)'}`}
       >
         {/* Linha 1: estrela, tipo, nome (até 2 linhas) e nível */}
         <div className="flex items-start gap-2">
-          {principal && (
+          {feita && (
+            <span className="text-base leading-5" title="Já feita" aria-label="Já feita">
+              ✅
+            </span>
+          )}
+          {quest.principal && !feita && (
             <span className="text-base leading-5 text-ouro-300" title="Quest principal" aria-label="Quest principal">
               ⭐
             </span>
@@ -65,7 +79,7 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
           </span>
           <div
             className={`line-clamp-2 min-w-0 flex-1 text-[0.9rem] leading-5 font-semibold ${
-              feita ? 'text-texto-suave line-through decoration-1' : principal ? 'text-ouro-200' : 'text-texto'
+              feita ? 'text-st-concluida' : principal ? 'text-ouro-200' : 'text-texto-suave'
             }`}
           >
             {quest.nomePt}
@@ -131,6 +145,16 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
           })}
         </div>
       </div>
+      {passo !== null && (
+        <span
+          className={`absolute -top-3 left-3 rounded-full border px-2 py-0.5 text-[0.65rem] font-bold tracking-wide uppercase shadow ${
+            feita ? 'border-st-concluida/60 bg-noite-900 text-st-concluida' : 'border-ouro-300 bg-noite-900 text-ouro-200'
+          }`}
+          title="Passo da rota principal"
+        >
+          Rota {passo}
+        </span>
+      )}
       {ehProximo && (
         <span className="absolute -top-3 right-4 rounded-full bg-ouro-400 px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-noite-950 uppercase shadow">
           Próximo passo
@@ -214,7 +238,7 @@ export const NoCadeia = memo(function NoCadeia({ data }: NodeProps<Node<DadosNoC
           {cadeia.nomePt}
         </div>
         <div className="mt-0.5 text-[0.7rem] tracking-wider text-texto-suave uppercase">
-          {cadeia.principal ? 'Cadeia principal' : 'Secundária'}
+          {cadeia.principal ? 'Rota principal' : 'Secundária (opcional)'}
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { passosDaRota } from '../../shared/rota';
 import type { DadosJogo, Personagem, Quest, StatusQuest, TipoQuest } from '../../shared/types';
 
 export const ICONE_TIPO: Record<TipoQuest, string> = {
@@ -87,13 +88,19 @@ export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
   };
   // Zona onde o personagem está (vem do addon), para preferir quests dali
   const zonaAtual = p.jogo?.zona ? dados.mundo.zonas.find((z) => normalizar(z.nomePt) === normalizar(p.jogo!.zona))?.id : undefined;
+  // Rota principal: principais + o que elas exigem antes (shared/rota.ts)
+  const rota = passosDaRota(
+    dados.quests.filter((q) => questServe(q, p)),
+    ordemZona,
+  );
   const peso = (q: Quest) => [
     statusDe(p, q.id) === 'andamento' ? 0 : 1,
     continuaCadeia(q) && faixa(q) === 0 ? 0 : 1,
     faixa(q),
     zonaAtual && q.zona === zonaAtual ? 0 : 1,
-    q.principal ? 0 : 1,
+    rota.has(q.id) ? 0 : 1,
     ordemZona.get(q.zona) ?? 99,
+    rota.get(q.id) ?? 0,
     q.ordem,
   ];
   candidatas.sort((a, b) => {

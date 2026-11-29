@@ -3,6 +3,7 @@
 // e as quests andam da esquerda para a direita conforme os pré-requisitos.
 import type { Edge, Node } from '@xyflow/react';
 import type { Cadeia, DadosJogo, Personagem, Quest, Zona } from '../../shared/types';
+import { passosDaRota } from '../../shared/rota';
 import type { Filtros } from '../store';
 import { questServe, statusDe } from './quests';
 
@@ -24,6 +25,8 @@ export interface DadosNoQuest extends Record<string, unknown> {
   quest: Quest;
   cor: string;
   ehProximo: boolean;
+  /** Número do passo na rota principal (null = secundária) */
+  passo: number | null;
 }
 export interface DadosNoZona extends Record<string, unknown> {
   zona: Zona;
@@ -53,10 +56,16 @@ export function corDaCadeia(cadeias: Cadeia[], id: string): string {
   return CORES_SECUNDARIAS[Math.max(0, i) % CORES_SECUNDARIAS.length];
 }
 
-export function questVisivel(q: Quest, p: Personagem, f: Filtros): boolean {
+/** Passos da rota principal para este personagem (id da quest → número) */
+export function rotaDoPersonagem(dados: DadosJogo, p: Personagem): Map<string, number> {
+  const ordemZona = new Map(dados.mundo.zonas.map((z) => [z.id, z.ordem]));
+  return passosDaRota(dados.quests.filter((q) => questServe(q, p)), ordemZona);
+}
+
+export function questVisivel(q: Quest, p: Personagem, f: Filtros, rota: Map<string, number>): boolean {
   if (!questServe(q, p)) return false;
   if (f.meuNivel && (q.nivel < p.nivel - 4 || q.nivel > p.nivel + 3)) return false;
-  if (f.importantes && !q.principal) return false;
+  if (f.importantes && !rota.has(q.id)) return false;
   if (f.equipamento && !q.equipamentoUtil) return false;
   if (f.sacerdote && q.classe !== 'sacerdote') return false;
   if (!f.mostrarConcluidas) {
@@ -120,7 +129,8 @@ export function montarMapa(
 ): { nodes: Node[]; edges: Edge[] } {
   const nodes: Node[] = [];
   const edges: Edge[] = [];
-  const visiveis = dados.quests.filter((q) => questVisivel(q, p, filtros));
+  const rota = rotaDoPersonagem(dados, p);
+  const visiveis = dados.quests.filter((q) => questVisivel(q, p, filtros, rota));
   const idsVisiveis = new Set(visiveis.map((q) => q.id));
   const zonaDe = new Map(dados.quests.map((q) => [q.id, q.zona]));
   const cadeias = dados.mundo.cadeias;
@@ -192,7 +202,7 @@ export function montarMapa(
             id: q.id,
             type: 'quest',
             position: { x: PAD + LABEL_W + col * (NODE_W + GAP_X), y: yFaixa + lin * (NODE_H + GAP_Y) },
-            data: { quest: q, cor, ehProximo: q.id === proximoId } satisfies DadosNoQuest,
+            data: { quest: q, cor, ehProximo: q.id === proximoId, passo: rota.get(q.id) ?? null } satisfies DadosNoQuest,
             draggable: false,
             zIndex: aberta ? 1000 : 10,
             width: NODE_W,
@@ -248,6 +258,26 @@ export function montarMapa(
         zIndex: 5,
       });
     }
+  }
+
+  // Linha da rota principal (só no filtro "Só a rota", para não poluir o mapa):
+  // liga cada passo ao seguinte quando estão na mesma zona e ainda não há
+  // ligação de pré-requisito entre eles (pontilhada dourada).
+  const passos = filtros.importantes ? [...rota.entries()].sort((a, b) => a[1] - b[1]).map(([id]) => id) : [];
+  const ligadas = new Set(edges.map((e) => e.id));
+  for (let i = 1; i < passos.length; i++) {
+    const [de, para] = [passos[i - 1], passos[i]];
+    if (!idsVisiveis.has(de) || !idsVisiveis.has(para) || zonaDe.get(de) !== zonaDe.get(para)) continue;
+    if (ligadas.has(`${de}->${para}`) || ligadas.has(`${para}->${de}`)) continue;
+    const feita = ['concluida', 'pulada'].includes(statusDe(p, para));
+    edges.push({
+      id: `rota-${de}->${para}`,
+      source: de,
+      target: para,
+      type: 'default',
+      style: { stroke: COR_PRINCIPAL, strokeOpacity: feita ? 0.25 : 0.6, strokeWidth: 1.6, strokeDasharray: '3 7' },
+      zIndex: 4,
+    });
   }
 
   return { nodes, edges };

@@ -22,7 +22,7 @@
 | `nivel` / `nivelMin` | Nível da quest / nível mínimo para pegar |
 | `zona` / `cadeia` / `ordem` | Onde aparece no mapa e a ordem sugerida |
 | `tipo` | `matar`, `coletar`, `falar`, `explorar`, `masmorra`, `usar` (define o ícone) |
-| `principal` | Cadeia principal (`true`) ou secundária |
+| `principal` | `true` só para as cadeias que contam a história da zona e levam adiante (ex.: cervejaria de Dun Morogh, escavação de Loch Modan). Quest avulsa, sem cadeia, é `false` (ex.: q267 foi corrigida). A **rota principal** (`shared/rota.ts`) = principais + os pré-requisitos delas, numerada por nível → zona → `ordem` |
 | `classe` / `raca` | `null` = todos; `"sacerdote"` = só Sacerdote |
 | `quemDa` / `quemRecebe` | NPC, zona, local e `coords` (`null` se não confirmadas) |
 | `preRequisitos` / `proximas` | Ids que ligam as quests (podem apontar para outras zonas) |

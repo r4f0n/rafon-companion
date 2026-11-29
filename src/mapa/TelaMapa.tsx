@@ -7,7 +7,7 @@ import { tiposDeNo } from './nos';
 
 const FILTROS: { chave: keyof Filtros; rotulo: string; dica: string }[] = [
   { chave: 'meuNivel', rotulo: '🎚️ Do meu nível', dica: 'Só quests perto do seu nível' },
-  { chave: 'importantes', rotulo: '⭐ Só importantes', dica: 'Só as cadeias principais' },
+  { chave: 'importantes', rotulo: '⭐ Só a rota', dica: 'Só a rota principal, em ordem (1, 2, 3...)' },
   { chave: 'equipamento', rotulo: '🛡️ Dão equipamento', dica: 'Só quests com equipamento útil para Sacerdote' },
   { chave: 'sacerdote', rotulo: '✨ De Sacerdote', dica: 'Só quests de classe' },
   { chave: 'mostrarConcluidas', rotulo: '✅ Mostrar feitas', dica: 'Mostrar quests concluídas e puladas' },

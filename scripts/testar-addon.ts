@@ -365,7 +365,7 @@ rodar(
   _QUESTS_REAIS = RafonCompanionDados.quests
   RafonCompanionDados.quests = {
     [314] = { n = "Amarre sua cabra", nv = 12, min = 10, oz = 2, o = 20, p = false, da = { m = 1426, x = 63, y = 50 }, pre = {} },
-    [267] = { n = "A ameaça dos troggs", nv = 12, min = 10, oz = 4, o = 6, p = true, da = { m = 1432, x = 37, y = 41 }, pre = {} },
+    [224] = { n = "Em defesa das terras do Rei", nv = 12, min = 10, oz = 4, o = 7, p = true, r = 20, da = { m = 1432, x = 37, y = 41 }, pre = {} },
     [310] = { n = "A guerra das cervejas", nv = 6, min = 4, oz = 2, o = 12, p = true, da = { m = 1426, x = 30, y = 45 }, pre = {} },
   }
   _GNQ = C_QuestLog.GetNumQuestLogEntries
@@ -374,11 +374,11 @@ rodar(
 `,
   'roteiro curto',
 );
-ok(json<number>('RafonCompanion.proximoPasso().id') === 267, 'fora das zonas do roteiro: escolhe a quest PRINCIPAL do seu nível (não a secundária)');
+ok(json<number>('RafonCompanion.proximoPasso().id') === 224, 'fora das zonas do roteiro: escolhe a quest PRINCIPAL do seu nível (não a secundária)');
 rodar(`_POS.mapa = 1426`, 'em dun morogh');
 ok(json<number>('RafonCompanion.proximoPasso().id') === 314, 'estando na zona, prefere a quest dali');
 rodar(`_POS.mapa = 1453 RafonCompanion.atualizarPainel()`, 'painel principal');
-ok(limpa(json<string>('RafonCompanion.painel.quest._texto')).includes('* CADEIA PRINCIPAL'), 'painel mostra se é cadeia principal');
+ok(limpa(json<string>('RafonCompanion.painel.quest._texto')).includes('* ROTA PRINCIPAL - passo 20'), 'painel mostra que é da rota principal e o passo');
 rodar(`RafonCompanionDados.quests = _QUESTS_REAIS C_QuestLog.GetNumQuestLogEntries = _GNQ _POS.mapa = 1432`, 'restaura');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
@@ -391,6 +391,29 @@ rodar(`RafonCompanion.mostrarSeta(false)`, 'caixinha off');
 ok(json<boolean>('RafonCompanion.setaAtiva()') === false && json<boolean>('RafonSeta._shown') === false, 'caixinha desmarcada esconde a seta');
 rodar(`RafonCompanion.mostrarSeta(true)`, 'caixinha on');
 ok(json<boolean>('RafonCompanion.setaAtiva()') === true && json<boolean>('RafonSeta._shown') === true, 'caixinha marcada mostra a seta');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\n1.15.0 (rota principal numerada):');
+const rq = (id: number, campo: string) => json<unknown>(`(RafonCompanionDados.quests[${id}] or {}).${campo}`);
+ok(rq(267, 'p') === false, 'q267 (A ameaça dos troggs) é avulsa: não está na rota');
+ok(rq(224, 'p') === true && typeof rq(224, 'r') === 'number', 'q224 (Em defesa das terras do Rei) está na rota com número de passo');
+ok(rq(301, 'p') === true && (rq(301, 'r') as number) < (rq(273, 'r') as number), 'pré-requisito de principal entra na rota antes dela (q301 antes da q273)');
+ok(rq(182, 'r') === 1, 'a rota começa na A caverna dos trolls (passo 1)');
+rodar(
+  `
+  _QUESTS_REAIS = RafonCompanionDados.quests
+  RafonCompanionDados.quests = {
+    [237] = { n = "Defesa 2", nv = 12, min = 10, oz = 4, o = 1, p = true, r = 27, da = { m = 1432, x = 30, y = 30 }, pre = {} },
+    [273] = { n = "Suprimentos", nv = 12, min = 10, oz = 4, o = 50, p = true, r = 24, da = { m = 1432, x = 40, y = 40 }, pre = {} },
+  }
+  _GNQ = C_QuestLog.GetNumQuestLogEntries
+  C_QuestLog.GetNumQuestLogEntries = function() return 0 end
+  _POS.mapa = 1432
+`,
+  'rota curta',
+);
+ok(json<number>('RafonCompanion.proximoPasso().id') === 273, 'entre duas da rota, vai pelo número do passo (não pela ordem da zona)');
+rodar(`RafonCompanionDados.quests = _QUESTS_REAIS C_QuestLog.GetNumQuestLogEntries = _GNQ`, 'restaura 1.15');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 // ---- (testes das fases seguintes entram aqui) ----

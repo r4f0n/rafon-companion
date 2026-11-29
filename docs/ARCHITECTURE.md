@@ -52,6 +52,7 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 |---|---|
 | `shared/types.ts` | Todos os tipos: `Quest`, `Zona`, `Cadeia`, `TabelaXp`, `Personagem`, `EstadoSalvo` |
 | `shared/xp.ts` | Regra de XP: somar e subtrair XP, subir e descer de nível |
+| `shared/rota.ts` | Rota principal: principais + pré-requisitos delas, numeradas (mapa, próximo passo e addon) |
 | `server/index.ts` | Rotas da API, proteção de Host, servir `dist/`, abrir o navegador |
 | `server/dados.ts` | Junta `mundo.json` + `cadeias-*.json` + `quests/*.json` + `xp-cata.json` |
 | `server/armazenamento.ts` | Progresso: escrita atômica, backup diário (guarda 14) e migrações |
@@ -78,7 +79,7 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 3. A ordem:
    - as que continuam uma cadeia e estão no nível certo;
    - depois a faixa de nível: no nível (de −3 a +), depois verdes, depois as que ainda não pode pegar, depois as cinzas;
-   - depois a zona onde o personagem está (vem do addon), a cadeia principal, a ordem da zona e o campo `ordem`.
+   - depois a zona onde o personagem está (vem do addon), a rota principal (`shared/rota.ts`: principais + pré-requisitos delas), a ordem da zona, o passo da rota e o campo `ordem`.
 4. A tela **Hoje** (`metaDoDia`) repete o próximo passo como se fosse concluindo cada quest, até subir 1 nível.
 
 ### "Já fiz todas as anteriores"

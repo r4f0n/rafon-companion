@@ -357,10 +357,10 @@
     "nivel": 12,
     "nivelMin": 10,
     "zona": "loch-modan",
-    "cadeia": "loch-modan-defesa-do-rei",
+    "cadeia": "loch-modan-avulsas",
     "ordem": 6,
     "tipo": "coletar",
-    "principal": true,
+    "principal": false,
     "classe": null,
     "raca": null,
     "quemDa": {

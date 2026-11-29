@@ -21,6 +21,12 @@ Tema dark fantasy da **Aliança**: azul profundo + dourado, com textura sutil de
 - Sacerdote: branco #e9edf5
 - secundárias: rotação de 8 cores
 
+**Quadradinho da quest** (`nos.tsx → NoQuest`):
+- **feita:** fundo e borda verdes, ✅ e nome em `st-concluida`;
+- **rota principal a fazer:** fundo e borda dourados com brilho e selo `Rota N`;
+- **secundária ou pulada:** apagada (`opacity-45`), volta ao normal ao passar o mouse;
+- aberta ou próximo passo: sempre visível.
+
 **Cor do nível** (`corDoNivel`), igual ao jogo: vermelho ≥ +5, laranja ≥ +3, amarelo −2 a +2, verde −5 a −3, cinza abaixo disso.
 
 ## Tipografia

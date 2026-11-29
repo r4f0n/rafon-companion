@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `App` | `src/App.tsx` | Menu lateral + cabeçalho + troca de telas, carregando e erro | — |
 | `TelaMapa` | `src/mapa/TelaMapa.tsx` | Mapa mental com busca, filtros, minimapa e botão Próximo passo | — |
-| `NoQuest` | `src/mapa/nos.tsx` | Quadradinho da quest, com ⭐ e fundo dourado nas principais. Mostra o tipo, o nome (2 linhas), o nível, o XP, o dinheiro, o item indicado para Sacerdote (`resumoRecompensa`) e 4 botões de status. Os botões não abrem o cartão; o clique no resto abre o `CartaoQuest` | dados do React Flow `{ quest, cor, ehProximo }` |
+| `NoQuest` | `src/mapa/nos.tsx` | Quadradinho da quest: verde quando feita, dourado com selo "Rota N" na rota principal, apagado quando secundária (ver DESIGN_SYSTEM). Mostra o tipo, o nome (2 linhas), o nível, o XP, o dinheiro, o item indicado para Sacerdote (`resumoRecompensa`) e 4 botões de status. Os botões não abrem o cartão; o clique no resto abre o `CartaoQuest` | dados do React Flow `{ quest, cor, ehProximo, passo }` |
 | `NoZona` / `NoCadeia` / `NoRegiao` | `src/mapa/nos.tsx` | Fundo da zona com progresso, rótulo da faixa da cadeia, título da região | dados do React Flow |
 | `CartaoQuest` | `src/mapa/CartaoQuest.tsx` | Quest aberta: 🎯📍⚔️🎁💡⚠️🔗, botões de status, "Já fiz todas as anteriores", fonte | `{ quest, cor }` |
 | `BarraPersonagem` | `src/componentes/BarraPersonagem.tsx` | Nome, nível e barra de XP animada. Clique abre a edição de nível/XP | — |

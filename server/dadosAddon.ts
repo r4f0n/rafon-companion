@@ -2,6 +2,7 @@
 // estalagens, voos) num arquivo Lua que o addon carrega dentro do jogo.
 // Só dados do projeto, nada inventado: o que não foi verificado vai marcado (v = false).
 import type { DadosJogo, LocalNpc, Quest } from '../shared/types';
+import { passosDaRota } from '../shared/rota';
 import { lerSavedVariables } from './luaSavedVariables';
 
 /** uiMapID do Classic para cada zona (C_Map). Usado pela seta e pelos marcadores. */
@@ -56,7 +57,10 @@ const idsParaNumeros = (ids: string[]) => ids.map((i) => Number(i.slice(1))).fil
 export function montarDadosAddon(dados: DadosJogo) {
   const ordemZona = new Map(dados.mundo.zonas.map((z) => [z.id, z.ordem]));
   const quests: Record<string, ValorLua> = {};
-  for (const q of dados.quests.filter(servePara)) {
+  const serve = dados.quests.filter(servePara);
+  // Rota principal: principais + o que elas exigem antes, numerada (shared/rota.ts)
+  const rota = passosDaRota(serve, ordemZona);
+  for (const q of serve) {
     const melhor = q.recompensas.itens.find((i) => i.bomParaSacerdote);
     quests[String(wid(q))] = {
       n: q.nomePt,
@@ -65,7 +69,9 @@ export function montarDadosAddon(dados: DadosJogo) {
       z: q.zona,
       oz: ordemZona.get(q.zona) ?? 99,
       o: q.ordem,
-      p: q.principal,
+      // p = faz parte da rota principal; r = número do passo na rota
+      p: rota.has(q.id),
+      r: rota.get(q.id) ?? null,
       t: q.tipo,
       ob: q.objetivo,
       // "Como fazer" e "Cuidado" para o painel (sem referências internas como "(q416)")

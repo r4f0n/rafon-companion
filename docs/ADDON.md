@@ -23,7 +23,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ### `RafonCompanionDados` (gerado)
 - `quests[idWowhead]`, com os campos:
-  - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` principal, `t` tipo, `ob` objetivo, `qf` como fazer, `cu` cuidado;
+  - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` faz parte da rota principal, `r` número do passo na rota, `t` tipo, `ob` objetivo, `qf` como fazer, `cu` cuidado;
   - `da` (quem dá) e `rc` (quem recebe), cada um com `{n, zn, m, x, y, l}`, onde `m` é o uiMapID;
   - `pre` e `prox` (listas de ids), `xp`, `item` (melhor item para Sacerdote), `din` (dinheiro), `esc` (escolha 1), `rw` (itens: `{n, t, b}`) e `v` (verificado).
 - `magias[]`: `{nv, n, g, id, e}`.
@@ -114,3 +114,4 @@ Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.b
   - caixinha **Seta** no topo do painel, que liga e desliga a seta (`RC.setaAtiva`);
   - a **distância** aparece no painel, na linha de pegar, entregar ou objetivo;
   - bloco **RECOMPENSA** com XP, dinheiro e todos os itens ("Escolha 1", "boa p/ você"), vindo de `rw`, `din` e `esc` nos dados |
+| 1.15.0 | **Relato do Rafa:** "A ameaça dos troggs" (q267) aparecia como principal, mas é avulsa. Corrigido nos dados. Agora `p` vem da **rota principal** (`shared/rota.ts`): as principais mais tudo o que elas exigem antes, numeradas em `r`. O painel mostra "* ROTA PRINCIPAL - passo N" e, entre quests da rota, escolhe pelo número do passo |
