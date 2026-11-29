@@ -102,11 +102,14 @@ function RC.proximoPasso()
   return nil
 end
 
--- ---------- Interface ----------
+-- ---------- Interface (duas abas: Quest e Coach) ----------
 local db
-local painel, nome, acao, objetivos, xpTexto, barra, alerta, rodape
+local painel, conteudoQuest, conteudoCoach, xpTexto, barra, rodape
+local abas = {}
 local linhasDiario = {}
 RC.painel = {}
+
+local TITULO = function(t) return RC.COR .. t .. "|r" end -- títulos de bloco (já em maiúsculas: o Lua não converte acentos)
 
 local function salvarPosicao()
   if not painel or not db then return end
@@ -137,23 +140,38 @@ end
 local function aplicarLarguras()
   if not painel then return end
   local w = (painel:GetWidth() or 260) - 20
-  for _, fs in ipairs({ nome, acao, objetivos, xpTexto, alerta, rodape }) do
+  for _, fs in ipairs({ conteudoQuest, conteudoCoach, xpTexto, rodape }) do
     if fs then fs:SetWidth(w) end
   end
+  if barra then barra:SetWidth(w) end
   for _, l in ipairs(linhasDiario) do l:SetWidth(w) end
 end
 
-local function aplicarMinimizado()
+local function abaAtual() return (db and db.aba) or "quest" end
+
+local function aplicarVisibilidade()
   if not painel then return end
   local corpo = not db.minimizado
-  for _, fs in ipairs({ acao, objetivos, xpTexto, alerta, rodape }) do
-    if fs then fs:SetShown(corpo) end
+  local quest = abaAtual() == "quest"
+  conteudoQuest:SetShown(corpo and quest)
+  conteudoCoach:SetShown(corpo and not quest)
+  for _, l in ipairs(linhasDiario) do l:SetShown(corpo and quest and l.ativa) end
+  for _, fs in ipairs({ xpTexto, rodape }) do fs:SetShown(corpo) end
+  barra:SetShown(corpo)
+  for nomeAba, b in pairs(abas) do
+    b.texto:SetText((nomeAba == abaAtual() and RC.COR or RC.CINZA) .. b.rotulo .. "|r")
   end
-  if barra then barra:SetShown(corpo) end
-  for _, l in ipairs(linhasDiario) do l:SetShown(corpo and l.ativa) end
   if painel.grip then painel.grip:SetShown(corpo and not db.fixo) end
-  painel:SetHeight(corpo and (db.h or 230) or 42)
+  painel:SetHeight(corpo and (db.h or 300) or 42)
   painel.botaoMin.texto:SetText(db.minimizado and "+" or "-")
+end
+
+function RC.trocarAba(nomeAba)
+  if not db then return end
+  db.aba = nomeAba
+  db.minimizado = false
+  aplicarVisibilidade()
+  RC.atualizarPainel()
 end
 
 local function criarPainel()
@@ -161,9 +179,10 @@ local function criarPainel()
   db.ui = db.ui or {}
   db.ui.painel = db.ui.painel or { aberto = true }
   db = db.ui.painel
+  if (db.h or 0) < 260 then db.h = 300 end -- o painel novo precisa de um pouco mais de altura
 
   painel = CreateFrame("Frame", "RafonPainel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  painel:SetSize(db.w or 280, db.h or 230)
+  painel:SetSize(db.w or 300, db.h or 300)
   painel:SetPoint(db.ponto or "TOPRIGHT", UIParent, db.pontoRel or "TOPRIGHT", db.x or -220, db.y or -200)
   painel:SetFrameStrata("MEDIUM")
   painel:SetClampedToScreen(true)
@@ -174,46 +193,51 @@ local function criarPainel()
   end
   painel:SetMovable(true)
   painel:SetResizable(true)
-  if painel.SetResizeBounds then painel:SetResizeBounds(220, 140, 520, 600)
-  elseif painel.SetMinResize then painel:SetMinResize(220, 140) end
+  if painel.SetResizeBounds then painel:SetResizeBounds(240, 160, 560, 700)
+  elseif painel.SetMinResize then painel:SetMinResize(240, 160) end
   painel:EnableMouse(true)
   painel:RegisterForDrag("LeftButton")
   painel:SetScript("OnDragStart", function(self) if not db.fixo then self:StartMoving() end end)
   painel:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() salvarPosicao() end)
   painel:SetScript("OnSizeChanged", function() aplicarLarguras() end)
 
-  -- Título
-  local titulo = painel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-  titulo:SetPoint("TOPLEFT", 10, -8)
-  titulo:SetText(RC.COR .. "Rafon|r " .. RC.CINZA .. "Companion|r")
+  -- Barra de título: abas + botões
+  abas.quest = botaoTexto(painel, "Quest", 48, function() RC.trocarAba("quest") end, "A quest do momento: o que fazer e como")
+  abas.quest.rotulo = "Quest"
+  abas.quest:SetPoint("TOPLEFT", 8, -6)
+  abas.coach = botaoTexto(painel, "Coach", 48, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
+  abas.coach.rotulo = "Coach"
+  abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 4, 0)
 
   painel.botaoFechar = botaoTexto(painel, "x", 16, function() RC.alternarPainel(false) end, "Fechar (/rafon abre de novo)")
   painel.botaoFechar:SetPoint("TOPRIGHT", -4, -5)
   painel.botaoMin = botaoTexto(painel, "-", 16, function()
     db.minimizado = not db.minimizado
-    aplicarMinimizado()
+    aplicarVisibilidade()
   end, "Minimizar / expandir")
   painel.botaoMin:SetPoint("RIGHT", painel.botaoFechar, "LEFT", -2, 0)
   painel.botaoFixar = botaoTexto(painel, db.fixo and "Fixo" or "Solto", 34, function()
     db.fixo = not db.fixo
     painel.botaoFixar.texto:SetText(db.fixo and "Fixo" or "Solto")
-    aplicarMinimizado()
+    aplicarVisibilidade()
   end, "Fixar no lugar (não arrasta nem muda de tamanho)")
   painel.botaoFixar:SetPoint("RIGHT", painel.botaoMin, "LEFT", -2, 0)
 
-  -- Conteúdo
-  nome = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  nome:SetPoint("TOPLEFT", 10, -28)
-  nome:SetJustifyH("LEFT")
-  acao = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  acao:SetPoint("TOPLEFT", nome, "BOTTOMLEFT", 0, -3)
-  acao:SetJustifyH("LEFT")
-  objetivos = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  objetivos:SetPoint("TOPLEFT", acao, "BOTTOMLEFT", 0, -3)
-  objetivos:SetJustifyH("LEFT")
+  local linha = painel:CreateTexture(nil, "ARTWORK")
+  linha:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.35)
+  linha:SetHeight(1)
+  linha:SetPoint("TOPLEFT", 6, -24)
+  linha:SetPoint("TOPRIGHT", -6, -24)
 
+  -- Rodapé fixo (as duas abas): XP + sessão
+  rodape = painel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  rodape:SetPoint("BOTTOMLEFT", 10, 6)
+  rodape:SetJustifyH("LEFT")
+  xpTexto = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  xpTexto:SetPoint("BOTTOMLEFT", rodape, "TOPLEFT", 0, 3)
+  xpTexto:SetJustifyH("LEFT")
   barra = CreateFrame("StatusBar", nil, painel)
-  barra:SetPoint("TOPLEFT", objetivos, "BOTTOMLEFT", 0, -8)
+  barra:SetPoint("BOTTOMLEFT", xpTexto, "TOPLEFT", 0, 3)
   barra:SetSize(200, 6)
   barra:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
   barra:SetStatusBarColor(0.63, 0.48, 0.88)
@@ -221,19 +245,19 @@ local function criarPainel()
   local fundoBarra = barra:CreateTexture(nil, "BACKGROUND")
   fundoBarra:SetAllPoints()
   fundoBarra:SetColorTexture(0.1, 0.15, 0.29, 1)
-  xpTexto = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  xpTexto:SetPoint("TOPLEFT", barra, "BOTTOMLEFT", 0, -3)
-  xpTexto:SetJustifyH("LEFT")
-  alerta = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  alerta:SetPoint("TOPLEFT", xpTexto, "BOTTOMLEFT", 0, -6)
-  alerta:SetJustifyH("LEFT")
 
-  -- Lista do diário (clicar muda o alvo da seta)
-  local anterior = alerta
+  -- Aba Quest: um bloco de texto com seções + lista clicável do diário
+  conteudoQuest = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  conteudoQuest:SetPoint("TOPLEFT", 10, -32)
+  conteudoQuest:SetJustifyH("LEFT")
+  conteudoQuest:SetJustifyV("TOP")
+  if conteudoQuest.SetSpacing then conteudoQuest:SetSpacing(2) end
+
+  local anterior = conteudoQuest
   for i = 1, 6 do
     local l = CreateFrame("Button", nil, painel)
     l:SetHeight(14)
-    l:SetPoint("TOPLEFT", anterior, "BOTTOMLEFT", 0, i == 1 and -6 or -1)
+    l:SetPoint("TOPLEFT", anterior, "BOTTOMLEFT", 0, i == 1 and -4 or -1)
     local fs = l:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fs:SetAllPoints()
     fs:SetJustifyH("LEFT")
@@ -241,15 +265,18 @@ local function criarPainel()
     l:SetScript("OnClick", function(self)
       if self.questId and RC.definirAlvo then seguro("alvo", RC.definirAlvo, self.questId) end
     end)
-    l:SetScript("OnEnter", function(self) fs:SetTextColor(1, 0.82, 0.3) end)
-    l:SetScript("OnLeave", function(self) fs:SetTextColor(1, 1, 1) end)
+    l:SetScript("OnEnter", function() fs:SetTextColor(1, 0.82, 0.3) end)
+    l:SetScript("OnLeave", function() fs:SetTextColor(1, 1, 1) end)
     linhasDiario[i] = l
     anterior = l
   end
 
-  rodape = painel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-  rodape:SetPoint("BOTTOMLEFT", 10, 6)
-  rodape:SetJustifyH("LEFT")
+  -- Aba Coach: lista "Agora faça"
+  conteudoCoach = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  conteudoCoach:SetPoint("TOPLEFT", 10, -32)
+  conteudoCoach:SetJustifyH("LEFT")
+  conteudoCoach:SetJustifyV("TOP")
+  if conteudoCoach.SetSpacing then conteudoCoach:SetSpacing(2) end
 
   -- Alça de tamanho
   local grip = CreateFrame("Button", nil, painel)
@@ -265,47 +292,85 @@ local function criarPainel()
   end)
   painel.grip = grip
 
-  RC.painel = { quadro = painel, nome = nome, acao = acao, objetivos = objetivos, xp = xpTexto, alerta = alerta, linhas = linhasDiario }
+  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, xp = xpTexto, linhas = linhasDiario }
   aplicarLarguras()
-  aplicarMinimizado()
+  aplicarVisibilidade()
   painel:SetShown(db.aberto ~= false)
+end
+
+-- ---------- Conteúdo da aba Quest ----------
+local function textoQuest(passo)
+  if not RafonCompanionDados then
+    return RC.VERMELHO .. "Dados do app não carregados|r\nNo app: Config > Instalar addon. Depois reabra o jogo."
+  end
+  if not passo then
+    return RC.VERDE .. "Trecho do roteiro concluído!|r\nPeça ao app para montar o próximo trecho."
+  end
+  local q = passo.q
+  local b = {}
+  b[#b + 1] = string.format("%s%s|r %s[%d]|r%s", "|cfff8e7b0", q.n, RC.CINZA, q.nv or 0, q.v == false and (" " .. RC.VERMELHO .. "(!)|r") or "")
+  if passo.acao == "entregar" then
+    b[#b + 1] = RC.VERDE .. "PRONTA|r - entregar para " .. (q.rc and q.rc.n or "?") .. RC.CINZA .. " (" .. coords(q.rc) .. ")|r"
+  elseif passo.acao == "pegar" then
+    b[#b + 1] = RC.AZUL .. "PEGAR|r com " .. (q.da and q.da.n or "?") .. RC.CINZA .. " (" .. coords(q.da) .. ")|r"
+  else
+    b[#b + 1] = RC.COR .. "FAZENDO|r"
+  end
+
+  if passo.diario and #(passo.diario.objetivos or {}) > 0 then
+    b[#b + 1] = " "
+    b[#b + 1] = TITULO("OBJETIVOS")
+    for _, o in ipairs(passo.diario.objetivos) do
+      local a, t = RC.contagemObjetivo(o)
+      local texto = o.texto:gsub("^%s*%d+%s*/%s*%d+%s*", ""):gsub(":%s*%d+%s*/%s*%d+%s*$", "")
+      if o.feito then
+        b[#b + 1] = RC.VERDE .. "[ok] " .. texto .. "|r"
+      else
+        b[#b + 1] = (a and t and string.format("[%d/%d] ", a, t) or "- ") .. texto
+      end
+    end
+  end
+
+  if q.qf then
+    b[#b + 1] = " "
+    b[#b + 1] = TITULO("COMO FAZER")
+    b[#b + 1] = q.qf
+  end
+  if q.cu then
+    b[#b + 1] = " "
+    b[#b + 1] = RC.VERMELHO .. "CUIDADO|r - " .. q.cu
+  end
+  if q.item then
+    b[#b + 1] = " "
+    b[#b + 1] = RC.AZUL .. "Recompensa boa:|r " .. q.item
+  end
+  b[#b + 1] = " "
+  b[#b + 1] = TITULO("NO DIÁRIO") .. RC.CINZA .. "  (clique = seta)|r"
+  return table.concat(b, "\n")
+end
+
+-- ---------- Conteúdo da aba Coach ----------
+local function textoCoach()
+  local acoes = RC.acoesAgora and RC.acoesAgora() or {}
+  local b = { TITULO("AGORA FAÇA") }
+  if #acoes == 0 then
+    b[#b + 1] = RC.VERDE .. "Tudo em dia! Siga a aba Quest.|r"
+  else
+    for i, a in ipairs(acoes) do
+      if i > 7 then break end
+      b[#b + 1] = string.format("%s%d.|r %s", RC.COR, i, a.texto)
+      if a.quando then b[#b + 1] = "    " .. RC.CINZA .. a.quando .. "|r" end
+    end
+  end
+  return table.concat(b, "\n")
 end
 
 -- ---------- Atualização ----------
 function RC.atualizarPainel()
   if not painel or not painel:IsShown() then return end
   local passo = RC.proximoPasso()
-  if not RafonCompanionDados then
-    nome:SetText(RC.VERMELHO .. "Dados do app não carregados|r")
-    acao:SetText("No app: Config > Instalar addon. Depois reabra o jogo.")
-    objetivos:SetText("")
-  elseif not passo then
-    nome:SetText(RC.VERDE .. "Trecho do roteiro concluído!|r")
-    acao:SetText("Peça ao app para montar o próximo trecho.")
-    objetivos:SetText("")
-  else
-    local q = passo.q
-    nome:SetText(string.format("%s%s|r %s[%d]|r%s", RC.COR, q.n, RC.CINZA, q.nv or 0, q.v == false and (" " .. RC.VERMELHO .. "(!)|r") or ""))
-    if passo.acao == "entregar" then
-      acao:SetText(RC.VERDE .. "Pronta! Entregar para " .. (q.rc and q.rc.n or "?") .. "|r - " .. coords(q.rc))
-    elseif passo.acao == "pegar" then
-      acao:SetText("Pegar com " .. (q.da and q.da.n or "?") .. " - " .. coords(q.da))
-    else
-      acao:SetText(RC.COR .. "Como fazer:|r " .. (q.qf or q.ob or ""))
-    end
-    local linhas = {}
-    if passo.diario then
-      for _, o in ipairs(passo.diario.objetivos or {}) do
-        local a, t = RC.contagemObjetivo(o)
-        local marca = o.feito and (RC.VERDE .. "[ok] ") or (a and t and string.format("|cffffffff[%d/%d] ", a, t)) or "|cffffffff- "
-        linhas[#linhas + 1] = marca .. o.texto:gsub("^%s*%d+%s*/%s*%d+%s*", ""):gsub(":%s*%d+%s*/%s*%d+%s*$", "") .. "|r"
-      end
-    end
-    if passo.acao ~= "fazer" and q.qf then linhas[#linhas + 1] = RC.CINZA .. "Como fazer: " .. q.qf .. "|r" end
-    if q.cu then linhas[#linhas + 1] = RC.VERMELHO .. "Cuidado: |r" .. q.cu end
-    if q.item then linhas[#linhas + 1] = RC.AZUL .. "Recompensa boa: " .. q.item .. "|r" end
-    objetivos:SetText(table.concat(linhas, "\n"))
-  end
+  conteudoQuest:SetText(textoQuest(passo))
+  conteudoCoach:SetText(textoCoach())
 
   local xp, max = UnitXP("player") or 0, UnitXPMax("player") or 1
   barra:SetValue(max > 0 and xp / max or 0)
@@ -317,21 +382,17 @@ function RC.atualizarPainel()
   end
   xpTexto:SetText(txt)
 
-  local a = RC.alertaPrincipal and RC.alertaPrincipal()
-  alerta:SetText(a and a.texto or "")
-
   local noDiario = RC.roteiroNoDiario()
   for i, l in ipairs(linhasDiario) do
     local e = noDiario[i]
     l.ativa = e ~= nil and not db.minimizado
     l.questId = e and e.id
     if e then
-      local estado = RC.progressoTexto(e.diario)
-      local alvo = (RC.alvoAtual and RC.alvoAtual() == e.id) and (RC.COR .. "> |r") or ""
-      l.texto:SetText(alvo .. e.q.n .. "  " .. RC.CINZA .. estado .. "|r")
+      local alvo = (RC.alvoAtual and RC.alvoAtual() == e.id) and (RC.COR .. "> |r") or "   "
+      l.texto:SetText(alvo .. e.q.n .. "  " .. RC.CINZA .. RC.progressoTexto(e.diario) .. "|r")
     end
-    l:SetShown(l.ativa)
   end
+  aplicarVisibilidade()
   rodape:SetText(string.format("Sessão: %d min - %d quests", math.floor((RC.duracaoSessao and RC.duracaoSessao() or 0) / 60), RC.sessao and RC.sessao.quests or 0))
 end
 
@@ -352,19 +413,21 @@ RC.ouvir("PLAYER_LOGIN", function()
   RC.depois(3, "painel", RC.atualizarPainel)
   if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(5, function() seguro("painel", RC.atualizarPainel) end) end
 end)
-for _, ev in ipairs({ "QUEST_LOG_UPDATE", "PLAYER_XP_UPDATE", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP", "ZONE_CHANGED_NEW_AREA" }) do
+for _, ev in ipairs({ "QUEST_LOG_UPDATE", "PLAYER_XP_UPDATE", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP", "ZONE_CHANGED_NEW_AREA", "BAG_UPDATE" }) do
   RC.ouvir(ev, function() RC.atualizarPainel() end)
 end
 
 RC.comandos.painel = function() RC.alternarPainel() end
+RC.comandos.coach = function() RC.alternarPainel(true) RC.trocarAba("coach") end
+RC.comandos.quest = function() RC.alternarPainel(true) RC.trocarAba("quest") end
 RC.comandos.reset = function()
   if not painel then return end
   painel:ClearAllPoints()
   painel:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -220, -200)
-  painel:SetSize(280, 230)
-  db.minimizado, db.fixo = false, false
-  aplicarMinimizado()
+  painel:SetSize(300, 300)
+  db.minimizado, db.fixo, db.h = false, false, 300
+  aplicarVisibilidade()
   salvarPosicao()
   print(RC.COR .. "Rafon Companion|r: painel voltou para a posição inicial.")
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon reset (posição do painel)"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon reset"

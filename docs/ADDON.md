@@ -33,6 +33,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ## Comandos no jogo
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
+- `/rafon coach` / `/rafon quest`: abre o painel direto na aba.
 - `/rafon resumo`: resumo no chat e grava as anotações.
 - `/rafon reset`: painel volta para a posição inicial.
 - `/rafon seta`: liga/desliga a seta (também tem atalho de teclado).
@@ -93,3 +94,8 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
 | 1.11.0 | **Relato do Rafa:**
   - a lista do painel mostrava "0/1" (objetivos terminados) em vez de "2/4" (itens). Agora usa `numFulfilled/numRequired` do jogo ou tira a contagem do texto (`RC.contagemObjetivo` e `RC.progressoTexto`);
   - o painel ganhou "**Como fazer:**" curto (`qf`) e "**Cuidado:**" (`cu`) vindos dos dados conferidos, com os objetivos no formato `[2/4] Item` |
+| 1.12.0 | **Relato do Rafa ("tá embolado"):** o painel ganhou duas abas, e a escolhida fica lembrada.
+  - **Quest:** blocos separados (status PRONTA, FAZENDO ou PEGAR; OBJETIVOS `[2/4]`; COMO FAZER; CUIDADO; recompensa; NO DIÁRIO clicável).
+  - **Coach:** lista "AGORA FAÇA" (`RC.acoesAgora()`), com o que fazer e QUANDO, priorizada: entregar quest perto, talento, treinador (usando a Pedra de Regresso quando o treinador fica lá), bolsa, quest acima do nível, XP descansado, Pedra, voo, comida, seguir o roteiro.
+  - O rodapé com XP e XP/h aparece nas duas abas.
+  - Os títulos já vêm em maiúsculas, porque o Lua não converte letras acentuadas |

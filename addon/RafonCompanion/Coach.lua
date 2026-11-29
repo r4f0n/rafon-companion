@@ -212,6 +212,141 @@ function RC.alertaPrincipal()
   return nil
 end
 
+-- ---------- "Agora faça": o que fazer e QUANDO, em ordem de prioridade (aba Coach) ----------
+local function treinadorMaisPerto()
+  local d = RafonCompanionDados
+  local melhor, melhorDist
+  for _, t in ipairs((d and d.treinadores) or {}) do
+    local dist = RC.direcaoPara and RC.direcaoPara(t)
+    if dist and (not melhorDist or dist < melhorDist) then melhor, melhorDist = t, dist end
+  end
+  return melhor, melhorDist
+end
+
+--- Treinador na mesma zona da estalagem da sua Pedra de Regresso?
+local function treinadorPelaPedra()
+  local d = RafonCompanionDados
+  local pedra = GetBindLocation and GetBindLocation() or ""
+  if pedra == "" or not d then return nil end
+  for _, e in ipairs(d.estalagens or {}) do
+    if e.n and e.n:find(pedra, 1, true) and e.npc then
+      for _, t in ipairs(d.treinadores or {}) do
+        if t.m and t.m == e.npc.m then return t, pedra end
+      end
+    end
+  end
+end
+
+function RC.acoesAgora()
+  local acoes, vistos = {}, {}
+  local function add(prio, texto, quando, chave)
+    if chave then
+      if vistos[chave] then return end
+      vistos[chave] = true
+    end
+    acoes[#acoes + 1] = { p = prio, i = #acoes, texto = texto, quando = quando }
+  end
+  local nivel = UnitLevel("player") or 1
+
+  -- Quests prontas: entregar agora se estiver perto; senão, quando passar por lá
+  for _, e in ipairs(RC.roteiroNoDiario and RC.roteiroNoDiario() or {}) do
+    if e.diario.completa and e.q.rc then
+      local dist = RC.direcaoPara and RC.direcaoPara(e.q.rc)
+      if dist and dist < 400 then
+        add(1, "Entregue " .. e.q.n .. " para " .. (e.q.rc.n or "?") .. ".", "Agora: está a " .. math.floor(dist) .. " jardas.", "q" .. e.id)
+      else
+        add(6, "Entregue " .. e.q.n .. " para " .. (e.q.rc.n or "?") .. ".", "Quando passar por " .. (e.q.rc.zn or "lá") .. ". Não vale a viagem só por ela.", "q" .. e.id)
+      end
+    end
+  end
+
+  -- Talento
+  local t, livres = proximoTalento()
+  if livres and livres > 0 then
+    add(2, "Gaste " .. livres .. " ponto(s) de talento" .. (t and (": " .. t.t .. " (" .. t.p .. ")") or "") .. ".", "Agora: abra os talentos (tecla N). É de graça e deixa você mais forte.")
+  end
+
+  -- Treinador
+  local m = magiasPendentes()
+  local usouPedraParaTreinar = false
+  if #m > 0 then
+    -- uma linha por magia (o grau mais alto que falta), essenciais primeiro
+    local porNome, ordem, essencial = {}, {}, false
+    for _, x in ipairs(m) do
+      if x.e then essencial = true end
+      if not porNome[x.n] then
+        porNome[x.n] = x
+        ordem[#ordem + 1] = x.n
+      elseif (x.g or 0) > (porNome[x.n].g or 0) then
+        porNome[x.n] = x
+      end
+    end
+    local nomes = {}
+    for i = 1, math.min(3, #ordem) do
+      local x = porNome[ordem[i]]
+      nomes[#nomes + 1] = x.n .. (x.g and (" " .. x.g) or "")
+    end
+    local resto = #ordem > 3 and (" e mais " .. (#ordem - 3)) or ""
+    local tr, distTr = treinadorMaisPerto()
+    local quando
+    if distTr and distTr < 300 then
+      quando = "Agora: o treinador " .. (tr.n or "") .. " está a " .. math.floor(distTr) .. " jardas."
+    else
+      local trPedra, pedra = treinadorPelaPedra()
+      if trPedra then
+        quando = "Ao terminar as quests daqui, use a Pedra de Regresso (" .. pedra .. "): o treinador " .. (trPedra.n or "") .. " fica lá."
+        usouPedraParaTreinar = true
+      else
+        quando = "Na próxima vez que for a Kharanos ou Altaforja (Bairro Místico)."
+      end
+    end
+    add(essencial and 2 or 4, "Aprenda magias no treinador: " .. table.concat(nomes, ", ") .. resto .. ".", quando)
+  end
+
+  -- Bolsa
+  local livre = espacoLivre()
+  if livre <= 2 then add(3, "Bolsa quase cheia (" .. livre .. " livres): venda os itens cinza.", "No próximo vendedor (estalagem ou ferreiro).") end
+
+  -- Próxima quest difícil demais para o nível
+  local passo = RC.proximoPasso and RC.proximoPasso()
+  if passo and (passo.q.nv or 0) >= nivel + 3 then
+    add(3, passo.q.n .. " é nível " .. passo.q.nv .. " e você está no " .. nivel .. ": arriscado sozinho.", "Faça antes as quests do seu nível, ou peça ajuda a alguém.")
+  end
+
+  -- XP descansado
+  local descansado = GetXPExhaustion and GetXPExhaustion() or 0
+  if descansado and descansado > 0 then
+    add(5, "Você tem " .. RC.num(descansado) .. " de XP descansado: matar monstros dá XP em dobro.", "Agora: aproveite matando os monstros das quests.")
+  end
+
+  -- Pedra de Regresso
+  local pedraTexto = verificarPedra()
+  if pedraTexto then
+    add(5, pedraTexto, usouPedraParaTreinar and "Primeiro use a Pedra para treinar (acima). Na volta, vincule aqui." or "Quando passar pela estalagem desta zona.")
+  end
+
+  -- Ponto de voo por perto
+  local v, distV = voosPorPerto()
+  if v then add(4, "Pegue o ponto de voo com " .. (v.npc.n or "o mestre de voo") .. ".", "Agora: fica a " .. math.floor(distV) .. " jardas.") end
+
+  -- Comida e água
+  if nivel >= 5 and not temComidaOuAgua() then
+    add(5, "Compre comida e água com o estalajadeiro.", "Antes de sair para a próxima área.")
+  end
+
+  -- Base: seguir o roteiro
+  if passo then
+    local verbo = (passo.acao == "pegar" and "Pegue ") or (passo.acao == "entregar" and "Entregue ") or "Continue "
+    add(7, verbo .. passo.q.n .. ".", "Siga a aba Quest e a seta.", "q" .. passo.id)
+  end
+
+  table.sort(acoes, function(a, b)
+    if a.p ~= b.p then return a.p < b.p end
+    return a.i < b.i
+  end)
+  return acoes
+end
+
 -- ---------- Disparos ----------
 local function checarTreinadorETalento(motivo)
   local m = magiasPendentes()

@@ -112,9 +112,9 @@ ok(json<string[]>('_SAIDA').some((l) => l.includes('Nível 11')), '/rafon resumo
 
 console.log('\nFase B (painel):');
 rodar(`_rodarTimers() RafonCompanion.atualizarPainel()`, 'painel');
-const nomePainel = json<string>('RafonCompanion.painel.nome._texto') ?? '';
+const nomePainel = json<string>('RafonCompanion.painel.quest._texto') ?? '';
 ok(nomePainel.includes('Uma tarefa do Montanhista Lançatroz'), `próximo passo prioriza quest pronta para entregar (${nomePainel.replace(/\|c\w{8}|\|r/g, '')})`);
-ok((json<string>('RafonCompanion.painel.acao._texto') ?? '').includes('Pronta! Entregar para'), 'mostra para quem entregar com coordenadas');
+ok((json<string>('RafonCompanion.painel.quest._texto') ?? '').replace(/\|c\w{8}|\|r/g, '').includes('PRONTA - entregar para'), 'mostra para quem entregar com coordenadas');
 ok((json<string>('RafonCompanion.painel.xp._texto') ?? '').includes('Faltam 5.855 XP'), 'mostra XP que falta (com milhar)');
 ok(json<number>('RafonCompanion.xpPorHora()') >= 0, 'calcula XP/hora da sessão');
 const linha1 = json<string>('RafonCompanion.painel.linhas[1].texto._texto') ?? '';
@@ -307,12 +307,26 @@ rodar(
 `,
   'painel 1.11',
 );
-const acaoTxt = limpa(json<string>('RafonCompanion.painel.acao._texto'));
-ok(acaoTxt.startsWith('Como fazer:') && acaoTxt.length > 30, `painel mostra "Como fazer" curto: "${acaoTxt.slice(0, 90)}"`);
-const objTxt = limpa(json<string>('RafonCompanion.painel.objetivos._texto'));
+const acaoTxt = limpa(json<string>('RafonCompanion.painel.quest._texto'));
+ok(acaoTxt.includes('COMO FAZER\n') && acaoTxt.includes('FAZENDO') && acaoTxt.includes('OBJETIVOS'), 'aba Quest separada em blocos (FAZENDO, OBJETIVOS, COMO FAZER)');
+const objTxt = limpa(json<string>('RafonCompanion.painel.quest._texto'));
 ok(objTxt.includes('[2/4] Equipamento de Mineração'), `objetivo com a contagem do jogo: "${objTxt.split('\n')[0]}"`);
 ok(limpa(json<string>('RafonCompanion.painel.linhas[1].texto._texto')).includes('2/4'), 'lista do diário mostra 2/4 (não 0/1)');
 ok(json<string>('RafonCompanion.progressoTexto({ objetivos = { { texto = "Orelha de Ratatúnel: 7/12", feito = false } } })') === '7/12', 'tira a contagem do texto quando o jogo não informa os números');
+
+console.log('\n1.12.0 (abas Quest e Coach):');
+rodar(`RafonCompanion.trocarAba("coach")`, 'aba coach');
+ok(json<boolean>('RafonCompanion.painel.coach._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'aba Coach mostra só o Coach');
+const coachTxt = limpa(json<string>('RafonCompanion.painel.coach._texto'));
+ok(coachTxt.startsWith('AGORA FAÇA') && coachTxt.includes('1.'), `lista numerada "Agora faça": "${coachTxt.split('\n').slice(1, 3).join(' | ')}"`);
+ok(coachTxt.includes('magias no treinador: Cura Inferior 3') && coachTxt.includes('Na volta, vincule aqui'), 'treinador com dica de QUANDO (usar a Pedra de Regresso)');
+ok(coachTxt.includes('XP descansado'), 'lembra de aproveitar o XP descansado');
+const acoes = json<{ texto: string }[]>('RafonCompanion.acoesAgora()');
+ok(acoes.length >= 3, `${acoes.length} ações priorizadas`);
+if (process.env.AMOSTRA_COACH) console.log('\n' + coachTxt + '\n');
+rodar(`RafonCompanion.trocarAba("quest")`, 'aba quest');
+ok(json<boolean>('RafonCompanion.painel.quest._shown') === true && json<boolean>('RafonCompanion.painel.coach._shown') === false, 'volta para a aba Quest');
+ok(json<string>('RafonCompanionDB.ui.painel.aba') === 'quest', 'lembra a aba escolhida');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 // ---- (testes das fases seguintes entram aqui) ----
