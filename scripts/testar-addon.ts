@@ -299,6 +299,22 @@ ok(json<Qualquer>('RafonCompanion.proximoTalento()')?.t !== undefined, 'Coach ac
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.11.0 (contagem certa + "Como fazer"):');
+rodar(
+  `
+  C_QuestLog.GetQuestObjectives = function(id) return { { text = "2/4 Equipamento de Mineração", finished = false, numFulfilled = 2, numRequired = 4 } } end
+  RafonCompanion.atualizarPainel()
+`,
+  'painel 1.11',
+);
+const acaoTxt = limpa(json<string>('RafonCompanion.painel.acao._texto'));
+ok(acaoTxt.startsWith('Como fazer:') && acaoTxt.length > 30, `painel mostra "Como fazer" curto: "${acaoTxt.slice(0, 90)}"`);
+const objTxt = limpa(json<string>('RafonCompanion.painel.objetivos._texto'));
+ok(objTxt.includes('[2/4] Equipamento de Mineração'), `objetivo com a contagem do jogo: "${objTxt.split('\n')[0]}"`);
+ok(limpa(json<string>('RafonCompanion.painel.linhas[1].texto._texto')).includes('2/4'), 'lista do diário mostra 2/4 (não 0/1)');
+ok(json<string>('RafonCompanion.progressoTexto({ objetivos = { { texto = "Orelha de Ratatúnel: 7/12", feito = false } } })') === '7/12', 'tira a contagem do texto quando o jogo não informa os números');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

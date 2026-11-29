@@ -291,14 +291,18 @@ function RC.atualizarPainel()
     elseif passo.acao == "pegar" then
       acao:SetText("Pegar com " .. (q.da and q.da.n or "?") .. " - " .. coords(q.da))
     else
-      acao:SetText(q.ob or "")
+      acao:SetText(RC.COR .. "Como fazer:|r " .. (q.qf or q.ob or ""))
     end
     local linhas = {}
     if passo.diario then
       for _, o in ipairs(passo.diario.objetivos or {}) do
-        linhas[#linhas + 1] = (o.feito and RC.VERDE or "|cffffffff") .. "- " .. o.texto .. "|r"
+        local a, t = RC.contagemObjetivo(o)
+        local marca = o.feito and (RC.VERDE .. "[ok] ") or (a and t and string.format("|cffffffff[%d/%d] ", a, t)) or "|cffffffff- "
+        linhas[#linhas + 1] = marca .. o.texto:gsub("^%s*%d+%s*/%s*%d+%s*", ""):gsub(":%s*%d+%s*/%s*%d+%s*$", "") .. "|r"
       end
     end
+    if passo.acao ~= "fazer" and q.qf then linhas[#linhas + 1] = RC.CINZA .. "Como fazer: " .. q.qf .. "|r" end
+    if q.cu then linhas[#linhas + 1] = RC.VERMELHO .. "Cuidado: |r" .. q.cu end
     if q.item then linhas[#linhas + 1] = RC.AZUL .. "Recompensa boa: " .. q.item .. "|r" end
     objetivos:SetText(table.concat(linhas, "\n"))
   end
@@ -322,9 +326,7 @@ function RC.atualizarPainel()
     l.ativa = e ~= nil and not db.minimizado
     l.questId = e and e.id
     if e then
-      local feitos, total = 0, #(e.diario.objetivos or {})
-      for _, o in ipairs(e.diario.objetivos or {}) do if o.feito then feitos = feitos + 1 end end
-      local estado = e.diario.completa and (RC.VERDE .. "pronta|r") or (total > 0 and string.format("%d/%d", feitos, total) or "")
+      local estado = RC.progressoTexto(e.diario)
       local alvo = (RC.alvoAtual and RC.alvoAtual() == e.id) and (RC.COR .. "> |r") or ""
       l.texto:SetText(alvo .. e.q.n .. "  " .. RC.CINZA .. estado .. "|r")
     end

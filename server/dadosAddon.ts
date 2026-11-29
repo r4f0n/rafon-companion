@@ -68,6 +68,9 @@ export function montarDadosAddon(dados: DadosJogo) {
       p: q.principal,
       t: q.tipo,
       ob: q.objetivo,
+      // "Como fazer" e "Cuidado" para o painel (sem referências internas como "(q416)")
+      qf: q.oQueFazer.replace(/\s*\(q\d+\)/g, ''),
+      cu: q.cuidado ? q.cuidado.replace(/\s*\(q\d+\)/g, '') : null,
       da: local(q.quemDa),
       rc: local(q.quemRecebe),
       pre: idsParaNumeros(q.preRequisitos),

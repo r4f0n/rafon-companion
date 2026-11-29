@@ -22,7 +22,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ### `RafonCompanionDados` (gerado)
 - `quests[idWowhead]`, com os campos:
-  - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` principal, `t` tipo, `ob` objetivo;
+  - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` principal, `t` tipo, `ob` objetivo, `qf` como fazer, `cu` cuidado;
   - `da` (quem dá) e `rc` (quem recebe), cada um com `{n, zn, m, x, y, l}`, onde `m` é o uiMapID;
   - `pre` e `prox` (listas de ids), `xp`, `item` (melhor item para Sacerdote) e `v` (verificado).
 - `magias[]`: `{nv, n, g, id, e}`.
@@ -90,3 +90,6 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
   - clicar numa quest do painel: pronta = entrega, em andamento = objetivo.
 
 **Talentos** pelo sistema novo (`C_ClassTalents` + `C_Traits`), com os pontos livres. O Coach usa esses pontos quando `UnitCharacterPoints` não existe |
+| 1.11.0 | **Relato do Rafa:**
+  - a lista do painel mostrava "0/1" (objetivos terminados) em vez de "2/4" (itens). Agora usa `numFulfilled/numRequired` do jogo ou tira a contagem do texto (`RC.contagemObjetivo` e `RC.progressoTexto`);
+  - o painel ganhou "**Como fazer:**" curto (`qf`) e "**Cuidado:**" (`cu`) vindos dos dados conferidos, com os objetivos no formato `[2/4] Item` |

@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.10.0"
+RC.VERSAO = "1.11.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -131,12 +131,39 @@ function RC.diarioDeQuests()
       local q = { id = id, titulo = info.title or "?", nivel = info.level or 0, completa = completa, objetivos = {}, indice = i }
       local objs = C_QuestLog.GetQuestObjectives and C_QuestLog.GetQuestObjectives(id) or {}
       for _, o in ipairs(objs) do
-        if o.text and o.text ~= "" then q.objetivos[#q.objetivos + 1] = { texto = o.text, feito = o.finished and true or false } end
+        if o.text and o.text ~= "" then
+          q.objetivos[#q.objetivos + 1] = { texto = o.text, feito = o.finished and true or false, atual = o.numFulfilled, total = o.numRequired }
+        end
       end
       diario[#diario + 1] = q
     end
   end
   return diario
+end
+
+--- Progresso de um objetivo: usa os números do jogo ou tira do texto ("2/4 Equipamento" / "Orelha: 7/12")
+function RC.contagemObjetivo(o)
+  local atual, total = o.atual, o.total
+  if (not atual or not total) and o.texto then
+    local a, t = o.texto:match("(%d+)%s*/%s*(%d+)")
+    atual, total = tonumber(a), tonumber(t)
+  end
+  return atual, total
+end
+
+--- Resumo do progresso de uma quest do diário: "pronta", "2/4", "1/2 objetivos"
+function RC.progressoTexto(d)
+  if d.completa then return RC.VERDE .. "pronta|r" end
+  local objs = d.objetivos or {}
+  if #objs == 0 then return "" end
+  if #objs == 1 then
+    local a, t = RC.contagemObjetivo(objs[1])
+    if a and t then return string.format("%d/%d", a, t) end
+    return objs[1].feito and (RC.VERDE .. "ok|r") or ""
+  end
+  local feitos = 0
+  for _, o in ipairs(objs) do if o.feito then feitos = feitos + 1 end end
+  return string.format("%d/%d objetivos", feitos, #objs)
 end
 
 function RC.talentos()
