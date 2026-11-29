@@ -102,7 +102,12 @@ RC.magiasPendentes = magiasPendentes
 
 local function proximoTalento()
   local d = RafonCompanionDados
-  local livres = UnitCharacterPoints and UnitCharacterPoints("player") or 0
+  local livres = UnitCharacterPoints and UnitCharacterPoints("player")
+  if livres == nil then
+    -- cliente 1.60: pontos livres vêm do sistema novo de talentos
+    local t = RC.talentos and RC.talentos()
+    livres = t and t.livres or 0
+  end
   if not d or livres <= 0 then return nil, livres end
   local nivel = UnitLevel("player") or 1
   local gastos = (nivel - (d.nivelPrimeiroTalento or 10) + 1) - livres

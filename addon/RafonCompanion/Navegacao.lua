@@ -52,9 +52,29 @@ end
 -- ---------- Alvo ----------
 local alvoManual -- { id, tipo }
 
+--- Onde fica o objetivo de uma quest do diário, segundo o PRÓPRIO JOGO
+--- (pontos de quest do mapa / próximo ponto do caminho). nil se o jogo não informar.
+function RC.posicaoDoObjetivo(id)
+  if not (C_QuestLog and C_Map and C_Map.GetBestMapForUnit) then return nil end
+  local mapa = C_Map.GetBestMapForUnit("player")
+  if mapa and C_QuestLog.GetQuestsOnMap then
+    for _, poi in ipairs(seguro("GetQuestsOnMap", C_QuestLog.GetQuestsOnMap, mapa) or {}) do
+      if poi.questID == id and poi.x and poi.y then
+        return { m = mapa, x = poi.x * 100, y = poi.y * 100, n = "objetivo", zn = (C_Map.GetMapInfo and C_Map.GetMapInfo(mapa) or {}).name }
+      end
+    end
+  end
+  if C_QuestLog.GetNextWaypoint then
+    local m, x, y = seguro("GetNextWaypoint", C_QuestLog.GetNextWaypoint, id)
+    if m and x and y then return { m = m, x = x * 100, y = y * 100, n = "próximo ponto" } end
+  end
+  return nil
+end
+
 local function localDoAlvo(id, tipo)
   local q = RC.questDoRoteiro(id)
   if not q then return nil end
+  if tipo == "objetivo" then return RC.posicaoDoObjetivo(id) end
   return tipo == "rc" and q.rc or q.da
 end
 
@@ -64,7 +84,7 @@ local function alvoAutomatico()
   if not passo then return nil end
   if passo.acao == "pegar" then return { id = passo.id, tipo = "da" } end
   if passo.acao == "entregar" then return { id = passo.id, tipo = "rc" } end
-  return { id = passo.id, tipo = "objetivo" } -- fazendo: sem coordenada do objetivo
+  return { id = passo.id, tipo = "objetivo" } -- fazendo: vai até o objetivo (se o jogo informar)
 end
 
 function RC.alvoInfo()
@@ -72,7 +92,7 @@ function RC.alvoInfo()
   if not a then return nil end
   local q = RC.questDoRoteiro(a.id)
   if not q then return nil end
-  return { id = a.id, tipo = a.tipo, q = q, l = (a.tipo ~= "objetivo") and localDoAlvo(a.id, a.tipo) or nil, manual = alvoManual ~= nil }
+  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil }
 end
 
 function RC.alvoAtual()
@@ -80,11 +100,11 @@ function RC.alvoAtual()
   return a and a.id
 end
 
---- Clicar numa quest do painel: entregar se estiver pronta/no diário, senão pegar
+--- Clicar numa quest do painel: no diário e pronta = entregar; no diário = objetivo; fora = pegar
 function RC.definirAlvo(id)
   local tipo = "da"
   for _, d in ipairs(RC.diarioDeQuests() or {}) do
-    if d.id == id then tipo = "rc" break end
+    if d.id == id then tipo = d.completa and "rc" or "objetivo" break end
   end
   if alvoManual and alvoManual.id == id then
     alvoManual = nil -- clicar de novo volta ao automático
@@ -137,7 +157,11 @@ local function criarSeta()
     if not info then return end
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
     GameTooltip:AddLine(info.q.n, 0.89, 0.74, 0.36)
-    if info.l then GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1) end
+    if info.tipo == "objetivo" then
+      GameTooltip:AddLine(info.l and "Área do objetivo (marcada pelo jogo no mapa)" or "O jogo não marcou a área deste objetivo no mapa", 1, 1, 1)
+    elseif info.l then
+      GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1)
+    end
     GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel para trocar o alvo.", 0.66, 0.69, 0.78, true)
     GameTooltip:Show()
   end)
@@ -167,7 +191,11 @@ function RC.atualizarSeta()
     return
   end
   local dist, angulo, motivo = RC.direcaoPara(info.l)
-  setaNome:SetText((info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
+  if info.tipo == "objetivo" then
+    setaNome:SetText("Objetivo: " .. info.q.n)
+  else
+    setaNome:SetText((info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
+  end
   if motivo == "outro continente" then
     setaTex:Hide()
     setaTexto:SetText(RC.CINZA .. "Em " .. (info.l.zn or "outra região") .. "|r")

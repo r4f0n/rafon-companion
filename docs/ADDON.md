@@ -84,3 +84,9 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
   - A tela Hoje avisa quando há quests do diário fora do mapa. |
 | 1.8.1 | **Correção do 1º teste real:** neste cliente, ao sair do jogo, os dados vêm zerados (XP máx. 0). O addon mantém a última anotação boa, e o app ignora anotações com `xpMax` 0. A chave do personagem passa a ser só o nome, porque o reino vem vazio. Confirmado no jogo: toc 16001, e o cliente não conhece o evento `LEARNED_SPELL_IN_TAB` |
 | 1.9.0 | **Cliente 1.60 usa API moderna:** diário via `C_QuestLog` (GetInfo, GetQuestObjectives, IsComplete), magias via `C_SpellBook` e `IsPlayerSpell`, reputações via `C_Reputation`, profissões via `GetProfessions`. Todos ficam como alternativa à API antiga. Novo `diagnostico.api`, que lista quais funções existem no cliente |
+| 1.10.0 | **Seta corrigida (relato do Rafa):**
+  - o próximo passo prioriza as quests da **zona onde você está**;
+  - nas quests em andamento, a seta vai à **área do objetivo marcada pelo próprio jogo** (`C_QuestLog.GetQuestsOnMap` / `GetNextWaypoint`); sem área marcada, mostra "Faça o objetivo";
+  - clicar numa quest do painel: pronta = entrega, em andamento = objetivo.
+
+**Talentos** pelo sistema novo (`C_ClassTalents` + `C_Traits`), com os pontos livres. O Coach usa esses pontos quando `UnitCharacterPoints` não existe |

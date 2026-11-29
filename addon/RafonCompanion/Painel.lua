@@ -55,8 +55,16 @@ local function zonaAtualId()
   return C_Map.GetBestMapForUnit("player")
 end
 
+--- A quest acontece na zona onde estou? (entregar: onde entrega; fazendo: objetivo marcado pelo jogo ou zona da quest)
+local function naMinhaZona(e, mapa)
+  if not mapa then return false end
+  if e.diario.completa then return e.q.rc and e.q.rc.m == mapa end
+  if RC.posicaoDoObjetivo and RC.posicaoDoObjetivo(e.id) then return true end
+  return (e.q.da and e.q.da.m == mapa) or (e.q.rc and e.q.rc.m == mapa) or false
+end
+
 --- Próximo passo, com a mesma ideia do app:
---- 1) quests do diário (prontas para entregar primeiro, depois as da zona atual)
+--- 1) quests do diário: primeiro as da zona onde você está (pronta para entregar antes de fazendo)
 --- 2) quests liberadas no nível certo, na ordem do roteiro
 function RC.proximoPasso()
   if not RafonCompanionDados then return nil end
@@ -64,12 +72,11 @@ function RC.proximoPasso()
   local mapa = zonaAtualId()
   local noDiario = RC.roteiroNoDiario()
   if #noDiario > 0 then
+    for _, e in ipairs(noDiario) do e.aqui = naMinhaZona(e, mapa) and 0 or 1 end
     table.sort(noDiario, function(a, b)
+      if a.aqui ~= b.aqui then return a.aqui < b.aqui end
       local ca, cb = a.diario.completa and 0 or 1, b.diario.completa and 0 or 1
       if ca ~= cb then return ca < cb end
-      local za = (a.q.rc and a.q.rc.m == mapa) and 0 or 1
-      local zb = (b.q.rc and b.q.rc.m == mapa) and 0 or 1
-      if za ~= zb then return za < zb end
       if (a.q.oz or 99) ~= (b.q.oz or 99) then return (a.q.oz or 99) < (b.q.oz or 99) end
       return (a.q.o or 0) < (b.q.o or 0)
     end)

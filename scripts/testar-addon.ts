@@ -133,10 +133,13 @@ const textoSeta = json<string>('RafonCompanion.seta.texto._texto') ?? '';
 ok(/\d+ jardas/.test(textoSeta), `seta mostra a distância (${textoSeta.replace(/\|c\w{8}|\|r/g, '')})`);
 ok((json<string>('RafonCompanion.seta.nome._texto') ?? '').startsWith('Entregar: Montanhista Lançatroz'), 'alvo automático = entregar a quest pronta');
 rodar(`RafonCompanion.definirAlvo(416) RafonCompanion.atualizarSeta()`, 'definir alvo');
-ok((json<string>('RafonCompanion.seta.nome._texto') ?? '').startsWith('Entregar: Montanhista Kadrell'), 'clicar numa quest do painel muda o alvo');
-rodar(`_POS.x = 0.342 _POS.y = 0.478 RafonCompanion.atualizarSeta()`, 'chegar');
-ok((json<string>('RafonCompanion.seta.texto._texto') ?? '').includes('Chegou!'), 'seta avisa ao chegar');
-rodar(`_POS.x = 0.30 _POS.y = 0.45 _FRENTE = 1.0 RafonCompanion.atualizarSeta()`, 'girar');
+ok(
+  (json<string>('RafonCompanion.seta.nome._texto') ?? '') === 'Caça ao rato' && (json<string>('RafonCompanion.seta.texto._texto') ?? '').includes('Faça o objetivo'),
+  'clicar numa quest em andamento muda o alvo para o objetivo (sem área marcada: "Faça o objetivo")',
+);
+rodar(`RafonCompanion.definirAlvo(1339) _POS.x = 0.248 _POS.y = 0.184 RafonCompanion.atualizarSeta()`, 'chegar');
+ok((json<string>('RafonCompanion.seta.texto._texto') ?? '').includes('Chegou!'), 'seta avisa ao chegar (entrega da quest pronta)');
+rodar(`RafonCompanion.definirAlvo(1339) _POS.x = 0.30 _POS.y = 0.45 _FRENTE = 1.0 RafonCompanion.atualizarSeta()`, 'girar');
 ok(json<number>('#RafonCompanion.marcadores()') > 5, 'gera marcadores do roteiro, estalagens, voos e treinadores');
 rodar(`RafonCompanion.atualizarMapaMundi() RafonCompanion.atualizarMinimapa()`, 'pinos');
 ok(json<number>('RafonCompanion.pinosMapaVisiveis') > 0, 'coloca pinos no mapa-múndi da zona aberta');
@@ -266,6 +269,34 @@ ok(pm.magias?.length === 2 && pm.magias[0].id === 589, 'magias pela API moderna 
 ok(pm.reputacoes?.[0]?.valor === 600, 'reputações pela API moderna (C_Reputation)');
 ok(json<boolean>('RafonCompanion.conheceMagia(17)') === true && json<number>('#RafonCompanion.magiasPendentes()') > 0, 'treinador usa IsPlayerSpell quando IsSpellKnown não existe');
 ok(json<boolean>('RafonCompanion.sondarApi()["C_QuestLog.GetInfo"]') === true, 'sonda da API anota o que existe');
+
+console.log('\n1.10.0 (seta no objetivo + talentos novos):');
+rodar(
+  `
+  C_QuestLog.GetQuestsOnMap = function(mapa) if mapa == 1432 then return { { questID = 416, x = 0.36, y = 0.40 } } end return {} end
+  GetNumTalentTabs, GetNumTalents, GetTalentInfo, UnitCharacterPoints = nil, nil, nil, nil
+  C_ClassTalents = { GetActiveConfigID = function() return 1 end }
+  C_Traits = {
+    GetConfigInfo = function() return { treeIDs = { 10 } } end,
+    GetTreeNodes = function() return { 1, 2 } end,
+    GetNodeInfo = function(cfg, n) if n == 1 then return { activeRank = 2, maxRanks = 5, entryIDs = { 100 } } end return { activeRank = 0 } end,
+    GetEntryInfo = function() return { definitionID = 200 } end,
+    GetDefinitionInfo = function() return { spellID = 14523 } end,
+    GetTreeCurrencyInfo = function() return { { quantity = 1 } } end,
+  }
+  C_Spell = { GetSpellName = function() return "Especialização em Varinha" end }
+  _POS.mapa, _POS.x, _POS.y = 1432, 0.30, 0.45
+  RafonCompanion.definirAlvo(416) RafonCompanion.definirAlvo(416) -- volta ao automático
+  RafonCompanion.atualizarSeta()
+`,
+  'objetivo e talentos',
+);
+ok((json<string>('RafonCompanion.seta.nome._texto') ?? '').startsWith('Objetivo: Caça ao rato'), `seta vai para o objetivo da quest em andamento (${json<string>('RafonCompanion.seta.nome._texto')})`);
+ok(/\d+ jardas/.test(json<string>('RafonCompanion.seta.texto._texto') ?? ''), 'seta mostra a distância até a área do objetivo');
+const tm = json<Qualquer>('RafonCompanion.talentos()');
+ok(tm.arvores?.[0]?.pontos === 2 && tm.arvores[0].talentos[0].nome === 'Especialização em Varinha' && tm.livres === 1, 'talentos pelo sistema novo (C_Traits) com pontos livres');
+ok(json<Qualquer>('RafonCompanion.proximoTalento()')?.t !== undefined, 'Coach acha o próximo talento mesmo sem UnitCharacterPoints');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 // ---- (testes das fases seguintes entram aqui) ----

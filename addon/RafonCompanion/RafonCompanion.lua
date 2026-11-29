@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.9.0"
+RC.VERSAO = "1.10.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -143,7 +143,10 @@ function RC.talentos()
   local r = { livres = 0, arvores = {} }
   if UnitCharacterPoints then r.livres = seguro("UnitCharacterPoints", UnitCharacterPoints, "player") or 0 end
   local numAbas = GetNumTalentTabs and seguro("GetNumTalentTabs", GetNumTalentTabs) or 0
-  if numAbas == 0 or not GetNumTalents or not GetTalentInfo then return r end
+  if numAbas == 0 or not GetNumTalents or not GetTalentInfo then
+    -- Cliente 1.60: sistema novo de talentos (C_ClassTalents + C_Traits)
+    return seguro("talentos modernos", RC.talentosModernos, r) or r
+  end
   for aba = 1, numAbas do
     local nomeAba = seguro("GetTalentTabInfo", GetTalentTabInfo, aba)
     if type(nomeAba) ~= "string" then
@@ -164,6 +167,46 @@ function RC.talentos()
     end
     r.arvores[#r.arvores + 1] = arvore
   end
+  return r
+end
+
+--- Talentos pelo sistema novo (C_Traits). Junta tudo numa árvore "Talentos".
+function RC.talentosModernos(r)
+  if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_Traits and C_Traits.GetConfigInfo and C_Traits.GetTreeNodes and C_Traits.GetNodeInfo) then
+    return r
+  end
+  local cfg = C_ClassTalents.GetActiveConfigID()
+  if not cfg then return r end
+  local info = C_Traits.GetConfigInfo(cfg)
+  local arvore = { nome = "Talentos", pontos = 0, talentos = {} }
+  for _, arv in ipairs((info and info.treeIDs) or {}) do
+    for _, no in ipairs(C_Traits.GetTreeNodes(arv) or {}) do
+      local ni = C_Traits.GetNodeInfo(cfg, no)
+      local grau = ni and (ni.activeRank or ni.currentRank or 0) or 0
+      if grau > 0 then
+        arvore.pontos = arvore.pontos + grau
+        local nome = "?"
+        local entrada = (ni.activeEntry and ni.activeEntry.entryID) or (ni.entryIDs and ni.entryIDs[1])
+        if entrada and C_Traits.GetEntryInfo and C_Traits.GetDefinitionInfo then
+          local ei = C_Traits.GetEntryInfo(cfg, entrada)
+          local di = ei and ei.definitionID and C_Traits.GetDefinitionInfo(ei.definitionID)
+          if di then
+            nome = di.overrideName
+              or (di.spellID and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(di.spellID))
+              or (di.spellID and GetSpellInfo and GetSpellInfo(di.spellID))
+              or nome
+          end
+        end
+        arvore.talentos[#arvore.talentos + 1] = { nome = nome, pontos = grau, maximo = ni.maxRanks or 0 }
+      end
+    end
+    if C_Traits.GetTreeCurrencyInfo then
+      local moedas = C_Traits.GetTreeCurrencyInfo(cfg, arv, false)
+      if moedas and moedas[1] and moedas[1].quantity then r.livres = moedas[1].quantity end
+    end
+  end
+  r.arvores = { arvore }
+  r.sistema = "traits"
   return r
 end
 
@@ -247,7 +290,8 @@ function RC.sondarApi()
     "GetContainerNumFreeSlots", "GetBindLocation", "GetPlayerFacing", "NumTaxiNodes", "TooltipDataProcessor",
   }
   local mods = {
-    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted" },
+    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint" },
+    C_Spell = { "GetSpellName", "GetSpellInfo" },
     C_SpellBook = { "GetNumSpellBookSkillLines", "GetSpellBookSkillLineInfo", "GetSpellBookItemInfo", "IsSpellKnown" },
     C_Reputation = { "GetNumFactions", "GetFactionDataByIndex" },
     C_Container = { "GetContainerNumFreeSlots", "GetContainerItemID", "GetContainerItemInfo" },
@@ -255,7 +299,7 @@ function RC.sondarApi()
     C_Map = { "GetBestMapForUnit", "GetPlayerMapPosition", "GetWorldPosFromMapPos" },
     C_SpecializationInfo = { "GetTalentInfo", "GetSpecialization" },
     C_ClassTalents = { "GetActiveConfigID" },
-    C_Traits = { "GetConfigInfo" },
+    C_Traits = { "GetConfigInfo", "GetTreeNodes", "GetNodeInfo", "GetEntryInfo", "GetDefinitionInfo", "GetTreeCurrencyInfo" },
     C_TalentUI = {},
   }
   local r = {}
