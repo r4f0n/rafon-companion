@@ -58,6 +58,24 @@ export function corDoNivel(nivelQuest: number, nivel: number): string {
   return '#9aa1b2'; // cinza
 }
 
+/**
+ * Dificuldade de 1 a 10 para o seu nível, na mesma lógica das cores do jogo:
+ * mesmo nível = 5; cada nível acima +1, cada nível abaixo −1; masmorra +2.
+ * (amarela ≈ 3–7, laranja 8–9, vermelha 10, verde/cinza 1–2). O addon usa a mesma conta.
+ */
+export function dificuldade(q: Quest, nivel: number): number {
+  const d = 5 + (q.nivel - nivel) + (q.tipo === 'masmorra' ? 2 : 0);
+  return Math.max(1, Math.min(10, Math.round(d)));
+}
+
+export function infoDificuldade(n: number): { nome: string; cor: string } {
+  if (n <= 2) return { nome: 'Muito fácil', cor: '#5fd07a' };
+  if (n <= 4) return { nome: 'Fácil', cor: '#b5d86a' };
+  if (n <= 6) return { nome: 'Média', cor: '#f2d04b' };
+  if (n <= 8) return { nome: 'Difícil', cor: '#f39a4a' };
+  return { nome: 'Muito difícil', cor: '#ef6b6b' };
+}
+
 const concluidaOuPulada = (s: StatusQuest) => s === 'concluida' || s === 'pulada';
 
 /**

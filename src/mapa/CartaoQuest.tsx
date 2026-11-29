@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import type { LocalNpc, Quest, StatusQuest } from '../../shared/types';
-import { corDoNivel, formatarCoords, ICONE_TIPO, NOME_TIPO, STATUS_INFO, statusDe } from '../logica/quests';
+import { corDoNivel, dificuldade, formatarCoords, ICONE_TIPO, infoDificuldade, NOME_TIPO, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 import { NODE_H } from '../logica/layoutMapa';
 
@@ -71,7 +71,16 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
             <span className="font-bold" style={{ color: corDoNivel(quest.nivel, p?.nivel ?? 1) }}>
               Nível {quest.nivel}
             </span>{' '}
-            · {ICONE_TIPO[quest.tipo]} {NOME_TIPO[quest.tipo]}
+            · {ICONE_TIPO[quest.tipo]} {NOME_TIPO[quest.tipo]} ·{' '}
+            {(() => {
+              const n = dificuldade(quest, p?.nivel ?? 1);
+              const i = infoDificuldade(n);
+              return (
+                <span className="font-bold" style={{ color: i.cor }} title="Dificuldade para o seu nível (1 a 10)">
+                  💪 {n}/10 {i.nome}
+                </span>
+              );
+            })()}
           </div>
         </div>
         <button

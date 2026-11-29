@@ -343,6 +343,19 @@ local function criarPainel()
   painel:SetShown(db.aberto ~= false)
 end
 
+-- Dificuldade de 1 a 10 para o seu nível (mesma conta do app, src/logica/quests.ts):
+-- mesmo nível = 5; cada nível acima +1, abaixo -1; masmorra +2.
+function RC.dificuldade(q)
+  local nivel = UnitLevel("player") or 1
+  local d = math.floor(5 + ((q.nv or nivel) - nivel) + (q.t == "masmorra" and 2 or 0) + 0.5)
+  if d < 1 then d = 1 elseif d > 10 then d = 10 end
+  if d <= 2 then return d, "muito fácil", "|cff5fd07a" end
+  if d <= 4 then return d, "fácil", "|cffb5d86a" end
+  if d <= 6 then return d, "média", "|cfff2d04b" end
+  if d <= 8 then return d, "difícil", "|cfff39a4a" end
+  return d, "muito difícil", "|cffef6b6b"
+end
+
 -- ---------- Conteúdo da aba Quest ----------
 --- " - 230 jardas" até um lugar (vazio se não der para calcular)
 local function distanciaTexto(l)
@@ -365,6 +378,8 @@ local function textoQuest(passo)
   local b = {}
   b[#b + 1] = string.format("%s%s|r %s[%d]|r%s", "|cfff8e7b0", q.n, RC.CINZA, q.nv or 0, q.v == false and (" " .. RC.VERMELHO .. "(!)|r") or "")
   b[#b + 1] = q.p and (RC.COR .. "* ROTA PRINCIPAL" .. (q.r and (" - passo " .. q.r) or "") .. "|r") or (RC.CINZA .. "secundária (opcional)|r")
+  local dif, nomeDif, corDif = RC.dificuldade(q)
+  b[#b + 1] = corDif .. "Dificuldade " .. dif .. "/10 (" .. nomeDif .. ")|r"
   if passo.acao == "entregar" then
     b[#b + 1] = RC.VERDE .. "PRONTA|r - entregar para " .. (q.rc and q.rc.n or "?") .. RC.CINZA .. " (" .. coords(q.rc) .. ")|r" .. distanciaTexto(q.rc)
   elseif passo.acao == "pegar" then

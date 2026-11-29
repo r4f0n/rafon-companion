@@ -26,6 +26,7 @@ Tema dark fantasy da **Aliança**: azul profundo + dourado, com textura sutil de
 - **rota principal a fazer:** fundo e borda dourados com brilho e selo `Rota N`;
 - **secundária ou pulada:** apagada (`opacity-45`), volta ao normal ao passar o mouse;
 - aberta ou próximo passo: sempre visível.
+- chip **💪 N/10** = dificuldade para o seu nível (`dificuldade`/`infoDificuldade`): verde 1–2, verde-amarelo 3–4, amarelo 5–6, laranja 7–8, vermelho 9–10.
 
 **Cor do nível** (`corDoNivel`), igual ao jogo: vermelho ≥ +5, laranja ≥ +3, amarelo −2 a +2, verde −5 a −3, cinza abaixo disso.
 

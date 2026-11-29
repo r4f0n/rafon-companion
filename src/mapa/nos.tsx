@@ -3,7 +3,7 @@ import { Handle, Position, type NodeProps, type Node } from '@xyflow/react';
 import { AnimatePresence } from 'framer-motion';
 import type { StatusQuest } from '../../shared/types';
 import { NODE_H, NODE_W, type DadosNoCadeia, type DadosNoQuest, type DadosNoRegiao, type DadosNoZona } from '../logica/layoutMapa';
-import { corDoNivel, ICONE_TIPO, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
+import { corDoNivel, dificuldade, ICONE_TIPO, infoDificuldade, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 import { CartaoQuest } from './CartaoQuest';
 
@@ -27,6 +27,8 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
   const principal = passo !== null && !pulada;
   const premio = resumoRecompensa(quest);
   const destaque = aberta || ehProximo;
+  const dif = dificuldade(quest, nivel);
+  const infoDif = infoDificuldade(dif);
   // Visuais: feita (verde), rota a fazer (dourado forte), secundária ou pulada (apagada)
   const apagada = !destaque && ((!feita && !principal) || pulada);
 
@@ -89,8 +91,11 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
           </span>
         </div>
 
-        {/* Linha 2: XP, dinheiro e item */}
+        {/* Linha 2: dificuldade, XP, dinheiro e item */}
         <div className="flex min-w-0 flex-wrap items-center gap-1 text-[0.72rem] leading-none">
+          <Chip cor="" titulo={`Dificuldade para o seu nível: ${dif}/10 (${infoDif.nome}). 1 = muito fácil, 10 = muito difícil`}>
+            <span style={{ color: infoDif.cor }}>💪 {dif}/10</span>
+          </Chip>
           <Chip cor="text-[#c9a6ff]" titulo="Experiência ao concluir">
             {quest.xp ? `+${quest.xp.toLocaleString('pt-BR')} XP` : 'XP ⚠️'}
           </Chip>

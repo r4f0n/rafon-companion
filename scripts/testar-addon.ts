@@ -431,6 +431,17 @@ rodar(`RafonCompanion.trocarAba("quest")`, 'volta quest');
 ok(json<boolean>('RafonCompanion.painel.termos._shown') === false && json<boolean>('RafonCompanion.painel.quest._shown') === true, 'voltar para Quest esconde os Termos');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.17.0 (dificuldade 1 a 10):');
+const dif = (nv: number, tipo = 'matar') => json<number>(`(RafonCompanion.dificuldade({ nv = ${nv}, t = "${tipo}" }))`);
+const nvJog = json<number>('UnitLevel("player")');
+ok(dif(nvJog) === 5, 'quest do seu nível = 5/10');
+ok(dif(nvJog + 3) === 8 && dif(nvJog + 9) === 10, 'acima do seu nível sobe (laranja 8, vermelha trava em 10)');
+ok(dif(nvJog - 2) === 3 && dif(nvJog - 9) === 1, 'abaixo do seu nível desce (cinza trava em 1)');
+ok(dif(nvJog, 'masmorra') === 7, 'masmorra soma 2');
+rodar(`RafonCompanion.trocarAba("quest") RafonCompanion.atualizarPainel()`, 'painel dificuldade');
+ok(/Dificuldade \d+\/10 \(/.test(limpa(json<string>('RafonCompanion.painel.quest._texto'))), 'painel da Quest mostra a dificuldade');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
