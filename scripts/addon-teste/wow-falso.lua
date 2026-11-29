@@ -172,3 +172,19 @@ GetCVar = function(k) return "0" end
 hooksecurefunc = function(t, nome, fn) end
 WorldMapFrame.GetMapID = function() return 1432 end
 WorldMapFrame.IsShown = function() return true end
+-- ---------- Itens (Fase D) ----------
+_ITENS = {
+  ["item:robeNova"] = { "Toga do Aprendiz", 1, 5, 3, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_INTELLECT_SHORT = 5, ITEM_MOD_SPIRIT_SHORT = 2, RESISTANCE0_NAME = 20 } },
+  ["item:robeVelha"] = { "Toga Gasta", 1, 1, 1, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_INTELLECT_SHORT = 2, ITEM_MOD_SPIRIT_SHORT = 3, RESISTANCE0_NAME = 15 } },
+  ["item:espada"] = { "Espada Enferrujada", 1, 5, 3, "INVTYPE_WEAPON", 2, 7, {} },
+  ["item:orelha"] = { "Orelha de Ratatúnel", 1, 1, 1, "", 12, 0, {} },
+  ["item:anel"] = { "Anel de Cobre", 2, 12, 12, "INVTYPE_FINGER", 4, 0, { ITEM_MOD_STAMINA_SHORT = 3 } },
+}
+GetItemInfo = function(link)
+  local i = _ITENS[link]
+  if not i then return nil end
+  return i[1], link, i[2], i[3], i[4], "", "", 1, i[5], "", 0, i[6], i[7]
+end
+GetItemStats = function(link) return _ITENS[link] and _ITENS[link][8] or {} end
+_VESTIDO = { [5] = "item:robeVelha" }
+GetInventoryItemLink = function(u, slot) return _VESTIDO[slot] end

@@ -143,6 +143,27 @@ ok(json<boolean>('RafonSeta._shown') === false, '/rafon seta desliga a seta');
 rodar(`SlashCmdList.RAFONCOMPANION("seta")`, 'seta on');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\nFase D (tooltips):');
+const linhasTooltip = (cod: string) => {
+  rodar(`_TOOLTIP_LINHAS = {} ${cod}`, 'tooltip');
+  return (json<string[]>('_TOOLTIP_LINHAS') ?? []).map((l) => l.replace(/\|T[^|]+\|t ?|\|c\w{8}|\|r/g, '')).join(' / ');
+};
+const tOrelha = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:orelha")`);
+ok(tOrelha.includes('Item de missão'), `item de missão: "${tOrelha}"`);
+const tEspada = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:espada")`);
+ok(tEspada.includes('Não serve para Sacerdote'), `espada: "${tEspada}"`);
+const tRobe = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:robeNova")`);
+ok(tRobe.includes('Melhor que o seu') && tRobe.includes('+3 Int') && tRobe.includes('-1 Esp'), `toga melhor: "${tRobe}"`);
+const tAnel = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:anel")`);
+ok(tAnel.includes('Lugar vazio') && tAnel.includes('precisa do nível 12'), `anel com lugar vazio e nível: "${tAnel}"`);
+const tVestido = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:robeVelha")`);
+ok(tVestido.includes('está usando'), `item vestido: "${tVestido}"`);
+const tKadrell = linhasTooltip(`RafonCompanion.tooltipNpc(GameTooltip, "Montanhista Kadrell")`);
+ok(tKadrell.includes('Recebe: Caça ao rato'), `NPC Kadrell: "${tKadrell.slice(0, 120)}"`);
+const tLanca = linhasTooltip(`RafonCompanion.tooltipNpc(GameTooltip, "Montanhista Lançatroz")`);
+ok(tLanca.includes('Entregar: Uma tarefa do Montanhista Lançatroz'), `NPC Lançatroz (pronta): "${tLanca.slice(0, 120)}"`);
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
