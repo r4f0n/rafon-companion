@@ -77,3 +77,8 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
   - as últimas 30 sessões (XP, quests, mortes, nível e zona).
 
 No app: relatório de sessões e reputações (Personagem), coach de equipamento (próximas recompensas contra o que você veste, na tela Coach) e aviso de bolsa cheia. Corrigido nos dados: maça de duas mãos não serve para Sacerdote |
+| 1.8.0 | **Fase G:** o mapa cresce sozinho (no app).
+  - Personagem → "O mapa pode crescer" lista as quests do diário e as concluídas no jogo que o mapa não tem.
+  - O botão de busca traz os nomes do Wowhead Classic PT-BR, com cache em `%APPDATA%\RafonCompanion\cache-quests.json`.
+  - "Copiar pedido para o Claude" gera o pedido do próximo trecho.
+  - A tela Hoje avisa quando há quests do diário fora do mapa. |

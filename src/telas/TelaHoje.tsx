@@ -12,6 +12,8 @@ export function TelaHoje() {
   const meta = useMemo(() => metaDoDia(dados, p), [dados, p]);
   const urgentes = useMemo(() => calcularAlertas(dados, p).filter((a) => a.prioridade !== 'dica').slice(0, 3), [dados, p]);
   const hoje = feitoHoje(p);
+  const idsMapa = new Set(dados.quests.map((q) => q.wowheadId ?? Number(q.id.slice(1))));
+  const foraDoMapa = (p.jogo?.diario ?? []).filter((q) => q.id && !idsMapa.has(q.id)).length;
   const zonaNome = (id: string) => dados.mundo.zonas.find((z) => z.id === id)?.nomePt ?? id;
   const zonasMeta = [...new Set(meta.quests.map((q) => zonaNome(q.zona)))];
   const dataHoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -22,6 +24,14 @@ export function TelaHoje() {
         <section className="moldura rounded-2xl p-5 lg:col-span-2">
           <div className="text-xs tracking-wider text-texto-suave uppercase">{dataHoje}</div>
           <h1 className="font-titulo mt-1 text-2xl font-bold text-ouro-200">🎯 Meta de hoje</h1>
+          {foraDoMapa > 0 && (
+            <button
+              onClick={() => useLoja.getState().irPara('personagem')}
+              className="mt-2 w-full rounded-lg border border-st-andamento/40 bg-st-andamento/10 px-3 py-2 text-left text-sm text-st-andamento hover:bg-st-andamento/20"
+            >
+              🗺️ {foraDoMapa} {foraDoMapa === 1 ? 'quest do seu diário não está' : 'quests do seu diário não estão'} no mapa ainda. Ver e pedir o próximo trecho →
+            </button>
+          )}
           {meta.quests.length === 0 ? (
             <p className="mt-3 text-texto-suave">🏁 Não sobrou quest neste trecho do mapa. Me mande um print do seu diário para eu encaixar as próximas!</p>
           ) : (

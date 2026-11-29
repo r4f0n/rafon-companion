@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { xpParaProximo } from '../../shared/xp';
 import { calcularConquistas } from '../logica/evolucao';
 import { formatarDinheiro, tempoAtras } from '../componentes/LigacaoJogo';
+import { ForaDoMapa } from '../componentes/ForaDoMapa';
 import { questServe, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 
@@ -57,6 +58,7 @@ export function TelaPersonagem() {
 
         {p.jogo && <DoJogo />}
         {p.jogo?.sessoes && p.jogo.sessoes.length > 0 && <RelatorioSessoes />}
+        <ForaDoMapa />
 
         <section className="moldura order-last rounded-2xl p-5 md:col-span-3">
           <h2 className="font-titulo text-lg font-bold text-ouro-200">
@@ -209,24 +211,9 @@ function DoJogo() {
         </div>
         <div className="text-sm">
           <div className="font-semibold">🗺️ Fora do mapa</div>
-          {diarioFora.length > 0 && (
-            <>
-              <div className="mt-1 text-xs text-texto-suave">No seu diário, mas o mapa ainda não tem:</div>
-              <ul className="space-y-0.5">
-                {diarioFora.map((q) => (
-                  <li key={q.id}>
-                    <a href={`https://www.wowhead.com/classic/pt/quest=${q.id}`} target="_blank" rel="noreferrer" className="text-alianca-300 hover:underline">
-                      [{q.nivel}] {q.titulo} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <div className="mt-2 text-xs text-texto-suave">
-            {j.concluidasForaDoMapa.length} quests concluídas no jogo ainda não estão no mapa.
-            {j.concluidasForaDoMapa.length > 0 && ' Peça para encaixar o próximo trecho que eu uso essa lista.'}
-          </div>
+          <p className="mt-1 text-texto-suave">
+            {diarioFora.length} no diário e {j.concluidasForaDoMapa.length} concluídas ainda não estão no mapa. Veja o quadro "O mapa pode crescer" abaixo.
+          </p>
         </div>
       </div>
     </section>

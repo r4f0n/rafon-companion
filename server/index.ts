@@ -17,6 +17,7 @@ import {
 } from './armazenamento';
 import { carregarDadosJogo, pastaRaiz } from './dados';
 import { iniciarObservador, instalarAddon, sincronizarComJogo, statusJogo } from './jogo';
+import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
 
 const HOST = '127.0.0.1';
 // Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
@@ -85,6 +86,23 @@ app.post('/api/jogo/sincronizar', async () => {
   const r = sincronizarComJogo(estado, dados);
   if (r.ok) await salvarEstado();
   return { ...r, personagem: estado.personagens[estado.personagemAtivo] };
+});
+
+// Fase G: quests que o jogo conhece e o mapa ainda não tem
+const idsNoMapa = () => new Set(dados.quests.map((q) => q.wowheadId ?? Number(q.id.slice(1))));
+
+app.get('/api/jogo/fora-do-mapa', async () => {
+  const lista = listarForaDoMapa(estado, idsNoMapa());
+  const p = estado.personagens[estado.personagemAtivo];
+  return { lista, pedido: pedidoProximoTrecho(lista, p?.nivel ?? 1) };
+});
+
+app.post('/api/jogo/fora-do-mapa/nomes', async () => {
+  const lista = listarForaDoMapa(estado, idsNoMapa());
+  const buscados = await buscarNomes(lista.filter((q) => !q.nome).map((q) => q.id));
+  const nova = listarForaDoMapa(estado, idsNoMapa());
+  const p = estado.personagens[estado.personagemAtivo];
+  return { buscados, lista: nova, pedido: pedidoProximoTrecho(nova, p?.nivel ?? 1) };
 });
 
 app.post('/api/jogo/instalar-addon', async () => {
