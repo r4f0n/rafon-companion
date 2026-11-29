@@ -9,6 +9,7 @@ import path from 'node:path';
 import {
   app,
   BrowserWindow,
+  dialog,
   globalShortcut,
   ipcMain,
   Menu,
@@ -292,7 +293,14 @@ app.whenReady().then(async () => {
     const r = await iniciarServidor();
     servidorProprio = !r.jaAberto;
   } catch (erro) {
-    notificar('Rafon Companion não abriu', (erro as Error).message);
+    // Caixa de mensagem (mais visível que notificação) e encerra
+    dialog.showMessageBoxSync({
+      type: 'warning',
+      title: 'Rafon Companion',
+      message: 'O Rafon Companion não conseguiu abrir',
+      detail: (erro as Error).message,
+      buttons: ['OK'],
+    });
     saindo = true;
     app.quit();
     return;

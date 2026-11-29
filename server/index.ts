@@ -9,6 +9,7 @@ import type { Config, DadosJogo, Personagem, StatusQuest } from '../shared/types
 import { aplicarXp, NIVEL_MAXIMO, xpParaProximo } from '../shared/xp';
 import {
   CONFIG_PADRAO,
+  VERSAO_ESTADO,
   carregarEstado,
   definirQuestAtualInicial,
   pastaDoUsuario,
@@ -45,7 +46,8 @@ function buscarPersonagem(id: string): Personagem {
 
 const STATUS_VALIDOS: StatusQuest[] = ['nao_iniciada', 'andamento', 'concluida', 'pulada'];
 
-app.get('/api/saude', async () => ({ ok: true, pasta: pastaDoUsuario() }));
+// versaoEstado deixa o app desktop perceber se um servidor ANTIGO está ocupando a porta
+app.get('/api/saude', async () => ({ ok: true, pasta: pastaDoUsuario(), versaoEstado: VERSAO_ESTADO }));
 
 app.get('/api/dados', async () => dados);
 
@@ -271,9 +273,15 @@ export async function iniciarServidor(): Promise<{ url: string; jaAberto: boolea
   } catch (erro) {
     if ((erro as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw erro;
     const saude = await fetch(`${URL_APP}/api/saude`)
-      .then((r) => r.json() as Promise<{ ok?: boolean }>)
+      .then((r) => r.json() as Promise<{ ok?: boolean; versaoEstado?: number }>)
       .catch(() => null);
-    if (saude?.ok) return { url: URL_APP, jaAberto: true };
+    if (saude?.ok && saude.versaoEstado === VERSAO_ESTADO) return { url: URL_APP, jaAberto: true };
+    if (saude?.ok) {
+      throw new Error(
+        'Uma versão ANTIGA do Rafon Companion está aberta (pelo navegador/PowerShell). Feche aquela janela do PowerShell (Ctrl+C) e abra o app de novo.',
+        { cause: erro },
+      );
+    }
     throw new Error(`A porta ${PORTA} está sendo usada por outro programa.`, { cause: erro });
   }
 }
