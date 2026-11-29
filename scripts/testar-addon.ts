@@ -382,6 +382,17 @@ ok(limpa(json<string>('RafonCompanion.painel.quest._texto')).includes('* CADEIA 
 rodar(`RafonCompanionDados.quests = _QUESTS_REAIS C_QuestLog.GetNumQuestLogEntries = _GNQ _POS.mapa = 1432`, 'restaura');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.14.0 (caixinha da seta, distância e recompensa):');
+rodar(`RafonCompanion.atualizarPainel()`, 'painel 1.14');
+const q14 = limpa(json<string>('RafonCompanion.painel.quest._texto'));
+ok(/FAZENDO - área do objetivo - [\d.]+ jardas/.test(q14), `mostra a distância no painel: "${q14.split('\n')[2]}"`);
+ok(q14.includes('RECOMPENSA  +875 XP') && q14.includes('Escolha 1:') && q14.includes('boa p/ você'), 'mostra o que a quest dá: XP, dinheiro e itens (escolha 1, boa p/ você)');
+rodar(`RafonCompanion.mostrarSeta(false)`, 'caixinha off');
+ok(json<boolean>('RafonCompanion.setaAtiva()') === false && json<boolean>('RafonSeta._shown') === false, 'caixinha desmarcada esconde a seta');
+rodar(`RafonCompanion.mostrarSeta(true)`, 'caixinha on');
+ok(json<boolean>('RafonCompanion.setaAtiva()') === true && json<boolean>('RafonSeta._shown') === true, 'caixinha marcada mostra a seta');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

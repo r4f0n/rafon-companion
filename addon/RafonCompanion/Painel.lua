@@ -211,6 +211,24 @@ local function criarPainel()
   abas.coach.rotulo = "Coach"
   abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 4, 0)
 
+  -- Caixinha: liga/desliga a seta que guia até o alvo
+  local caixa = CreateFrame("CheckButton", nil, painel, "UICheckButtonTemplate")
+  caixa:SetSize(20, 20)
+  caixa:SetPoint("LEFT", abas.coach, "RIGHT", 6, 0)
+  local rotuloCaixa = caixa:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+  rotuloCaixa:SetPoint("LEFT", caixa, "RIGHT", 0, 1)
+  rotuloCaixa:SetText("Seta")
+  caixa:SetScript("OnClick", function(self)
+    if RC.mostrarSeta then seguro("caixa seta", RC.mostrarSeta, self:GetChecked() and true or false) end
+  end)
+  caixa:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:AddLine("Mostrar a seta que guia até a quest, com a distância", 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  caixa:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  painel.caixaSeta = caixa
+
   painel.botaoFechar = botaoTexto(painel, "x", 16, function() RC.alternarPainel(false) end, "Fechar (/rafon abre de novo)")
   painel.botaoFechar:SetPoint("TOPRIGHT", -4, -5)
   painel.botaoMin = botaoTexto(painel, "-", 16, function()
@@ -301,6 +319,16 @@ local function criarPainel()
 end
 
 -- ---------- Conteúdo da aba Quest ----------
+--- " - 230 jardas" até um lugar (vazio se não der para calcular)
+local function distanciaTexto(l)
+  if not l or not RC.direcaoPara then return "" end
+  local dist, _, motivo = RC.direcaoPara(l)
+  if motivo == "outro continente" then return RC.CINZA .. " - em outro continente|r" end
+  if not dist then return "" end
+  if dist <= 8 then return RC.VERDE .. " - você chegou!|r" end
+  return RC.COR .. " - " .. RC.num(dist) .. " jardas|r"
+end
+
 local function textoQuest(passo)
   if not RafonCompanionDados then
     return RC.VERMELHO .. "Dados do app não carregados|r\nNo app: Config > Instalar addon. Depois reabra o jogo."
@@ -313,11 +341,12 @@ local function textoQuest(passo)
   b[#b + 1] = string.format("%s%s|r %s[%d]|r%s", "|cfff8e7b0", q.n, RC.CINZA, q.nv or 0, q.v == false and (" " .. RC.VERMELHO .. "(!)|r") or "")
   b[#b + 1] = q.p and (RC.COR .. "* CADEIA PRINCIPAL|r") or (RC.CINZA .. "secundária (opcional)|r")
   if passo.acao == "entregar" then
-    b[#b + 1] = RC.VERDE .. "PRONTA|r - entregar para " .. (q.rc and q.rc.n or "?") .. RC.CINZA .. " (" .. coords(q.rc) .. ")|r"
+    b[#b + 1] = RC.VERDE .. "PRONTA|r - entregar para " .. (q.rc and q.rc.n or "?") .. RC.CINZA .. " (" .. coords(q.rc) .. ")|r" .. distanciaTexto(q.rc)
   elseif passo.acao == "pegar" then
-    b[#b + 1] = RC.AZUL .. "PEGAR|r com " .. (q.da and q.da.n or "?") .. RC.CINZA .. " (" .. coords(q.da) .. ")|r"
+    b[#b + 1] = RC.AZUL .. "PEGAR|r com " .. (q.da and q.da.n or "?") .. RC.CINZA .. " (" .. coords(q.da) .. ")|r" .. distanciaTexto(q.da)
   else
-    b[#b + 1] = RC.COR .. "FAZENDO|r"
+    local obj = RC.posicaoDoObjetivo and RC.posicaoDoObjetivo(passo.id)
+    b[#b + 1] = RC.COR .. "FAZENDO|r" .. (obj and (RC.CINZA .. " - área do objetivo|r" .. distanciaTexto(obj)) or "")
   end
 
   if passo.diario and #(passo.diario.objetivos or {}) > 0 then
@@ -343,9 +372,19 @@ local function textoQuest(passo)
     b[#b + 1] = " "
     b[#b + 1] = RC.VERMELHO .. "CUIDADO|r - " .. q.cu
   end
-  if q.item then
+  -- O que a quest dá ao concluir
+  local ganhos = {}
+  if q.xp then ganhos[#ganhos + 1] = "|cffc9a6ff+" .. RC.num(q.xp) .. " XP|r" end
+  if q.din then ganhos[#ganhos + 1] = "|cfff0d48a" .. q.din .. "|r" end
+  if #ganhos > 0 or #(q.rw or {}) > 0 then
     b[#b + 1] = " "
-    b[#b + 1] = RC.AZUL .. "Recompensa boa:|r " .. q.item
+    b[#b + 1] = TITULO("RECOMPENSA") .. (#ganhos > 0 and ("  " .. table.concat(ganhos, "  ")) or "")
+    if #(q.rw or {}) > 0 then
+      if q.esc and #q.rw > 1 then b[#b + 1] = RC.CINZA .. "Escolha 1:|r" end
+      for _, it in ipairs(q.rw) do
+        b[#b + 1] = (it.b and (RC.VERDE .. "+ ") or "- ") .. it.n .. "|r" .. RC.CINZA .. " (" .. (it.t or "?") .. ")|r" .. (it.b and (RC.VERDE .. "  boa p/ você|r") or "")
+      end
+    end
   end
   b[#b + 1] = " "
   b[#b + 1] = TITULO("NO DIÁRIO") .. RC.CINZA .. "  (clique = seta)|r"
@@ -396,6 +435,7 @@ function RC.atualizarPainel()
     end
   end
   aplicarVisibilidade()
+  if painel.caixaSeta and RC.setaAtiva then painel.caixaSeta:SetChecked(RC.setaAtiva()) end
   rodape:SetText(string.format("Sessão: %d min - %d quests", math.floor((RC.duracaoSessao and RC.duracaoSessao() or 0) / 60), RC.sessao and RC.sessao.quests or 0))
 end
 

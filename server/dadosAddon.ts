@@ -77,6 +77,10 @@ export function montarDadosAddon(dados: DadosJogo) {
       prox: idsParaNumeros(q.proximas),
       xp: q.xp,
       item: melhor ? melhor.nome : null,
+      // Recompensa completa para o painel: dinheiro, se é "escolha 1" e todos os itens
+      din: q.recompensas.dinheiro ?? null,
+      esc: q.recompensas.escolha,
+      rw: q.recompensas.itens.map((i) => ({ n: i.nome, t: i.tipo, b: i.bomParaSacerdote })),
       v: q.verificado,
     };
   }

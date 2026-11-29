@@ -25,7 +25,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 - `quests[idWowhead]`, com os campos:
   - `n` nome, `nv` nível, `min` nível mínimo, `z` zona, `oz` ordem da zona, `o` ordem, `p` principal, `t` tipo, `ob` objetivo, `qf` como fazer, `cu` cuidado;
   - `da` (quem dá) e `rc` (quem recebe), cada um com `{n, zn, m, x, y, l}`, onde `m` é o uiMapID;
-  - `pre` e `prox` (listas de ids), `xp`, `item` (melhor item para Sacerdote) e `v` (verificado).
+  - `pre` e `prox` (listas de ids), `xp`, `item` (melhor item para Sacerdote), `din` (dinheiro), `esc` (escolha 1), `rw` (itens: `{n, t, b}`) e `v` (verificado).
 - `magias[]`: `{nv, n, g, id, e}`.
 - `build[]`: `{nv, t, p, m}`.
 - `estalagens[]` e `voos[]`: `{id, n, npc}`.
@@ -110,3 +110,7 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
 
 Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.barraCopia`) e não roda em combate |
 | 1.13.1 | **Relato do Rafa:** o painel indicava uma quest secundária de Dun Morogh. Agora, sem quest do roteiro no diário, a escolha segue esta ordem: nível certo > na zona onde você está > **cadeia principal** > ordem das zonas. O app usa a mesma ideia, com a zona do addon. O painel mostra "* CADEIA PRINCIPAL" ou "secundária (opcional)". O XP/h só aparece depois de 5 min de sessão |
+| 1.14.0 | **Pedido do Rafa:**
+  - caixinha **Seta** no topo do painel, que liga e desliga a seta (`RC.setaAtiva`);
+  - a **distância** aparece no painel, na linha de pegar, entregar ou objetivo;
+  - bloco **RECOMPENSA** com XP, dinheiro e todos os itens ("Escolha 1", "boa p/ você"), vindo de `rw`, `din` e `esc` nos dados |

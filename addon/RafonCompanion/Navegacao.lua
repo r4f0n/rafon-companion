@@ -219,6 +219,10 @@ function RC.mostrarSeta(ligar)
   if not dbSeta then return end
   dbSeta.ativa = ligar
   RC.atualizarSeta()
+  if RC.atualizarPainel then RC.atualizarPainel() end
+end
+function RC.setaAtiva()
+  return dbSeta ~= nil and dbSeta.ativa ~= false
 end
 function RC.alternarSeta()
   if not dbSeta then return end
