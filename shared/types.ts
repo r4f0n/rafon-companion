@@ -318,6 +318,13 @@ export interface InfoJogo {
   talentos: { livres: number; arvores: { nome: string; pontos: number; talentos: { nome: string; pontos: number; maximo: number }[] }[] };
   /** Magias conhecidas (ids) */
   magias: number[];
+  /** Fase F: equipamento vestido */
+  equipamento?: { slot: number; local: string; nome: string; qualidade: number; nivelItem: number; int: number; esp: number; vig: number; armadura: number }[];
+  bolsas?: { livres: number; total: number; missao: { id: number; nome: string; qtd: number }[] };
+  reputacoes?: { nome: string; nivel: number; valor: number; max: number }[];
+  /** Últimas sessões de jogo (horários em ISO) */
+  sessoes?: { inicio: string; fim: string; xp: number; quests: number; mortes: number; nivelIni: number; nivelFim: number; zona: string }[];
+  mortesTotal?: number;
 }
 
 export interface ResultadoSincronia {

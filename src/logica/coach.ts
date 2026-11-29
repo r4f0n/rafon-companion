@@ -247,6 +247,20 @@ export function calcularAlertas(dados: DadosJogo, p: Personagem): Alerta[] {
     });
   }
 
+  // 🟡 Bolsa quase cheia (dado do addon)
+  const bolsas = p.jogo?.bolsas;
+  if (bolsas && bolsas.total > 0 && bolsas.livres <= 2 && !c.feitos[`bolsa:${p.jogo?.fotoEm ?? ''}`]) {
+    const missao = bolsas.missao.length ? ` Itens de missão (não venda): ${bolsas.missao.map((m) => `${m.nome} x${m.qtd}`).join(', ')}.` : '';
+    alertas.push({
+      id: 'bolsa',
+      prioridade: 'importante',
+      icone: '🎒',
+      titulo: `Bolsa quase cheia (${bolsas.livres} livres)`,
+      texto: `Venda os itens cinza no próximo vendedor.${missao}`,
+      acoes: [{ rotulo: 'Entendi', corpo: { marcarFeito: `bolsa:${p.jogo?.fotoEm ?? ''}` } }],
+    });
+  }
+
   // 🟢 Dicas (2 por vez)
   for (const d of DICAS.filter((d) => p.nivel >= d.nivelMin && !c.feitos[d.id]).slice(0, 2)) {
     alertas.push({

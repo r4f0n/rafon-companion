@@ -417,8 +417,8 @@
           "nome": "Marreta de Sidermar",
           "nomeEn": "Anvilmar Sledge",
           "tipo": "Maça de duas mãos",
-          "bomParaSacerdote": true,
-          "motivo": "maça de duas mãos, Sacerdote pode usar"
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa maça de duas mãos no Classic (só adaga, maça de uma mão, cajado e varinha)."
         },
         {
           "nome": "Erva Curativa",

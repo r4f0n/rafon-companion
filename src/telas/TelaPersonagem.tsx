@@ -56,6 +56,7 @@ export function TelaPersonagem() {
         </section>
 
         {p.jogo && <DoJogo />}
+        {p.jogo?.sessoes && p.jogo.sessoes.length > 0 && <RelatorioSessoes />}
 
         <section className="moldura order-last rounded-2xl p-5 md:col-span-3">
           <h2 className="font-titulo text-lg font-bold text-ouro-200">
@@ -94,6 +95,79 @@ export function TelaPersonagem() {
         </section>
       </div>
     </div>
+  );
+}
+
+const NIVEL_REPUTACAO = ['', 'Odiado', 'Hostil', 'Inimigo', 'Neutro', 'Amigável', 'Honrado', 'Reverenciado', 'Exaltado'];
+
+function RelatorioSessoes() {
+  const p = usePersonagem()!;
+  const sessoes = [...(p.jogo?.sessoes ?? [])].reverse().slice(0, 10);
+  const reps = (p.jogo?.reputacoes ?? []).filter((r) => r.max > 0).sort((a, b) => b.nivel - a.nivel || b.valor - a.valor).slice(0, 8);
+  const duracaoMin = (s: { inicio: string; fim: string }) => Math.max(1, Math.round((new Date(s.fim).getTime() - new Date(s.inicio).getTime()) / 60000));
+
+  return (
+    <section className="moldura rounded-2xl p-5 md:col-span-3">
+      <h2 className="font-titulo text-lg font-bold text-ouro-200">
+        ⏱️ Sessões de jogo <span className="font-corpo text-sm font-normal text-texto-suave">· 💀 {p.jogo?.mortesTotal ?? 0} mortes no total</span>
+      </h2>
+      <div className="mt-3 grid gap-5 lg:grid-cols-3">
+        <div className="overflow-x-auto lg:col-span-2">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-xs text-texto-suave uppercase">
+                <th className="py-1">Quando</th>
+                <th>Tempo</th>
+                <th className="text-right">XP</th>
+                <th className="text-right">XP/h</th>
+                <th className="text-right">Quests</th>
+                <th className="text-right">Mortes</th>
+                <th className="text-right">Nível</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sessoes.map((s) => {
+                const min = duracaoMin(s);
+                return (
+                  <tr key={s.inicio} className="border-t border-noite-700">
+                    <td className="py-1.5">
+                      {new Date(s.inicio).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                      {s.zona && <span className="block text-xs text-texto-suave">{s.zona}</span>}
+                    </td>
+                    <td>{min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}min` : `${min} min`}</td>
+                    <td className="text-right text-[#c9a6ff]">{s.xp.toLocaleString('pt-BR')}</td>
+                    <td className="text-right">{Math.round((s.xp / min) * 60).toLocaleString('pt-BR')}</td>
+                    <td className="text-right">{s.quests}</td>
+                    <td className={`text-right ${s.mortes ? 'text-st-perigo' : ''}`}>{s.mortes}</td>
+                    <td className="text-right">{s.nivelIni === s.nivelFim ? s.nivelFim : `${s.nivelIni} → ${s.nivelFim}`}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div className="text-sm font-semibold">🤝 Reputações</div>
+          {reps.length === 0 ? (
+            <p className="mt-1 text-sm text-texto-suave">Nenhuma ainda.</p>
+          ) : (
+            <ul className="mt-2 space-y-2 text-sm">
+              {reps.map((r) => (
+                <li key={r.nome}>
+                  <div className="flex justify-between">
+                    <span>{r.nome}</span>
+                    <span className="text-xs text-texto-suave">{NIVEL_REPUTACAO[r.nivel] ?? r.nivel}</span>
+                  </div>
+                  <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-noite-700">
+                    <div className="h-full rounded-full bg-st-concluida" style={{ width: `${Math.min(100, (r.valor / r.max) * 100)}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

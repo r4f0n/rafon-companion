@@ -195,3 +195,14 @@ GetContainerNumFreeSlots = function(b) if b == 0 then return _LIVRES end return 
 GetContainerNumSlots = function(b) return b == 0 and #_BOLSA[0] or 0 end
 GetContainerItemID = function(b, s) return _BOLSA[b] and _BOLSA[b][s] end
 GetItemSpell = function(id) if id == 4536 then return "Comer", 433 end return nil end
+-- ---------- Fase F: bolsa com item de missão, reputações ----------
+_ITENS[2672] = { "Carne Fibrosa de Lobo", 1, 5, 1, "", 7, 0, {} }
+_ITENS[4536] = { "Maçã Brilhante", 1, 5, 1, "", 0, 0, {} }
+_ITENS[9999] = { "Orelha de Ratatúnel", 1, 1, 1, "", 12, 0, {} }
+_BOLSA[0][4] = 9999
+GetContainerItemInfo = function(b, s) local id = _BOLSA[b] and _BOLSA[b][s] if not id then return nil end return "", (id == 9999 and 7 or 1) end
+GetNumFactions = function() return 2 end
+GetFactionInfo = function(i)
+  if i == 1 then return "Aliança", "", 0, 0, 0, 0, false, false, true end
+  return "Altaforja", "", 5, 3000, 9000, 4200, false, false, false
+end

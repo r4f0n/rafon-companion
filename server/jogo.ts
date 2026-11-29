@@ -144,6 +144,11 @@ interface FotoAddon {
   profissoes?: unknown;
   tempoJogado?: number;
   voos?: unknown;
+  equipamento?: unknown;
+  bolsas?: { livres?: number; total?: number; missao?: unknown };
+  reputacoes?: unknown;
+  sessoes?: unknown;
+  mortesTotal?: number;
   atualizado?: number;
 }
 
@@ -275,6 +280,41 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
     totalConcluidas: concluidas.size,
     talentos: { livres: Number(foto.talentos?.livres ?? 0), arvores },
     magias,
+    equipamento: comoLista<Record<string, unknown>>(foto.equipamento).map((e) => ({
+      slot: Number(e.slot ?? 0),
+      local: String(e.local_ ?? ''),
+      nome: String(e.nome ?? ''),
+      qualidade: Number(e.qualidade ?? 0),
+      nivelItem: Number(e.nivelItem ?? 0),
+      int: Number(e.int ?? 0),
+      esp: Number(e.esp ?? 0),
+      vig: Number(e.vig ?? 0),
+      armadura: Number(e.armadura ?? 0),
+    })),
+    bolsas: foto.bolsas
+      ? {
+          livres: Number(foto.bolsas.livres ?? 0),
+          total: Number(foto.bolsas.total ?? 0),
+          missao: comoLista<Record<string, unknown>>(foto.bolsas.missao).map((m) => ({ id: Number(m.id ?? 0), nome: String(m.nome ?? ''), qtd: Number(m.qtd ?? 0) })),
+        }
+      : undefined,
+    reputacoes: comoLista<Record<string, unknown>>(foto.reputacoes).map((r) => ({
+      nome: String(r.nome ?? ''),
+      nivel: Number(r.nivel ?? 0),
+      valor: Number(r.valor ?? 0),
+      max: Number(r.max ?? 0),
+    })),
+    sessoes: comoLista<Record<string, unknown>>(foto.sessoes).map((s) => ({
+      inicio: new Date(Number(s.inicio ?? 0) * 1000).toISOString(),
+      fim: new Date(Number(s.fim ?? s.inicio ?? 0) * 1000).toISOString(),
+      xp: Number(s.xp ?? 0),
+      quests: Number(s.quests ?? 0),
+      mortes: Number(s.mortes ?? 0),
+      nivelIni: Number(s.nivelIni ?? 0),
+      nivelFim: Number(s.nivelFim ?? 0),
+      zona: String(s.zona ?? ''),
+    })),
+    mortesTotal: Number(foto.mortesTotal ?? 0),
   };
   p.jogo = info;
 

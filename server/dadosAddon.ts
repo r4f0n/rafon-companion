@@ -99,6 +99,11 @@ export function montarDadosAddon(dados: DadosJogo) {
   };
 }
 
+/** "Nome = {...}" em Lua (usado também nos testes para simular o SavedVariables do WoW) */
+export function paraLua(nome: string, valor: unknown): string {
+  return `${nome} = ${luaValor(valor as ValorLua)}\n`;
+}
+
 /** Texto completo do arquivo RafonCompanion_Dados.lua, já conferido. */
 export function gerarLuaDadosAddon(dados: DadosJogo): string {
   const conteudo = montarDadosAddon(dados) as unknown as ValorLua;

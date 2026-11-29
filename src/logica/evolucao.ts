@@ -81,6 +81,56 @@ export function percentualNivel(dados: DadosJogo, p: Personagem): number {
   return total ? Math.min(100, (p.xpAtual / total) * 100) : 100;
 }
 
+// ---------- Coach de equipamento: próximas recompensas x o que você veste ----------
+/** Onde o item vai (slot do jogo) a partir do "tipo" escrito nos dados da quest */
+export function slotsDoTipo(tipo: string): number[] {
+  const t = tipo.toLowerCase();
+  if (/poção|consum/.test(t)) return [];
+  if (/varinha/.test(t)) return [18];
+  if (/cajado|adaga|maça de uma mão|arma/.test(t)) return [16];
+  if (/escudo|mão secundária|livro|orbe/.test(t)) return [17];
+  if (/anel|dedo/.test(t)) return [11, 12];
+  if (/colar|pescoço/.test(t)) return [2];
+  if (/berloque/.test(t)) return [13, 14];
+  if (/costas|capa|manto/.test(t)) return [15];
+  if (/cabeça|elmo|capuz/.test(t)) return [1];
+  if (/ombro/.test(t)) return [3];
+  if (/peito|torso|toga|túnica/.test(t)) return [5];
+  if (/cintura|cinto/.test(t)) return [6];
+  if (/pernas|calça/.test(t)) return [7];
+  if (/pés|botas|sandália/.test(t)) return [8];
+  if (/pulso|braçadeira/.test(t)) return [9];
+  if (/mãos|luvas/.test(t)) return [10];
+  return [];
+}
+
+export interface SugestaoEquipamento {
+  quest: Quest;
+  item: { nome: string; tipo: string; motivo?: string };
+  slots: number[];
+  vestido: { nome: string; int: number; esp: number; vig: number; armadura: number } | null;
+}
+
+/** Recompensas boas para Sacerdote nas próximas quests (nível até +4), com o item vestido no mesmo lugar */
+export function sugestoesEquipamento(dados: DadosJogo, p: Personagem): SugestaoEquipamento[] {
+  const equip = p.jogo?.equipamento ?? [];
+  const r: SugestaoEquipamento[] = [];
+  for (const q of dados.quests) {
+    if (!questServe(q, p)) continue;
+    const st = statusDe(p, q.id);
+    if (st === 'concluida' || st === 'pulada' || q.nivel > p.nivel + 4) continue;
+    for (const item of q.recompensas.itens) {
+      if (!item.bomParaSacerdote) continue;
+      const slots = slotsDoTipo(item.tipo);
+      if (!slots.length) continue;
+      const vestidos = equip.filter((e) => slots.includes(e.slot));
+      const pior = vestidos.sort((a, b) => a.int + a.esp + a.vig - (b.int + b.esp + b.vig))[0];
+      r.push({ quest: q, item, slots, vestido: slots.length > vestidos.length ? null : (pior ?? null) });
+    }
+  }
+  return r.sort((a, b) => Number(!!a.vestido) - Number(!!b.vestido) || a.quest.nivel - b.quest.nivel).slice(0, 12);
+}
+
 // ---------- Avaliador de equipamento ----------
 export const TIPOS_ITEM = [
   { id: 'tecido', nome: 'Armadura de tecido', usa: true },

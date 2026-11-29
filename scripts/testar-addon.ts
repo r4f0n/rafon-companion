@@ -5,7 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { carregarDadosJogo } from '../server/dados';
-import { gerarLuaDadosAddon } from '../server/dadosAddon';
+import { gerarLuaDadosAddon, paraLua } from '../server/dadosAddon';
+import { sincronizarComJogo, statusJogo } from '../server/jogo';
+import { CONFIG_PADRAO, coachInicial } from '../server/armazenamento';
+import type { EstadoSalvo } from '../shared/types';
+import os from 'node:os';
 
 const require = createRequire(import.meta.url);
 const { lua, lauxlib, lualib, to_luastring } = require('fengari') as typeof import('fengari');
@@ -181,6 +185,49 @@ ok(json<boolean>('RafonCompanion.avisar("teste", "x")') === false, '/rafon silen
 rodar(`SlashCmdList.RAFONCOMPANION("avisos")`, 'religar');
 ok(json<boolean>('RafonCompanion.avisar("teste2", "x")') === true, '/rafon avisos religa');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\nFase F (mais anotações):');
+rodar(`_disparar("QUEST_TURNED_IN", 416, 875, 400) _disparar("PLAYER_DEAD") _LIVRES = 10 RafonCompanion.registrar("teste F")`, 'sessão');
+const pf = json<Qualquer>('RafonCompanion.ultimaFoto');
+const toga = (pf.equipamento ?? []).find((e: Qualquer) => e.slot === 5);
+ok(toga?.nome === 'Toga Gasta' && toga.int === 2 && toga.local_ === 'Peito', 'anota o equipamento vestido com atributos');
+ok(pf.bolsas?.livres === 10 && pf.bolsas?.missao?.[0]?.nome === 'Orelha de Ratatúnel' && pf.bolsas.missao[0].qtd === 7, 'anota bolsas e itens de missão');
+ok(pf.reputacoes?.length === 1 && pf.reputacoes[0].nome === 'Altaforja' && pf.reputacoes[0].valor === 1200, 'anota reputações');
+ok(pf.sessoes?.length === 1 && pf.sessoes[0].quests === 1 && pf.sessoes[0].mortes === 1 && pf.sessoes[0].xp >= 500, 'anota a sessão (XP, quests, mortes)');
+ok(pf.mortesTotal === 1, 'soma mortes no total');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\nDo jogo ao app (ponta a ponta):');
+{
+  rodar(`_disparar("PLAYER_LOGOUT")`, 'logout final');
+  const dbFinal = json<Qualquer>('RafonCompanionDB');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rafon-wow-'));
+  try {
+    fs.writeFileSync(path.join(tmp, 'Wow.exe'), '');
+    const sv = path.join(tmp, 'WTF', 'Account', '123#1', 'SavedVariables');
+    fs.mkdirSync(sv, { recursive: true });
+    fs.writeFileSync(path.join(sv, 'RafonCompanion.lua'), paraLua('RafonCompanionDB', dbFinal), 'utf8');
+    // --salvar-wow-falso=<pasta>: guarda uma pasta "WoW falso" para testar o app na tela
+    const salvar = process.argv.find((a) => a.startsWith('--salvar-wow-falso='))?.split('=')[1];
+    if (salvar) fs.cpSync(tmp, salvar, { recursive: true });
+    const estado = { versao: 2, config: { ...CONFIG_PADRAO, pastaWow: tmp }, personagemAtivo: 'rafon-bruxo', personagens: {} } as EstadoSalvo;
+    estado.personagens['rafon-bruxo'] = {
+      id: 'rafon-bruxo', nome: 'Rafon Bruxo', raca: 'Gnomo', classe: 'Sacerdote', faccao: 'Aliança', base: 'Altaforja', nivel: 10, xpAtual: 0,
+      quests: {}, historico: [], criadoEm: '', coach: coachInicial(), diario: [], tempoJogadoMin: 0,
+    };
+    const r = sincronizarComJogo(estado, carregarDadosJogo());
+    const pj = estado.personagens['rafon-bruxo'];
+    ok(r.ok, `app sincroniza o arquivo gerado pelo addon (${r.mensagem})`);
+    ok(pj.nivel === 11 && pj.quests.q413?.status === 'concluida' && pj.quests.q416?.status === 'andamento', 'quests (feitas e do diário) e nível chegam no app');
+    ok(pj.jogo?.equipamento?.some((e) => e.nome === 'Toga Gasta' && e.local === 'Peito') === true, 'equipamento chega no app');
+    ok(pj.jogo?.bolsas?.missao[0]?.qtd === 7 && pj.jogo?.reputacoes?.[0]?.nome === 'Altaforja', 'bolsas e reputações chegam no app');
+    ok((pj.jogo?.sessoes?.length ?? 0) === 1 && pj.jogo?.mortesTotal === 1, 'sessões e mortes chegam no app');
+    const st = statusJogo(estado);
+    ok(st.diagnostico?.tocJogo === 16001 && st.diagnostico.eventosIgnorados.includes('QUEST_REMOVED'), 'app lê o diagnóstico do addon');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
 
 // ---- (testes das fases seguintes entram aqui) ----
 

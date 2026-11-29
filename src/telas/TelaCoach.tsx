@@ -7,7 +7,7 @@ import {
   nomeTalento,
   pontosDeTalento,
 } from '../logica/coach';
-import { ATRIBUTOS, avaliarItem, TIPOS_ITEM } from '../logica/evolucao';
+import { ATRIBUTOS, avaliarItem, sugestoesEquipamento, TIPOS_ITEM } from '../logica/evolucao';
 import { formatarCoords } from '../logica/quests';
 import { ListaAlertas } from '../componentes/ListaAlertas';
 import { useLoja, usePersonagem } from '../store';
@@ -29,7 +29,8 @@ const ATALHOS = [
   ['treinador', '📖 Treinador'],
   ['talentos', '🌳 Talentos'],
   ['viagem', '🪨 Pedra e voos'],
-  ['equipamento', '🛡️ Equipamento'],
+  ['equipamento-quests', '🧥 Meu equipamento'],
+  ['equipamento', '🛡️ Esse item serve?'],
   ['profissoes', '🔨 Profissões'],
   ['gold', '💰 Ouro'],
   ['grupo', '👥 Guild e grupo'],
@@ -221,6 +222,8 @@ export function TelaCoach() {
           </ul>
         </Secao>
 
+        <CoachEquipamento />
+
         <AvaliadorEquipamento />
 
         <Secao id="profissoes" icone="🔨" titulo="Profissões">
@@ -288,6 +291,72 @@ export function TelaCoach() {
         </Secao>
       </div>
     </div>
+  );
+}
+
+function CoachEquipamento() {
+  const dados = useLoja((s) => s.dados)!;
+  const p = usePersonagem()!;
+  const { focar } = useLoja.getState();
+  const sugestoes = useMemo(() => sugestoesEquipamento(dados, p), [dados, p]);
+  const equip = p.jogo?.equipamento;
+  const fmt = (e: { int: number; esp: number; vig: number; armadura: number }) =>
+    [e.int && `Int ${e.int}`, e.esp && `Esp ${e.esp}`, e.vig && `Vig ${e.vig}`, e.armadura && `Arm ${e.armadura}`].filter(Boolean).join(' · ') || 'sem atributos';
+
+  return (
+    <Secao id="equipamento-quests" icone="🧥" titulo="Seu equipamento x próximas recompensas" largo>
+      {!equip ? (
+        <p className="text-sm text-texto-suave">Ligue o addon (Config → Ligação com o jogo) para eu ver o que você está vestindo.</p>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2">
+          <div>
+            <div className="text-sm font-semibold">Recompensas boas para você nas próximas quests</div>
+            {sugestoes.length === 0 ? (
+              <p className="mt-1 text-sm text-texto-suave">Nenhuma recompensa de equipamento no caminho agora.</p>
+            ) : (
+              <ul className="mt-2 space-y-1.5 text-sm">
+                {sugestoes.map((s) => (
+                  <li key={`${s.quest.id}-${s.item.nome}`} className="rounded-lg border border-noite-700 px-3 py-2">
+                    <div>
+                      ✅ <strong>{s.item.nome}</strong> <span className="text-texto-suave">· {s.item.tipo}</span>
+                    </div>
+                    <div className="text-xs text-texto-suave">
+                      da quest{' '}
+                      <button onClick={() => focar(s.quest.id)} className="text-alianca-300 hover:underline">
+                        [{s.quest.nivel}] {s.quest.nomePt}
+                      </button>
+                    </div>
+                    <div className="text-xs">
+                      {s.vestido ? (
+                        <>
+                          Substitui: <span className="text-texto">{s.vestido.nome}</span> <span className="text-texto-suave">({fmt(s.vestido)})</span>
+                        </>
+                      ) : (
+                        <span className="text-st-concluida">Lugar vazio hoje: vale muito a pena!</span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-2 text-xs text-texto-suave">No jogo, passe o mouse na recompensa: o addon compara os atributos com o que você veste.</p>
+          </div>
+          <div>
+            <div className="text-sm font-semibold">Você está vestindo</div>
+            <ul className="mt-2 space-y-0.5 text-sm">
+              {equip.map((e) => (
+                <li key={e.slot} className="flex justify-between gap-2 border-b border-noite-800 py-0.5">
+                  <span className="text-texto-suave">{e.local}</span>
+                  <span className="truncate text-right">
+                    {e.nome} <span className="text-xs text-texto-suave">({fmt(e)})</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+    </Secao>
   );
 }
 

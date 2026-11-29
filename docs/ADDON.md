@@ -69,3 +69,11 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
   - sem comida ou água a partir do nível 5.
 
 `RC.alertaPrincipal()` alimenta o painel. O botão "silenciar 2h" fica no próprio aviso |
+| 1.7.0 | **Fase F:** novas anotações:
+  - equipamento vestido (slot, nome, Int, Esp, Vig, armadura);
+  - bolsas (espaço livre e itens de missão com quantidade);
+  - reputações;
+  - mortes (sessão e total);
+  - as últimas 30 sessões (XP, quests, mortes, nível e zona).
+
+No app: relatório de sessões e reputações (Personagem), coach de equipamento (próximas recompensas contra o que você veste, na tela Coach) e aviso de bolsa cheia. Corrigido nos dados: maça de duas mãos não serve para Sacerdote |
