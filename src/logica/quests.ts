@@ -95,6 +95,26 @@ export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
   return candidatas[0] ?? null;
 }
 
+/**
+ * Resumo do item de recompensa para o quadradinho:
+ * prioriza o item bom para Sacerdote; senão mostra o primeiro ou "escolha 1 de N".
+ */
+export function resumoRecompensa(q: Quest): { texto: string; bom: boolean; titulo: string } | null {
+  const itens = q.recompensas.itens;
+  if (!itens.length) return null;
+  const titulo = itens.map((i) => `${i.bomParaSacerdote ? '✅' : '▫️'} ${i.nome} (${i.tipo})`).join('\n');
+  const bom = itens.find((i) => i.bomParaSacerdote);
+  const resto = itens.length - 1;
+  if (bom) {
+    const sufixo = q.recompensas.escolha && resto > 0 ? ` · escolha entre ${itens.length}` : resto > 0 ? ` +${resto}` : '';
+    return { texto: `${bom.nome} ✅${sufixo}`, bom: true, titulo };
+  }
+  if (q.recompensas.escolha && itens.length > 1) {
+    return { texto: `Escolha 1 de ${itens.length} (nenhum para Sacerdote)`, bom: false, titulo };
+  }
+  return { texto: `${itens[0].nome}${resto > 0 ? ` +${resto}` : ''}`, bom: false, titulo };
+}
+
 export function normalizar(texto: string): string {
   return texto
     .toLowerCase()

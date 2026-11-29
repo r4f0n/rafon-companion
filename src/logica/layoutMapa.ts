@@ -6,10 +6,10 @@ import type { Cadeia, DadosJogo, Personagem, Quest, Zona } from '../../shared/ty
 import type { Filtros } from '../store';
 import { questServe, statusDe } from './quests';
 
-export const NODE_W = 260;
-export const NODE_H = 64;
+export const NODE_W = 300;
+export const NODE_H = 146;
 const GAP_X = 56;
-const GAP_Y = 16;
+const GAP_Y = 18;
 const LABEL_W = 200;
 const PAD = 28;
 const ZONA_TOPO = 88;
@@ -228,6 +228,10 @@ export function montarMapa(
       const entreZonas = zonaDe.get(pre) !== q.zona;
       const st = statusDe(p, q.id);
       const ativa = q.id === proximoId || st === 'andamento';
+      // Linhas entre zonas cruzam o mapa inteiro: só aparecem quando uma das pontas
+      // está aberta ou é o próximo passo.
+      const emFoco = [pre, q.id].some((id) => id === abertaId || id === proximoId);
+      if (entreZonas && !emFoco) continue;
       const cor = entreZonas ? '#c99f3a' : corDaCadeia(cadeias, q.cadeia);
       edges.push({
         id: `${pre}->${q.id}`,

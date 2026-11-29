@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import type { LocalNpc, Quest, StatusQuest } from '../../shared/types';
 import { corDoNivel, formatarCoords, ICONE_TIPO, NOME_TIPO, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
+import { NODE_H } from '../logica/layoutMapa';
 
 function Secao({ icone, titulo, children }: { icone: string; titulo: string; children: React.ReactNode }) {
   return (
@@ -54,8 +55,8 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -6, scale: 0.98 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
-      className="moldura nodrag nopan nowheel absolute top-[74px] left-0 w-[400px] cursor-default rounded-2xl p-4"
-      style={{ borderTop: `3px solid ${cor}` }}
+      className="moldura nodrag nopan nowheel absolute left-0 w-[400px] cursor-default rounded-2xl p-4"
+      style={{ top: NODE_H + 10, borderTop: `3px solid ${cor}` }}
       onClick={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
       role="dialog"

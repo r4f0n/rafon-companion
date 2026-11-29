@@ -49,6 +49,8 @@ O servidor também entrega as telas já construídas (`dist/`). Em desenvolvimen
 - Dentro da zona, cada cadeia é uma faixa horizontal: a principal primeiro, depois a ordem da 1ª quest.
 - A coluna de cada quest é a profundidade dos pré-requisitos dentro da cadeia. Quests soltas seguem a `ordem`.
 - O cartão aberto fica por cima (posição absoluta, zIndex 1000) e não empurra os outros nós.
+- O quadradinho tem tamanho fixo (`NODE_W` × `NODE_H` em `layoutMapa.ts`).
+- Linhas **entre zonas** (tracejadas) só aparecem quando uma das pontas está aberta ou é o próximo passo, para não poluir o mapa.
 
 ## Decisões técnicas
 | Decisão | Por quê |
