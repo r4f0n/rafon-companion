@@ -55,6 +55,16 @@
   3. warcraft.wiki.gg
 - Quest que não existe no Classic: o conferidor marca com `naoVerificado: ["existe no Classic?"]`.
 
+## Dados vindos do jogo (`Personagem.jogo`, tipo `InfoJogo`)
+Esses dados são preenchidos pela sincronização com o addon:
+- dinheiro, XP descansado, zona, Pedra de Regresso e profissões;
+- o diário do jogo, com o progresso dos objetivos;
+- os talentos;
+- as magias conhecidas;
+- `concluidasForaDoMapa`: ids de quests concluídas no jogo que o mapa ainda não tem. Use essa lista para montar o próximo trecho do mapa, com `npm run achar` ou a API de tooltip do Wowhead.
+
+São campos opcionais, então não precisaram de migração.
+
 ## Progresso e migrações
 - `EstadoSalvo.versao` diz o formato do arquivo. A versão atual fica em `VERSAO_ESTADO` (`server/armazenamento.ts`).
 - Para mudar o formato: suba `VERSAO_ESTADO` e adicione `MIGRACOES[versãoAntiga] = (e) => ({ ...e, versao: nova, ... })`.

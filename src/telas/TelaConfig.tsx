@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Config } from '../../shared/types';
 import { desktop, type InfoDesktop } from '../desktop';
 import { useLoja } from '../store';
+import { LigacaoJogo } from '../componentes/LigacaoJogo';
 
 const TAMANHOS: { valor: Config['tamanhoFonte']; nome: string }[] = [
   { valor: 'normal', nome: 'Normal' },
@@ -106,6 +107,8 @@ export function TelaConfig() {
             <span className="sr-only">Sons</span>
           </button>
         </section>
+
+        <LigacaoJogo />
 
         <AppDesktop ligado={config.iniciarComWindows} />
 

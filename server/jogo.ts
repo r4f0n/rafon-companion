@@ -1,0 +1,270 @@
+// Ligação com o jogo: lê o arquivo que o addon RafonCompanion deixa na pasta WTF.
+// SÓ LEITURA de arquivos. Nunca lê memória do jogo, nunca mexe no cliente.
+// A única escrita na pasta do WoW é instalar/atualizar o addon, quando o usuário pede.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { DadosJogo, EstadoSalvo, InfoJogo, Personagem, ResultadoSincronia, StatusJogo } from '../shared/types';
+import { comoLista, lerSavedVariables } from './luaSavedVariables';
+import { pastaRaiz } from './dados';
+
+const NOME_ADDON = 'RafonCompanion';
+
+/** Lugares comuns da instalação do WoW Forever (e variações) */
+const CANDIDATAS = [
+  'C:\\Program Files (x86)\\World of Warcraft\\_forever_',
+  'C:\\Program Files\\World of Warcraft\\_forever_',
+  'D:\\World of Warcraft\\_forever_',
+  'D:\\Games\\World of Warcraft\\_forever_',
+  'D:\\Jogos\\World of Warcraft\\_forever_',
+];
+
+export function pastaWow(estado: EstadoSalvo): string | null {
+  const escolhida = estado.config.pastaWow;
+  if (escolhida && fs.existsSync(path.join(escolhida, 'Wow.exe'))) return escolhida;
+  return CANDIDATAS.find((c) => fs.existsSync(path.join(c, 'Wow.exe'))) ?? null;
+}
+
+const pastaAddonNoJogo = (wow: string) => path.join(wow, 'Interface', 'AddOns', NOME_ADDON);
+const pastaAddonNoApp = () => path.join(pastaRaiz(), 'addon', NOME_ADDON);
+
+function versaoDoToc(pasta: string): string | null {
+  try {
+    const toc = fs.readFileSync(path.join(pasta, `${NOME_ADDON}.toc`), 'utf8');
+    return /^## Version:\s*(.+)$/m.exec(toc)?.[1].trim() ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Arquivo SavedVariables mais recente do addon (pode haver mais de uma conta) */
+export function arquivoDoAddon(wow: string): { caminho: string; em: Date } | null {
+  const contas = path.join(wow, 'WTF', 'Account');
+  if (!fs.existsSync(contas)) return null;
+  let melhor: { caminho: string; em: Date } | null = null;
+  for (const conta of fs.readdirSync(contas)) {
+    const caminho = path.join(contas, conta, 'SavedVariables', `${NOME_ADDON}.lua`);
+    if (!fs.existsSync(caminho)) continue;
+    const em = fs.statSync(caminho).mtime;
+    if (!melhor || em > melhor.em) melhor = { caminho, em };
+  }
+  return melhor;
+}
+
+export function statusJogo(estado: EstadoSalvo): StatusJogo {
+  const wow = pastaWow(estado);
+  const arq = wow ? arquivoDoAddon(wow) : null;
+  const versaoInstalada = wow ? versaoDoToc(pastaAddonNoJogo(wow)) : null;
+  return {
+    pastaWow: wow,
+    addonInstalado: !!versaoInstalada,
+    versaoAddonInstalada: versaoInstalada,
+    versaoAddonApp: versaoDoToc(pastaAddonNoApp()) ?? '?',
+    arquivo: arq?.caminho ?? null,
+    arquivoEm: arq?.em.toISOString() ?? null,
+    sincronizarAuto: estado.config.sincronizarAuto,
+  };
+}
+
+/** Copia o addon do app para Interface\AddOns do WoW (instala ou atualiza). */
+export function instalarAddon(estado: EstadoSalvo): string {
+  const wow = pastaWow(estado);
+  if (!wow) throw Object.assign(new Error('Não achei a pasta do WoW. Informe o caminho nas Configurações.'), { statusCode: 400 });
+  const origem = pastaAddonNoApp();
+  if (!fs.existsSync(origem)) throw new Error('Os arquivos do addon não estão no app.');
+  const destino = pastaAddonNoJogo(wow);
+  fs.mkdirSync(destino, { recursive: true });
+  for (const nome of fs.readdirSync(origem)) {
+    fs.copyFileSync(path.join(origem, nome), path.join(destino, nome));
+  }
+  return destino;
+}
+
+// ---------- Leitura e aplicação ----------
+interface FotoAddon {
+  nome?: string;
+  reino?: string;
+  nivel?: number;
+  xp?: number;
+  xpMax?: number;
+  descansado?: number;
+  dinheiro?: number;
+  zona?: string;
+  subzona?: string;
+  pedra?: string;
+  concluidas?: unknown;
+  diario?: unknown;
+  talentos?: { livres?: number; arvores?: unknown };
+  magias?: unknown;
+  profissoes?: unknown;
+  tempoJogado?: number;
+  voos?: unknown;
+  atualizado?: number;
+}
+
+const normalizar = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
+function escolherFoto(fotos: FotoAddon[], p: Personagem): FotoAddon | null {
+  if (!fotos.length) return null;
+  const alvo = normalizar(p.nome);
+  const mesmoNome = fotos.filter((f) => f.nome && (normalizar(f.nome) === alvo || alvo.startsWith(normalizar(f.nome))));
+  const lista = mesmoNome.length ? mesmoNome : fotos;
+  return [...lista].sort((a, b) => (b.atualizado ?? 0) - (a.atualizado ?? 0))[0];
+}
+
+export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): ResultadoSincronia {
+  const vazio = (mensagem: string): ResultadoSincronia => ({ ok: false, mensagem, questsNovas: 0, emAndamento: 0, mudouNivel: false });
+  const wow = pastaWow(estado);
+  if (!wow) return vazio('Não achei a pasta do WoW.');
+  const arq = arquivoDoAddon(wow);
+  if (!arq) return vazio('Ainda não há dados do addon. Entre no jogo com o addon ligado e digite /reload.');
+
+  let bruto: Record<string, unknown>;
+  try {
+    bruto = lerSavedVariables(fs.readFileSync(arq.caminho, 'utf8'));
+  } catch (erro) {
+    return vazio(`Não consegui ler o arquivo do addon: ${(erro as Error).message}`);
+  }
+  const db = (bruto.RafonCompanionDB ?? {}) as { personagens?: Record<string, FotoAddon> };
+  const p = estado.personagens[estado.personagemAtivo];
+  const foto = escolherFoto(Object.values(db.personagens ?? {}), p);
+  if (!foto) return vazio('O arquivo do addon ainda não tem personagem. Digite /reload no jogo.');
+
+  const agora = new Date().toISOString();
+  const concluidas = new Set(comoLista<number>(foto.concluidas).map(Number));
+  const diario = comoLista<Record<string, unknown>>(foto.diario).map((q) => ({
+    id: Number(q.id ?? 0),
+    titulo: String(q.titulo ?? ''),
+    nivel: Number(q.nivel ?? 0),
+    completa: q.completa === true,
+    objetivos: comoLista<Record<string, unknown>>(q.objetivos).map((o) => ({ texto: String(o.texto ?? ''), feito: o.feito === true })),
+  }));
+  const noDiario = new Set(diario.map((q) => q.id));
+
+  // Quests do mapa
+  let questsNovas = 0;
+  let emAndamento = 0;
+  const idsNoMapa = new Set<number>();
+  for (const q of dados.quests) {
+    const wid = q.wowheadId ?? Number(q.id.slice(1));
+    idsNoMapa.add(wid);
+    const atual = p.quests[q.id]?.status ?? 'nao_iniciada';
+    if (concluidas.has(wid)) {
+      if (atual !== 'concluida') {
+        p.quests[q.id] = { status: 'concluida', atualizadoEm: agora };
+        questsNovas++;
+      }
+    } else if (noDiario.has(wid) && atual !== 'andamento' && atual !== 'concluida') {
+      p.quests[q.id] = { status: 'andamento', atualizadoEm: agora };
+      emAndamento++;
+    }
+  }
+
+  // Nível e XP exatos do jogo
+  const nivelAntes = p.nivel;
+  if (Number.isInteger(foto.nivel) && foto.nivel! >= 1) p.nivel = foto.nivel!;
+  if (Number.isInteger(foto.xp) && foto.xp! >= 0) p.xpAtual = foto.xp!;
+  const mudouNivel = p.nivel !== nivelAntes;
+
+  // Coach: talentos, magias e Pedra de Regresso
+  const arvores = comoLista<Record<string, unknown>>(foto.talentos?.arvores).map((a) => ({
+    nome: String(a.nome ?? ''),
+    pontos: Number(a.pontos ?? 0),
+    talentos: comoLista<Record<string, unknown>>(a.talentos).map((t) => ({
+      nome: String(t.nome ?? ''),
+      pontos: Number(t.pontos ?? 0),
+      maximo: Number(t.maximo ?? 0),
+    })),
+  }));
+  p.coach.talentosGastos = arvores.reduce((s, a) => s + a.pontos, 0);
+  const magias = comoLista<Record<string, unknown>>(foto.magias)
+    .map((m) => Number(m.id ?? 0))
+    .filter((id) => id > 0);
+  if (magias.length) {
+    p.coach.magiasConhecidas = magias;
+    p.coach.nivelTreinado = p.nivel; // o alerta passa a usar a lista exata de magias
+  }
+  const pedra = String(foto.pedra ?? '');
+  if (pedra && dados.coach) {
+    const alvo = normalizar(pedra);
+    const estalagem = dados.coach.guia.estalagens.find(
+      (e) => normalizar(e.nome).includes(alvo) || normalizar(e.npc.local ?? '') === alvo || normalizar(e.zona) === alvo,
+    );
+    if (estalagem) p.coach.pedraRegresso = estalagem.id;
+  }
+  if (foto.tempoJogado && foto.tempoJogado > 0) p.tempoJogadoMin = Math.round(foto.tempoJogado / 60);
+
+  // Pontos de voo descobertos (o addon anota quando você abre o mapa do grifo)
+  const voos = comoLista<string>(foto.voos).map((v) => normalizar(String(v)));
+  if (voos.length && dados.coach) {
+    for (const v of dados.coach.guia.pontosDeVoo) {
+      const chave = normalizar(v.nome.replace(/^ponto de voo (de|do|da)\s+/i, ''));
+      if (chave && voos.some((n) => n.startsWith(chave)) && !p.coach.pontosDeVoo.includes(v.id)) {
+        p.coach.pontosDeVoo = [...p.coach.pontosDeVoo, v.id];
+      }
+    }
+  }
+
+  const info: InfoJogo = {
+    sincronizadoEm: agora,
+    arquivoEm: arq.em.toISOString(),
+    fotoEm: foto.atualizado ? new Date(foto.atualizado * 1000).toISOString() : arq.em.toISOString(),
+    nomeNoJogo: String(foto.nome ?? ''),
+    dinheiroCobre: Number(foto.dinheiro ?? 0),
+    xpDescansado: Number(foto.descansado ?? 0),
+    zona: String(foto.zona ?? ''),
+    subzona: String(foto.subzona ?? ''),
+    pedra,
+    profissoes: comoLista<Record<string, unknown>>(foto.profissoes).map((x) => ({
+      nome: String(x.nome ?? ''),
+      nivel: Number(x.nivel ?? 0),
+      maximo: Number(x.maximo ?? 0),
+    })),
+    diario,
+    concluidasForaDoMapa: [...concluidas].filter((id) => !idsNoMapa.has(id)).sort((a, b) => a - b),
+    totalConcluidas: concluidas.size,
+    talentos: { livres: Number(foto.talentos?.livres ?? 0), arvores },
+    magias,
+  };
+  p.jogo = info;
+
+  const partes = [];
+  if (questsNovas) partes.push(`${questsNovas} quests concluídas`);
+  if (emAndamento) partes.push(`${emAndamento} em andamento`);
+  if (mudouNivel) partes.push(`nível ${p.nivel}`);
+  const mensagem = partes.length ? `Sincronizado com o jogo: ${partes.join(', ')}.` : 'Sincronizado com o jogo. Tudo já estava em dia.';
+  if (questsNovas || emAndamento || mudouNivel) p.historico.push({ quando: agora, tipo: 'quest', texto: mensagem });
+  return { ok: true, mensagem, questsNovas, emAndamento, mudouNivel };
+}
+
+// ---------- Observador: sincroniza sozinho quando o jogo grava o arquivo ----------
+let ultimoProcessado = 0;
+
+/** aoMudar devolve false se a leitura falhou (ex.: o jogo ainda estava gravando) para tentar de novo */
+export function iniciarObservador(obterEstado: () => EstadoSalvo, aoMudar: () => boolean) {
+  const verificar = () => {
+    try {
+      const estado = obterEstado();
+      if (!estado.config.sincronizarAuto) return;
+      const wow = pastaWow(estado);
+      const arq = wow ? arquivoDoAddon(wow) : null;
+      if (!arq) return;
+      const em = arq.em.getTime();
+      const jaVisto = estado.personagens[estado.personagemAtivo]?.jogo?.arquivoEm;
+      if (em <= ultimoProcessado || (jaVisto && new Date(jaVisto).getTime() >= em)) {
+        ultimoProcessado = Math.max(ultimoProcessado, em);
+        return;
+      }
+      ultimoProcessado = em;
+      if (!aoMudar()) ultimoProcessado = 0;
+    } catch (erro) {
+      console.error('[jogo] falha ao verificar o arquivo do addon', erro);
+    }
+  };
+  verificar();
+  return setInterval(verificar, 5000);
+}

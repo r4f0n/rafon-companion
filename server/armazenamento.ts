@@ -28,6 +28,8 @@ export const CONFIG_PADRAO: Config = {
   iniciarComWindows: false,
   tamanhoFonte: 'normal',
   sons: true,
+  pastaWow: null,
+  sincronizarAuto: true,
 };
 
 /** id da quest que estava no diário quando o projeto começou (Cerveja Tremeluz). Definido pelo servidor ao carregar os dados. */

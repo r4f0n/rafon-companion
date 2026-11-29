@@ -42,7 +42,17 @@
   - sem assinatura digital, então aparece o aviso SmartScreen na 1ª vez;
   - o HUD não aparece com o WoW em tela cheia exclusiva.
 
+## Ligação com o jogo (addon) ✅
+- O addon RafonCompanion 1.1.0 anota:
+  - quests concluídas, diário com progresso, nível, XP e XP descansado;
+  - dinheiro, zona, Pedra de Regresso;
+  - talentos, magias conhecidas, profissões, pontos de voo e tempo jogado (/played).
+- O app sincroniza sozinho a cada `/reload` ou logout e marca quests, nível, XP, pedra, talentos, treinador e voos.
+- Mostra o progresso dos objetivos no cartão da quest, "Direto do jogo" no Personagem e as quests fora do mapa.
+- ⚠️ A confirmar: o número `## Interface` do `.toc` (16001 foi deduzido). Peça ao Rafa o resultado de `/dump select(4, GetBuildInfo())`.
+
 ## Fase 4: extras
+- (O "importar por print" foi substituído pelo addon.)
 - Backup, exportar e importar em 1 clique; vários personagens (alts)
 - Importar por print, polimento visual
 

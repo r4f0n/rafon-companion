@@ -23,6 +23,9 @@
 
 | `Hud` | `src/hud/Hud.tsx` | Modo HUD (desktop). Mostra a barra de arrastar, o XP, o próximo passo com 🟡/✅ e o alerta principal. É aberto quando a URL tem `#hud` | — |
 
+| `LigacaoJogo` | `src/componentes/LigacaoJogo.tsx` | Seção da Config: status da pasta, do addon e do arquivo; instalar ou atualizar o addon; sincronizar; ligar a sincronização automática; trocar a pasta | — |
+| `IndicadorJogo` | `src/componentes/LigacaoJogo.tsx` | Botão no topo com "🎮 há X min" e o dinheiro. Clique sincroniza (ou leva à Config se ainda não ligou) | — |
+
 ## Desktop e sincronia
 - `src/desktop.ts`: `desktop` (a API do preload, ou `undefined` no navegador) e `ehHud()`.
 - `src/ganchos.ts`:

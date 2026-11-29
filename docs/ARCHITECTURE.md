@@ -31,6 +31,22 @@ Rafon Companion.exe (processo principal: electron/main.ts)
 - Uma instância só (`requestSingleInstanceLock`). Abrir de novo traz a janela para frente.
 - Instalador: `npm run build:desktop`. É NSIS one-click, por usuário, com atalho na Área de Trabalho e no Menu Iniciar e sem assinatura digital (o Windows mostra o aviso SmartScreen).
 
+## Ligação com o jogo (addon RafonCompanion)
+```
+WoW (Interface\AddOns\RafonCompanion)  --/reload, logout-->  WTF\Account\<conta>\SavedVariables\RafonCompanion.lua
+                                                                       │ (só leitura)
+server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ──────────────┘
+   └── sincronizarComJogo(): quests concluídas/andamento, nível, XP, talentos gastos,
+       magias conhecidas, Pedra de Regresso, pontos de voo, tempo jogado → Personagem.jogo
+```
+- **O addon só observa.** Ele usa APIs oficiais (GetQuestsCompleted, GetQuestLogTitle, UnitXP, GetBindLocation, GetTalentInfo, spellbook, skills, mapa de voo) e anota em `RafonCompanionDB`. Não automatiza nada.
+- O WoW só grava o arquivo no `/reload`, no logout ou ao fechar o jogo.
+- `server/luaSavedVariables.ts` lê a tabela Lua **sem executar Lua**.
+- A pasta do WoW é detectada sozinha (`C:\Program Files (x86)\World of Warcraft\_forever_`) ou definida em `config.pastaWow`.
+- **A única escrita na pasta do jogo** é `instalarAddon()`, que copia `addon/RafonCompanion` para `Interface\AddOns`. Só roda quando o usuário clica no botão.
+- Com `magiasConhecidas`, o alerta do treinador compara magia por magia (spellId), sem depender do nível.
+- O cliente é o 1.60.1, e o `.toc` usa `## Interface: 16001` (dedução pelo padrão de versão). Se aparecer "desatualizado", marque "Carregar addons desatualizados".
+
 ## Pastas
 | Pasta | Responsabilidade |
 |---|---|

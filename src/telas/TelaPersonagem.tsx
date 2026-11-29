@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { xpParaProximo } from '../../shared/xp';
 import { calcularConquistas } from '../logica/evolucao';
+import { formatarDinheiro, tempoAtras } from '../componentes/LigacaoJogo';
 import { questServe, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 
@@ -54,6 +55,8 @@ export function TelaPersonagem() {
           </div>
         </section>
 
+        {p.jogo && <DoJogo />}
+
         <section className="moldura order-last rounded-2xl p-5 md:col-span-3">
           <h2 className="font-titulo text-lg font-bold text-ouro-200">
             🏆 Conquistas <span className="font-corpo text-sm font-normal text-texto-suave">({conquistas.filter((c) => c.ok).length}/{conquistas.length})</span>
@@ -91,6 +94,68 @@ export function TelaPersonagem() {
         </section>
       </div>
     </div>
+  );
+}
+
+function DoJogo() {
+  const p = usePersonagem()!;
+  const dados = useLoja((s) => s.dados)!;
+  const j = p.jogo!;
+  const idsMapa = new Set(dados.quests.map((q) => q.wowheadId ?? Number(q.id.slice(1))));
+  const diarioFora = j.diario.filter((q) => !idsMapa.has(q.id));
+  const profs = j.profissoes.filter((x) => x.maximo > 1);
+
+  return (
+    <section className="moldura rounded-2xl p-5 md:col-span-3">
+      <h2 className="font-titulo text-lg font-bold text-ouro-200">
+        🎮 Direto do jogo <span className="font-corpo text-sm font-normal text-texto-suave">(dados de {tempoAtras(j.fotoEm)} · /reload no jogo atualiza)</span>
+      </h2>
+      <div className="mt-3 grid gap-4 md:grid-cols-3">
+        <ul className="space-y-1 text-sm">
+          <li>💰 Dinheiro: <strong className="text-ouro-300">{formatarDinheiro(j.dinheiroCobre)}</strong></li>
+          <li>😴 XP descansado: <strong className="text-alianca-300">{j.xpDescansado.toLocaleString('pt-BR')}</strong></li>
+          <li>📍 Onde parou: {j.zona}{j.subzona ? ` · ${j.subzona}` : ''}</li>
+          <li>🪨 Pedra de Regresso: {j.pedra || '?'}</li>
+          <li>✅ Quests concluídas no jogo: {j.totalConcluidas}</li>
+          <li>🌳 Talentos: {j.talentos.arvores.map((a) => `${a.nome} ${a.pontos}`).join(' · ') || '—'}{j.talentos.livres ? ` · ${j.talentos.livres} livre(s)` : ''}</li>
+        </ul>
+        <div className="text-sm">
+          <div className="font-semibold">🔨 Profissões e habilidades</div>
+          {profs.length ? (
+            <ul className="mt-1 space-y-0.5 text-texto-suave">
+              {profs.map((x) => (
+                <li key={x.nome}>
+                  {x.nome}: <span className="text-texto">{x.nivel}</span>/{x.maximo}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-texto-suave">Nenhuma ainda.</p>
+          )}
+        </div>
+        <div className="text-sm">
+          <div className="font-semibold">🗺️ Fora do mapa</div>
+          {diarioFora.length > 0 && (
+            <>
+              <div className="mt-1 text-xs text-texto-suave">No seu diário, mas o mapa ainda não tem:</div>
+              <ul className="space-y-0.5">
+                {diarioFora.map((q) => (
+                  <li key={q.id}>
+                    <a href={`https://www.wowhead.com/classic/pt/quest=${q.id}`} target="_blank" rel="noreferrer" className="text-alianca-300 hover:underline">
+                      [{q.nivel}] {q.titulo} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <div className="mt-2 text-xs text-texto-suave">
+            {j.concluidasForaDoMapa.length} quests concluídas no jogo ainda não estão no mapa.
+            {j.concluidasForaDoMapa.length > 0 && ' Peça para encaixar o próximo trecho que eu uso essa lista.'}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

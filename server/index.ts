@@ -16,6 +16,7 @@ import {
   salvarEstado,
 } from './armazenamento';
 import { carregarDadosJogo, pastaRaiz } from './dados';
+import { iniciarObservador, instalarAddon, sincronizarComJogo, statusJogo } from './jogo';
 
 const HOST = '127.0.0.1';
 // Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
@@ -58,13 +59,37 @@ app.post('/api/dados/recarregar', async () => {
 
 app.get('/api/estado', async () => estado);
 
-app.patch<{ Body: Partial<Config> }>('/api/config', async (req) => {
-  const permitido: (keyof Config)[] = ['tamanhoFonte', 'sons', 'iniciarComWindows'];
-  for (const chave of permitido) {
-    if (req.body && chave in req.body) (estado.config as unknown as Record<string, unknown>)[chave] = req.body[chave];
+app.patch<{ Body: Partial<Config> }>('/api/config', async (req, reply) => {
+  const b = req.body ?? {};
+  const c = estado.config;
+  if (b.tamanhoFonte !== undefined) {
+    if (!['normal', 'grande', 'enorme'].includes(b.tamanhoFonte)) return reply.code(400).send({ erro: 'Tamanho de texto inválido.' });
+    c.tamanhoFonte = b.tamanhoFonte;
+  }
+  if (typeof b.sons === 'boolean') c.sons = b.sons;
+  if (typeof b.iniciarComWindows === 'boolean') c.iniciarComWindows = b.iniciarComWindows;
+  if (typeof b.sincronizarAuto === 'boolean') c.sincronizarAuto = b.sincronizarAuto;
+  if (b.pastaWow !== undefined) {
+    if (b.pastaWow === null || b.pastaWow === '') c.pastaWow = null;
+    else if (typeof b.pastaWow === 'string' && fs.existsSync(path.join(b.pastaWow, 'Wow.exe'))) c.pastaWow = b.pastaWow;
+    else return reply.code(400).send({ erro: 'Nessa pasta não tem o Wow.exe. Use a pasta _forever_ dentro de World of Warcraft.' });
   }
   await salvarEstado();
-  return estado.config;
+  return c;
+});
+
+// ---------- Ligação com o jogo (addon RafonCompanion) ----------
+app.get('/api/jogo/status', async () => statusJogo(estado));
+
+app.post('/api/jogo/sincronizar', async () => {
+  const r = sincronizarComJogo(estado, dados);
+  if (r.ok) await salvarEstado();
+  return { ...r, personagem: estado.personagens[estado.personagemAtivo] };
+});
+
+app.post('/api/jogo/instalar-addon', async () => {
+  const destino = instalarAddon(estado);
+  return { ok: true, destino, status: statusJogo(estado) };
 });
 
 app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number } }>(
@@ -269,6 +294,18 @@ export const resumoDados = () => ({ quests: dados.quests.length, pasta: pastaDoU
 export async function iniciarServidor(): Promise<{ url: string; jaAberto: boolean }> {
   try {
     await app.listen({ host: HOST, port: PORTA });
+    // Sincroniza sozinho quando o WoW grava o arquivo do addon (/reload, sair do jogo)
+    iniciarObservador(
+      () => estado,
+      () => {
+        const r = sincronizarComJogo(estado, dados);
+        if (r.ok) {
+          void salvarEstado();
+          console.log(`[jogo] ${r.mensagem}`);
+        }
+        return r.ok;
+      },
+    );
     return { url: URL_APP, jaAberto: false };
   } catch (erro) {
     if ((erro as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw erro;

@@ -47,6 +47,7 @@ interface Loja {
   anotar: (texto: string, tipo: NotaDiario['tipo']) => Promise<boolean>;
   apagarNota: (notaId: string) => Promise<void>;
   atualizarTempo: (minutos: number) => Promise<void>;
+  sincronizarJogo: () => Promise<void>;
   avisar: (tipo: Aviso['tipo'], texto: string) => void;
   fecharAviso: (id: number) => void;
   setPedirMotivo: (questId: string | null) => void;
@@ -204,6 +205,18 @@ export const useLoja = create<Loja>((set, get) => ({
       const p = await api.atualizarPersonagem(estado.personagemAtivo, { tempoJogadoMin: minutos });
       set({ estado: trocarPersonagem(estado, p) });
       avisar('sucesso', 'Tempo jogado atualizado.');
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+    }
+  },
+
+  sincronizarJogo: async () => {
+    const { estado, avisar } = get();
+    if (!estado) return;
+    try {
+      const r = await api.sincronizarJogo();
+      set({ estado: trocarPersonagem(estado, r.personagem) });
+      avisar(r.ok ? 'sucesso' : 'info', r.ok ? `🎮 ${r.mensagem}` : `🎮 ${r.mensagem}`);
     } catch (e) {
       avisar('erro', (e as Error).message);
     }

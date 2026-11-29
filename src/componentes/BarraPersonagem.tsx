@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { xpParaProximo } from '../../shared/xp';
 import { useLoja, usePersonagem } from '../store';
+import { IndicadorJogo } from './LigacaoJogo';
 
 export function BarraPersonagem() {
   const p = usePersonagem();
@@ -51,6 +52,7 @@ export function BarraPersonagem() {
           />
         </div>
       </button>
+      <IndicadorJogo />
       <AnimatePresence>{editando && <EditarNivel onFechar={() => setEditando(false)} />}</AnimatePresence>
     </div>
   );

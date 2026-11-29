@@ -32,6 +32,16 @@ Para atualizar, gere o instalador de novo e instale por cima. **Seu progresso n�
 - **Notificações:** quando aparece um alerta 🔴 novo, como magias novas ao subir de nível, o Windows mostra um aviso discreto.
 - **Iniciar com o Windows:** ligue em ⚙️ Config ou no menu do ícone perto do relógio. O app abre escondido perto do relógio.
 
+## 🎮 Ligação com o jogo (addon)
+O app pode marcar tudo sozinho com o addon **Rafon Companion**: quests, nível, XP, talentos, magias, Pedra de Regresso e pontos de voo. O addon só anota informações. Ele não joga por você nem lê a memória do jogo.
+1. No app, vá em ⚙️ **Config → Ligação com o jogo** e clique em **Instalar addon no WoW**.
+2. No WoW, na tela de personagens, clique em **AddOns** e confira se "Rafon Companion" está ligado.
+   - Se aparecer "desatualizado", marque **Carregar addons desatualizados**.
+3. Jogando, digite **/reload** sempre que quiser atualizar o app. Sair do jogo também atualiza.
+   - **/rafon** mostra um resumo no chat.
+   - **/played** salva o tempo jogado.
+4. Os pontos de voo são anotados quando você abre o mapa de voo no mestre de grifos.
+
 ## Telas
 - **🗺️ Mapa:** as quests por zona.
   - Clique numa quest para ver 🎯 📍 ⚔️ 🎁 💡 ⚠️.

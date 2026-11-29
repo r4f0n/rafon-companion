@@ -1,4 +1,4 @@
-import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, StatusQuest } from '../shared/types';
+import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, ResultadoSincronia, StatusJogo, StatusQuest } from '../shared/types';
 
 export interface CorpoCoach {
   nivelTreinado?: number;
@@ -46,6 +46,9 @@ export const api = {
     pedir<Personagem>(`/api/personagens/${personagemId}/diario`, { method: 'POST', body: JSON.stringify({ texto, tipo }) }),
   apagarNota: (personagemId: string, notaId: string) =>
     pedir<Personagem>(`/api/personagens/${personagemId}/diario/${notaId}`, { method: 'DELETE' }),
+  statusJogo: () => pedir<StatusJogo>('/api/jogo/status'),
+  sincronizarJogo: () => pedir<ResultadoSincronia & { personagem: Personagem }>('/api/jogo/sincronizar', { method: 'POST', body: '{}' }),
+  instalarAddon: () => pedir<{ ok: boolean; destino: string; status: StatusJogo }>('/api/jogo/instalar-addon', { method: 'POST', body: '{}' }),
   atualizarConfig: (dados: Partial<Config>) =>
     pedir<Config>('/api/config', { method: 'PATCH', body: JSON.stringify(dados) }),
 };

@@ -42,6 +42,7 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
   const nomeDe = (id: string) => dados?.quests.find((q) => q.id === id)?.nomePt;
   const motivo = p?.quests[quest.id]?.motivo;
   const melhorItem = quest.recompensas.itens.findIndex((i) => i.bomParaSacerdote);
+  const noJogo = p?.jogo?.diario.find((d) => d.id === (quest.wowheadId ?? Number(quest.id.slice(1))));
 
   const clicarStatus = (s: StatusQuest) => {
     if (s === status) return;
@@ -106,6 +107,21 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
         <Secao icone="⚔️" titulo="O que fazer">
           {quest.oQueFazer}
         </Secao>
+        {noJogo && (
+          <Secao icone="📋" titulo={`No seu diário do jogo${noJogo.completa ? ' · pronta para entregar!' : ''}`}>
+            {noJogo.objetivos.length ? (
+              <ul className="space-y-0.5">
+                {noJogo.objetivos.map((o, i) => (
+                  <li key={i} className={o.feito ? 'text-st-concluida' : ''}>
+                    {o.feito ? '✅' : '⬜'} {o.texto}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="text-texto-suave">Sem objetivos para contar: é só falar ou entregar.</span>
+            )}
+          </Secao>
+        )}
         <Secao icone="🎁" titulo="Recompensa">
           <div>
             {quest.xp ? <strong className="text-alianca-300">{quest.xp} XP</strong> : <span className="text-st-andamento">XP ⚠️ não verificado</span>}

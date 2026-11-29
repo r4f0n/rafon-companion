@@ -16,6 +16,12 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `PUT /api/personagens/:id/quests/:questId` | `{ status, motivo? }` (`motivo` obrigatório se `pulada`) | `{ personagem, niveisGanhos }` | Cartão da quest |
 | `POST /api/personagens/:id/quests/:questId/concluir-anteriores` | — | `{ personagem, marcadas }` | Cartão da quest |
 
+| `GET /api/jogo/status` | — | `StatusJogo`: pasta do WoW, addon instalado (e versão) e arquivo do addon com a data | Config |
+| `POST /api/jogo/sincronizar` | `{}` | `ResultadoSincronia` + `personagem` | Indicador 🎮 no topo, Config |
+| `POST /api/jogo/instalar-addon` | `{}` | `{ ok, destino, status }`. Copia o addon para `Interface\AddOns` | Config |
+
+`PATCH /api/config` também aceita `pastaWow` (precisa ter `Wow.exe`) e `sincronizarAuto`.
+
 ## Regras
 - Concluir uma quest soma `quest.xp`. Sair de "concluída" subtrai.
 - "Concluir anteriores" não mexe no XP.

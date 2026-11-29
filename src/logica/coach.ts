@@ -87,7 +87,14 @@ const DICAS: { id: string; nivelMin: number; icone: string; titulo: string; text
 
 export function magiasPendentes(dados: DadosJogo, p: Personagem): MagiaSacerdote[] {
   if (!dados.coach) return [];
-  return dados.coach.magias.magias.filter((m) => !m.naoTreinador && m.nivel <= p.nivel && m.nivel > p.coach.nivelTreinado);
+  const doTreinador = dados.coach.magias.magias.filter((m) => !m.naoTreinador && m.nivel <= p.nivel);
+  // Com o addon: compara com as magias que o personagem realmente conhece
+  const conhecidas = p.coach.magiasConhecidas;
+  if (conhecidas?.length) {
+    const set = new Set(conhecidas);
+    return doTreinador.filter((m) => m.spellId !== null && !set.has(m.spellId));
+  }
+  return doTreinador.filter((m) => m.nivel > p.coach.nivelTreinado);
 }
 
 export function pontosDeTalento(dados: DadosJogo, p: Personagem): number {

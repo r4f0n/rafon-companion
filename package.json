@@ -1,6 +1,6 @@
 {
   "name": "rafon-companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Rafon Companion: guia de quests e coach local para World of Warcraft (conteúdo Classic)",
   "author": "Rafa",
@@ -42,6 +42,7 @@
     "extraResources": [
       { "from": "dist", "to": "app/dist" },
       { "from": "data", "to": "app/data" },
+      { "from": "addon", "to": "app/addon" },
       { "from": "build", "to": "icones", "filter": ["icon.png", "tray.png", "tray@2x.png"] }
     ],
     "win": {

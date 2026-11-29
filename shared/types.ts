@@ -292,6 +292,50 @@ export interface Personagem {
   diario: NotaDiario[];
   /** Tempo jogado informado pelo usuário, em minutos */
   tempoJogadoMin: number;
+  /** Última leitura do addon RafonCompanion (opcional) */
+  jogo?: InfoJogo;
+}
+
+/** O que veio do addon na última sincronização */
+export interface InfoJogo {
+  sincronizadoEm: string;
+  /** Quando o WoW gravou o arquivo (ISO) */
+  arquivoEm: string;
+  /** Quando o addon tirou a "foto" (ISO) */
+  fotoEm: string;
+  nomeNoJogo: string;
+  dinheiroCobre: number;
+  xpDescansado: number;
+  zona: string;
+  subzona: string;
+  pedra: string;
+  profissoes: { nome: string; nivel: number; maximo: number }[];
+  /** Diário de quests do jogo, com progresso dos objetivos */
+  diario: { id: number; titulo: string; nivel: number; completa: boolean; objetivos: { texto: string; feito: boolean }[] }[];
+  /** Ids (Wowhead) de quests concluídas no jogo que o mapa ainda não tem */
+  concluidasForaDoMapa: number[];
+  totalConcluidas: number;
+  talentos: { livres: number; arvores: { nome: string; pontos: number; talentos: { nome: string; pontos: number; maximo: number }[] }[] };
+  /** Magias conhecidas (ids) */
+  magias: number[];
+}
+
+export interface ResultadoSincronia {
+  ok: boolean;
+  mensagem: string;
+  questsNovas: number;
+  emAndamento: number;
+  mudouNivel: boolean;
+}
+
+export interface StatusJogo {
+  pastaWow: string | null;
+  addonInstalado: boolean;
+  versaoAddonInstalada: string | null;
+  versaoAddonApp: string;
+  arquivo: string | null;
+  arquivoEm: string | null;
+  sincronizarAuto: boolean;
 }
 
 export interface EstadoCoach {
@@ -307,6 +351,8 @@ export interface EstadoCoach {
   feitos: Record<string, string>;
   /** Pausa os lembretes até esta data (ISO) */
   pausadoAte: string | null;
+  /** Magias conhecidas vindas do jogo (ids). Quando existe, o alerta do treinador fica exato */
+  magiasConhecidas?: number[];
 }
 
 export interface NotaDiario {
@@ -322,6 +368,10 @@ export interface Config {
   iniciarComWindows: boolean;
   tamanhoFonte: 'normal' | 'grande' | 'enorme';
   sons: boolean;
+  /** Pasta do WoW (ex.: ...\World of Warcraft\_forever_). null = detectar sozinho */
+  pastaWow: string | null;
+  /** Ler o arquivo do addon sozinho quando o jogo salvar */
+  sincronizarAuto: boolean;
 }
 
 export interface EstadoSalvo {

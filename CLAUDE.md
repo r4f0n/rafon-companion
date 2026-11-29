@@ -33,6 +33,7 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 shared/   tipos e regra de XP (usados pelo servidor e pelas telas)
 server/   servidor local (index.ts monta; cli.ts liga pelo navegador)
 electron/ app desktop: janela, bandeja, atalho, HUD, notificações (main.ts + preload.ts)
+addon/    addon do WoW "RafonCompanion" (Lua): só anota dados; o app lê o SavedVariables
 src/      telas React (mapa, personagem, config)
 data/     quests/*.json (uma zona por arquivo) e meta/ (zonas, cadeias, XP)
 scripts/  validar e conferir os dados
@@ -43,6 +44,10 @@ docs/     documentação detalhada
 - **Protocolo 7R:** listar as ações → pedir OK → só então executar.
 - **Nunca inventar dado de jogo.** O que não foi confirmado fica com `verificado: false` e `naoVerificado: [...]`, e aparece com ⚠️ na tela.
 - **Nunca interagir com o cliente do jogo.** Nada de ler memória, injetar código, automatizar ações ou usar bots.
+  - O addon (aprovado pelo Rafa em 28/11/2026) só observa, com APIs oficiais.
+  - O app só **lê** o SavedVariables.
+  - A única escrita na pasta do WoW é instalar ou atualizar o addon, quando o Rafa clica.
+  - Mudou o addon? Suba `## Version` no `.toc` e `VERSAO` no `.lua`.
 - **Nunca perder progresso.** Mudou o formato de `EstadoSalvo`? Suba `VERSAO_ESTADO` e crie a migração em `server/armazenamento.ts`.
 - Não inventar regra de negócio: na dúvida, perguntar ao Rafa.
 - Sem refatoração desnecessária. Padrões simples e comprovados.
