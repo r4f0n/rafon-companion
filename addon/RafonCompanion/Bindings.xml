@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="RAFON_PAINEL" header="RAFON">
+		RafonCompanion_AlternarPainel()
+	</Binding>
+	<Binding name="RAFON_SETA">
+		RafonCompanion_AlternarSeta()
+	</Binding>
+</Bindings>

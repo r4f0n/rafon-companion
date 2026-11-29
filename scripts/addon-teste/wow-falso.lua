@@ -25,6 +25,8 @@ UIParent = nil
 
 -- ---------- Quadros (frames) ----------
 _FRAMES = {}
+-- Simula um cliente que não conhece alguns eventos (no WoW isso gera erro)
+_EVENTOS_DESCONHECIDOS = { QUEST_REMOVED = true }
 local function novoObjeto(tipo, nome)
   local f = { _tipo = tipo, _nome = nome, _scripts = {}, _eventos = {}, _shown = true, _texto = "", _w = 200, _h = 100, _pontos = {} }
   local mt = {}
@@ -32,7 +34,7 @@ local function novoObjeto(tipo, nome)
     if k == "SetScript" then return function(self, ev, fn) self._scripts[ev] = fn end end
     if k == "HookScript" then return function(self, ev, fn) self._scripts[ev] = fn end end
     if k == "GetScript" then return function(self, ev) return self._scripts[ev] end end
-    if k == "RegisterEvent" then return function(self, ev) self._eventos[ev] = true end end
+    if k == "RegisterEvent" then return function(self, ev) if _EVENTOS_DESCONHECIDOS[ev] then error('Attempt to register unknown event: ' .. ev) end self._eventos[ev] = true end end
     if k == "UnregisterEvent" then return function(self, ev) self._eventos[ev] = nil end end
     if k == "Show" then return function(self) self._shown = true end end
     if k == "Hide" then return function(self) self._shown = false end end
@@ -107,6 +109,7 @@ UnitName = function(u) if u == "player" then return "Rafon" end return _ALVO_NOM
 UnitExists = function(u) return u == "player" or (u == "mouseover" and _ALVO_NOME ~= nil) end
 UnitIsPlayer = function(u) return u == "player" end
 GetRealmName = function() return "Forever" end
+GetBuildInfo = function() return "1.60.1", "71139", "Nov 1 2026", 16001 end
 UnitClass = function() return "Sacerdote", "PRIEST" end
 UnitRace = function() return "Gnomo", "Gnome" end
 UnitFactionGroup = function() return "Alliance" end

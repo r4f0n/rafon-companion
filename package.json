@@ -23,6 +23,7 @@
     "achar": "tsx scripts/achar-quest.ts",
     "addon:dados": "tsx scripts/gerar-dados-addon.ts",
     "addon:testar": "tsx scripts/testar-addon.ts",
+    "addon:instalar": "tsx scripts/instalar-addon.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm run validar:dados && npm run addon:testar"

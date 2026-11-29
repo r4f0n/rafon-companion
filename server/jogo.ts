@@ -51,6 +51,33 @@ export function arquivoDoAddon(wow: string): { caminho: string; em: Date } | nul
   return melhor;
 }
 
+/** Diagnóstico e erros que o addon anotou (sem depender de ter personagem no arquivo) */
+function lerDiagnostico(arquivo: string | null): Pick<StatusJogo, 'diagnostico' | 'erros'> {
+  if (!arquivo) return { diagnostico: null, erros: [] };
+  try {
+    const db = (lerSavedVariables(fs.readFileSync(arquivo, 'utf8')).RafonCompanionDB ?? {}) as Record<string, unknown>;
+    const d = (db.diagnostico ?? null) as Record<string, unknown> | null;
+    return {
+      diagnostico: d
+        ? {
+            versaoAddon: String(d.versaoAddon ?? ''),
+            versaoJogo: String(d.versaoJogo ?? ''),
+            tocJogo: Number(d.tocJogo ?? 0) || null,
+            eventosIgnorados: comoLista<string>(d.eventosIgnorados).map(String),
+            temDados: d.temDados === true,
+          }
+        : null,
+      erros: comoLista<Record<string, unknown>>(db.erros).map((e) => ({
+        onde: String(e.onde ?? ''),
+        msg: String(e.msg ?? ''),
+        quando: Number(e.quando ?? 0) ? new Date(Number(e.quando) * 1000).toISOString() : '',
+      })),
+    };
+  } catch {
+    return { diagnostico: null, erros: [] };
+  }
+}
+
 export function statusJogo(estado: EstadoSalvo): StatusJogo {
   const wow = pastaWow(estado);
   const arq = wow ? arquivoDoAddon(wow) : null;
@@ -63,6 +90,7 @@ export function statusJogo(estado: EstadoSalvo): StatusJogo {
     arquivo: arq?.caminho ?? null,
     arquivoEm: arq?.em.toISOString() ?? null,
     sincronizarAuto: estado.config.sincronizarAuto,
+    ...lerDiagnostico(arq?.caminho ?? null),
   };
 }
 
@@ -84,6 +112,14 @@ export function instalarAddon(estado: EstadoSalvo, dados: DadosJogo): string {
     if (fs.statSync(de).isFile()) fs.copyFileSync(de, path.join(destino, nome));
   }
   fs.writeFileSync(path.join(destino, ARQUIVO_DADOS), luaDados, 'utf8');
+  // Se o addon já anotou a versão do jogo, o .toc passa a declarar exatamente ela
+  const arq = arquivoDoAddon(wow);
+  const toc = lerDiagnostico(arq?.caminho ?? null).diagnostico?.tocJogo;
+  if (toc) {
+    const caminhoToc = path.join(destino, `${NOME_ADDON}.toc`);
+    const texto = fs.readFileSync(caminhoToc, 'utf8').replace(/^## Interface:.*$/m, `## Interface: ${toc}`);
+    fs.writeFileSync(caminhoToc, texto, 'utf8');
+  }
   return destino;
 }
 

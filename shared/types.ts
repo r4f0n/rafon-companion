@@ -336,6 +336,9 @@ export interface StatusJogo {
   arquivo: string | null;
   arquivoEm: string | null;
   sincronizarAuto: boolean;
+  /** O que o addon anotou sobre si mesmo dentro do jogo */
+  diagnostico: { versaoAddon: string; versaoJogo: string; tocJogo: number | null; eventosIgnorados: string[]; temDados: boolean } | null;
+  erros: { onde: string; msg: string; quando: string }[];
 }
 
 export interface EstadoCoach {

@@ -99,6 +99,13 @@ rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("dados")`, 'slash dados');
 const saida = json<string[]>('_SAIDA');
 ok(saida.some((l) => /\d+ quests, \d+ magias/.test(l)), '/rafon dados mostra o resumo');
 
+console.log('\nRobustez e diagnóstico (1.2.1):');
+ok(json<string[]>('RafonCompanionDB.diagnostico.eventosIgnorados').includes('QUEST_REMOVED'), 'evento desconhecido não trava o addon (fica anotado)');
+ok(json<number>('RafonCompanionDB.diagnostico.tocJogo') === 16001, 'anota a versão do jogo (toc) para o app');
+ok(json<boolean>('RafonCompanionDB.diagnostico.temDados') === true, 'diagnóstico sabe que os dados do app chegaram');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("resumo")`, 'slash resumo');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Nível 11')), '/rafon resumo mostra nível');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

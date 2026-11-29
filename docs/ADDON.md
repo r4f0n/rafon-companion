@@ -48,3 +48,4 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | 1.0.0 | Anotações: quests, diário, nível, XP, dinheiro, pedra, talentos, magias, profissões |
 | 1.1.0 | Pontos de voo (ao abrir o mapa do grifo) e tempo jogado (/played) |
 | 1.2.0 | **Fase A:** dados do app no addon (`RafonCompanion_Dados.lua`), `/rafon dados` |
+| 1.2.1 | Núcleo à prova de falhas: eventos protegidos, erros anotados em `RafonCompanionDB.erros` e `diagnostico` com a versão do jogo. Os arquivos das próximas fases já ficam declarados no .toc (depois disso, só `/reload`). Atalhos de teclado (Bindings.xml). `npm run addon:instalar` |
