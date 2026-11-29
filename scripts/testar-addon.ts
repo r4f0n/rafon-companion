@@ -235,6 +235,39 @@ const fotoSaida = json<Qualquer>('RafonCompanionDB.personagens["Rafon"]');
 ok(fotoSaida?.xpMax === 8700 && fotoSaida?.dinheiro === 15432 && (fotoSaida?.concluidas?.length ?? 0) > 0, 'ao sair com dados vazios, mantém a última anotação boa');
 rodar(`UnitXPMax = function() return 8700 end GetMoney = function() return 15432 end`, 'restaura');
 
+console.log('\n1.9.0 (API moderna, como no cliente 1.60):');
+rodar(
+  `
+  GetNumQuestLogEntries, GetQuestLogTitle = nil, nil
+  C_QuestLog.GetNumQuestLogEntries = function() return 2 end
+  C_QuestLog.GetInfo = function(i)
+    if i == 1 then return { title = "Loch Modan", isHeader = true } end
+    return { title = "Caça ao rato", questID = 416, level = 11, isHeader = false }
+  end
+  C_QuestLog.GetQuestObjectives = function(id) return { { text = "Orelha de Ratatúnel: 9/12", finished = false } } end
+  C_QuestLog.IsComplete = function(id) return false end
+  GetNumSpellTabs = nil
+  C_SpellBook = {
+    GetNumSpellBookSkillLines = function() return 1 end,
+    GetSpellBookSkillLineInfo = function(i) return { itemIndexOffset = 0, numSpellBookItems = 2 } end,
+    GetSpellBookItemInfo = function(slot) return ({ { spellID = 589, name = "Palavra Sombria: Dor", subName = "Grau 1" }, { spellID = 17, name = "Palavra de Poder: Escudo", subName = "Grau 1" } })[slot] end,
+  }
+  IsSpellKnown = nil
+  IsPlayerSpell = function(id) return id == 589 or id == 17 end
+  GetNumFactions, GetFactionInfo = nil, nil
+  C_Reputation = { GetNumFactions = function() return 1 end, GetFactionDataByIndex = function() return { name = "Altaforja", reaction = 5, currentReactionThreshold = 3000, nextReactionThreshold = 9000, currentStanding = 3600 } end }
+  RafonCompanion.registrar("moderna")
+`,
+  'api moderna',
+);
+const pm = json<Qualquer>('RafonCompanion.ultimaFoto');
+ok(pm.diario?.length === 1 && pm.diario[0].id === 416 && pm.diario[0].objetivos[0].texto.includes('9/12'), 'diário pela API moderna (C_QuestLog)');
+ok(pm.magias?.length === 2 && pm.magias[0].id === 589, 'magias pela API moderna (C_SpellBook)');
+ok(pm.reputacoes?.[0]?.valor === 600, 'reputações pela API moderna (C_Reputation)');
+ok(json<boolean>('RafonCompanion.conheceMagia(17)') === true && json<number>('#RafonCompanion.magiasPendentes()') > 0, 'treinador usa IsPlayerSpell quando IsSpellKnown não existe');
+ok(json<boolean>('RafonCompanion.sondarApi()["C_QuestLog.GetInfo"]') === true, 'sonda da API anota o que existe');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

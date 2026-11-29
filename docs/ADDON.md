@@ -83,3 +83,4 @@ No app: relatório de sessões e reputações (Personagem), coach de equipamento
   - "Copiar pedido para o Claude" gera o pedido do próximo trecho.
   - A tela Hoje avisa quando há quests do diário fora do mapa. |
 | 1.8.1 | **Correção do 1º teste real:** neste cliente, ao sair do jogo, os dados vêm zerados (XP máx. 0). O addon mantém a última anotação boa, e o app ignora anotações com `xpMax` 0. A chave do personagem passa a ser só o nome, porque o reino vem vazio. Confirmado no jogo: toc 16001, e o cliente não conhece o evento `LEARNED_SPELL_IN_TAB` |
+| 1.9.0 | **Cliente 1.60 usa API moderna:** diário via `C_QuestLog` (GetInfo, GetQuestObjectives, IsComplete), magias via `C_SpellBook` e `IsPlayerSpell`, reputações via `C_Reputation`, profissões via `GetProfessions`. Todos ficam como alternativa à API antiga. Novo `diagnostico.api`, que lista quais funções existem no cliente |

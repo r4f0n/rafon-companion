@@ -89,11 +89,11 @@ end
 -- ---------- Verificações ----------
 local function magiasPendentes()
   local d = RafonCompanionDados
-  if not d or not IsSpellKnown then return {} end
+  if not d or not RC.podeVerMagias() then return {} end
   local nivel = UnitLevel("player") or 1
   local lista = {}
   for _, m in ipairs(d.magias or {}) do
-    if m.id and m.nv <= nivel and not IsSpellKnown(m.id) then lista[#lista + 1] = m end
+    if m.id and m.nv <= nivel and not RC.conheceMagia(m.id) then lista[#lista + 1] = m end
   end
   table.sort(lista, function(a, b) if a.e ~= b.e then return a.e end return a.nv < b.nv end)
   return lista

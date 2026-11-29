@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.8.1"
+RC.VERSAO = "1.9.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -97,18 +97,41 @@ function RC.questsConcluidas()
   return lista
 end
 
+-- O cliente WoW Forever 1.60 usa partes da API moderna (C_QuestLog, C_SpellBook, C_Reputation...).
+-- Cada leitura tenta primeiro a API antiga do Classic e, se não existir, a moderna.
+
 function RC.diarioDeQuests()
   local diario = {}
-  if not GetNumQuestLogEntries or not GetQuestLogTitle then return diario end
-  local total = seguro("GetNumQuestLogEntries", GetNumQuestLogEntries) or 0
+  if GetNumQuestLogEntries and GetQuestLogTitle then
+    local total = seguro("GetNumQuestLogEntries", GetNumQuestLogEntries) or 0
+    for i = 1, total do
+      local titulo, nivel, _, ehCabecalho, _, completa, _, id = GetQuestLogTitle(i)
+      if titulo and not ehCabecalho then
+        local q = { id = id or 0, titulo = titulo, nivel = nivel or 0, completa = (completa == 1 or completa == true), objetivos = {}, indice = i }
+        local nObj = (GetNumQuestLeaderBoards and seguro("GetNumQuestLeaderBoards", GetNumQuestLeaderBoards, i)) or 0
+        for j = 1, nObj do
+          local texto, _, feito = GetQuestLogLeaderBoard(j, i)
+          if texto then q.objetivos[#q.objetivos + 1] = { texto = texto, feito = feito and true or false } end
+        end
+        diario[#diario + 1] = q
+      end
+    end
+    return diario
+  end
+  -- API moderna
+  if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo) then return diario end
+  local total = seguro("C_QuestLog.GetNumQuestLogEntries", C_QuestLog.GetNumQuestLogEntries) or 0
   for i = 1, total do
-    local titulo, nivel, _, ehCabecalho, _, completa, _, id = GetQuestLogTitle(i)
-    if titulo and not ehCabecalho then
-      local q = { id = id or 0, titulo = titulo, nivel = nivel or 0, completa = (completa == 1 or completa == true), objetivos = {}, indice = i }
-      local nObj = (GetNumQuestLeaderBoards and seguro("GetNumQuestLeaderBoards", GetNumQuestLeaderBoards, i)) or 0
-      for j = 1, nObj do
-        local texto, _, feito = GetQuestLogLeaderBoard(j, i)
-        if texto then q.objetivos[#q.objetivos + 1] = { texto = texto, feito = feito and true or false } end
+    local info = C_QuestLog.GetInfo(i)
+    if info and not info.isHeader and not info.isHidden and (info.questID or 0) > 0 then
+      local id = info.questID
+      local completa = false
+      if C_QuestLog.IsComplete then completa = C_QuestLog.IsComplete(id) and true or false end
+      if not completa and C_QuestLog.ReadyForTurnIn then completa = C_QuestLog.ReadyForTurnIn(id) and true or false end
+      local q = { id = id, titulo = info.title or "?", nivel = info.level or 0, completa = completa, objetivos = {}, indice = i }
+      local objs = C_QuestLog.GetQuestObjectives and C_QuestLog.GetQuestObjectives(id) or {}
+      for _, o in ipairs(objs) do
+        if o.text and o.text ~= "" then q.objetivos[#q.objetivos + 1] = { texto = o.text, feito = o.finished and true or false } end
       end
       diario[#diario + 1] = q
     end
@@ -119,10 +142,15 @@ end
 function RC.talentos()
   local r = { livres = 0, arvores = {} }
   if UnitCharacterPoints then r.livres = seguro("UnitCharacterPoints", UnitCharacterPoints, "player") or 0 end
-  if not GetNumTalentTabs or not GetNumTalents or not GetTalentInfo then return r end
-  for aba = 1, (seguro("GetNumTalentTabs", GetNumTalentTabs) or 0) do
+  local numAbas = GetNumTalentTabs and seguro("GetNumTalentTabs", GetNumTalentTabs) or 0
+  if numAbas == 0 or not GetNumTalents or not GetTalentInfo then return r end
+  for aba = 1, numAbas do
     local nomeAba = seguro("GetTalentTabInfo", GetTalentTabInfo, aba)
-    if type(nomeAba) ~= "string" then nomeAba = "Árvore " .. aba end
+    if type(nomeAba) ~= "string" then
+      -- algumas versões devolvem (id, nome, ...)
+      local _, n2 = GetTalentTabInfo(aba)
+      nomeAba = type(n2) == "string" and n2 or ("Árvore " .. aba)
+    end
     local arvore = { nome = nomeAba, pontos = 0, talentos = {} }
     for t = 1, (seguro("GetNumTalents", GetNumTalents, aba) or 0) do
       local nome, _, linha, coluna, pontos, maximo = GetTalentInfo(aba, t)
@@ -141,32 +169,103 @@ end
 
 function RC.magiasConhecidas()
   local lista = {}
-  if not GetNumSpellTabs or not GetSpellTabInfo then return lista end
-  local tipoLivro = (BOOKTYPE_SPELL or "spell")
-  for aba = 1, (seguro("GetNumSpellTabs", GetNumSpellTabs) or 0) do
-    local _, _, inicio, quantidade = GetSpellTabInfo(aba)
-    for slot = (inicio or 0) + 1, (inicio or 0) + (quantidade or 0) do
-      local nome, grau
-      if GetSpellBookItemName then nome, grau = GetSpellBookItemName(slot, tipoLivro) end
-      local id
-      if GetSpellBookItemInfo then
-        local _, spellId = GetSpellBookItemInfo(slot, tipoLivro)
-        id = spellId
+  if GetNumSpellTabs and GetSpellTabInfo and GetSpellBookItemName then
+    local tipoLivro = (BOOKTYPE_SPELL or "spell")
+    for aba = 1, (seguro("GetNumSpellTabs", GetNumSpellTabs) or 0) do
+      local _, _, inicio, quantidade = GetSpellTabInfo(aba)
+      for slot = (inicio or 0) + 1, (inicio or 0) + (quantidade or 0) do
+        local nome, grau = GetSpellBookItemName(slot, tipoLivro)
+        local id
+        if GetSpellBookItemInfo then
+          local _, spellId = GetSpellBookItemInfo(slot, tipoLivro)
+          id = spellId
+        end
+        if nome then lista[#lista + 1] = { id = id or 0, nome = nome, grau = grau or "" } end
       end
-      if nome then lista[#lista + 1] = { id = id or 0, nome = nome, grau = grau or "" } end
+    end
+    return lista
+  end
+  -- API moderna
+  if not (C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines and C_SpellBook.GetSpellBookSkillLineInfo and C_SpellBook.GetSpellBookItemInfo) then return lista end
+  local banco = (Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player) or 0
+  for linha = 1, (seguro("C_SpellBook.GetNumSpellBookSkillLines", C_SpellBook.GetNumSpellBookSkillLines) or 0) do
+    local info = C_SpellBook.GetSpellBookSkillLineInfo(linha)
+    if info then
+      local inicio, quantidade = info.itemIndexOffset or 0, info.numSpellBookItems or 0
+      for slot = inicio + 1, inicio + quantidade do
+        local item = C_SpellBook.GetSpellBookItemInfo(slot, banco)
+        if item and item.name and (item.spellID or 0) > 0 and not item.isPassive then
+          lista[#lista + 1] = { id = item.spellID, nome = item.name, grau = item.subName or "" }
+        end
+      end
     end
   end
   return lista
 end
 
+--- Conhece a magia? (antiga, moderna ou só do jogador)
+function RC.conheceMagia(id)
+  if not id then return false end
+  if IsSpellKnown and IsSpellKnown(id) then return true end
+  if IsPlayerSpell and IsPlayerSpell(id) then return true end
+  if C_SpellBook and C_SpellBook.IsSpellKnown and C_SpellBook.IsSpellKnown(id) then return true end
+  return false
+end
+RC.podeVerMagias = function()
+  return (IsSpellKnown or IsPlayerSpell or (C_SpellBook and C_SpellBook.IsSpellKnown)) ~= nil
+end
+
 function RC.profissoes()
   local lista = {}
-  if not GetNumSkillLines or not GetSkillLineInfo then return lista end
-  for i = 1, (seguro("GetNumSkillLines", GetNumSkillLines) or 0) do
-    local nome, ehCabecalho, _, nivel, _, _, maximo = GetSkillLineInfo(i)
-    if nome and not ehCabecalho then lista[#lista + 1] = { nome = nome, nivel = nivel or 0, maximo = maximo or 0 } end
+  if GetNumSkillLines and GetSkillLineInfo then
+    for i = 1, (seguro("GetNumSkillLines", GetNumSkillLines) or 0) do
+      local nome, ehCabecalho, _, nivel, _, _, maximo = GetSkillLineInfo(i)
+      if nome and not ehCabecalho then lista[#lista + 1] = { nome = nome, nivel = nivel or 0, maximo = maximo or 0 } end
+    end
+    return lista
+  end
+  -- API moderna
+  if GetProfessions and GetProfessionInfo then
+    local indices = { GetProfessions() }
+    for i = 1, 6 do
+      local idx = indices[i]
+      if idx then
+        local nome, _, nivel, maximo = GetProfessionInfo(idx)
+        if nome then lista[#lista + 1] = { nome = nome, nivel = nivel or 0, maximo = maximo or 0 } end
+      end
+    end
   end
   return lista
+end
+
+--- Lista quais funções existem neste cliente (o app lê isso para acertar a próxima versão)
+function RC.sondarApi()
+  local nomes = {
+    "GetNumQuestLogEntries", "GetQuestLogTitle", "GetQuestsCompleted", "GetNumTalentTabs", "GetTalentTabInfo", "GetNumTalents",
+    "GetTalentInfo", "UnitCharacterPoints", "GetNumSpellTabs", "GetSpellBookItemName", "IsSpellKnown", "IsPlayerSpell",
+    "GetNumFactions", "GetFactionInfo", "GetNumSkillLines", "GetSkillLineInfo", "GetProfessions", "GetItemStats",
+    "GetContainerNumFreeSlots", "GetBindLocation", "GetPlayerFacing", "NumTaxiNodes", "TooltipDataProcessor",
+  }
+  local mods = {
+    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted" },
+    C_SpellBook = { "GetNumSpellBookSkillLines", "GetSpellBookSkillLineInfo", "GetSpellBookItemInfo", "IsSpellKnown" },
+    C_Reputation = { "GetNumFactions", "GetFactionDataByIndex" },
+    C_Container = { "GetContainerNumFreeSlots", "GetContainerItemID", "GetContainerItemInfo" },
+    C_Item = { "GetItemInfo", "GetItemStats" },
+    C_Map = { "GetBestMapForUnit", "GetPlayerMapPosition", "GetWorldPosFromMapPos" },
+    C_SpecializationInfo = { "GetTalentInfo", "GetSpecialization" },
+    C_ClassTalents = { "GetActiveConfigID" },
+    C_Traits = { "GetConfigInfo" },
+    C_TalentUI = {},
+  }
+  local r = {}
+  for _, n in ipairs(nomes) do r[n] = _G[n] ~= nil end
+  for mod, fns in pairs(mods) do
+    local m = _G[mod]
+    r[mod] = m ~= nil
+    if m then for _, f in ipairs(fns) do r[mod .. "." .. f] = m[f] ~= nil end end
+  end
+  return r
 end
 
 -- Pontos de voo: lidos quando o mapa de voo do grifo está aberto
@@ -267,6 +366,7 @@ local function diagnostico()
     versaoJogo = versao,
     build = build,
     tocJogo = toc,
+    api = RC.sondarApi and RC.sondarApi() or nil,
     eventosIgnorados = RC.eventosIgnorados,
     temDados = RafonCompanionDados ~= nil,
     quando = time(),

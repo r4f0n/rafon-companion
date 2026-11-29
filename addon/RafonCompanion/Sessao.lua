@@ -119,6 +119,17 @@ end
 
 RC.extras.reputacoes = function()
   local lista = {}
+  if (not GetNumFactions or not GetFactionInfo) and C_Reputation and C_Reputation.GetNumFactions and C_Reputation.GetFactionDataByIndex then
+    -- API moderna
+    for i = 1, (C_Reputation.GetNumFactions() or 0) do
+      local f = C_Reputation.GetFactionDataByIndex(i)
+      if f and f.name and not f.isHeader then
+        local minimo, maximo = f.currentReactionThreshold or 0, f.nextReactionThreshold or 0
+        lista[#lista + 1] = { nome = f.name, nivel = f.reaction or 0, valor = (f.currentStanding or 0) - minimo, max = maximo - minimo }
+      end
+    end
+    return lista
+  end
   if not GetNumFactions or not GetFactionInfo then return lista end
   for i = 1, (GetNumFactions() or 0) do
     local nome, _, nivel, minimo, maximo, valor, _, _, ehCabecalho = GetFactionInfo(i)
