@@ -131,6 +131,7 @@ interface FotoAddon {
   reino?: string;
   nivel?: number;
   xp?: number;
+  /** 0 = anotação vazia (jogo saindo); é ignorada */
   xpMax?: number;
   descansado?: number;
   dinheiro?: number;
@@ -182,8 +183,10 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
   }
   const db = (bruto.RafonCompanionDB ?? {}) as { personagens?: Record<string, FotoAddon> };
   const p = estado.personagens[estado.personagemAtivo];
-  const foto = escolherFoto(Object.values(db.personagens ?? {}), p);
-  if (!foto) return vazio('O arquivo do addon ainda não tem personagem. Digite /reload no jogo.');
+  // Ignora anotações vazias (feitas quando o jogo já tinha "esvaziado" os dados ao sair)
+  const fotosBoas = Object.values(db.personagens ?? {}).filter((f) => Number(f.xpMax ?? 0) > 0);
+  const foto = escolherFoto(fotosBoas, p);
+  if (!foto) return vazio('O arquivo do addon ainda não tem dados bons do personagem. Entre no jogo, espere uns segundos e digite /reload.');
 
   const agora = new Date().toISOString();
   const concluidas = new Set(comoLista<number>(foto.concluidas).map(Number));

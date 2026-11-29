@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.8.0"
+RC.VERSAO = "1.8.1"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -187,8 +187,9 @@ local function lerVoos(anteriores)
 end
 
 -- ---------- Foto completa do personagem ----------
+-- A chave usa só o nome: neste cliente o nome do reino pode vir vazio
 function RC.chave()
-  return (UnitName("player") or "?") .. " - " .. (GetRealmName and GetRealmName() or "?")
+  return UnitName("player") or "?"
 end
 
 local tempoJogado
@@ -200,6 +201,15 @@ function RC.registrar(motivo)
   db.versaoAddon = RC.VERSAO
   db.personagens = db.personagens or {}
   local anterior = db.personagens[RC.chave()] or {}
+  -- Ao sair do jogo, este cliente já "esvaziou" os dados (XP máx. 0, sem quests, sem dinheiro).
+  -- Nesse caso guardamos a última anotação boa em vez de apagá-la.
+  if (UnitXPMax("player") or 0) <= 0 then
+    if anterior.nome then
+      anterior.saiuEm = time()
+      RC.ultimaFoto = anterior
+    end
+    return anterior
+  end
   local voos = anterior.voos or {}
   if voosAbertos then voos = seguro("voos", lerVoos, voos) or voos end
   local _, classe = UnitClass("player")

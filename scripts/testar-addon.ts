@@ -229,6 +229,12 @@ console.log('\nDo jogo ao app (ponta a ponta):');
   }
 }
 
+console.log('\nCorreção 1.8.1 (saída do jogo):');
+rodar(`UnitXPMax = function() return 0 end GetMoney = function() return 0 end _disparar("PLAYER_LOGOUT")`, 'logout vazio');
+const fotoSaida = json<Qualquer>('RafonCompanionDB.personagens["Rafon"]');
+ok(fotoSaida?.xpMax === 8700 && fotoSaida?.dinheiro === 15432 && (fotoSaida?.concluidas?.length ?? 0) > 0, 'ao sair com dados vazios, mantém a última anotação boa');
+rodar(`UnitXPMax = function() return 8700 end GetMoney = function() return 15432 end`, 'restaura');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
