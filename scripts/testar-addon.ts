@@ -680,6 +680,26 @@ ok(json<boolean>('RafonBoneco._shown') === false, 'caixinha "Bonequinho do equip
 rodar(`RafonCompanion.definirOpcao("boneco", true) _VESTIDO[11] = nil`, 'religa boneco');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.22.0 (nome e carinha no boneco + minimapa quadrado):');
+rodar(`RafonCompanion.atualizarBoneco()`, 'nome boneco');
+ok(json<string>('RafonBoneco.nome._texto') === 'Rafon Bruxo', 'em cima do boneco: "Rafon Bruxo"');
+rodar(`SlashCmdList.RAFONCOMPANION("apelido o grande rafon")`, 'apelido');
+ok(json<string>('RafonBoneco.nome._texto') === 'O Grande Rafon', '/rafon apelido troca o nome do boneco');
+rodar(`SlashCmdList.RAFONCOMPANION("apelido")`, 'apelido padrão');
+ok(json<string>('RafonBoneco.nome._texto') === 'Rafon Bruxo', '/rafon apelido sem nada volta ao padrão');
+rodar(`Minimap = CreateFrame("Minimap", "Minimap") MinimapBorder = Minimap:CreateTexture() RafonCompanion.ajustarMinimapa(true)`, 'minimapa');
+ok(json<string>('GetMinimapShape()') === 'SQUARE' && json<boolean>('RafonMinimapaBorda._shown') === true, 'minimapa quadrado com borda dourada');
+rodar(`SlashCmdList.RAFONCOMPANION("minimapa maior")`, 'maior');
+ok(json<number>('RafonCompanionDB.ui.minimapaEscala') === 1.3, '/rafon minimapa maior aumenta (130%)');
+rodar(`RafonCompanion.definirOpcao("minimapa", false)`, 'redondo');
+ok(json<string>('GetMinimapShape()') === 'ROUND' && json<boolean>('RafonMinimapaBorda._shown') === false, 'caixinha desligada: minimapa volta a ser redondo');
+rodar(`RafonCompanion.definirOpcao("minimapa", true) InCombatLockdown = function() return true end RafonCompanion.definirOpcao("minimapa", false) InCombatLockdown = function() return false end`, 'combate');
+ok(json<string>('GetMinimapShape()') === 'SQUARE', 'em combate não mexe no minimapa');
+rodar(`_disparar("PLAYER_REGEN_ENABLED")`, 'saiu do combate');
+ok(json<string>('GetMinimapShape()') === 'ROUND', 'ajusta quando a luta acaba');
+rodar(`RafonCompanion.definirOpcao("minimapa", true)`, 'religa');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

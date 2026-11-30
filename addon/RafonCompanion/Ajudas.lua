@@ -600,8 +600,14 @@ local function criarBoneco()
   ui.boneco = ui.boneco or {}
   local pos = ui.boneco
   boneco = CreateFrame("Frame", "RafonBoneco", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  boneco:SetSize(178, 214)
-  boneco:SetPoint(pos.ponto or "TOPRIGHT", UIParent, pos.pontoRel or "TOPRIGHT", pos.x or -12, pos.y or -262)
+  boneco:SetSize(178, 238)
+  if pos.ponto then
+    boneco:SetPoint(pos.ponto, UIParent, pos.pontoRel or pos.ponto, pos.x or 0, pos.y or 0)
+  elseif Minimap then
+    boneco:SetPoint("TOP", Minimap, "BOTTOM", 0, -40) -- padrão: logo abaixo do minimapa
+  else
+    boneco:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -12, -262)
+  end
   boneco:SetFrameStrata("LOW")
   if boneco.SetBackdrop then
     boneco:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
@@ -618,13 +624,20 @@ local function criarBoneco()
     pos.ponto, pos.pontoRel, pos.x, pos.y = p, pr, x, y
   end)
   boneco.titulo = boneco:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  boneco.titulo:SetPoint("TOP", 0, -5)
+  boneco.titulo:SetPoint("TOP", 0, -28)
+  -- Nome discreto + carinha (retrato redondo do personagem)
+  boneco.nome = boneco:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  boneco.nome:SetPoint("TOP", 12, -8)
+  boneco.nome:SetTextColor(0.97, 0.91, 0.69)
+  boneco.retrato = boneco:CreateTexture(nil, "ARTWORK")
+  boneco.retrato:SetSize(20, 20)
+  boneco.retrato:SetPoint("RIGHT", boneco.nome, "LEFT", -4, 0)
   boneco.dica = boneco:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
   boneco.dica:SetPoint("BOTTOM", 0, 4)
   boneco.dica:SetWidth(170)
 
   boneco.modelo = CreateFrame("PlayerModel", nil, boneco)
-  boneco.modelo:SetPoint("TOP", 0, -20)
+  boneco.modelo:SetPoint("TOP", 0, -42)
   boneco.modelo:SetSize(110, 138)
 
   boneco.slots = {}
@@ -654,8 +667,8 @@ local function criarBoneco()
     boneco.slots[#boneco.slots + 1] = b
     return b
   end
-  for i, s in ipairs(SLOTS_BONECO.esquerda) do criarSlot(s[1], s[2]):SetPoint("TOPLEFT", 6, -20 - (i - 1) * 23) end
-  for i, s in ipairs(SLOTS_BONECO.direita) do criarSlot(s[1], s[2]):SetPoint("TOPRIGHT", -6, -20 - (i - 1) * 23) end
+  for i, s in ipairs(SLOTS_BONECO.esquerda) do criarSlot(s[1], s[2]):SetPoint("TOPLEFT", 6, -42 - (i - 1) * 23) end
+  for i, s in ipairs(SLOTS_BONECO.direita) do criarSlot(s[1], s[2]):SetPoint("TOPRIGHT", -6, -42 - (i - 1) * 23) end
   for i, s in ipairs(SLOTS_BONECO.baixo) do criarSlot(s[1], s[2]):SetPoint("BOTTOMLEFT", 22 + (i - 1) * 27, 20) end
   RC.boneco = boneco
 end
@@ -665,6 +678,8 @@ function RC.atualizarBoneco()
   if not RC.opcao("boneco") then boneco:Hide() return end
   boneco:Show()
   if boneco.modelo.SetUnit then boneco.modelo:SetUnit("player") end
+  boneco.nome:SetText(RC.apelido())
+  if SetPortraitTexture then SetPortraitTexture(boneco.retrato, "player") end
   local geral, pior, piorNota, porSlot = RC.notaEquipamento()
   boneco.titulo:SetText("Equipamento " .. corDaNota(geral) .. geral .. "/100|r")
   boneco.dica:SetText(pior and piorNota < 65 and ("Trocar primeiro: " .. pior .. " (" .. piorNota .. ")") or "Tudo bom para o seu nível!")
@@ -696,4 +711,90 @@ RC.comandos.boneco = function()
   RC.definirOpcao("boneco", not RC.opcao("boneco"))
   print(RC.COR .. "Rafon Companion|r: bonequinho " .. (RC.opcao("boneco") and "ligado (arraste para mudar de lugar)." or "desligado. /rafon boneco liga de novo."))
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon boneco"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon boneco, /rafon apelido <nome>"
+
+--- Nome mostrado em cima do boneco: o apelido salvo ou o nome do personagem
+function RC.apelido()
+  local ui = RafonCompanionDB.ui or {}
+  if ui.apelido and ui.apelido ~= "" then return ui.apelido end
+  local nome = UnitName("player") or "?"
+  if nome == "Rafon" then return "Rafon Bruxo" end -- como o Rafa chama o personagem
+  return nome
+end
+RC.comandos.apelido = function(resto)
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.apelido = (resto and resto ~= "") and (resto:gsub("(%S)(%S*)", function(a, b) return a:upper() .. b end)) or nil
+  RC.atualizarBoneco()
+  print(RC.COR .. "Rafon Companion|r: nome no boneco: " .. RC.apelido())
+end
+
+-- ---------- Minimapa quadrado e maior ----------
+-- Só muda o visual do minimapa (formato, tamanho e zoom). Fora de combate.
+-- O desenho do mapa do M não dá para pôr no minimapa: aqui ele fica quadrado, maior
+-- e com o zoom mais aberto, mostrando mais da área.
+local CONTORNOS_REDONDOS = { "MinimapBorder", "MinimapBorderTop", "MinimapCompassTexture", "MinimapNorthTag" }
+local minimapaPendente = false
+local borda
+
+function RC.ajustarMinimapa(primeiraVez)
+  if not Minimap then return end
+  if InCombatLockdown and InCombatLockdown() then minimapaPendente = true return end
+  minimapaPendente = false
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  local ui = RafonCompanionDB.ui
+  if not RC.opcao("minimapa") then
+    -- volta ao redondo
+    if Minimap.SetMaskTexture then Minimap:SetMaskTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask") end
+    if Minimap.SetScale then Minimap:SetScale(1) end
+    for _, nome in ipairs(CONTORNOS_REDONDOS) do if _G[nome] and _G[nome].Show then _G[nome]:Show() end end
+    if borda then borda:Hide() end
+    GetMinimapShape = function() return "ROUND" end
+    return
+  end
+  if Minimap.SetMaskTexture then Minimap:SetMaskTexture("Interface\\Buttons\\WHITE8x8") end
+  if Minimap.SetScale then Minimap:SetScale(ui.minimapaEscala or 1.2) end
+  for _, nome in ipairs(CONTORNOS_REDONDOS) do if _G[nome] and _G[nome].Hide then _G[nome]:Hide() end end
+  if not borda then
+    borda = CreateFrame("Frame", "RafonMinimapaBorda", Minimap, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    borda:SetPoint("TOPLEFT", -2, 2)
+    borda:SetPoint("BOTTOMRIGHT", 2, -2)
+    if borda.SetBackdrop then
+      borda:SetBackdrop({ edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 2 })
+      borda:SetBackdropBorderColor(0.89, 0.74, 0.36, 0.9)
+    end
+  end
+  borda:Show()
+  -- outros addons de ícone perguntam o formato do minimapa
+  GetMinimapShape = function() return "SQUARE" end
+  -- zoom mais aberto só na primeira vez da sessão (depois você usa a rodinha à vontade)
+  if primeiraVez and Minimap.SetZoom then Minimap:SetZoom(0) end
+end
+
+RC.ouvir("PLAYER_LOGIN", function() RC.depois(1, "minimapa", function() RC.ajustarMinimapa(true) end) end)
+RC.ouvir("PLAYER_REGEN_ENABLED", function() if minimapaPendente then seguro("minimapa", RC.ajustarMinimapa) end end)
+RC.aoMudarOpcao.minimapa = function() RC.ajustarMinimapa() end
+if Minimap and Minimap.EnableMouseWheel and not (Minimap.GetScript and Minimap:GetScript("OnMouseWheel")) then -- só se o jogo ainda não tiver zoom na rodinha
+  Minimap:EnableMouseWheel(true)
+  Minimap:SetScript("OnMouseWheel", function(self, delta)
+    if not (self.GetZoom and self.SetZoom and self.GetZoomLevels) then return end
+    local z = self:GetZoom() + (delta > 0 and 1 or -1)
+    if z >= 0 and z < self:GetZoomLevels() then self:SetZoom(z) end
+  end)
+end
+
+RC.comandos.minimapa = function(resto)
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  local ui = RafonCompanionDB.ui
+  local e = ui.minimapaEscala or 1.2
+  if resto == "maior" then e = math.min(2, e + 0.1)
+  elseif resto == "menor" then e = math.max(0.8, e - 0.1)
+  else
+    RC.definirOpcao("minimapa", not RC.opcao("minimapa"))
+    print(RC.COR .. "Rafon Companion|r: minimapa " .. (RC.opcao("minimapa") and "quadrado e maior." or "redondo de novo."))
+    return
+  end
+  ui.minimapaEscala = math.floor(e * 10 + 0.5) / 10
+  RC.ajustarMinimapa()
+  print(RC.COR .. "Rafon Companion|r: tamanho do minimapa " .. math.floor(ui.minimapaEscala * 100) .. "%. (/rafon minimapa maior | menor)")
+end
+RC.ajudaExtra = RC.ajudaExtra .. ", /rafon minimapa [maior|menor]"
