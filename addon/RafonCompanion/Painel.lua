@@ -161,6 +161,7 @@ local function aplicarVisibilidade()
   conteudoQuest:SetShown(corpo and quest)
   conteudoCoach:SetShown(corpo and abaAtual() == "coach")
   conteudoTermos:SetShown(corpo and termos)
+  if painel.opcoes then painel.opcoes:SetShown(corpo and abaAtual() == "opcoes") end
   painel.paginaAnt:SetShown(corpo and termos)
   painel.paginaProx:SetShown(corpo and termos)
   for _, l in ipairs(linhasDiario) do l:SetShown(corpo and quest and l.ativa) end
@@ -188,7 +189,7 @@ local function criarPainel()
   db.ui.painel = db.ui.painel or { aberto = true }
   db = db.ui.painel
   if (db.h or 0) < 260 then db.h = 300 end -- o painel novo precisa de um pouco mais de altura
-  if (db.w or 0) < 300 then db.w = 300 end -- 3 abas + Seta + botões cabem a partir de 300
+  if (db.w or 0) < 320 then db.w = 320 end -- 4 abas + Seta + botões cabem a partir de 320
 
   painel = CreateFrame("Frame", "RafonPainel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   painel:SetSize(db.w or 300, db.h or 300)
@@ -202,8 +203,8 @@ local function criarPainel()
   end
   painel:SetMovable(true)
   painel:SetResizable(true)
-  if painel.SetResizeBounds then painel:SetResizeBounds(300, 160, 560, 700)
-  elseif painel.SetMinResize then painel:SetMinResize(300, 160) end
+  if painel.SetResizeBounds then painel:SetResizeBounds(320, 160, 560, 700)
+  elseif painel.SetMinResize then painel:SetMinResize(320, 160) end
   painel:EnableMouse(true)
   painel:RegisterForDrag("LeftButton")
   painel:SetScript("OnDragStart", function(self) if not db.fixo then self:StartMoving() end end)
@@ -211,20 +212,23 @@ local function criarPainel()
   painel:SetScript("OnSizeChanged", function() aplicarLarguras() end)
 
   -- Barra de título: abas + botões
-  abas.quest = botaoTexto(painel, "Quest", 48, function() RC.trocarAba("quest") end, "A quest do momento: o que fazer e como")
+  abas.quest = botaoTexto(painel, "Quest", 40, function() RC.trocarAba("quest") end, "A quest do momento: o que fazer e como")
   abas.quest.rotulo = "Quest"
-  abas.quest:SetPoint("TOPLEFT", 8, -6)
-  abas.coach = botaoTexto(painel, "Coach", 48, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
+  abas.quest:SetPoint("TOPLEFT", 6, -6)
+  abas.coach = botaoTexto(painel, "Coach", 42, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
   abas.coach.rotulo = "Coach"
-  abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 4, 0)
-  abas.termos = botaoTexto(painel, "Termos", 50, function() RC.trocarAba("termos") end, "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
+  abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 2, 0)
+  abas.termos = botaoTexto(painel, "Termos", 46, function() RC.trocarAba("termos") end, "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
   abas.termos.rotulo = "Termos"
-  abas.termos:SetPoint("LEFT", abas.coach, "RIGHT", 4, 0)
+  abas.termos:SetPoint("LEFT", abas.coach, "RIGHT", 2, 0)
+  abas.opcoes = botaoTexto(painel, "Opções", 46, function() RC.trocarAba("opcoes") end, "Ligar e desligar cada ajuda do addon")
+  abas.opcoes.rotulo = "Opções"
+  abas.opcoes:SetPoint("LEFT", abas.termos, "RIGHT", 2, 0)
 
   -- Caixinha: liga/desliga a seta que guia até o alvo
   local caixa = CreateFrame("CheckButton", nil, painel, "UICheckButtonTemplate")
   caixa:SetSize(20, 20)
-  caixa:SetPoint("LEFT", abas.termos, "RIGHT", 4, 0)
+  caixa:SetPoint("LEFT", abas.opcoes, "RIGHT", 2, 0)
   local rotuloCaixa = caixa:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   rotuloCaixa:SetPoint("LEFT", caixa, "RIGHT", 0, 1)
   rotuloCaixa:SetText("Seta")
@@ -318,6 +322,26 @@ local function criarPainel()
   painel.paginaProx:SetPoint("TOPRIGHT", -6, -29)
   painel.paginaAnt = botaoTexto(painel, "<", 16, function() RC.paginaTermos(-1) end, "Página anterior")
   painel.paginaAnt:SetPoint("RIGHT", painel.paginaProx, "LEFT", -2, 0)
+  -- Aba Opções: uma caixinha por ajuda, em duas colunas
+  local opcoes = CreateFrame("Frame", nil, painel)
+  opcoes:SetPoint("TOPLEFT", 8, -30)
+  opcoes:SetPoint("BOTTOMRIGHT", -8, 44)
+  opcoes.caixas = {}
+  local porColuna = math.ceil(#RC.OPCOES / 2)
+  for i, o in ipairs(RC.OPCOES) do
+    local c = CreateFrame("CheckButton", nil, opcoes, "UICheckButtonTemplate")
+    c:SetSize(18, 18)
+    local coluna, linha = math.floor((i - 1) / porColuna), (i - 1) % porColuna
+    c:SetPoint("TOPLEFT", coluna * 152, -linha * 19)
+    local rot = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    rot:SetPoint("LEFT", c, "RIGHT", 1, 0)
+    rot:SetText(o.rotulo)
+    c.chave = o.chave
+    c:SetScript("OnClick", function(self) RC.definirOpcao(self.chave, self:GetChecked() and true or false) RC.atualizarPainel() end)
+    opcoes.caixas[#opcoes.caixas + 1] = c
+  end
+  painel.opcoes = opcoes
+
   if painel.EnableMouseWheel then painel:EnableMouseWheel(true) end
   painel:SetScript("OnMouseWheel", function(_, delta)
     if abaAtual() == "termos" then seguro("rodinha termos", RC.paginaTermos, delta > 0 and -1 or 1) end
@@ -337,7 +361,7 @@ local function criarPainel()
   end)
   painel.grip = grip
 
-  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, termos = conteudoTermos, xp = xpTexto, linhas = linhasDiario }
+  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, termos = conteudoTermos, xp = xpTexto, rodape = rodape, linhas = linhasDiario }
   aplicarLarguras()
   aplicarVisibilidade()
   painel:SetShown(db.aberto ~= false)
@@ -426,9 +450,60 @@ local function textoQuest(passo)
       end
     end
   end
+  -- 7. Quests juntas: outras quests liberadas pertinho, para fazer na mesma viagem
+  if RC.opcao("juntas") then
+    local perto = RC.questsPerto(passo)
+    if #perto > 0 then
+      b[#b + 1] = " "
+      b[#b + 1] = TITULO("JUNTO NA ÁREA") .. RC.CINZA .. "  (aproveite a viagem)|r"
+      for _, p in ipairs(perto) do
+        b[#b + 1] = "- " .. p.q.n .. RC.CINZA .. " [" .. (p.q.nv or "?") .. "] " .. p.acao .. "|r"
+      end
+    end
+  end
+  -- 12. Dupla: quests em comum com quem está no grupo e usa o addon
+  local dupla = RC.textoDupla and RC.textoDupla()
+  if dupla then
+    b[#b + 1] = " "
+    b[#b + 1] = TITULO("DUPLA")
+    for _, l in ipairs(dupla) do b[#b + 1] = l end
+  end
   b[#b + 1] = " "
   b[#b + 1] = TITULO("NO DIÁRIO") .. RC.CINZA .. "  (clique = seta)|r"
   return table.concat(b, "\n")
+end
+
+--- Até 2 quests do roteiro perto do passo atual (mesmo mapa, até ~12% do mapa de distância)
+function RC.questsPerto(passo)
+  local r = {}
+  if not (passo and RafonCompanionDados) then return r end
+  local q = passo.q
+  local ref = (passo.acao == "entregar" and q.rc) or (passo.acao == "fazer" and RC.posicaoDoObjetivo and RC.posicaoDoObjetivo(passo.id)) or q.da
+  if not (ref and ref.m and ref.x and ref.y) then return r end
+  local nivel = UnitLevel("player") or 1
+  local feitas = RC.concluidas()
+  local noDiario = {}
+  for _, e in ipairs(RC.roteiroNoDiario()) do noDiario[e.id] = e end
+  local lista = {}
+  for id, outra in pairs(RafonCompanionDados.quests) do
+    if id ~= passo.id and not feitas[id] and (outra.min or 1) <= nivel and (outra.nv or 1) > nivel - 6 then
+      local liberada = true
+      for _, pre in ipairs(outra.pre or {}) do
+        if questDoRoteiro(pre) and not feitas[pre] then liberada = false break end
+      end
+      local e = noDiario[id]
+      local l = e and (e.diario.completa and outra.rc or outra.da) or outra.da
+      if liberada and l and l.m == ref.m and l.x and l.y then
+        local d = math.sqrt((l.x - ref.x) ^ 2 + (l.y - ref.y) ^ 2)
+        if d <= 12 then
+          lista[#lista + 1] = { id = id, q = outra, d = d, acao = e and (e.diario.completa and "entregar" or "no diário") or "pegar" }
+        end
+      end
+    end
+  end
+  table.sort(lista, function(a, b) return a.d < b.d end)
+  for i = 1, math.min(2, #lista) do r[i] = lista[i] end
+  return r
 end
 
 -- ---------- Conteúdo da aba Coach ----------
@@ -547,7 +622,17 @@ function RC.atualizarPainel()
   end
   aplicarVisibilidade()
   if painel.caixaSeta and RC.setaAtiva then painel.caixaSeta:SetChecked(RC.setaAtiva()) end
-  rodape:SetText(string.format("Sessão: %d min - %d quests", math.floor((RC.duracaoSessao and RC.duracaoSessao() or 0) / 60), RC.sessao and RC.sessao.quests or 0))
+  local rod = string.format("Sessão: %d min - %d quests", math.floor((RC.duracaoSessao and RC.duracaoSessao() or 0) / 60), RC.sessao and RC.sessao.quests or 0)
+  -- 11. Ouro da sessão e por hora
+  if RC.opcao("ouro") and RC.ouroSessao then
+    local ganho, porHora = RC.ouroSessao(), RC.ouroPorHora()
+    rod = rod .. " - " .. (ganho >= 0 and "+" or "-") .. RC.dinheiroCurto(math.abs(ganho)) .. (porHora > 0 and (" (" .. RC.dinheiroCurto(porHora) .. "/h)") or "")
+  end
+  rodape:SetText(rod)
+  -- caixinhas da aba Opções acompanham o que está salvo
+  if painel.opcoes then
+    for _, c in ipairs(painel.opcoes.caixas) do c:SetChecked(RC.opcao(c.chave)) end
+  end
 end
 
 function RC.alternarPainel(mostrar)
@@ -575,14 +660,15 @@ RC.comandos.painel = function() RC.alternarPainel() end
 RC.comandos.coach = function() RC.alternarPainel(true) RC.trocarAba("coach") end
 RC.comandos.quest = function() RC.alternarPainel(true) RC.trocarAba("quest") end
 RC.comandos.termos = function() RC.alternarPainel(true) RC.trocarAba("termos") end
+RC.comandos.opcoes = function() RC.alternarPainel(true) RC.trocarAba("opcoes") end
 RC.comandos.reset = function()
   if not painel then return end
   painel:ClearAllPoints()
   painel:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -220, -200)
-  painel:SetSize(300, 300)
+  painel:SetSize(320, 300)
   db.minimizado, db.fixo, db.h = false, false, 300
   aplicarVisibilidade()
   salvarPosicao()
   print(RC.COR .. "Rafon Companion|r: painel voltou para a posição inicial.")
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon termos, /rafon reset"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon termos, /rafon opcoes, /rafon reset"

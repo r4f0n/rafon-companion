@@ -469,9 +469,188 @@ ok(nome('MultiBarBottomLeftButton1') === 'Dano lento' && nome('MultiBarBottomLef
 ok(nome('ActionButton11') === 'Comer' && nome('ActionButton12') === 'Beber' && nome('MultiBarBottomLeftButton12') === 'Ir p/ casa', 'comida, água e Pedra também ganham nome');
 ok(nome('ActionButton5') === '', 'lugar vazio fica sem nome');
 rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'desliga nomes');
-ok(nome('ActionButton1') === '' && json<boolean>('RafonCompanionDB.ui.nomesBarra') === false, '/rafon nomes desliga os nomes');
+ok(nome('ActionButton1') === '' && json<boolean>('RafonCompanion.opcao("nomes")') === false, '/rafon nomes desliga os nomes');
 rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'liga nomes');
 ok(nome('ActionButton1') === 'Escudo', '/rafon nomes liga de novo');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\n1.20.0 (aba Opções + ajudas na tela + dupla):');
+const avisos = () => json<string[]>('_AVISOS').map(limpa);
+rodar(
+  `
+  _AVISOS = {}
+  local avisarOriginal = RafonCompanion.avisar
+  RafonCompanion.avisar = function(chave, texto, ...) _AVISOS[#_AVISOS + 1] = texto return avisarOriginal(chave, texto, ...) end
+  _VIDA, _MANA = { player = 100 }, { player = 100 }
+  UnitHealth = function(u) return _VIDA[u] or 100 end
+  UnitHealthMax = function() return 100 end
+  UnitPower = function(u) return _MANA[u] or 100 end
+  UnitPowerMax = function() return 100 end
+  UnitPowerType = function() return 0 end
+  _GRUPO = false
+  IsInGroup = function() return _GRUPO end
+  UnitExists = function(u) return u == "player" or (_GRUPO and u == "party1") or (u == "target" and _ALVO ~= nil) or (u == "mouseover" and _ALVO_NOME ~= nil) end
+  UnitName = function(u) if u == "player" then return "Rafon" elseif u == "party1" then return "Amigo" end return _ALVO_NOME end
+  _AURAS = {}
+  C_UnitAuras = { GetAuraDataBySpellName = function(u, nome) return (_AURAS[u] or {})[nome] end }
+`,
+  'ambiente 1.20',
+);
+
+// Aba Opções
+ok(json<boolean>('RafonCompanion.opcao("vida")') === true && json<boolean>('RafonCompanion.opcao("nomesDentro")') === false, 'opções começam no padrão (ligadas, menos "nomes dentro")');
+rodar(`SlashCmdList.RAFONCOMPANION("opcoes")`, 'abre opções');
+ok(json<boolean>('RafonCompanion.painel.quadro.opcoes._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, '/rafon opcoes abre a aba Opções');
+ok(json<number>('#RafonCompanion.painel.quadro.opcoes.caixas') === json<number>('#RafonCompanion.OPCOES'), 'uma caixinha para cada ajuda');
+rodar(`local c = RafonCompanion.painel.quadro.opcoes.caixas[5] c._scripts.OnClick(c)`, 'clica caixinha');
+ok(json<boolean>('RafonCompanion.opcao("vida")') === false, 'desmarcar a caixinha desliga a ajuda (fica salvo)');
+rodar(`RafonCompanion.definirOpcao("vida", true) RafonCompanion.trocarAba("quest")`, 'religa');
+
+// 1 + 13. Vida baixa
+rodar(`_VIDA.player = 30 _disparar("UNIT_HEALTH", "player")`, 'vida 30');
+ok(json<boolean>('RafonAlertaVida._shown') === true && limpa(json<string>('RafonAlertaVida.texto._texto')).includes('SE CURA!'), 'vida abaixo de 35%: tela avisa "SE CURA!"');
+rodar(`_VIDA.player = 80 _disparar("UNIT_HEALTH", "player")`, 'vida 80');
+ok(json<boolean>('RafonAlertaVida._shown') === false, 'vida voltou: o aviso some');
+rodar(`_GRUPO = true _VIDA.party1 = 25 _disparar("UNIT_HEALTH", "party1")`, 'amigo 25');
+ok(limpa(json<string>('RafonAlertaVida.texto._texto')).includes('CURE AMIGO!'), 'amigo com vida baixa: "CURE AMIGO!"');
+rodar(`_VIDA.party1 = 100 _disparar("UNIT_HEALTH", "party1")`, 'amigo ok');
+
+// 2. Mana baixa
+rodar(`_MANA.player = 20 RafonCompanion.checarMana() _MANA.player = 100`, 'mana');
+ok(avisos().some((a) => a.includes('Mana baixa (20%)')), 'mana baixa fora de combate: "pare e beba"');
+
+// 3. Buffs
+rodar(`_disparar("SPELLS_CHANGED") RafonCompanion.checarBuffs()`, 'buffs');
+ok(avisos().some((a) => a.startsWith('Fortitude acabou')) && avisos().some((a) => a.includes('Amigo está sem Palavra de Poder: Fortitude')), 'Fortitude acabou (em você e no amigo)');
+ok(!avisos().some((a) => a.startsWith('Fogo Interior')), 'não cobra buff de magia que você não tem');
+rodar(`_GRUPO = false`, 'sai do grupo');
+
+// 4. Botão certo acende
+rodar(
+  `
+  _MAGIAS_SALVAS = RafonCompanion.magiasConhecidas
+  RafonCompanion.magiasConhecidas = function() return { { id = 594, nome = "Palavra Sombria: Dor" }, { id = 8092, nome = "Impacto Mental" },
+    { id = 17, nome = "Palavra de Poder: Escudo" }, { id = 2053, nome = "Cura Inferior" }, { id = 5019, nome = "Disparar" } } end
+  _disparar("SPELLS_CHANGED")
+  _ALVO = "Trogg" _VIDA.target = 100
+  UnitCanAttack = function() return true end
+  UnitIsDead = function() return false end
+  HasWandEquipped = function() return true end
+  C_Spell.GetSpellCooldown = function() return { duration = 0 } end
+  RafonCompanion.atualizarBotaoCerto()
+`,
+  'botão certo',
+);
+ok(json<string>('RafonCompanion.botaoAceso') === 'Palavra Sombria: Dor' && json<boolean>('rawget(MultiBarBottomLeftButton1, "rafonBrilho")._shown') === true, 'alvo sem Dor: acende "Dano lento" (Dor)');
+rodar(`_AURAS.target = { ["Palavra Sombria: Dor"] = {} } RafonCompanion.atualizarBotaoCerto()`, 'com dor');
+ok(json<string>('RafonCompanion.botaoAceso') === 'Impacto Mental', 'Dor já no alvo: acende Impacto Mental');
+rodar(`_VIDA.target = 20 RafonCompanion.atualizarBotaoCerto()`, 'alvo 20');
+ok(json<string>('RafonCompanion.botaoAceso') === 'Disparar', 'alvo quase morto: acende a varinha');
+rodar(`_VIDA.player = 30 RafonCompanion.atualizarBotaoCerto()`, 'eu 30');
+ok(json<string>('RafonCompanion.botaoAceso') === 'Palavra de Poder: Escudo', 'sua vida baixa: acende o Escudo');
+rodar(`RafonCompanion.definirOpcao("botaoCerto", false)`, 'desliga');
+ok(json<boolean>('rawget(ActionButton1, "rafonBrilho")._shown') === false, 'caixinha desligada apaga a luz');
+rodar(`RafonCompanion.definirOpcao("botaoCerto", true) _VIDA.player = 100 _ALVO = nil _AURAS = {} RafonCompanion.magiasConhecidas = _MAGIAS_SALVAS _disparar("SPELLS_CHANGED")`, 'restaura');
+
+// 5. Por que eu morri?
+rodar(
+  `
+  UnitGUID = function() return "EU" end
+  local golpes = { { "Trogg A", 40 }, { "Trogg B", 35 }, { "Trogg C", 30 } }
+  for _, g in ipairs(golpes) do
+    CombatLogGetCurrentEventInfo = function() return 0, "SWING_DAMAGE", false, "X", g[1], 0, 0, "EU", "Rafon", 0, 0, g[2] end
+    _disparar("COMBAT_LOG_EVENT_UNFILTERED")
+  end
+  _disparar("PLAYER_DEAD")
+`,
+  'morte',
+);
+ok(limpa(json<string>('RafonCompanion.ultimaMorte')).includes('105 de dano') && limpa(json<string>('RafonCompanion.ultimaMorte')).includes('Vieram 3 inimigos'), 'morreu: diz quanto dano levou e a dica (3 inimigos juntos)');
+
+// 6. Mob da quest
+rodar(
+  `
+  _DIARIO_SALVO = RafonCompanion.diarioDeQuests
+  RafonCompanion.diarioDeQuests = function() return { { id = 224, titulo = "Em defesa das terras do Rei", completa = false,
+    objetivos = { { texto = "Trogg Lascapedra morto: 3/10", feito = false, atual = 3, total = 10 } } } } end
+  _TOOLTIP_LINHAS = {}
+  RafonCompanion.tooltipMobQuest(GameTooltip, "Trogg Lascapedra")
+`,
+  'mob quest',
+);
+ok(json<string[]>('_TOOLTIP_LINHAS').map(limpa).some((l) => l === 'Quest: Em defesa das terras do Rei (3/10)'), 'mouse no mob: "Quest: Em defesa das terras do Rei (3/10)"');
+
+// 12 + 13. Dupla
+const msgs = json<string[]>('RafonCompanion.mensagensDupla()');
+ok(msgs[0] === 'N|11|PRIEST' && msgs[msgs.length - 1] === 'F', 'mensagem da dupla: nível, classe e quests');
+rodar(
+  `
+  RafonCompanion.diarioDeQuests = function() return { { id = 224, titulo = "Em defesa das terras do Rei", completa = false,
+    objetivos = { { texto = "x: 5/10", atual = 5, total = 10 } } } } end
+  RafonCompanion.receberDupla("Amigo-Forever", "N|10|WARLOCK")
+  RafonCompanion.receberDupla("Amigo-Forever", "Q|224:3/10,267:1/8")
+  RafonCompanion.receberDupla("Amigo-Forever", "F")
+`,
+  'recebe dupla',
+);
+const dupla = json<string[]>('RafonCompanion.textoDupla()').map(limpa);
+ok(dupla[0] === 'Amigo (nv 10) - 1 em comum, 1 só dele' && dupla[1].includes('você 5/10 / ele 3/10'), 'painel da dupla: quests em comum e progresso dos dois');
+rodar(`RafonCompanion.receberDupla("Amigo-Forever", "N|10|WARLOCK") RafonCompanion.receberDupla("Amigo-Forever", "Q|224:ok") RafonCompanion.receberDupla("Amigo-Forever", "F")`, 'amigo termina');
+ok(avisos().some((a) => a.startsWith('Amigo terminou: Em defesa das terras do Rei')), 'avisa quando o amigo termina uma quest');
+rodar(`RafonCompanion.atualizarPainel()`, 'painel dupla');
+ok(limpa(json<string>('RafonCompanion.painel.quest._texto')).includes('DUPLA'), 'bloco DUPLA aparece no painel');
+rodar(`RafonCompanion.diarioDeQuests = _DIARIO_SALVO RafonCompanion.parceiros = {}`, 'restaura diário');
+
+// 7. Quests juntas
+rodar(
+  `
+  _QR = RafonCompanionDados.quests
+  RafonCompanionDados.quests = {
+    [901] = { n = "Aqui", nv = 11, min = 1, da = { m = 1432, x = 30, y = 40 }, pre = {} },
+    [902] = { n = "Pertinho", nv = 11, min = 1, da = { m = 1432, x = 35, y = 44 }, pre = {} },
+    [903] = { n = "Longe", nv = 11, min = 1, da = { m = 1432, x = 80, y = 80 }, pre = {} },
+    [904] = { n = "Outro mapa", nv = 11, min = 1, da = { m = 1426, x = 30, y = 40 }, pre = {} },
+  }
+  _PERTO = RafonCompanion.questsPerto({ id = 901, q = RafonCompanionDados.quests[901], acao = "pegar" })
+  RafonCompanionDados.quests = _QR
+`,
+  'perto',
+);
+ok(json<number>('#_PERTO') === 1 && json<string>('_PERTO[1].q.n') === 'Pertinho', 'quests juntas: só a que fica pertinho no mesmo mapa');
+
+// 8. Lixo na bolsa
+rodar(
+  `
+  _CGI = C_Container.GetContainerItemInfo
+  C_Container.GetContainerItemInfo = function(b, s) if b == 0 and s == 1 then return { quality = 0, itemID = 111, stackCount = 2 } end end
+  _CII = C_Item.GetItemInfo
+  C_Item.GetItemInfo = function(id) if id == 111 then return "Osso velho", nil, 0, 1, 1, "", "", 1, "", nil, 25 end return _CII and _CII(id) end
+  _LIXO_N, _LIXO_V = RafonCompanion.lixoNaBolsa()
+  _disparar("MERCHANT_SHOW")
+  C_Container.GetContainerItemInfo = _CGI
+  C_Item.GetItemInfo = _CII
+`,
+  'lixo',
+);
+ok(json<number>('_LIXO_N') === 1 && json<number>('_LIXO_V') === 50, 'conta o lixo e o valor (2 x 25c = 50c)');
+ok(avisos().some((a) => a.includes('1 item(ns) cinza') && a.includes('50c')), 'no vendedor: avisa para vender o lixo');
+
+// 9. Checklist ao subir de nível
+rodar(`_disparar("PLAYER_LEVEL_UP", 14)`, 'nível 14');
+ok(avisos().some((a) => a.startsWith('Nível 14!') && a.includes('Grito Psíquico') && a.includes('talento') && a.includes('/rafon barra')), 'subiu de nível: checklist (magias, talento, /rafon barra)');
+
+// 10 + 11. Sessão e ouro
+ok(limpa(json<string>('RafonCompanion.textoSessao({ dur = 4800, xp = 5400, quests = 6, mortes = 1, ouro = 4500 }, "Última sessão")')) === 'Última sessão: 1h20 - +5.400 XP - 6 quests - 1 morte(s) - +45p', 'resumo da sessão: tempo, XP, quests, mortes e ouro');
+rodar(`GetMoney = function() return 20432 end RafonCompanion.atualizarPainel()`, 'ganhou ouro');
+ok(limpa(json<string>('RafonCompanion.painel.rodape._texto')).includes('+50p'), 'rodapé do painel mostra o ouro da sessão (+50p)');
+rodar(`_disparar("PLAYER_LOGOUT")`, 'logout');
+ok(json<number>('RafonCompanionDB.ui.ultimaSessao.ouro') === 5000, 'guarda a sessão para mostrar no próximo login');
+
+// 14. Nomes (dentro / maiores) e 15. Dicas nas magias
+rodar(`RafonCompanion.definirOpcao("nomesDentro", true) RafonCompanion.definirOpcao("nomesGrandes", true)`, 'nomes dentro');
+ok(limpa(json<string>('rawget(ActionButton1, "rafonNome")._texto')) === 'Escudo', 'nomes continuam certos com "dentro do botão" e "maiores"');
+rodar(`RafonCompanion.definirOpcao("nomesDentro", false) RafonCompanion.definirOpcao("nomesGrandes", false) _TOOLTIP_LINHAS = {} RafonCompanion.tooltipMagia(GameTooltip, 594)`, 'dica');
+ok(json<string[]>('_TOOLTIP_LINHAS').map(limpa).some((l) => l.startsWith('Dica: Dano aos poucos')), 'mouse na magia: dica em português simples');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 // ---- (testes das fases seguintes entram aqui) ----

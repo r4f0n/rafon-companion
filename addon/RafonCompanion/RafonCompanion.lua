@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.19.0"
+RC.VERSAO = "1.20.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -478,6 +478,48 @@ end
 RC.dinheiroTexto = dinheiroTexto
 
 RC.comandos = {} -- outras partes registram subcomandos: RC.comandos.nome = function(resto) end
+
+-- ---------- Opções (caixinhas da aba Opções do painel) ----------
+-- Cada ajuda liga/desliga aqui. Guardado em RafonCompanionDB.ui.opcoes.
+RC.OPCOES = {
+  { chave = "nomes", rotulo = "Nomes na barra", padrao = true },
+  { chave = "nomesDentro", rotulo = "Nomes dentro do botão", padrao = false },
+  { chave = "nomesGrandes", rotulo = "Nomes maiores", padrao = false },
+  { chave = "dicas", rotulo = "Dicas nas magias", padrao = true },
+  { chave = "vida", rotulo = "Alerta de vida baixa", padrao = true },
+  { chave = "mana", rotulo = "Alerta de mana baixa", padrao = true },
+  { chave = "buffs", rotulo = "Lembrete de buffs", padrao = true },
+  { chave = "botaoCerto", rotulo = "Botão certo acende", padrao = true },
+  { chave = "morte", rotulo = "Por que eu morri?", padrao = true },
+  { chave = "mobQuest", rotulo = "Mob da quest no balão", padrao = true },
+  { chave = "juntas", rotulo = "Quests juntas na área", padrao = true },
+  { chave = "lixo", rotulo = "Lixo na bolsa", padrao = true },
+  { chave = "nivel", rotulo = "Checklist ao subir nível", padrao = true },
+  { chave = "sessao", rotulo = "Resumo da sessão", padrao = true },
+  { chave = "ouro", rotulo = "Ouro por hora", padrao = true },
+  { chave = "dupla", rotulo = "Dupla no jogo", padrao = true },
+  { chave = "parceiro", rotulo = "Avisos do parceiro", padrao = true },
+}
+RC.aoMudarOpcao = {} -- chave -> função chamada quando a caixinha muda
+
+function RC.opcao(chave)
+  local ui = RafonCompanionDB and RafonCompanionDB.ui
+  local v = ui and ui.opcoes and ui.opcoes[chave]
+  if v ~= nil then return v end
+  if chave == "nomes" and ui and ui.nomesBarra == false then return false end -- versão 1.19 guardava aqui
+  for _, o in ipairs(RC.OPCOES) do
+    if o.chave == chave then return o.padrao end
+  end
+  return true
+end
+
+function RC.definirOpcao(chave, valor)
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.opcoes = RafonCompanionDB.ui.opcoes or {}
+  RafonCompanionDB.ui.opcoes[chave] = valor and true or false
+  local fn = RC.aoMudarOpcao[chave]
+  if fn then seguro("opção " .. chave, fn, valor and true or false) end
+end
 
 -- Atalhos de teclado (Bindings.xml): Esc > Opções > Teclas de atalho > Rafon Companion
 BINDING_HEADER_RAFON = "Rafon Companion"

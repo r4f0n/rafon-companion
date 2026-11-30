@@ -19,6 +19,8 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | `Sessao.lua` | XP/hora, quests e mortes da sessão |
 | `Painel.lua` | Painel no jogo e `RC.proximoPasso()` (roteiro) |
 | `Navegacao.lua`, `Tooltips.lua`, `Coach.lua` | Fases C, D e E |
+| `Ajudas.lua` | Ajudas na tela (1.20): vida e mana baixa, buffs, botão certo acende, por que morri, lixo, checklist de nível, resumo da sessão, ouro/h, dicas nas magias |
+| `Dupla.lua` | Dupla no jogo (1.20): troca nível e quests do diário com o parceiro pela API de mensagens de addon (canal do grupo) |
 | `Bindings.xml` | Atalhos de teclado |
 
 ### `RafonCompanionDados` (gerado)
@@ -35,6 +37,8 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 ## Comandos no jogo
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
 - `/rafon nomes`: liga/desliga o nomezinho em cima dos botões da barra.
+- `/rafon opcoes`: abre a aba **Opções** (uma caixinha para cada ajuda; fica salvo em `RafonCompanionDB.ui.opcoes`).
+- `/rafon sessao`: resumo desta sessão (tempo, XP, quests, mortes, ouro).
 - `/rafon coach` / `/rafon quest` / `/rafon termos`: abre o painel direto na aba (Termos = glossário: Vigor, Intelecto, crítico, aggro...).
 - `/rafon barra`: organiza a barra por categoria. `/rafon barra desfazer` volta como estava.
 - `/rafon resumo`: resumo no chat e grava as anotações.
@@ -120,3 +124,4 @@ Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.b
 | 1.17.0 | **Pedido do Rafa:** dificuldade de 1 a 10 no painel da Quest (`RC.dificuldade`): mesmo nível = 5, cada nível acima +1, abaixo −1, masmorra +2. Igual ao app (`dificuldade` em `src/logica/quests.ts`) |
 | 1.18.0 | **Pedido do Rafa:** `/rafon barra` com **cura embaixo** (1 a =: Escudo, Renovar, Cura Inferior, Cura, Cura Célere, Dissipar Magia, Curar Doença, Desvanecer, Artista da Fuga, Fortitude, comida, água) e **dano em cima** (61+: Dor, Impacto Mental, Punição, varinha, Açoite Mental, Fogo Sagrado, Grito Psíquico; 69 Fogo Interior, 70 Ressurreição, 72 Pedra). Lugar de magia ainda não aprendida fica vazio, e o aviso só lista o que já dá para aprender no treinador |
 | 1.19.0 | **Pedido do Rafa:** barra de cima completa, sem buraco: 67 **Eureca!** (racial de gnomo do Forever, spell 1259823) e 68 **Clarão Desconcertante** (spell 1277455), as duas conferidas no Wowhead Forever; Grito Psíquico 69, Fogo Interior 70, Ressurreição 71, Pedra 72. Comida e água usam `C_Item.GetItemSpell` no cliente novo. **Nomezinho em cima de cada botão** (`RC.atualizarNomesBarra`), colorido por tipo (cura verde, defesa azul, buff amarelo, dano laranja, controle roxo), lido do que está no lugar. `/rafon nomes` liga/desliga |
+| 1.20.0 | **Pedido do Rafa (todas as 15 ideias):** aba **Opções** com caixinhas (`RC.OPCOES`, `RC.opcao`, `RC.definirOpcao`). Novos arquivos `Ajudas.lua` e `Dupla.lua` (precisa fechar e abrir o jogo). Combate: borda vermelha + "SE CURA!" com vida < 35%, "CURE <AMIGO>!" com o parceiro < 40%, mana < 30% fora de combate, lembrete de Fortitude (em você e no amigo) e Fogo Interior, **botão certo acende** (só uma luz: Escudo se a vida cair, Dor se o alvo não tem, Impacto Mental pronto, varinha no fim ou sem mana), **por que eu morri?** (quem bateu nos últimos 10 s e uma dica). Quests: mob da quest no balão do mouse, **JUNTO NA ÁREA** no painel (até 2 quests a ~12% do mapa), lixo cinza e valor ao abrir o vendedor, checklist ao subir de nível. Sessão: resumo da sessão anterior no login e ouro da sessão (e por hora) no rodapé. Dupla: troca de dados pelo canal do grupo (prefixo `RafonComp`), bloco **DUPLA** no painel e aviso quando o parceiro termina uma quest. Nomes da barra: dentro do botão e maiores. Dicas em PT nas magias (balão). Painel com largura mínima 320 |

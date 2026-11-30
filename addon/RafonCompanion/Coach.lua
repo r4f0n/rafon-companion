@@ -676,14 +676,12 @@ local function botaoDoLugar(slot)
   if slot >= 61 and slot <= 72 then return _G["MultiBarBottomLeftButton" .. (slot - 60)] end
 end
 
-local function nomesLigados()
-  local ui = RafonCompanionDB and RafonCompanionDB.ui
-  return not (ui and ui.nomesBarra == false)
-end
+local function nomesLigados() return RC.opcao("nomes") end
 
 function RC.atualizarNomesBarra()
   if not GetActionInfo then return end
   local ligado = nomesLigados()
+  local dentro, grande = RC.opcao("nomesDentro"), RC.opcao("nomesGrandes")
   for _, faixa in ipairs({ { 1, 12 }, { 61, 72 } }) do
     for slot = faixa[1], faixa[2] do
       local b = botaoDoLugar(slot)
@@ -691,13 +689,15 @@ function RC.atualizarNomesBarra()
         local fs = rawget(b, "rafonNome") -- nosso texto (rawget: campo próprio do botão)
         if not fs and b.CreateFontString then
           fs = b:CreateFontString(nil, "OVERLAY")
-          if not (STANDARD_TEXT_FONT and fs:SetFont(STANDARD_TEXT_FONT, 9, "OUTLINE")) then
-            fs:SetFontObject("GameFontHighlightSmall")
-          end
-          fs:SetPoint("BOTTOM", b, "TOP", 0, 1)
           rawset(b, "rafonNome", fs)
         end
         if fs then
+          -- tamanho e lugar seguem as caixinhas "Nomes maiores" e "Nomes dentro do botão"
+          if not (STANDARD_TEXT_FONT and fs:SetFont(STANDARD_TEXT_FONT, grande and 11 or 9, "OUTLINE")) then
+            fs:SetFontObject(grande and "GameFontHighlight" or "GameFontHighlightSmall")
+          end
+          fs:ClearAllPoints()
+          if dentro then fs:SetPoint("BOTTOM", b, "BOTTOM", 0, 2) else fs:SetPoint("BOTTOM", b, "TOP", 0, 1) end
           fs:SetText(ligado and rotuloDoLugar(slot) or "")
           fs:SetShown(ligado)
         end
@@ -711,10 +711,10 @@ RC.ouvir("PLAYER_ENTERING_WORLD", function() RC.depois(2, "nomes da barra", RC.a
 RC.ouvir("ACTIONBAR_SLOT_CHANGED", atualizarNomesSeguro)
 RC.ouvir("SPELLS_CHANGED", atualizarNomesSeguro)
 
+for _, chave in ipairs({ "nomes", "nomesDentro", "nomesGrandes" }) do RC.aoMudarOpcao[chave] = RC.atualizarNomesBarra end
+
 RC.comandos.nomes = function()
-  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
-  RafonCompanionDB.ui.nomesBarra = not nomesLigados()
-  RC.atualizarNomesBarra()
+  RC.definirOpcao("nomes", not nomesLigados())
   print(RC.COR .. "Rafon Companion|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon nomes (liga/desliga os nomes da barra)"

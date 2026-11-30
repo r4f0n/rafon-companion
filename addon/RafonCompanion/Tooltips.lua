@@ -183,6 +183,28 @@ function RC.tooltipNpc(tooltip, nome)
   if algo then tooltip:Show() end
 end
 
+--- Mob que conta para uma quest do diário: "Quest: A ameaça dos troggs (3/8)"
+function RC.tooltipMobQuest(tooltip, nome)
+  if not nome or not RC.opcao("mobQuest") then return end
+  local alvo = nome:lower()
+  local semPlural = alvo:gsub("s$", "")
+  local achou = false
+  for _, q in ipairs(RC.diarioDeQuests()) do
+    if not q.completa then
+      for _, o in ipairs(q.objetivos or {}) do
+        local t = (o.texto or ""):lower()
+        if not o.feito and (t:find(alvo, 1, true) or (#semPlural >= 4 and t:find(semPlural, 1, true))) then
+          local a, total = RC.contagemObjetivo(o)
+          tooltip:AddLine(RC.COR .. "Quest: |r" .. q.titulo .. ((a and total) and (RC.CINZA .. " (" .. a .. "/" .. total .. ")|r") or ""))
+          achou = true
+          break
+        end
+      end
+    end
+  end
+  if achou then tooltip:Show() end
+end
+
 -- ---------- Ganchos ----------
 local function linkDoTooltip(tooltip, dados)
   if dados and dados.hyperlink then return dados.hyperlink end
@@ -207,7 +229,9 @@ RC.ouvir("PLAYER_LOGIN", function()
       seguro("tooltip item", RC.tooltipItem, tooltip, linkDoTooltip(tooltip, dados))
     end)
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, function(tooltip)
-      seguro("tooltip npc", RC.tooltipNpc, tooltip, nomeDoTooltip(tooltip))
+      local nome = nomeDoTooltip(tooltip)
+      seguro("tooltip npc", RC.tooltipNpc, tooltip, nome)
+      seguro("tooltip mob quest", RC.tooltipMobQuest, tooltip, nome)
     end)
   else
     for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
@@ -216,7 +240,11 @@ RC.ouvir("PLAYER_LOGIN", function()
       end
     end
     if GameTooltip and GameTooltip.HookScript then
-      GameTooltip:HookScript("OnTooltipSetUnit", function(self) seguro("tooltip npc", RC.tooltipNpc, self, nomeDoTooltip(self)) end)
+      GameTooltip:HookScript("OnTooltipSetUnit", function(self)
+        local nome = nomeDoTooltip(self)
+        seguro("tooltip npc", RC.tooltipNpc, self, nome)
+        seguro("tooltip mob quest", RC.tooltipMobQuest, self, nome)
+      end)
     end
   end
 end)
