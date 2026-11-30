@@ -88,11 +88,15 @@ export function montarDadosAddon(dados: DadosJogo) {
       esc: q.recompensas.escolha,
       rw: q.recompensas.itens.map((i) => ({ n: i.nome, t: i.tipo, b: i.bomParaSacerdote })),
       v: q.verificado,
+      // quest só de uma classe (o addon de outra classe ignora)
+      cl: q.classe === 'sacerdote' ? 'PRIEST' : null,
     };
   }
   const coach = dados.coach;
   return {
     versao: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    // Magias, build, treinadores e itens "bons" são de Sacerdote: em outra classe o addon desliga essas partes
+    classe: 'PRIEST',
     mapas: MAPAS,
     zonas: dados.mundo.zonas.map((z) => ({ id: z.id, n: z.nomePt, o: z.ordem })),
     quests,

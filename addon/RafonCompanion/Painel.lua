@@ -446,7 +446,8 @@ local function textoQuest(passo)
     if #(q.rw or {}) > 0 then
       if q.esc and #q.rw > 1 then b[#b + 1] = RC.CINZA .. "Escolha 1:|r" end
       for _, it in ipairs(q.rw) do
-        b[#b + 1] = (it.b and (RC.VERDE .. "+ ") or "- ") .. it.n .. "|r" .. RC.CINZA .. " (" .. (it.t or "?") .. ")|r" .. (it.b and (RC.VERDE .. "  boa p/ você|r") or "")
+        local boa = it.b and not RC.outraClasse -- "boa p/ você" foi avaliado para Sacerdote
+        b[#b + 1] = (boa and (RC.VERDE .. "+ ") or "- ") .. it.n .. "|r" .. RC.CINZA .. " (" .. (it.t or "?") .. ")|r" .. (boa and (RC.VERDE .. "  boa p/ você|r") or "")
       end
     end
   end

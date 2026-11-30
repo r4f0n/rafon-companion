@@ -653,6 +653,18 @@ rodar(`RafonCompanion.definirOpcao("nomesDentro", false) RafonCompanion.definirO
 ok(json<string[]>('_TOOLTIP_LINHAS').map(limpa).some((l) => l.startsWith('Dica: Dano aos poucos')), 'mouse na magia: dica em português simples');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.20.1 (addon no Bruxo do amigo):');
+ok(json<string>('RafonCompanionDados.classe') === 'PRIEST' && json<string>('RafonCompanionDados.quests[5626].cl') === 'PRIEST', 'dados dizem que são de Sacerdote (e quais quests são só de Sacerdote)');
+rodar(`UnitClass = function() return "Bruxo", "WARLOCK" end RafonCompanionDados.ajustado = nil RafonCompanion.ajustarDadosDaClasse()`, 'vira bruxo');
+ok(json<boolean>('RafonCompanion.outraClasse') === true && json<unknown>('RafonCompanionDados.quests[5626]') === null && json<number>('#RafonCompanionDados.magias') === 0, 'no Bruxo: some a quest de Sacerdote e as magias de Sacerdote');
+ok(json<unknown>('RafonCompanionDados.quests[224]') !== null, 'no Bruxo: as quests normais continuam');
+rodar(`_SAIDA = {} _ANTES = _BARRA[1] and _BARRA[1][2] SlashCmdList.RAFONCOMPANION("barra")`, 'barra bruxo');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('só conhece as magias de Sacerdote')) && json<number>('_BARRA[1] and _BARRA[1][2]') === json<number>('_ANTES'), 'no Bruxo: /rafon barra não mexe na barra');
+ok(limpa(json<string>('RafonCompanion.checklistNivel(14)')).includes('Passar no treinador da sua classe'), 'no Bruxo: checklist manda para o treinador da classe dele');
+rodar(`_TOOLTIP_LINHAS = {} RafonCompanion.tooltipItem(GameTooltip, "item:robeVelha")`, 'tooltip bruxo');
+ok(!Object.values(json<Record<string, string>>('_TOOLTIP_LINHAS')).map(limpa).some((l) => l.includes('Sacerdote')), 'no Bruxo: o balão do item não fala de Sacerdote');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

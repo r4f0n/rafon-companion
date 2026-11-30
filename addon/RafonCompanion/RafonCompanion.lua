@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.20.0"
+RC.VERSAO = "1.20.1"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -445,7 +445,26 @@ local function diagnostico()
 end
 
 -- ---------- Eventos de anotação ----------
+--- Os dados do app são de Sacerdote. Em outra classe (ex.: o Bruxo do amigo):
+--- tira as quests de classe que não são dele e desliga magias, build e treinadores de Sacerdote.
+function RC.ajustarDadosDaClasse()
+  local d = RafonCompanionDados
+  if not d or d.ajustado or not UnitClass then return end
+  local _, minha = UnitClass("player")
+  if not minha then return end
+  d.ajustado = true
+  for id, q in pairs(d.quests or {}) do
+    if q.cl and q.cl ~= minha then d.quests[id] = nil end
+  end
+  if d.classe and d.classe ~= minha then
+    RC.outraClasse = true
+    d.magias, d.build, d.treinadores = {}, {}, {}
+  end
+end
+seguro("classe dos dados", RC.ajustarDadosDaClasse)
+
 RC.ouvir("PLAYER_LOGIN", function()
+  seguro("classe dos dados", RC.ajustarDadosDaClasse)
   seguro("diagnostico", diagnostico)
   RC.depois(5, "registrar login", function() RC.registrar("PLAYER_LOGIN") end)
 end)

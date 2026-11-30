@@ -94,6 +94,7 @@ function RC.tooltipItem(tooltip, link)
     tooltip:Show()
     return
   end
+  if RC.outraClasse then return end -- a análise "serve / não serve" é de Sacerdote
   local serve = RC.servePraSacerdote(info)
   if serve == nil then return end
   if not serve then

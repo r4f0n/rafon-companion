@@ -367,7 +367,11 @@ function RC.checklistNivel(nivel)
   local passos = {}
   if #itens > 0 then passos[#passos + 1] = "Treinar: " .. table.concat(itens, ", ") end
   if nivel >= 10 then passos[#passos + 1] = "Gastar 1 ponto de talento (N)" end
-  passos[#passos + 1] = "Depois do treinador: /rafon barra"
+  if RC.outraClasse then
+    passos[#passos + 1] = "Passar no treinador da sua classe"
+  else
+    passos[#passos + 1] = "Depois do treinador: /rafon barra"
+  end
   local texto = "Nível " .. nivel .. "! "
   for i, p in ipairs(passos) do texto = texto .. i .. ") " .. p .. "  " end
   return texto

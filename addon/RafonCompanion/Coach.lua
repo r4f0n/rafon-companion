@@ -530,6 +530,7 @@ end
 function RC.organizarBarra()
   if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
   if not (PlaceAction and GetActionInfo) then return nil, "Este cliente não permite arrumar a barra por addon." end
+  if RC.outraClasse then return nil, "o /rafon barra por enquanto só conhece as magias de Sacerdote. Sua barra não foi mexida." end
   local db = RafonCompanionDB
   db.ui = db.ui or {}
   -- cópia da barra atual (só dos lugares que vamos mexer)
