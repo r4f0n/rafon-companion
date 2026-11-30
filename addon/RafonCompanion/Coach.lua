@@ -436,24 +436,34 @@ RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon silenciar, /rafon avisos, /ra
 -- guarda a barra antes e /rafon barra desfazer volta tudo. É só arrumação visual:
 -- o addon não usa magia, não ataca e não joga por você.
 
--- Barra principal (teclas 1 a =) e segunda barra (inferior esquerda, ações 61+)
+-- Pedido do Rafa: CURA embaixo (barra principal, teclas 1 a =) e DANO em cima
+-- (segunda barra, ações 61 a 72). Lugares de magias que ainda não aprendeu ficam vazios,
+-- já reservados para quando aprender.
 local LAYOUT = {
-  { slot = 1, magia = "Palavra Sombria: Dor" },
-  { slot = 2, magia = "Impacto Mental" },
-  { slot = 3, magia = "Punição" },
-  { slot = 4, magiaId = 5019 }, -- Disparar (varinha)
-  { slot = 5, magia = "Palavra de Poder: Escudo" },
-  { slot = 6, magia = "Renovar" },
-  { slot = 7, magia = "Cura Inferior" },
-  { slot = 8, magia = "Grito Psíquico", senao = "Desvanecer" },
+  -- Barra de baixo: cura, defesa, buffs e consumíveis
+  { slot = 1, magia = "Palavra de Poder: Escudo" },
+  { slot = 2, magia = "Renovar" },
+  { slot = 3, magia = "Cura Inferior" },
+  { slot = 4, magia = "Cura" }, -- nível 16
+  { slot = 5, magia = "Cura Célere" }, -- nível 20
+  { slot = 6, magia = "Dissipar Magia" }, -- nível 18
+  { slot = 7, magia = "Curar Doença" }, -- nível 14
+  { slot = 8, magia = "Desvanecer" },
   { slot = 9, magiaId = 20589 }, -- Artista da Fuga (racial de gnomo)
   { slot = 10, magia = "Palavra de Poder: Fortitude" },
   { slot = 11, comida = true },
   { slot = 12, agua = true },
-  { slot = 61, itemId = 6948 }, -- Pedra de Regresso
-  { slot = 62, magia = "Ressurreição" },
-  { slot = 63, magia = "Fogo Interior" },
-  { slot = 64, magia = "Desvanecer", soSeTemGrito = true },
+  -- Barra de cima: dano e controle (+ fora de combate no fim)
+  { slot = 61, magia = "Palavra Sombria: Dor" },
+  { slot = 62, magia = "Impacto Mental" },
+  { slot = 63, magia = "Punição" },
+  { slot = 64, magiaId = 5019 }, -- Disparar (varinha)
+  { slot = 65, magia = "Açoite Mental" }, -- nível 20 (talento de Sombra)
+  { slot = 66, magia = "Fogo Sagrado" }, -- nível 20
+  { slot = 67, magia = "Grito Psíquico" }, -- nível 14
+  { slot = 69, magia = "Fogo Interior" },
+  { slot = 70, magia = "Ressurreição" },
+  { slot = 72, itemId = 6948 }, -- Pedra de Regresso
 }
 RC.LAYOUT_BARRA = LAYOUT
 
@@ -527,7 +537,12 @@ function RC.organizarBarra()
   db.ui.barraCopia = { quando = time(), acoes = copia }
 
   local magias = magiasPorNome()
-  local temGrito = magias["Grito Psíquico"] ~= nil
+  -- nível em que cada magia sai no treinador (dados conferidos do app)
+  local nivelDaMagia = {}
+  for _, m in ipairs((RafonCompanionDados and RafonCompanionDados.magias) or {}) do
+    if m.n and (not nivelDaMagia[m.n] or m.nv < nivelDaMagia[m.n]) then nivelDaMagia[m.n] = m.nv end
+  end
+  local nivel = UnitLevel("player") or 1
   local feitos, faltando = 0, {}
   if ClearCursor then ClearCursor() end
   for _, l in ipairs(LAYOUT) do
@@ -535,11 +550,10 @@ function RC.organizarBarra()
     if l.magiaId then
       if RC.conheceMagia(l.magiaId) and pegarMagia(l.magiaId) then ok = true end
     elseif l.magia then
-      if not l.soSeTemGrito or temGrito then
-        local m = magias[l.magia] or (l.senao and magias[l.senao])
-        if m and m.id and m.id > 0 and pegarMagia(m.id) then ok = true end
-        if not m then faltando[#faltando + 1] = l.magia end
-      end
+      local m = magias[l.magia]
+      if m and m.id and m.id > 0 and pegarMagia(m.id) then ok = true end
+      -- só avisa das que você JÁ pode aprender no treinador
+      if not m and (nivelDaMagia[l.magia] or 99) <= nivel then faltando[#faltando + 1] = l.magia end
     elseif l.itemId then
       local b, s = acharNaBolsa(function(id) return id == l.itemId end)
       if b and pegarItemDaBolsa(b, s) then ok = true end
@@ -550,6 +564,10 @@ function RC.organizarBarra()
     if ok then
       colocar(l.slot)
       feitos = feitos + 1
+    elseif PickupAction then
+      -- lugar reservado e ainda sem nada: esvazia (não deixa ícone velho repetido)
+      PickupAction(l.slot)
+      if ClearCursor then ClearCursor() end
     end
   end
   if ClearCursor then ClearCursor() end
@@ -588,10 +606,11 @@ RC.comandos.barra = function(resto)
   end
   local n, faltando = RC.organizarBarra()
   if not n then print(RC.COR .. "Rafon Companion|r: " .. faltando) return end
-  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Dano 1-4, defesa/cura 5-7, emergência 8-9, fora de combate 0 - =.")
+  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Embaixo (1 a =): cura, defesa e buffs. Em cima: dano e controle.")
   if type(faltando) == "table" and #faltando > 0 then
-    print(RC.CINZA .. "Ainda não aprendidas: " .. table.concat(faltando, ", ") .. ". Rode /rafon barra de novo depois do treinador.|r")
+    print(RC.CINZA .. "Ainda não aprendidas (já pode no treinador): " .. table.concat(faltando, ", ") .. ". Rode /rafon barra de novo depois do treinador.|r")
   end
+  print(RC.CINZA .. "Lugares vazios já estão guardados para as magias dos próximos níveis.|r")
   print(RC.CINZA .. "Não gostou? /rafon barra desfazer|r")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon barra (organizar), /rafon barra desfazer"
