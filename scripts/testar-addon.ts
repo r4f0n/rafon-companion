@@ -443,6 +443,37 @@ rodar(`RafonCompanion.trocarAba("quest") RafonCompanion.atualizarPainel()`, 'pai
 ok(/Dificuldade \d+\/10 \(/.test(limpa(json<string>('RafonCompanion.painel.quest._texto'))), 'painel da Quest mostra a dificuldade');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.19.0 (barra completa + nomes em cima dos botões):');
+rodar(
+  `
+  for i = 1, 12 do CreateFrame("CheckButton", "ActionButton" .. i) CreateFrame("CheckButton", "MultiBarBottomLeftButton" .. i) end
+  local nomes = { [594] = "Palavra Sombria: Dor", [8092] = "Impacto Mental", [17] = "Palavra de Poder: Escudo", [2053] = "Cura Inferior",
+    [5019] = "Disparar", [1243] = "Palavra de Poder: Fortitude", [1259823] = "Eureca!", [1277455] = "Clarão Desconcertante" }
+  C_Spell = C_Spell or {}
+  C_Spell.GetSpellName = function(id) return nomes[id] end
+  local velhoIPS = IsPlayerSpell
+  IsPlayerSpell = function(id) if id == 1259823 or id == 1277455 then return true end return velhoIPS(id) end
+  GetItemSpell = nil
+  C_Item = C_Item or {}
+  C_Item.GetItemSpell = function(id) if id == 4536 then return "Comer" elseif id == 159 then return "Beber" end end
+  _BARRA[68] = { "spell", 999 } -- ícone velho que estava sobrando
+  SlashCmdList.RAFONCOMPANION("barra")
+`,
+  'barra 1.19',
+);
+ok(slot(67)?.[1] === 1259823 && slot(68)?.[1] === 1277455, 'Eureca! e Clarão Desconcertante entram na barra de cima');
+ok(slot(11)?.[1] === 4536 && slot(12)?.[1] === 159, 'comida e água funcionam no cliente novo (C_Item.GetItemSpell)');
+const nome = (botao: string) => limpa(json<string>(`(rawget(_G["${botao}"], "rafonNome") and rawget(_G["${botao}"], "rafonNome")._texto) or ""`));
+ok(nome('ActionButton1') === 'Escudo' && nome('ActionButton3') === 'Cura' && nome('ActionButton10') === '+Vida', 'nomes em cima da barra de baixo: Escudo, Cura, +Vida');
+ok(nome('MultiBarBottomLeftButton1') === 'Dano lento' && nome('MultiBarBottomLeftButton4') === 'Varinha' && nome('MultiBarBottomLeftButton8') === 'Confunde', 'nomes em cima da barra de cima: Dano lento, Varinha, Confunde');
+ok(nome('ActionButton11') === 'Comer' && nome('ActionButton12') === 'Beber' && nome('MultiBarBottomLeftButton12') === 'Ir p/ casa', 'comida, água e Pedra também ganham nome');
+ok(nome('ActionButton5') === '', 'lugar vazio fica sem nome');
+rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'desliga nomes');
+ok(nome('ActionButton1') === '' && json<boolean>('RafonCompanionDB.ui.nomesBarra') === false, '/rafon nomes desliga os nomes');
+rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'liga nomes');
+ok(nome('ActionButton1') === 'Escudo', '/rafon nomes liga de novo');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

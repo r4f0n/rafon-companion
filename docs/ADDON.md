@@ -34,6 +34,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 
 ## Comandos no jogo
 - `/rafon`: abre/fecha o **painel** (atalho configurável em Esc > Opções > Teclas de atalho > Rafon Companion).
+- `/rafon nomes`: liga/desliga o nomezinho em cima dos botões da barra.
 - `/rafon coach` / `/rafon quest` / `/rafon termos`: abre o painel direto na aba (Termos = glossário: Vigor, Intelecto, crítico, aggro...).
 - `/rafon barra`: organiza a barra por categoria. `/rafon barra desfazer` volta como estava.
 - `/rafon resumo`: resumo no chat e grava as anotações.
@@ -118,3 +119,4 @@ Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.b
 | 1.16.0 | **Pedido do Rafa:** 3ª aba **Termos** no painel (`/rafon termos`): glossário em 5 páginas (atributos, combate e defesa, itens, gírias de luta, grupo e XP), trocadas com `<` `>` ou a rodinha do mouse (`RC.paginaTermos`). Página salva em `db.paginaTermos`. Largura mínima do painel passou para 300 |
 | 1.17.0 | **Pedido do Rafa:** dificuldade de 1 a 10 no painel da Quest (`RC.dificuldade`): mesmo nível = 5, cada nível acima +1, abaixo −1, masmorra +2. Igual ao app (`dificuldade` em `src/logica/quests.ts`) |
 | 1.18.0 | **Pedido do Rafa:** `/rafon barra` com **cura embaixo** (1 a =: Escudo, Renovar, Cura Inferior, Cura, Cura Célere, Dissipar Magia, Curar Doença, Desvanecer, Artista da Fuga, Fortitude, comida, água) e **dano em cima** (61+: Dor, Impacto Mental, Punição, varinha, Açoite Mental, Fogo Sagrado, Grito Psíquico; 69 Fogo Interior, 70 Ressurreição, 72 Pedra). Lugar de magia ainda não aprendida fica vazio, e o aviso só lista o que já dá para aprender no treinador |
+| 1.19.0 | **Pedido do Rafa:** barra de cima completa, sem buraco: 67 **Eureca!** (racial de gnomo do Forever, spell 1259823) e 68 **Clarão Desconcertante** (spell 1277455), as duas conferidas no Wowhead Forever; Grito Psíquico 69, Fogo Interior 70, Ressurreição 71, Pedra 72. Comida e água usam `C_Item.GetItemSpell` no cliente novo. **Nomezinho em cima de cada botão** (`RC.atualizarNomesBarra`), colorido por tipo (cura verde, defesa azul, buff amarelo, dano laranja, controle roxo), lido do que está no lugar. `/rafon nomes` liga/desliga |

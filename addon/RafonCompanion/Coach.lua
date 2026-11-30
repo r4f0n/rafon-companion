@@ -460,9 +460,11 @@ local LAYOUT = {
   { slot = 64, magiaId = 5019 }, -- Disparar (varinha)
   { slot = 65, magia = "Açoite Mental" }, -- nível 20 (talento de Sombra)
   { slot = 66, magia = "Fogo Sagrado" }, -- nível 20
-  { slot = 67, magia = "Grito Psíquico" }, -- nível 14
-  { slot = 69, magia = "Fogo Interior" },
-  { slot = 70, magia = "Ressurreição" },
+  { slot = 67, magiaId = 1259823 }, -- Eureca! (racial de gnomo no Forever, conferida no Wowhead Forever)
+  { slot = 68, magiaId = 1277455 }, -- Clarão Desconcertante (Forever, nível 10, conferida no Wowhead Forever)
+  { slot = 69, magia = "Grito Psíquico" }, -- nível 14
+  { slot = 70, magia = "Fogo Interior" },
+  { slot = 71, magia = "Ressurreição" },
   { slot = 72, itemId = 6948 }, -- Pedra de Regresso
 }
 RC.LAYOUT_BARRA = LAYOUT
@@ -510,7 +512,9 @@ local function acharNaBolsa(filtro)
 end
 
 local function tipoConsumivel(id)
-  local magia = GetItemSpell and GetItemSpell(id)
+  -- cliente novo: GetItemSpell mudou para C_Item.GetItemSpell
+  local lerMagia = GetItemSpell or (C_Item and C_Item.GetItemSpell)
+  local magia = lerMagia and lerMagia(id)
   magia = magia and magia:lower() or ""
   if magia:find("beb") or magia:find("drink") then return "agua" end
   if magia:find("com") or magia:find("food") then return "comida" end
@@ -571,6 +575,7 @@ function RC.organizarBarra()
     end
   end
   if ClearCursor then ClearCursor() end
+  if RC.atualizarNomesBarra then RC.seguro("nomes da barra", RC.atualizarNomesBarra) end
   return feitos, faltando
 end
 
@@ -614,3 +619,102 @@ RC.comandos.barra = function(resto)
   print(RC.CINZA .. "Não gostou? /rafon barra desfazer|r")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon barra (organizar), /rafon barra desfazer"
+
+-- ---------- Nomezinho em cima de cada botão da barra ----------
+-- Só um texto em cima do botão dizendo o que a magia faz. Lê o que está no lugar
+-- (GetActionInfo), então continua certo mesmo se você mudar a barra na mão.
+local COR_CAT = {
+  cura = "|cff5fd07a", def = "|cff6aa6ff", buff = "|cfff2d04b",
+  dano = "|cffff7a5c", ctrl = "|cffc58fd1", util = "|cffe9edf5",
+}
+local ROTULOS = {
+  ["Palavra de Poder: Escudo"] = { "Escudo", "def" },
+  ["Renovar"] = { "Cura lenta", "cura" },
+  ["Cura Inferior"] = { "Cura", "cura" },
+  ["Cura"] = { "Cura forte", "cura" },
+  ["Cura Célere"] = { "Cura veloz", "cura" },
+  ["Dissipar Magia"] = { "Tira magia", "cura" },
+  ["Curar Doença"] = { "Antidoença", "cura" },
+  ["Desvanecer"] = { "Tira aggro", "def" },
+  ["Artista da Fuga"] = { "Se soltar", "def" },
+  ["Palavra de Poder: Fortitude"] = { "+Vida", "buff" },
+  ["Fogo Interior"] = { "+Armadura", "buff" },
+  ["Eureca!"] = { "+10% 8s", "buff" },
+  ["Palavra Sombria: Dor"] = { "Dano lento", "dano" },
+  ["Impacto Mental"] = { "Dano forte", "dano" },
+  ["Punição"] = { "Dano", "dano" },
+  ["Disparar"] = { "Varinha", "dano" },
+  ["Açoite Mental"] = { "Dano canal", "dano" },
+  ["Fogo Sagrado"] = { "Dano fogo", "dano" },
+  ["Atacar"] = { "Soco", "dano" },
+  ["Clarão Desconcertante"] = { "Confunde", "ctrl" },
+  ["Grito Psíquico"] = { "Medo", "ctrl" },
+  ["Ressurreição"] = { "Reviver", "util" },
+}
+
+local function nomeDaMagia(id)
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  if GetSpellInfo then return (GetSpellInfo(id)) end
+end
+
+local function rotuloDoLugar(slot)
+  local tipo, id = GetActionInfo(slot)
+  if tipo == "spell" and id then
+    local r = ROTULOS[nomeDaMagia(id) or ""]
+    if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
+  elseif tipo == "item" and id then
+    if id == 6948 then return COR_CAT.util .. "Ir p/ casa|r" end
+    local t = tipoConsumivel(id)
+    if t == "comida" then return COR_CAT.util .. "Comer|r" end
+    if t == "agua" then return COR_CAT.util .. "Beber|r" end
+  end
+  return ""
+end
+
+local function botaoDoLugar(slot)
+  if slot >= 1 and slot <= 12 then return _G["ActionButton" .. slot] end
+  if slot >= 61 and slot <= 72 then return _G["MultiBarBottomLeftButton" .. (slot - 60)] end
+end
+
+local function nomesLigados()
+  local ui = RafonCompanionDB and RafonCompanionDB.ui
+  return not (ui and ui.nomesBarra == false)
+end
+
+function RC.atualizarNomesBarra()
+  if not GetActionInfo then return end
+  local ligado = nomesLigados()
+  for _, faixa in ipairs({ { 1, 12 }, { 61, 72 } }) do
+    for slot = faixa[1], faixa[2] do
+      local b = botaoDoLugar(slot)
+      if b then
+        local fs = rawget(b, "rafonNome") -- nosso texto (rawget: campo próprio do botão)
+        if not fs and b.CreateFontString then
+          fs = b:CreateFontString(nil, "OVERLAY")
+          if not (STANDARD_TEXT_FONT and fs:SetFont(STANDARD_TEXT_FONT, 9, "OUTLINE")) then
+            fs:SetFontObject("GameFontHighlightSmall")
+          end
+          fs:SetPoint("BOTTOM", b, "TOP", 0, 1)
+          rawset(b, "rafonNome", fs)
+        end
+        if fs then
+          fs:SetText(ligado and rotuloDoLugar(slot) or "")
+          fs:SetShown(ligado)
+        end
+      end
+    end
+  end
+end
+
+local function atualizarNomesSeguro() RC.seguro("nomes da barra", RC.atualizarNomesBarra) end
+RC.ouvir("PLAYER_ENTERING_WORLD", function() RC.depois(2, "nomes da barra", RC.atualizarNomesBarra) end)
+RC.ouvir("ACTIONBAR_SLOT_CHANGED", atualizarNomesSeguro)
+RC.ouvir("SPELLS_CHANGED", atualizarNomesSeguro)
+
+RC.comandos.nomes = function()
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.nomesBarra = not nomesLigados()
+  RC.atualizarNomesBarra()
+  print(RC.COR .. "Rafon Companion|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
+end
+RC.ajudaExtra = RC.ajudaExtra .. ", /rafon nomes (liga/desliga os nomes da barra)"
