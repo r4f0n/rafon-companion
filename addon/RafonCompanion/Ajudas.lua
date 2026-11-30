@@ -519,3 +519,171 @@ end)
 RC.ouvir("PLAYER_TARGET_CHANGED", function() seguro("botão certo", RC.atualizarBotaoCerto) end)
 RC.aoMudarOpcao.botaoCerto = function() RC.atualizarBotaoCerto() end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon sessao"
+
+-- ---------- Bonequinho do equipamento (nota de 0 a 100 por item) ----------
+-- Modelo 3D do seu personagem + cada peça com uma nota para o SEU nível.
+-- Nota = nível do item comparado ao seu (até 60) + qualidade (cinza -15, branco 0,
+-- verde +20, azul +35, roxo +50) + atributos de Sacerdote (Int/Esp/Vig, até +15).
+-- É uma régua do addon para comparar peças, não um número do jogo.
+local SLOTS_BONECO = {
+  esquerda = { { 1, "Cabeça" }, { 2, "Pescoço" }, { 3, "Ombros" }, { 15, "Costas" }, { 5, "Peito" }, { 9, "Pulsos" } },
+  direita = { { 10, "Mãos" }, { 6, "Cintura" }, { 7, "Pernas" }, { 8, "Pés" }, { 11, "Dedo 1" }, { 12, "Dedo 2" } },
+  baixo = { { 13, "Berloque 1" }, { 14, "Berloque 2" }, { 16, "Mão principal" }, { 17, "Mão secundária" }, { 18, "Varinha" } },
+}
+local SEMPRE_CONTA = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [15] = true, [16] = true, [17] = true, [18] = true }
+local BONUS_QUALIDADE = { [0] = -15, [1] = 0, [2] = 20, [3] = 35, [4] = 50, [5] = 60 }
+local COR_QUALIDADE = { [0] = { 0.6, 0.6, 0.6 }, [1] = { 1, 1, 1 }, [2] = { 0.12, 1, 0 }, [3] = { 0, 0.44, 0.87 }, [4] = { 0.64, 0.21, 0.93 }, [5] = { 1, 0.5, 0 } }
+
+local function infoDoItem(link)
+  local f = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+  if not f or not link then return nil end
+  local nome, _, qualidade, nivelItem, _, _, _, _, local_ = f(link)
+  if not nome then return nil end
+  return { nome = nome, qualidade = qualidade or 1, nivelItem = nivelItem or 1, local_ = local_ or "" }
+end
+
+--- Nota de 0 a 100 de um item para o nível do personagem (nil se não der para ler)
+function RC.notaItem(link, nivel)
+  local i = infoDoItem(link)
+  if not i then return nil end
+  nivel = nivel or UnitLevel("player") or 1
+  local base = math.min(1.2, i.nivelItem / (nivel + 3)) * 50
+  local atrib = 0
+  if not RC.outraClasse and RC.pontuacaoItem then atrib = math.min(15, (RC.pontuacaoItem(link) or 0) * 1.5) end
+  local nota = math.floor(base + (BONUS_QUALIDADE[i.qualidade] or 0) + atrib + 0.5)
+  return math.max(0, math.min(100, nota)), i
+end
+
+local function corDaNota(n)
+  if n >= 65 then return "|cff5fd07a" elseif n >= 35 then return "|cfff2d04b" end
+  return "|cffef6b6b"
+end
+RC.corDaNota = corDaNota
+
+--- Nota geral e a pior peça. Anel, colar e berloque só contam se você estiver usando.
+function RC.notaEquipamento()
+  local nivel = UnitLevel("player") or 1
+  local soma, n, pior, piorNota, porSlot = 0, 0, nil, 101, {}
+  local principal = GetInventoryItemLink and GetInventoryItemLink("player", 16)
+  local i16 = principal and infoDoItem(principal)
+  local duasMaos = i16 and i16.local_ == "INVTYPE_2HWEAPON"
+  for _, grupo in pairs(SLOTS_BONECO) do
+    for _, s in ipairs(grupo) do
+      local slot, nome = s[1], s[2]
+      local link = GetInventoryItemLink and GetInventoryItemLink("player", slot)
+      local nota = link and RC.notaItem(link, nivel) or 0
+      porSlot[slot] = { nota = nota, link = link, nome = nome }
+      local conta = (SEMPRE_CONTA[slot] or link) and not (slot == 17 and duasMaos)
+      if conta then
+        soma, n = soma + nota, n + 1
+        if nota < piorNota then pior, piorNota = nome, nota end
+      end
+    end
+  end
+  return n > 0 and math.floor(soma / n + 0.5) or 0, pior, piorNota, porSlot
+end
+
+local boneco
+local function criarBoneco()
+  local ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui = ui
+  ui.boneco = ui.boneco or {}
+  local pos = ui.boneco
+  boneco = CreateFrame("Frame", "RafonBoneco", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  boneco:SetSize(178, 214)
+  boneco:SetPoint(pos.ponto or "TOPRIGHT", UIParent, pos.pontoRel or "TOPRIGHT", pos.x or -12, pos.y or -262)
+  boneco:SetFrameStrata("LOW")
+  if boneco.SetBackdrop then
+    boneco:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+    boneco:SetBackdropColor(0.04, 0.07, 0.13, 0.80)
+    boneco:SetBackdropBorderColor(0.89, 0.74, 0.36, 0.6)
+  end
+  boneco:SetMovable(true)
+  boneco:EnableMouse(true)
+  boneco:RegisterForDrag("LeftButton")
+  boneco:SetScript("OnDragStart", function(self) self:StartMoving() end)
+  boneco:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local p, _, pr, x, y = self:GetPoint()
+    pos.ponto, pos.pontoRel, pos.x, pos.y = p, pr, x, y
+  end)
+  boneco.titulo = boneco:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+  boneco.titulo:SetPoint("TOP", 0, -5)
+  boneco.dica = boneco:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  boneco.dica:SetPoint("BOTTOM", 0, 4)
+  boneco.dica:SetWidth(170)
+
+  boneco.modelo = CreateFrame("PlayerModel", nil, boneco)
+  boneco.modelo:SetPoint("TOP", 0, -20)
+  boneco.modelo:SetSize(110, 138)
+
+  boneco.slots = {}
+  local function criarSlot(slot, nome)
+    local b = CreateFrame("Button", nil, boneco)
+    b:SetSize(20, 20)
+    b.fundo = b:CreateTexture(nil, "BACKGROUND")
+    b.fundo:SetPoint("TOPLEFT", -1, 1)
+    b.fundo:SetPoint("BOTTOMRIGHT", 1, -1)
+    b.icone = b:CreateTexture(nil, "ARTWORK")
+    b.icone:SetAllPoints()
+    b.nota = b:CreateFontString(nil, "OVERLAY")
+    if not (STANDARD_TEXT_FONT and b.nota:SetFont(STANDARD_TEXT_FONT, 9, "OUTLINE")) then b.nota:SetFontObject("GameFontHighlightSmall") end
+    b.nota:SetPoint("BOTTOM", 0, -1)
+    b.slot, b.nomeSlot = slot, nome
+    b:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+      if self.link and GameTooltip.SetInventoryItem then
+        GameTooltip:SetInventoryItem("player", self.slot)
+      else
+        GameTooltip:AddLine(self.nomeSlot .. ": vazio", 1, 1, 1)
+      end
+      GameTooltip:AddLine(RC.COR .. "Nota para o seu nível: |r" .. corDaNota(self.valor or 0) .. (self.valor or 0) .. "/100|r")
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    boneco.slots[#boneco.slots + 1] = b
+    return b
+  end
+  for i, s in ipairs(SLOTS_BONECO.esquerda) do criarSlot(s[1], s[2]):SetPoint("TOPLEFT", 6, -20 - (i - 1) * 23) end
+  for i, s in ipairs(SLOTS_BONECO.direita) do criarSlot(s[1], s[2]):SetPoint("TOPRIGHT", -6, -20 - (i - 1) * 23) end
+  for i, s in ipairs(SLOTS_BONECO.baixo) do criarSlot(s[1], s[2]):SetPoint("BOTTOMLEFT", 22 + (i - 1) * 27, 20) end
+  RC.boneco = boneco
+end
+
+function RC.atualizarBoneco()
+  if not boneco then return end
+  if not RC.opcao("boneco") then boneco:Hide() return end
+  boneco:Show()
+  if boneco.modelo.SetUnit then boneco.modelo:SetUnit("player") end
+  local geral, pior, piorNota, porSlot = RC.notaEquipamento()
+  boneco.titulo:SetText("Equipamento " .. corDaNota(geral) .. geral .. "/100|r")
+  boneco.dica:SetText(pior and piorNota < 65 and ("Trocar primeiro: " .. pior .. " (" .. piorNota .. ")") or "Tudo bom para o seu nível!")
+  for _, b in ipairs(boneco.slots) do
+    local s = porSlot[b.slot] or {}
+    b.link, b.valor = s.link, s.nota or 0
+    local tex = GetInventoryItemTexture and GetInventoryItemTexture("player", b.slot)
+    b.icone:SetTexture(tex or "Interface\\PaperDoll\\UI-Backpack-EmptySlot")
+    b.icone:SetAlpha(s.link and 1 or 0.35)
+    local _, info = nil, nil
+    if s.link then _, info = RC.notaItem(s.link) end
+    local c = COR_QUALIDADE[info and info.qualidade or -1] or { 0.25, 0.25, 0.3 }
+    b.fundo:SetColorTexture(c[1], c[2], c[3], 0.9)
+    b.nota:SetText(s.link and (corDaNota(b.valor) .. b.valor .. "|r") or "")
+  end
+end
+
+RC.ouvir("PLAYER_LOGIN", function()
+  seguro("criar boneco", criarBoneco)
+  RC.depois(2, "boneco", RC.atualizarBoneco)
+end)
+RC.ouvir("PLAYER_EQUIPMENT_CHANGED", function() seguro("boneco", RC.atualizarBoneco) end)
+RC.ouvir("PLAYER_LEVEL_UP", function() RC.depois(1, "boneco", RC.atualizarBoneco) end)
+RC.ouvir("UNIT_MODEL_CHANGED", function(_, u) if u == "player" then seguro("boneco", RC.atualizarBoneco) end end)
+RC.ouvir("PLAYER_REGEN_DISABLED", function() if boneco then boneco:SetAlpha(0.35) end end)
+RC.ouvir("PLAYER_REGEN_ENABLED", function() if boneco then boneco:SetAlpha(1) end end)
+RC.aoMudarOpcao.boneco = function() RC.atualizarBoneco() end
+RC.comandos.boneco = function()
+  RC.definirOpcao("boneco", not RC.opcao("boneco"))
+  print(RC.COR .. "Rafon Companion|r: bonequinho " .. (RC.opcao("boneco") and "ligado (arraste para mudar de lugar)." or "desligado. /rafon boneco liga de novo."))
+end
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon boneco"

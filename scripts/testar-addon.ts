@@ -666,6 +666,20 @@ rodar(`_TOOLTIP_LINHAS = {} RafonCompanion.tooltipItem(GameTooltip, "item:robeVe
 ok(!Object.values(json<Record<string, string>>('_TOOLTIP_LINHAS')).map(limpa).some((l) => l.includes('Sacerdote')), 'no Bruxo: o balão do item não fala de Sacerdote');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.21.0 (bonequinho do equipamento):');
+rodar(`RafonCompanion.outraClasse = nil UnitClass = function() return "Sacerdote", "PRIEST" end _VESTIDO[11] = "item:anel" RafonCompanion.atualizarBoneco()`, 'boneco');
+ok(json<number>('(RafonCompanion.notaItem("item:robeVelha", 11))') === 12, 'toga branca fraca de nível 1 no nível 11: nota 12/100');
+ok(json<number>('(RafonCompanion.notaItem("item:anel", 11))') === 66, 'anel verde de nível 12 com Vigor: nota 66/100');
+ok(json<number>('(RafonCompanion.notaEquipamento())') === 6, 'nota geral conta as peças vazias como 0 (anel só conta porque está usando)');
+ok(json<boolean>('RafonBoneco._shown') === true && limpa(json<string>('RafonBoneco.titulo._texto')) === 'Equipamento 6/100', 'bonequinho aparece com a nota geral');
+ok(limpa(json<string>('RafonBoneco.dica._texto')).startsWith('Trocar primeiro: '), 'diz qual peça trocar primeiro');
+const notaPeito = json<string>('(function() for _, b in ipairs(RafonBoneco.slots) do if b.slot == 5 then return b.nota._texto end end end)()');
+ok(limpa(notaPeito) === '12', 'cada peça mostra a sua nota em cima do ícone');
+rodar(`RafonCompanion.definirOpcao("boneco", false)`, 'desliga boneco');
+ok(json<boolean>('RafonBoneco._shown') === false, 'caixinha "Bonequinho do equip." esconde o boneco');
+rodar(`RafonCompanion.definirOpcao("boneco", true) _VESTIDO[11] = nil`, 'religa boneco');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
