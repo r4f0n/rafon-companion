@@ -552,21 +552,22 @@ rodar(`RafonCompanion.definirOpcao("botaoCerto", false)`, 'desliga');
 ok(json<boolean>('rawget(ActionButton1, "rafonBrilho")._shown') === false, 'caixinha desligada apaga a luz');
 rodar(`RafonCompanion.definirOpcao("botaoCerto", true) _VIDA.player = 100 _ALVO = nil _AURAS = {} RafonCompanion.magiasConhecidas = _MAGIAS_SALVAS _disparar("SPELLS_CHANGED")`, 'restaura');
 
-// 5. Por que eu morri?
+// 5. Por que eu morri? (sem o registro de combate, que o jogo proíbe)
 rodar(
   `
-  UnitGUID = function() return "EU" end
-  local golpes = { { "Trogg A", 40 }, { "Trogg B", 35 }, { "Trogg C", 30 } }
-  for _, g in ipairs(golpes) do
-    CombatLogGetCurrentEventInfo = function() return 0, "SWING_DAMAGE", false, "X", g[1], 0, 0, "EU", "Rafon", 0, 0, g[2] end
-    _disparar("COMBAT_LOG_EVENT_UNFILTERED")
-  end
+  UnitCanAttack = function() return true end
+  _disparar("PLAYER_REGEN_DISABLED")
+  for _, nome in ipairs({ "Trogg A", "Trogg B", "Trogg C" }) do _ALVO, _ALVO_NOME = nome, nome _disparar("PLAYER_TARGET_CHANGED") end
+  _ALVO, _ALVO_NOME = nil, nil
   _disparar("PLAYER_DEAD")
 `,
   'morte',
 );
-ok(limpa(json<string>('RafonCompanion.ultimaMorte')).includes('105 de dano') && limpa(json<string>('RafonCompanion.ultimaMorte')).includes('Vieram 3 inimigos'), 'morreu: diz quanto dano levou e a dica (3 inimigos juntos)');
-
+ok(limpa(json<string>('RafonCompanion.ultimaMorte')).startsWith('Você morreu lutando contra Trogg A, Trogg B, Trogg C. Você lutou com 3 inimigos'), 'morreu: diz contra quem lutou e a dica (3 inimigos)');
+ok(!(json<string[]>('RafonCompanion.eventosIgnorados') ?? []).includes('COMBAT_LOG_EVENT_UNFILTERED') && !fs.readFileSync(path.join(pastaAddon, 'Ajudas.lua'), 'utf8').includes('"COMBAT_LOG_EVENT_UNFILTERED"'), 'não usa o registro de combate (proibido para addons)');
+rodar(`_disparar("ADDON_ACTION_FORBIDDEN", "RafonCompanion", "AlgumaFuncao()")`, 'bloqueio');
+ok(json<string>('RafonCompanionDB.erros[1].msg') === 'AlgumaFuncao()', 'se o jogo bloquear algo, anota qual função foi');
+rodar(`table.remove(RafonCompanionDB.erros, 1)`, 'limpa erro de teste');
 // 6. Mob da quest
 rodar(
   `

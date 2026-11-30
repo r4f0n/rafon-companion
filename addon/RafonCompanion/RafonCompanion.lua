@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.20.1"
+RC.VERSAO = "1.20.2"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -60,6 +60,15 @@ quadro:SetScript("OnEvent", function(_, evento, ...)
     seguro("evento " .. evento, fn, evento, ...)
   end
 end)
+
+-- Se o jogo bloquear alguma função do addon, anota QUAL foi (o app mostra no próximo /reload)
+local function anotarBloqueio(evento, addon, funcao)
+  if addon == "RafonCompanion" then RC.erro("jogo bloqueou (" .. tostring(evento) .. ")", tostring(funcao)) end
+end
+quadro:RegisterEvent("ADDON_ACTION_FORBIDDEN")
+quadro:RegisterEvent("ADDON_ACTION_BLOCKED")
+ouvintes.ADDON_ACTION_FORBIDDEN = { anotarBloqueio }
+ouvintes.ADDON_ACTION_BLOCKED = { anotarBloqueio }
 
 function RC.depois(segundos, onde, fn)
   if C_Timer and C_Timer.After then

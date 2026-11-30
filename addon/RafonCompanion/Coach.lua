@@ -679,8 +679,12 @@ end
 
 local function nomesLigados() return RC.opcao("nomes") end
 
+local nomesPendentes = false
 function RC.atualizarNomesBarra()
   if not GetActionInfo then return end
+  -- em combate não mexe em nada preso aos botões da barra: atualiza quando a luta acabar
+  if InCombatLockdown and InCombatLockdown() then nomesPendentes = true return end
+  nomesPendentes = false
   local ligado = nomesLigados()
   local dentro, grande = RC.opcao("nomesDentro"), RC.opcao("nomesGrandes")
   for _, faixa in ipairs({ { 1, 12 }, { 61, 72 } }) do
@@ -711,6 +715,7 @@ local function atualizarNomesSeguro() RC.seguro("nomes da barra", RC.atualizarNo
 RC.ouvir("PLAYER_ENTERING_WORLD", function() RC.depois(2, "nomes da barra", RC.atualizarNomesBarra) end)
 RC.ouvir("ACTIONBAR_SLOT_CHANGED", atualizarNomesSeguro)
 RC.ouvir("SPELLS_CHANGED", atualizarNomesSeguro)
+RC.ouvir("PLAYER_REGEN_ENABLED", function() if nomesPendentes then atualizarNomesSeguro() end end)
 
 for _, chave in ipairs({ "nomes", "nomesDentro", "nomesGrandes" }) do RC.aoMudarOpcao[chave] = RC.atualizarNomesBarra end
 

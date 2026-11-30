@@ -11,7 +11,7 @@ local seguro = RC.seguro
 local function agora() return (GetTime and GetTime()) or 0 end
 local function emCombate() return (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) end
 
-local function pct(unidade, tipo)
+local function pctBruto(unidade, tipo)
   if tipo == "mana" then
     local max = UnitPowerMax and UnitPowerMax(unidade, 0) or 0
     if max <= 0 then return 1 end
@@ -20,6 +20,20 @@ local function pct(unidade, tipo)
   local max = UnitHealthMax and UnitHealthMax(unidade) or 0
   if max <= 0 then return 1 end
   return (UnitHealth(unidade) or 0) / max
+end
+
+-- Clientes novos podem esconder números de combate dos addons ("valores secretos"):
+-- fazer conta com eles dá erro. Aqui, se não der para ler, devolve 1 (= "tudo bem")
+-- e anota uma vez só, em vez de encher a lista de erros.
+local avisouSegredo = false
+local function pct(unidade, tipo)
+  local ok, v = pcall(pctBruto, unidade, tipo)
+  if ok and type(v) == "number" then return v end
+  if not avisouSegredo then
+    avisouSegredo = true
+    RC.erro("vida/mana escondida pelo jogo", tostring(v))
+  end
+  return 1
 end
 RC.pctUnidade = pct
 
@@ -247,9 +261,17 @@ local function apagar()
   acesoEm = nil
 end
 
+local botaoCertoQuebrou = false
 function RC.atualizarBotaoCerto()
-  if not RC.opcao("botaoCerto") then apagar() return end
-  local magia = RC.magiaSugerida()
+  if not RC.opcao("botaoCerto") or botaoCertoQuebrou then apagar() return end
+  -- se o jogo esconder auras/vida em combate, desliga só nesta sessão (anota uma vez)
+  local ok, magia = pcall(RC.magiaSugerida)
+  if not ok then
+    botaoCertoQuebrou = true
+    RC.erro("botão certo desligado nesta sessão", tostring(magia))
+    apagar()
+    return
+  end
   local slot = magia and lugarDaMagia(magia)
   local b = slot and botaoDoLugar(slot)
   if b ~= acesoEm then apagar() end
@@ -271,44 +293,51 @@ function RC.atualizarBotaoCerto()
 end
 
 -- ---------- 5. Por que eu morri? ----------
-local golpes = {} -- últimos golpes recebidos: { t, quem, dano }
+-- Sem o registro de combate (o jogo proíbe addons de usar o COMBAT_LOG_EVENT_UNFILTERED).
+-- Anota só o que é permitido: os inimigos que você mirou nesta luta e a sua mana.
+local inimigosDaLuta, ordemInimigos = {}, {}
 local manaAntes = 1
-RC.ouvir("COMBAT_LOG_EVENT_UNFILTERED", function()
-  if not RC.opcao("morte") or not CombatLogGetCurrentEventInfo then return end
-  local _, sub, _, _, quem, _, _, destino, _, _, _, a12, _, _, a15 = CombatLogGetCurrentEventInfo()
-  if destino ~= (UnitGUID and UnitGUID("player")) then return end
-  local dano
-  if sub == "SWING_DAMAGE" then dano = a12
-  elseif sub and sub:find("_DAMAGE$") then dano = a15 end
-  if not dano then return end
-  golpes[#golpes + 1] = { t = agora(), quem = quem or "?", dano = dano }
-  while #golpes > 60 do table.remove(golpes, 1) end
+
+local function anotarInimigo()
+  if not RC.opcao("morte") then return end
+  if not (UnitExists and UnitExists("target")) then return end
+  if not (UnitCanAttack and UnitCanAttack("player", "target")) then return end
+  local nome = UnitName("target")
+  if nome and not inimigosDaLuta[nome] then
+    inimigosDaLuta[nome] = true
+    ordemInimigos[#ordemInimigos + 1] = nome
+  end
   manaAntes = pct("player", "mana")
+end
+RC.anotarInimigo = anotarInimigo
+RC.ouvir("PLAYER_TARGET_CHANGED", function() seguro("morte alvo", anotarInimigo) end)
+RC.ouvir("PLAYER_REGEN_DISABLED", function()
+  inimigosDaLuta, ordemInimigos = {}, {}
+  seguro("morte alvo", anotarInimigo)
+end)
+RC.ouvir("UNIT_POWER_UPDATE", function(_, unidade)
+  if unidade == "player" and emCombate() then manaAntes = pct("player", "mana") end
 end)
 
 function RC.explicarMorte()
-  local limite = agora() - 10
-  local porQuem, total, quantos = {}, 0, 0
-  for _, g in ipairs(golpes) do
-    if g.t >= limite then
-      if not porQuem[g.quem] then porQuem[g.quem] = 0 quantos = quantos + 1 end
-      porQuem[g.quem] = porQuem[g.quem] + g.dano
-      total = total + g.dano
-    end
-  end
-  local pior, piorDano = nil, 0
-  for quem, d in pairs(porQuem) do if d > piorDano then pior, piorDano = quem, d end end
+  local quantos = #ordemInimigos
   local dica
   if quantos >= 3 then
-    dica = "Vieram " .. quantos .. " inimigos juntos. Puxe um por vez: Dor de longe e espere ele vir."
+    dica = "Você lutou com " .. quantos .. " inimigos nesta luta. Puxe um por vez: Dor de longe e espere ele vir."
   elseif manaAntes < 0.15 then
     dica = "A mana acabou. Termine os mobs com a varinha e beba antes de cada luta."
   else
     dica = "Use o Escudo ANTES de apanhar e, se apertar, o Clarão ou o Grito para fugir."
   end
-  local texto = (pior and ("Você morreu para " .. pior .. " (" .. total .. " de dano em 10 s). ") or "Você morreu. ") .. dica
-  golpes = {}
-  return texto, pior, quantos
+  local contra = ""
+  if quantos > 0 then
+    contra = "Você morreu lutando contra " .. table.concat(ordemInimigos, ", ", 1, math.min(3, quantos)) .. (quantos > 3 and "..." or "") .. ". "
+  else
+    contra = "Você morreu. "
+  end
+  local texto = contra .. dica
+  inimigosDaLuta, ordemInimigos = {}, {}
+  return texto, quantos
 end
 
 RC.ouvir("PLAYER_DEAD", function()
