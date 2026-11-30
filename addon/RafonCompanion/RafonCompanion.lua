@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.21.0"
+RC.VERSAO = "1.21.1"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -324,6 +324,7 @@ function RC.sondarApi()
     "GetTalentInfo", "UnitCharacterPoints", "GetNumSpellTabs", "GetSpellBookItemName", "IsSpellKnown", "IsPlayerSpell",
     "GetNumFactions", "GetFactionInfo", "GetNumSkillLines", "GetSkillLineInfo", "GetProfessions", "GetItemStats",
     "GetContainerNumFreeSlots", "GetBindLocation", "GetPlayerFacing", "NumTaxiNodes", "TooltipDataProcessor",
+    "issecretvalue", "canaccessvalue", "UnitHealthPercent", "UnitPowerPercent", "UnitHealthMissing",
   }
   local mods = {
     C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint" },
@@ -337,6 +338,7 @@ function RC.sondarApi()
     C_ClassTalents = { "GetActiveConfigID" },
     C_Traits = { "GetConfigInfo", "GetTreeNodes", "GetNodeInfo", "GetEntryInfo", "GetDefinitionInfo", "GetTreeCurrencyInfo" },
     C_TalentUI = {},
+    C_CurveUtil = { "CreateCurve", "CreateColorCurve" },
   }
   local r = {}
   for _, n in ipairs(nomes) do r[n] = _G[n] ~= nil end

@@ -11,15 +11,24 @@ local seguro = RC.seguro
 local function agora() return (GetTime and GetTime()) or 0 end
 local function emCombate() return (InCombatLockdown and InCombatLockdown()) or (UnitAffectingCombat and UnitAffectingCombat("player")) end
 
+-- "Valor secreto": o jogo esconde o número do addon (não dá nem para comparar)
+local function secreto(v) return issecretvalue and issecretvalue(v) end
+
 local function pctBruto(unidade, tipo)
   if tipo == "mana" then
     local max = UnitPowerMax and UnitPowerMax(unidade, 0) or 0
+    if secreto(max) then RC.valoresEscondidos = true return nil end
     if max <= 0 then return 1 end
-    return (UnitPower(unidade, 0) or 0) / max
+    local v = UnitPower(unidade, 0) or 0
+    if secreto(v) then RC.valoresEscondidos = true return nil end
+    return v / max
   end
   local max = UnitHealthMax and UnitHealthMax(unidade) or 0
+  if secreto(max) then RC.valoresEscondidos = true return nil end
   if max <= 0 then return 1 end
-  return (UnitHealth(unidade) or 0) / max
+  local v = UnitHealth(unidade) or 0
+  if secreto(v) then RC.valoresEscondidos = true return nil end
+  return v / max
 end
 
 -- Clientes novos podem esconder números de combate dos addons ("valores secretos"):
@@ -29,6 +38,7 @@ local avisouSegredo = false
 local function pct(unidade, tipo)
   local ok, v = pcall(pctBruto, unidade, tipo)
   if ok and type(v) == "number" then return v end
+  if ok and v == nil then return 1 end -- valor secreto já reconhecido: fica quieto, sem erro
   if not avisouSegredo then
     avisouSegredo = true
     RC.erro("vida/mana escondida pelo jogo", tostring(v))
