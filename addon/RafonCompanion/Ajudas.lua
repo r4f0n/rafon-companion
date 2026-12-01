@@ -628,7 +628,11 @@ local function criarBoneco()
   -- Nome discreto + carinha (retrato redondo do personagem)
   boneco.nome = boneco:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   boneco.nome:SetPoint("TOP", 12, -8)
-  boneco.nome:SetTextColor(0.97, 0.91, 0.69)
+  boneco.nome:SetTextColor(0.89, 0.74, 0.36) -- dourado do Rafon Companion (#E3BD5C)
+  if boneco.nome.SetShadowOffset then -- sombra preta para ler no fundo escuro
+    boneco.nome:SetShadowColor(0, 0, 0, 1)
+    boneco.nome:SetShadowOffset(1, -1)
+  end
   boneco.retrato = boneco:CreateTexture(nil, "ARTWORK")
   boneco.retrato:SetSize(20, 20)
   boneco.retrato:SetPoint("RIGHT", boneco.nome, "LEFT", -4, 0)
