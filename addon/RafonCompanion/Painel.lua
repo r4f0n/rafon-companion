@@ -313,11 +313,11 @@ local function criarPainel()
   if conteudoCoach.SetSpacing then conteudoCoach:SetSpacing(2) end
 
   -- Aba Termos: glossário em páginas (< > ou rodinha do mouse)
-  conteudoTermos = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  conteudoTermos = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlight") -- letra maior que as outras abas
   conteudoTermos:SetPoint("TOPLEFT", 10, -32)
   conteudoTermos:SetJustifyH("LEFT")
   conteudoTermos:SetJustifyV("TOP")
-  if conteudoTermos.SetSpacing then conteudoTermos:SetSpacing(2) end
+  if conteudoTermos.SetSpacing then conteudoTermos:SetSpacing(3) end
   painel.paginaProx = botaoTexto(painel, ">", 16, function() RC.paginaTermos(1) end, "Próxima página")
   painel.paginaProx:SetPoint("TOPRIGHT", -6, -29)
   painel.paginaAnt = botaoTexto(painel, "<", 16, function() RC.paginaTermos(-1) end, "Página anterior")
@@ -525,14 +525,22 @@ end
 
 -- ---------- Conteúdo da aba Termos (glossário) ----------
 -- Explicações gerais do jogo, em PT-BR simples. Uma página por assunto.
+-- Entrada: { nome, texto } ou, com ícone do jogo (o WoW não mostra emoji), { nome, texto, icone = "...", nota = 0..3 }.
+-- nota = estrelas para Sacerdote, na mesma ordem da nota das peças (Tooltips.lua: Int = Esp > Vig > Armadura).
+-- { secao = "TÍTULO" } abre um bloco dentro da página.
 local TERMOS = {
-  { "ATRIBUTOS", {
-    { "Intelecto (Int)", "mais mana e mais crítico nas magias. O MAIS IMPORTANTE p/ você." },
-    { "Vigor (Vig)", "mais vida." },
-    { "Espírito (Esp)", "recupera mana. Só depois de 5 s sem lançar magia." },
-    { "Força (For)", "dano corpo a corpo. Não serve p/ você." },
-    { "Agilidade (Agi)", "crítico físico e esquiva. Quase não serve." },
-  }, "Prioridade: Int > Vig > Esp > Dano mágico/Cura.\nNúmero verde na ficha = bônus do equipamento." },
+  { "ATRIBUTOS PARA SACERDOTE", {
+    { "Intelecto (Int)", "mais mana e mais crítico nas magias.", icone = "Spell_Holy_MagicalSentry", nota = 3 },
+    { "Espírito (Esp)", "recupera mana e vida mais rápido. A mana, só depois de 5 s sem lançar magia.", icone = "Spell_Holy_DivineSpirit", nota = 3 },
+    { "Vigor (Vig)", "mais vida. Ajuda muito jogando sozinho.", icone = "Spell_Holy_WordFortitude", nota = 2 },
+    { "Armadura", "menos dano físico recebido. Já vem na peça.", icone = "Spell_Holy_DevotionAura", nota = 1 },
+    { "Agilidade (Agi)", "crítico físico e esquiva. Quase não serve.", icone = "Spell_Holy_BlessingOfAgility", nota = 0 },
+    { "Força (For)", "dano corpo a corpo.", icone = "Spell_Nature_Strength", nota = 0 },
+    { secao = "BÔNUS NAS PEÇAS" },
+    { "Dano e cura com magias", "soma no dano e na cura de todas as magias.", icone = "Spell_Holy_HolyBolt", nota = 3 },
+    { "Mana a cada 5 s", "recupera mana até lançando magia.", icone = "INV_Drink_07", nota = 2 },
+    { "Crítico com magias", "mais chance de a magia sair 50% mais forte.", icone = "Spell_Holy_SearingLight", nota = 2 },
+  }, "Prioridade: Int = Esp > Vig > Armadura.\nNúmero verde ao comparar peças = o que você ganha trocando." },
   { "COMBATE E DEFESA", {
     { "Crítico", "golpe ou magia com efeito maior (magia: +50%)." },
     { "Aceleração", "lança magias e ataca mais rápido." },
@@ -582,14 +590,32 @@ function RC.paginaTermos(passo)
   if conteudoTermos then conteudoTermos:SetText(RC.textoTermos()) end
 end
 
+-- Estrelinha amarela de marcar alvo (ícone do jogo). Nota 0 = "não serve" em cinza.
+local function estrelas(n)
+  if not n then return "" end
+  if n <= 0 then return "  " .. RC.CINZA .. "- não serve|r" end
+  return "  " .. string.rep("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:14:14|t", n)
+end
+
 function RC.textoTermos()
   local p = paginaAtual()
   local pg = TERMOS[p]
   local b = { TITULO(pg[1]) .. "  " .. RC.CINZA .. "(" .. p .. "/" .. #TERMOS .. ")|r" }
   for _, t in ipairs(pg[2]) do
-    b[#b + 1] = "|cfff8e7b0" .. t[1] .. ":|r " .. t[2]
+    b[#b + 1] = "" -- linha em branco entre os termos
+    if t.secao then
+      b[#b + 1] = TITULO(t.secao)
+    elseif t.icone then
+      b[#b + 1] = "|TInterface\\Icons\\" .. t.icone .. ":16:16|t |cfff8e7b0" .. t[1] .. "|r" .. estrelas(t.nota)
+      b[#b + 1] = "      " .. t[2]
+    else
+      b[#b + 1] = "|cfff8e7b0" .. t[1] .. ":|r " .. t[2]
+    end
   end
-  if pg[3] then b[#b + 1] = RC.VERDE .. pg[3] .. "|r" end
+  if pg[3] then
+    b[#b + 1] = ""
+    b[#b + 1] = RC.VERDE .. pg[3] .. "|r"
+  end
   return table.concat(b, "\n")
 end
 
