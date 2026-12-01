@@ -6,8 +6,9 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { Config, EstadoCoach, EstadoSalvo, Personagem } from '../shared/types';
+import { fotoDoPersonagem, guardarFoto, importarCopiasAntigas, juntarSessoes, linhaVazia } from './linhaDoTempo';
 
-export const VERSAO_ESTADO = 2;
+export const VERSAO_ESTADO = 3;
 const MAX_BACKUPS = 14;
 
 export function pastaDoUsuario(): string {
@@ -57,6 +58,7 @@ function personagemInicial(): Personagem {
     coach: coachInicial(),
     diario: [],
     tempoJogadoMin: 0,
+    linhaDoTempo: linhaVazia(),
   };
 }
 
@@ -83,6 +85,19 @@ const MIGRACOES: Record<number, (e: Record<string, unknown>) => Record<string, u
       personagens[id] = { coach: coachInicial(), diario: [], tempoJogadoMin: 0, ...p };
     }
     return { ...e, versao: 2, personagens };
+  },
+  // v2 → v3: Linha do Tempo. Começa com a foto de agora e as sessões que o addon já mandou
+  // (as cópias de segurança antigas entram depois, em importarCopiasAntigas). Nada é apagado.
+  2: (e) => {
+    const personagens = { ...((e.personagens as Record<string, Personagem>) ?? {}) };
+    for (const [id, p] of Object.entries(personagens)) {
+      if (p.linhaDoTempo) continue;
+      const linha = linhaVazia();
+      guardarFoto(linha, fotoDoPersonagem(p, 'app'));
+      juntarSessoes(linha, p.jogo?.sessoes);
+      personagens[id] = { ...p, linhaDoTempo: linha };
+    }
+    return { ...e, versao: 3, personagens };
   },
 };
 
@@ -111,6 +126,7 @@ export function migrar(bruto: Record<string, unknown>): EstadoSalvo {
     p.coach = { ...coachInicial(), ...(p.coach ?? {}) };
     p.diario ??= [];
     p.tempoJogadoMin ??= 0;
+    p.linhaDoTempo ??= linhaVazia();
   }
   return estado;
 }
@@ -129,6 +145,8 @@ export function carregarEstado(): EstadoSalvo {
       const texto = fs.readFileSync(caminho, 'utf8').replace(/^\uFEFF/, '');
       const bruto = JSON.parse(texto) as Record<string, unknown>;
       estadoEmMemoria = migrar(bruto);
+      // Dias antigos para a Linha do Tempo (uma vez só; as cópias continuam intactas)
+      importarCopiasAntigas(estadoEmMemoria.personagens, pastaBackups());
     } catch (erro) {
       // Arquivo corrompido: guarda uma cópia e começa do zero sem apagar o original.
       const copia = caminho.replace(/\.json$/, `.corrompido-${Date.now()}.json`);

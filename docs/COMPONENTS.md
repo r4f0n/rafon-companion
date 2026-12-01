@@ -20,6 +20,11 @@
 | `TelaCoach` | `src/telas/TelaCoach.tsx` | Alertas, treinador, build de talentos, Pedra/voos, avaliador de item, profissões, ouro, checklist de guild | — |
 | `TelaHoje` | `src/telas/TelaHoje.tsx` | Meta do dia (quests até subir de nível), alertas importantes, feito hoje | — |
 | `TelaDiario` | `src/telas/TelaDiario.tsx` | Anotações com tipo (aprendi, deu errado, nota), filtro e apagar com confirmação | — |
+| `TelaLinhaDoTempo` | `src/telas/TelaLinhaDoTempo.tsx` | Diário da vida do personagem: ficha de hoje, gráfico "Evolução desde a criação", nível, nota de força, atributos, comparar duas datas e a linha do tempo por dia/semana/mês | — |
+| `FichaHoje` | `src/componentes/FichaHoje.tsx` | Topo da Linha do Tempo: carinha, nível, XP, ouro, evolução até o 60, nota de força com a variação e os 9 atributos (⚠️ quando não lido) | — |
+| `CartaoDia` | `src/componentes/CartaoDia.tsx` | Um dia jogado: chips (tempo, níveis, XP, quests, evolução, ouro), marcos em destaque, quests, peças trocadas com o ganho, magias, talentos, reputação | `{ d: DiaLinha }` |
+| `ComparadorDatas` | `src/componentes/ComparadorDatas.tsx` | "Como eu estava × como estou": duas datas, o que subiu (▲ verde), o que caiu (▼ vermelho) e o % | `{ fotos }` |
+| `GraficoLinha` | `src/componentes/GraficoLinha.tsx` | Gráfico de linha em SVG, sem biblioteca: grade discreta, um eixo, legenda com 2+ séries, nome na ponta da linha, cruz + balão no mouse e nas setas do teclado, botão "Ver tabela" | `{ titulo, series, pontos, formatar, minimo?, altura? }` |
 
 | `Hud` | `src/hud/Hud.tsx` | Modo HUD (desktop). Mostra a barra de arrastar, o XP, o próximo passo com 🟡/✅ e o alerta principal. É aberto quando a URL tem `#hud` | — |
 
@@ -45,6 +50,12 @@
 - `proximoPasso(dados, personagem)`: devolve a quest que o usuário deve fazer agora.
 - `statusDe(personagem, questId)`, `questServe(quest, personagem)`, `questCinza`, `corDoNivel`, `formatarCoords`, `normalizar`.
 - `ICONE_TIPO`, `NOME_TIPO`, `STATUS_INFO`: ícones e nomes em PT-BR.
+
+## Linha do Tempo (`src/logica/linhaDoTempo.ts`)
+- `montarDias(linha, dados)`: um `DiaLinha` por dia com foto, sessão ou acontecimento. O 1º dia com foto é o "começo do acompanhamento".
+- `agrupar(dias, 'dia' | 'semana' | 'mes')`: grupos com resumo (nível, quests, nota, evolução, tempo, mortes).
+- `serie(linha)`: pontos dos gráficos. `variacaoNota(linha)`: % da nota contra ~7 dias atrás.
+- `notaForca(ficha)`, `evolucaoDaFoto(foto)`, `comparar(fotoA, fotoB)`, `formatarMinutos`, `tituloDoDia`, `diaCurto`.
 
 ## Efeitos (`src/efeitos.ts`)
 - `comemorar('pequena' | 'grande')`: confete dourado e azul.

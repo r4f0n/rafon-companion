@@ -294,6 +294,103 @@ export interface Personagem {
   tempoJogadoMin: number;
   /** Última leitura do addon RafonCompanion (opcional) */
   jogo?: InfoJogo;
+  /** Histórico dia a dia (desde a versão 3 do arquivo) */
+  linhaDoTempo: LinhaDoTempo;
+}
+
+// ---------- Linha do Tempo (histórico do personagem) ----------
+
+/** Atributos da ficha lidos pelo addon (1.24+). null = o jogo não deixou ler */
+export interface FichaJogo {
+  forca: number | null;
+  agilidade: number | null;
+  vigor: number | null;
+  intelecto: number | null;
+  espirito: number | null;
+  armadura: number | null;
+  vida: number | null;
+  mana: number | null;
+  danoMagico: number | null;
+  cura: number | null;
+  /** chance de crítico com magia, em % */
+  critico: number | null;
+}
+
+export interface PecaEquipada {
+  slot: number;
+  local: string;
+  nome: string;
+  qualidade: number;
+  nivelItem: number;
+  int: number;
+  esp: number;
+  vig: number;
+  armadura: number;
+}
+
+export interface SessaoJogo {
+  inicio: string;
+  fim: string;
+  xp: number;
+  quests: number;
+  mortes: number;
+  nivelIni: number;
+  nivelFim: number;
+  zona: string;
+}
+
+/** Foto de um dia: o último estado lido naquele dia (hora do PC). null = não havia como saber */
+export interface FotoDia {
+  /** AAAA-MM-DD, no horário do PC */
+  dia: string;
+  /** Momento da leitura (ISO) */
+  em: string;
+  /** De onde veio: leitura do jogo, cópia de segurança antiga ou estado do app */
+  origem: 'jogo' | 'copia' | 'app';
+  nivel: number;
+  xp: number;
+  /** XP para o próximo nível (só nas leituras novas) */
+  xpMax: number | null;
+  dinheiroCobre: number | null;
+  tempoJogadoMin: number | null;
+  zona: string | null;
+  /** ids das quests do mapa concluídas (ex.: "q413") */
+  quests: string[];
+  /** Total de quests concluídas no jogo (inclui as de fora do mapa) */
+  totalConcluidas: number | null;
+  magias: number[] | null;
+  talentosGastos: number | null;
+  equipamento: PecaEquipada[] | null;
+  reputacoes: { nome: string; nivel: number; valor: number }[] | null;
+  mortesTotal: number | null;
+  ficha: FichaJogo | null;
+}
+
+/** Acontecimento com horário anotado pelo addon (1.24+) */
+export interface EventoLinha {
+  /** Única: evita duplicar quando o app lê o arquivo várias vezes */
+  chave: string;
+  quando: string;
+  tipo: 'nivel' | 'quest' | 'peca' | 'morte' | 'zona';
+  nivel?: number;
+  questId?: number;
+  xp?: number;
+  dinheiro?: number;
+  slot?: number;
+  de?: string | null;
+  para?: string | null;
+  qualidade?: number;
+  zona?: string;
+}
+
+export interface LinhaDoTempo {
+  /** Uma foto por dia: chave = AAAA-MM-DD */
+  fotos: Record<string, FotoDia>;
+  eventos: EventoLinha[];
+  /** Todas as sessões já lidas (o addon só guarda as 30 últimas) */
+  sessoes: SessaoJogo[];
+  /** Quando as cópias de segurança antigas foram aproveitadas (uma vez só) */
+  copiasImportadasEm?: string;
 }
 
 /** O que veio do addon na última sincronização */
@@ -319,12 +416,16 @@ export interface InfoJogo {
   /** Magias conhecidas (ids) */
   magias: number[];
   /** Fase F: equipamento vestido */
-  equipamento?: { slot: number; local: string; nome: string; qualidade: number; nivelItem: number; int: number; esp: number; vig: number; armadura: number }[];
+  equipamento?: PecaEquipada[];
   bolsas?: { livres: number; total: number; missao: { id: number; nome: string; qtd: number }[] };
   reputacoes?: { nome: string; nivel: number; valor: number; max: number }[];
   /** Últimas sessões de jogo (horários em ISO) */
-  sessoes?: { inicio: string; fim: string; xp: number; quests: number; mortes: number; nivelIni: number; nivelFim: number; zona: string }[];
+  sessoes?: SessaoJogo[];
   mortesTotal?: number;
+  /** XP para o próximo nível (addon) */
+  xpMax?: number;
+  /** Atributos da ficha (addon 1.24+) */
+  ficha?: FichaJogo;
 }
 
 export interface ResultadoSincronia {
@@ -409,7 +510,12 @@ export interface PersonagemNuvem {
   xp_atual: number;
   zona: string | null;
   atualizado_em: string;
-  dados: { quests?: Personagem['quests']; jogo?: Personagem['jogo'] };
+  dados: {
+    quests?: Personagem['quests'];
+    jogo?: Personagem['jogo'];
+    /** Resumo por dia da Linha do Tempo (app 0.5+) */
+    linhaDoTempo?: (Pick<FotoDia, 'dia' | 'nivel' | 'xp' | 'xpMax' | 'dinheiroCobre' | 'tempoJogadoMin' | 'ficha'> & { quests: number })[];
+  };
   meu: boolean;
 }
 

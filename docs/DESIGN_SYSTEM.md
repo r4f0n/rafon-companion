@@ -30,6 +30,13 @@ Tema dark fantasy da **Aliança**: azul profundo + dourado, com textura sutil de
 
 **Cor do nível** (`corDoNivel`), igual ao jogo: vermelho ≥ +5, laranja ≥ +3, amarelo −2 a +2, verde −5 a −3, cinza abaixo disso.
 
+**Gráficos** (`GraficoLinha.tsx`):
+- uma série: dourado `#e3bd5c`;
+- várias séries, sempre nesta ordem: azul `#3987e5`, laranja `#d95926`, verde-água `#199e70`. Conferidas no validador de daltonismo contra o fundo `noite-850` (todas passam);
+- linha de 2px, ponto de 8px com anel do fundo, grade `noite-700`, rótulos `texto-suave`. Nunca dois eixos Y: medidas diferentes viram gráficos separados;
+- texto nunca na cor da série; com 2+ séries, legenda + nome na ponta da linha;
+- subiu = ▲ `st-concluida`, caiu = ▼ `st-perigo` (sempre com a seta, nunca só a cor).
+
 ## Tipografia
 - Títulos: **Cinzel** (`font-titulo`), 500/700
 - Corpo: **Inter Variable** (`font-corpo`)

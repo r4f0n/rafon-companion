@@ -7,7 +7,7 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `GET /api/saude` | — | `{ ok, pasta }` | diagnóstico |
 | `GET /api/dados` | — | `DadosJogo` (quests, zonas, cadeias, XP) | `store.carregar` |
 | `POST /api/dados/recarregar` | — | `{ ok, quests }`: relê `data/` sem reiniciar | desenvolvimento |
-| `GET /api/estado` | — | `EstadoSalvo` | `store.carregar` |
+| `GET /api/estado` | — | `EstadoSalvo` (inclui `linhaDoTempo` de cada personagem, desde a versão 3) | `store.carregar`, tela Linha do Tempo |
 | `PATCH /api/config` | `{ tamanhoFonte?, sons?, iniciarComWindows? }` | `Config` | Tela Config |
 | `PATCH /api/personagens/:id` | `{ nivel?, xpAtual?, tempoJogadoMin? }` | `Personagem`. 400 se fora dos limites | Barra do personagem, tela Personagem |
 | `PATCH /api/personagens/:id/coach` | `{ nivelTreinado?, talentosGastos?, pedraRegresso?, pontoDeVoo?: {id, tem}, marcarFeito?, desmarcarFeito?, pausarHoras? }` | `Personagem` | Alertas do Coach, tela Coach |
@@ -36,4 +36,4 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 - Concluir uma quest soma `quest.xp`. Sair de "concluída" subtrai.
 - "Concluir anteriores" não mexe no XP.
 - Toda alteração grava em disco antes de responder.
-- **Nuvem:** o servidor fala com o Supabase (`server/nuvem.ts`). O arquivo local é sempre o principal: a nuvem só recebe uma cópia (nível, XP, quests e o resumo do jogo; diário e histórico ficam no PC) e nunca sobrescreve nada aqui. As tabelas e o RLS estão em `supabase/parte-*.sql`.
+- **Nuvem:** o servidor fala com o Supabase (`server/nuvem.ts`). O arquivo local é sempre o principal: a nuvem só recebe uma cópia (nível, XP, quests, o resumo do jogo e um resumo por dia da Linha do Tempo em `dados.linhaDoTempo`; diário, histórico, peças e acontecimentos ficam no PC). Não precisou de SQL novo: vai no campo `dados` (jsonb, até 500 KB) e nunca sobrescreve nada aqui. As tabelas e o RLS estão em `supabase/parte-*.sql`.

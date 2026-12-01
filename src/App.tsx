@@ -11,6 +11,7 @@ import { EmBreve } from './telas/EmBreve';
 import { TelaHoje } from './telas/TelaHoje';
 import { TelaCoach } from './telas/TelaCoach';
 import { TelaDiario } from './telas/TelaDiario';
+import { TelaLinhaDoTempo } from './telas/TelaLinhaDoTempo';
 import { PainelCoach } from './componentes/PainelCoach';
 import { useNotificacoesCoach, useProximoPassoDaBandeja, useSincronizacao } from './ganchos';
 import { desktop } from './desktop';
@@ -20,6 +21,7 @@ const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'hoje', icone: '📅', nome: 'Hoje' },
   { tela: 'coach', icone: '🦉', nome: 'Coach' },
   { tela: 'personagem', icone: '🧙', nome: 'Personagem' },
+  { tela: 'linha', icone: '⏳', nome: 'Linha do Tempo' },
   { tela: 'diario', icone: '📜', nome: 'Diário' },
   { tela: 'config', icone: '⚙️', nome: 'Config' },
 ];
@@ -134,6 +136,7 @@ export function App() {
               {tela === 'coach' && <TelaCoach />}
               {tela === 'diario' && <TelaDiario />}
               {tela === 'personagem' && <TelaPersonagem />}
+              {tela === 'linha' && <TelaLinhaDoTempo />}
               {tela === 'config' && <TelaConfig />}
               {item.fase && <EmBreve nome={item.nome} icone={item.icone} fase={item.fase} />}
             </motion.div>

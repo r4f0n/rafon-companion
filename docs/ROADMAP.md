@@ -51,6 +51,16 @@
 - Mostra o progresso dos objetivos no cartão da quest, "Direto do jogo" no Personagem e as quests fora do mapa.
 - ⚠️ A confirmar: o número `## Interface` do `.toc` (16001 foi deduzido). Peça ao Rafa o resultado de `/dump select(4, GetBuildInfo())`.
 
+## Linha do Tempo ✅ (app 0.5.0, addon 1.24.0)
+- Tela "⏳ Linha do Tempo": ficha de hoje, nota de força (+% desde a semana passada), **Evolução desde a criação** (0% no nível 1 → hoje, um ponto por dia), nível, nota e atributos ao longo do tempo, "como eu estava × como estou" e cartões por dia, semana e mês
+- Addon anota a ficha (Int, Esp, Vig, armadura, vida, mana, dano/cura mágicos, crítico) e os acontecimentos com horário
+- Progresso v3: fotos do dia, sessões acumuladas e acontecimentos. Aproveitou as cópias de segurança de 29/11, 30/11 e 01/12
+- ⚠️ Pendências:
+  - antes de 29/11 não há dados: o gráfico liga "Criação" direto ao 1º dia;
+  - a nota e a ficha só começam depois do addon 1.24 no jogo;
+  - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
+  - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
+
 ## Fase 5: dupla online (Supabase + Vercel)
 - ✅ 5.1 Nuvem: SQL (`supabase/`), login por email e senha, envio automático da cópia, criar/entrar em dupla por código, lista dos personagens da dupla (Config)
 - 5.2 Site na Vercel para ver a dupla de qualquer lugar (celular)

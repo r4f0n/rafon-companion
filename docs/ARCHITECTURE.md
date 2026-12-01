@@ -56,6 +56,9 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 | `server/index.ts` | Rotas da API, proteção de Host, servir `dist/`, abrir o navegador |
 | `server/dados.ts` | Junta `mundo.json` + `cadeias-*.json` + `quests/*.json` + `xp-cata.json` |
 | `server/armazenamento.ts` | Progresso: escrita atômica, backup diário (guarda 14) e migrações |
+| `server/linhaDoTempo.ts` | Linha do Tempo: foto do dia, sessões acumuladas, acontecimentos sem duplicar, cópias antigas |
+| `shared/dias.ts` | Datas no horário do PC (dia, semana, mês) |
+| `src/logica/linhaDoTempo.ts` | Cartões do dia, resumo por semana/mês, nota de força, evolução até o 60, comparação |
 | `src/store.ts` | Estado das telas (Zustand) e ações que chamam a API |
 | `src/logica/quests.ts` | Próximo passo, status, cor de nível, quest serve para a classe/raça |
 | `src/logica/layoutMapa.ts` | Monta os nós e as ligações do mapa (Região → Zona → Cadeia → Quest) |
@@ -84,6 +87,16 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 
 ### "Já fiz todas as anteriores"
 `POST .../concluir-anteriores` marca todos os pré-requisitos (recursivo) como concluídos **sem somar XP**. Serve para alinhar o app com o jogo de uma vez.
+
+### Linha do Tempo (desde a versão 3 do arquivo)
+Cada personagem tem `linhaDoTempo` em `progresso.json`:
+- **`fotos[AAAA-MM-DD]`**: o último estado lido naquele dia (nível, XP, XP máx., ouro, quests do mapa, magias, talentos, equipamento, reputações, ficha). Dia = horário do PC. A foto mais nova do dia substitui a anterior.
+- **`sessoes`**: todas as sessões já lidas. O addon só guarda as 30 últimas, o app guarda todas (chave = início).
+- **`eventos`**: acontecimentos com horário vindos do addon 1.24+ (nível, quest, peça, morte, zona nova), com uma `chave` única (`tipo|horário|ref`). Ler o mesmo arquivo de novo não duplica.
+- Quem grava: `sincronizarComJogo` (a cada leitura do jogo). A migração v2 → v3 cria a foto de agora. Ao abrir, `importarCopiasAntigas` aproveita `backups/progresso-*.json` como fotos dos dias passados (uma vez só; as cópias não são mexidas).
+- O cartão de cada dia sai da diferença entre a foto do dia e a anterior, mais os acontecimentos e as sessões que terminaram nele.
+- **Nota de força** = Int + Esp + Dano mágico + 0,6 × Vig + 0,02 × Armadura (pesos da nota das peças do addon). Só existe com a ficha (addon 1.24+).
+- **Evolução até o 60** = (nível − 1 + XP ÷ XP máx.) ÷ 59. Sem XP máx. (fotos antigas) conta só os níveis e mostra ⚠️. A tabela de XP do app (Cataclysm, não conferida) não é usada.
 
 ### Layout do mapa
 - Zonas empilhadas de cima para baixo, na ordem de `mundo.json`.

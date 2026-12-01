@@ -168,3 +168,118 @@ RC.extras.mortesTotal = function(anterior)
   if sessao.mortesBase == nil then sessao.mortesBase = anterior or 0 end
   return sessao.mortesBase + sessao.mortes
 end
+
+
+-- ---------- 1.24.0: ficha do personagem e acontecimentos (para a Linha do Tempo do app) ----------
+-- Só LÊ, com a API oficial. Valor "secreto" ou função que não existe = fica sem anotar (o app mostra ⚠️).
+local function numero(v)
+  if type(v) ~= "number" then return nil end
+  if issecretvalue and issecretvalue(v) then return nil end
+  return v
+end
+
+--- Atributos da ficha (o que aparece no "C" do jogo, já com equipamento e buffs)
+RC.extras.ficha = function()
+  local f = { lidoEm = time() }
+  if UnitStat then
+    local nomes = { "forca", "agilidade", "vigor", "intelecto", "espirito" }
+    for i = 1, 5 do
+      local _, total = UnitStat("player", i)
+      f[nomes[i]] = numero(total)
+    end
+  end
+  if UnitArmor then
+    local _, total = UnitArmor("player")
+    f.armadura = numero(total)
+  end
+  if UnitHealthMax then f.vida = numero(UnitHealthMax("player")) end
+  if UnitPowerMax then f.mana = numero(UnitPowerMax("player", 0)) end
+  if GetSpellBonusDamage then
+    -- maior bônus entre as escolas de magia (2 = Sagrado ... 6 = Sombra)
+    local maior
+    for escola = 2, 7 do
+      local v = numero(GetSpellBonusDamage(escola))
+      if v and (not maior or v > maior) then maior = v end
+    end
+    f.danoMagico = maior
+  end
+  if GetSpellBonusHealing then f.cura = numero(GetSpellBonusHealing()) end
+  if GetSpellCritChance then
+    local c = numero(GetSpellCritChance(2))
+    if c then f.critico = math.floor(c * 100 + 0.5) / 100 end
+  end
+  return f
+end
+
+-- Acontecimentos com horário (últimos 200), guardados no próprio personagem: RafonCompanionDB.personagens[nome].eventos
+local eventos
+local function listaEventos()
+  if not eventos then
+    local p = RafonCompanionDB.personagens and RafonCompanionDB.personagens[RC.chave()]
+    eventos = (p and p.eventos) or {}
+  end
+  return eventos
+end
+
+--- RC.anotarEvento("nivel" | "quest" | "peca" | "morte" | "zona", { ...campos })
+function RC.anotarEvento(tipo, dados)
+  local lista = listaEventos()
+  dados = dados or {}
+  dados.t = tipo
+  dados.em = time()
+  dados.nv = UnitLevel("player")
+  lista[#lista + 1] = dados
+  while #lista > 200 do table.remove(lista, 1) end
+  local p = RafonCompanionDB.personagens and RafonCompanionDB.personagens[RC.chave()]
+  if p then p.eventos = lista end
+end
+RC.extras.eventos = function() return listaEventos() end
+
+local function zonaAtual() return (GetRealZoneText and GetRealZoneText()) or "" end
+
+RC.ouvir("PLAYER_LEVEL_UP", function(_, nivel) RC.anotarEvento("nivel", { v = nivel }) end)
+RC.ouvir("QUEST_TURNED_IN", function(_, id, xp, dinheiro) RC.anotarEvento("quest", { id = id, xp = xp, din = dinheiro }) end)
+RC.ouvir("PLAYER_DEAD", function() RC.anotarEvento("morte", { z = zonaAtual() }) end)
+
+-- Zona nova: a primeira vez que pisa nela (na 1ª vez com o addon, só guarda onde já está, sem aviso)
+local function conferirZona()
+  local db = RafonCompanionDB
+  local z = zonaAtual()
+  if z == "" then return end
+  db.zonasVisitadas = db.zonasVisitadas or {}
+  local minhas = db.zonasVisitadas[RC.chave()]
+  if not minhas then
+    db.zonasVisitadas[RC.chave()] = { [z] = true }
+    return
+  end
+  if not minhas[z] then
+    minhas[z] = true
+    RC.anotarEvento("zona", { z = z })
+  end
+end
+RC.ouvir("ZONE_CHANGED_NEW_AREA", conferirZona)
+
+-- Peça trocada: compara cada lugar com o que estava antes
+local equipAntes
+local function lerSlot(slot)
+  local link = GetInventoryItemLink and GetInventoryItemLink("player", slot)
+  if not link then return false end
+  local nome, qualidade = nomeDoItem(link)
+  nome = nome or (type(link) == "string" and link:match("%[(.-)%]")) or "?"
+  if not qualidade and GetInventoryItemQuality then qualidade = GetInventoryItemQuality("player", slot) end
+  return { nome = nome, q = qualidade or 0 }
+end
+RC.ouvir("PLAYER_ENTERING_WORLD", function()
+  equipAntes = {}
+  for slot = 1, 19 do equipAntes[slot] = lerSlot(slot) end
+  conferirZona()
+end)
+RC.ouvir("PLAYER_EQUIPMENT_CHANGED", function(_, slot)
+  if not equipAntes or type(slot) ~= "number" or slot < 1 or slot > 19 then return end
+  local antes, depois = equipAntes[slot], lerSlot(slot)
+  equipAntes[slot] = depois
+  if slot == 4 or slot == 19 then return end -- camisa e tabardo não contam
+  local de, para = antes and antes.nome or nil, depois and depois.nome or nil
+  if de == para then return end
+  RC.anotarEvento("peca", { s = slot, de = de, para = para, q = depois and depois.q or nil })
+end)

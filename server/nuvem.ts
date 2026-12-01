@@ -134,7 +134,14 @@ export async function sair() {
   if (sb) await sb.auth.signOut();
 }
 
-/** O que vai para a nuvem: nível, XP, quests e o resumo do jogo. Diário e histórico ficam só no PC. */
+/** Cópia enxuta da Linha do Tempo: um resumo por dia (sem a lista de peças, quests e magias), para caber no limite da nuvem */
+function linhaResumida(p: Personagem) {
+  return Object.values(p.linhaDoTempo?.fotos ?? {})
+    .sort((a, b) => a.dia.localeCompare(b.dia))
+    .map((f) => ({ dia: f.dia, nivel: f.nivel, xp: f.xp, xpMax: f.xpMax, quests: f.quests.length, dinheiroCobre: f.dinheiroCobre, tempoJogadoMin: f.tempoJogadoMin, ficha: f.ficha }));
+}
+
+/** O que vai para a nuvem: nível, XP, quests, o resumo do jogo e o resumo diário da Linha do Tempo. Diário e histórico ficam só no PC. */
 function resumo(p: Personagem) {
   return {
     p_id_local: p.id,
@@ -144,7 +151,7 @@ function resumo(p: Personagem) {
     p_nivel: p.nivel,
     p_xp_atual: Math.max(0, Math.round(p.xpAtual)),
     p_zona: p.jogo?.zona ?? null,
-    p_dados: { quests: p.quests, jogo: p.jogo ?? null },
+    p_dados: { quests: p.quests, jogo: p.jogo ?? null, linhaDoTempo: linhaResumida(p) },
   };
 }
 

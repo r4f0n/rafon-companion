@@ -217,6 +217,7 @@ console.log('\nDo jogo ao app (ponta a ponta):');
     estado.personagens['rafon-bruxo'] = {
       id: 'rafon-bruxo', nome: 'Rafon Bruxo', raca: 'Gnomo', classe: 'Sacerdote', faccao: 'Aliança', base: 'Altaforja', nivel: 10, xpAtual: 0,
       quests: {}, historico: [], criadoEm: '', coach: coachInicial(), diario: [], tempoJogadoMin: 0,
+      linhaDoTempo: { fotos: {}, eventos: [], sessoes: [] },
     };
     const r = sincronizarComJogo(estado, carregarDadosJogo());
     const pj = estado.personagens['rafon-bruxo'];
@@ -225,6 +226,8 @@ console.log('\nDo jogo ao app (ponta a ponta):');
     ok(pj.jogo?.equipamento?.some((e) => e.nome === 'Toga Gasta' && e.local === 'Peito') === true, 'equipamento chega no app');
     ok(pj.jogo?.bolsas?.missao[0]?.qtd === 7 && pj.jogo?.reputacoes?.[0]?.nome === 'Altaforja', 'bolsas e reputações chegam no app');
     ok((pj.jogo?.sessoes?.length ?? 0) === 1 && pj.jogo?.mortesTotal === 1, 'sessões e mortes chegam no app');
+    const fotosLinha = Object.values(pj.linhaDoTempo.fotos);
+    ok(fotosLinha.length === 1 && fotosLinha[0].origem === 'jogo' && fotosLinha[0].nivel === 11 && fotosLinha[0].xpMax === 8700 && pj.linhaDoTempo.sessoes.length === 1, 'Linha do Tempo: foto do dia e sessão guardadas');
     const st = statusJogo(estado);
     ok(st.diagnostico?.tocJogo === 16001 && st.diagnostico.eventosIgnorados.includes('QUEST_REMOVED'), 'app lê o diagnóstico do addon');
   } finally {
@@ -701,6 +704,51 @@ ok(json<string>('GetMinimapShape()') === 'SQUARE', 'em combate não mexe no mini
 rodar(`_disparar("PLAYER_REGEN_ENABLED")`, 'saiu do combate');
 ok(json<string>('GetMinimapShape()') === 'ROUND', 'ajusta quando a luta acaba');
 rodar(`RafonCompanion.definirOpcao("minimapa", true)`, 'religa');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\n1.24.0 (ficha e acontecimentos para a Linha do Tempo):');
+rodar(
+  `
+  UnitStat = function(u, i) local v = ({ 20, 18, 25, 41, 39 })[i] return v, v, 0, 0 end
+  UnitArmor = function() return 120, 135 end
+  UnitHealthMax = function() return 300 end
+  UnitPowerMax = function() return 520 end
+  GetSpellBonusDamage = function(escola) if escola == 6 then return 12 end return 3 end
+  GetSpellBonusHealing = function() return 9 end
+  GetSpellCritChance = function() return 2.3456 end
+  RafonCompanion.registrar("teste ficha")`,
+  'ficha',
+);
+const ficha = json<Qualquer>('RafonCompanionDB.personagens.Rafon.ficha');
+ok(
+  ficha?.intelecto === 41 && ficha.espirito === 39 && ficha.vigor === 25 && ficha.armadura === 135 && ficha.vida === 300 && ficha.mana === 520 && ficha.danoMagico === 12 && ficha.cura === 9 && ficha.critico === 2.35,
+  `ficha lida da API (${JSON.stringify(ficha)})`,
+);
+rodar(`local real = issecretvalue issecretvalue = function(v) return v == 300 end RafonCompanion.registrar("secreto") issecretvalue = real`, 'vida secreta');
+ok(json('RafonCompanionDB.personagens.Rafon.ficha.vida') === null && json<number>('RafonCompanionDB.personagens.Rafon.ficha.mana') === 520, 'valor secreto fica sem anotar (o resto continua)');
+rodar(
+  `
+  _VESTIDO[5] = "item:robeVelha"
+  _disparar("PLAYER_ENTERING_WORLD", false, true)
+  _disparar("PLAYER_LEVEL_UP", 12)
+  _disparar("QUEST_TURNED_IN", 418, 900, 250)
+  _disparar("PLAYER_DEAD")
+  _VESTIDO[5] = "item:robeNova"
+  _disparar("PLAYER_EQUIPMENT_CHANGED", 5, true)
+  GetRealZoneText = function() return "Pantanal" end
+  _disparar("ZONE_CHANGED_NEW_AREA")
+  _disparar("ZONE_CHANGED_NEW_AREA")
+  _rodarTimers()
+  RafonCompanion.registrar("acontecimentos")`,
+  'acontecimentos',
+);
+const evs = json<Qualquer[]>('RafonCompanionDB.personagens.Rafon.eventos') ?? [];
+const ultimoEv = (t: string) => [...evs].reverse().find((e) => e.t === t);
+ok(ultimoEv('nivel')?.v === 12 && typeof ultimoEv('nivel')?.em === 'number', 'anota "subiu de nível" com horário');
+ok(ultimoEv('quest')?.id === 418 && ultimoEv('quest')?.xp === 900 && ultimoEv('quest')?.din === 250, 'anota a quest entregue com XP e dinheiro');
+ok(ultimoEv('morte')?.z === 'Loch Modan', 'anota a morte com a zona');
+ok(ultimoEv('peca')?.s === 5 && ultimoEv('peca')?.de === 'Toga Gasta' && ultimoEv('peca')?.para === 'Toga do Aprendiz', 'anota a peça trocada (de → para)');
+ok(evs.filter((e) => e.t === 'zona' && e.z === 'Pantanal').length === 1, 'zona nova anotada uma vez só');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 // ---- (testes das fases seguintes entram aqui) ----

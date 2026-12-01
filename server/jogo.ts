@@ -7,6 +7,7 @@ import type { DadosJogo, EstadoSalvo, InfoJogo, Personagem, ResultadoSincronia, 
 import { comoLista, lerSavedVariables } from './luaSavedVariables';
 import { pastaRaiz } from './dados';
 import { gerarLuaDadosAddon } from './dadosAddon';
+import { fotoDoPersonagem, guardarFoto, juntarEventos, juntarSessoes, lerFicha } from './linhaDoTempo';
 
 const NOME_ADDON = 'RafonCompanion';
 
@@ -150,6 +151,8 @@ interface FotoAddon {
   reputacoes?: unknown;
   sessoes?: unknown;
   mortesTotal?: number;
+  ficha?: unknown;
+  eventos?: unknown;
   atualizado?: number;
 }
 
@@ -318,8 +321,15 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
       zona: String(s.zona ?? ''),
     })),
     mortesTotal: Number(foto.mortesTotal ?? 0),
+    xpMax: Number(foto.xpMax ?? 0) || undefined,
+    ficha: lerFicha(foto.ficha),
   };
   p.jogo = info;
+
+  // Linha do Tempo: foto do dia (a mais nova vence), sessões acumuladas e acontecimentos sem duplicar
+  guardarFoto(p.linhaDoTempo, fotoDoPersonagem(p, 'jogo'));
+  juntarSessoes(p.linhaDoTempo, info.sessoes);
+  juntarEventos(p.linhaDoTempo, comoLista<Record<string, unknown>>(foto.eventos));
 
   const partes = [];
   if (questsNovas) partes.push(`${questsNovas} quests concluídas`);
