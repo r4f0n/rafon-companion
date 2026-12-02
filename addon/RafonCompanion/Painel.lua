@@ -710,7 +710,11 @@ local function linhaAcao(a)
   local linhas = {}
   if a.tipo == "pegar" then
     local depois = a.depois and (RC.CINZA .. " (após entregar)|r") or ""
-    linhas[1] = "   " .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. depois
+    local selo = ""
+    local v = RC.opcao("valeAPena") and RC.valeAPena and RC.valeAPena(a.id)
+    local s = v and v.selo and RC.SELOS[v.selo]
+    if s then selo = "  " .. (s.icone and ("|T" .. s.icone .. ":12:12|t ") or "") .. s.cor .. (v.selo == "vale" and "vale" or v.selo == "depois" and "depois" or "pular") .. "|r" end
+    linhas[1] = "   " .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. selo .. depois
     if a.q.ob and a.q.ob ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Faça: " .. curto(a.q.ob, 120) .. "|r" end
     if a.q.rc and a.q.rc.n and a.q.rc.n ~= (a.q.da and a.q.da.n) then
       linhas[#linhas + 1] = "        " .. RC.CINZA .. "Entregue: " .. a.q.rc.n .. (a.q.rc.zn and a.q.rc.zn ~= "" and (" (" .. a.q.rc.zn .. ")") or "") .. "|r"

@@ -829,3 +829,167 @@ RC.comandos.minimapa = function(resto)
   print(RC.COR .. "Rafon Companion|r: tamanho do minimapa " .. math.floor(ui.minimapaEscala * 100) .. "%. (/rafon minimapa maior | menor)")
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon minimapa [maior|menor]"
+
+-- ---------- 1.31.0: "VALE A PENA?" ----------
+-- Quando um NPC oferece uma quest (ou você abre uma no diário), um quadrinho ao lado diz se ela
+-- vale a pena AGORA, com os motivos. Regras combinadas com o Rafa (02/12/2026):
+--   VALE A PENA: rota principal, OU no seu nível (de 2 abaixo a 2 acima: XP cheio), OU recompensa boa p/ Sacerdote
+--   DEPOIS:      3 ou mais níveis acima (diz em que nível voltar)
+--   PODE PULAR:  5 ou mais níveis abaixo e sem recompensa boa (rende pouco XP)
+-- Quest fora do mapa do app: "o app ainda não conhece", sem selo. Só MOSTRA: pegar ou não é com você.
+RC.SELOS = {
+  vale = { titulo = "VALE A PENA AGORA", cor = "|cff4fbf86", r = 0.31, g = 0.75, b = 0.53, icone = "Interface\\RaidFrame\\ReadyCheck-Ready" },
+  depois = { titulo = "DEIXE PARA DEPOIS", cor = "|cfff2b84b", r = 0.95, g = 0.72, b = 0.29, icone = "Interface\\RaidFrame\\ReadyCheck-Waiting" },
+  pular = { titulo = "PODE PULAR", cor = "|cffa8b0c6", r = 0.66, g = 0.69, b = 0.78, icone = nil },
+}
+
+local function recompensaBoa(q)
+  if RC.outraClasse then return nil end -- "boa" foi avaliado para Sacerdote
+  for _, it in ipairs(q.rw or {}) do
+    if it.b then return it.n end
+  end
+  return nil
+end
+
+local function naRotaDoDia(id)
+  if not (RC.opcao("rota") and RC.rota) then return false end
+  for _, p in ipairs(RC.rota().paradas or {}) do
+    for _, a in ipairs(p.acoes) do if a.id == id then return true end end
+  end
+  return false
+end
+
+--- { selo = "vale"|"depois"|"pular"|nil, motivos = {...} } para a quest (id do Wowhead)
+function RC.valeAPena(id)
+  local q = id and RC.questDoRoteiro and RC.questDoRoteiro(id)
+  if not q then return { motivos = { "O app ainda não conhece essa quest (fora do mapa). Mande um print para o Claude." } } end
+  local nivel = UnitLevel("player") or 1
+  local nv = q.nv or nivel
+  local boa = recompensaBoa(q)
+  local m = {}
+  local selo
+  if nv >= nivel + 3 then
+    selo = "depois"
+    m[#m + 1] = "Difícil agora (nível " .. nv .. "): volte no nível " .. math.max(nivel + 1, nv - 2) .. "."
+  elseif q.p then
+    selo = "vale"
+    m[#m + 1] = "Rota principal da zona" .. (q.r and (" (passo " .. q.r .. ")") or "") .. "."
+  elseif nv >= nivel - 2 then
+    selo = "vale"
+    m[#m + 1] = "Nível " .. nv .. " para você no " .. nivel .. ": XP cheio."
+  elseif boa then
+    selo = "vale"
+  elseif nv <= nivel - 5 then
+    selo = "pular"
+    m[#m + 1] = "Rende pouco XP no seu nível (quest " .. nv .. ")."
+  else
+    selo = "vale"
+    m[#m + 1] = "Nível " .. nv .. ": XP um pouco menor, mas ainda vale."
+  end
+  if not q.p and selo ~= "depois" then m[#m + 1] = "Opcional (fora da rota principal)." end
+  if q.xp then m[#m + 1] = "+" .. RC.num(q.xp) .. " XP ao entregar." end
+  if boa then m[#m + 1] = "Recompensa boa para você: " .. boa .. "." end
+  if naRotaDoDia(q.id or id) then m[#m + 1] = "Fica perto: já está na sua Rota do dia." end
+  return { selo = selo, motivos = m, nome = q.n }
+end
+
+-- Quadrinho ao lado da janela da quest
+local quadroVale
+local function criarQuadroVale()
+  quadroVale = CreateFrame("Frame", "RafonValeAPena", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  quadroVale:SetSize(240, 80)
+  quadroVale:SetFrameStrata("DIALOG")
+  if quadroVale.SetBackdrop then
+    quadroVale:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 2 })
+    quadroVale:SetBackdropColor(0.04, 0.07, 0.13, 0.95)
+  end
+  quadroVale.icone = quadroVale:CreateTexture(nil, "OVERLAY")
+  quadroVale.icone:SetSize(22, 22)
+  quadroVale.icone:SetPoint("TOPLEFT", 10, -9)
+  quadroVale.titulo = quadroVale:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  quadroVale.titulo:SetPoint("LEFT", quadroVale.icone, "RIGHT", 6, 0)
+  quadroVale.texto = quadroVale:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  quadroVale.texto:SetPoint("TOPLEFT", 12, -38)
+  quadroVale.texto:SetWidth(218)
+  quadroVale.texto:SetJustifyH("LEFT")
+  if quadroVale.texto.SetSpacing then quadroVale.texto:SetSpacing(2) end
+  quadroVale:Hide()
+  RC.quadroVale = quadroVale
+end
+
+--- Mostra o selo da quest ao lado da janela "ancora" (ou some, com id nil)
+function RC.mostrarValeAPena(id, ancora)
+  if not quadroVale then criarQuadroVale() end
+  if not id or not RC.opcao("valeAPena") then quadroVale:Hide() return end
+  local v = RC.valeAPena(id)
+  local s = v.selo and RC.SELOS[v.selo]
+  quadroVale.icone:SetShown(s ~= nil and s.icone ~= nil)
+  if s and s.icone then quadroVale.icone:SetTexture(s.icone) end
+  quadroVale.titulo:ClearAllPoints()
+  if s and s.icone then quadroVale.titulo:SetPoint("LEFT", quadroVale.icone, "RIGHT", 6, 0) else quadroVale.titulo:SetPoint("TOPLEFT", 12, -12) end
+  quadroVale.titulo:SetText(s and (s.cor .. s.titulo .. "|r") or (RC.CINZA .. "QUEST NOVA PARA O APP|r"))
+  local linhas = {}
+  for _, l in ipairs(v.motivos) do linhas[#linhas + 1] = "- " .. l end
+  quadroVale.texto:SetText(table.concat(linhas, "\n"))
+  if quadroVale.SetBackdropBorderColor then
+    if s then quadroVale:SetBackdropBorderColor(s.r, s.g, s.b, 0.9) else quadroVale:SetBackdropBorderColor(0.66, 0.69, 0.78, 0.6) end
+  end
+  quadroVale:SetHeight(((quadroVale.texto.GetStringHeight and quadroVale.texto:GetStringHeight()) or (#linhas * 14)) + 50)
+  quadroVale:ClearAllPoints()
+  if ancora and ancora.IsShown and ancora:IsShown() then
+    quadroVale:SetPoint("TOPLEFT", ancora, "TOPRIGHT", 4, -20)
+  else
+    quadroVale:SetPoint("RIGHT", UIParent, "CENTER", -260, 120)
+  end
+  quadroVale:Show()
+  RC.ultimoVale = v
+end
+
+-- NPC oferece a quest (janela de diálogo da quest)
+local function idDaQuestOferecida() return GetQuestID and GetQuestID() or nil end
+RC.ouvir("QUEST_DETAIL", function() RC.mostrarValeAPena(idDaQuestOferecida(), QuestFrame) end)
+for _, ev in ipairs({ "QUEST_FINISHED", "QUEST_ACCEPTED", "GOSSIP_CLOSED" }) do
+  RC.ouvir(ev, function() if quadroVale then quadroVale:Hide() end end)
+end
+
+-- Quest aberta no diário: confere a cada meio segundo a quest selecionada
+local JANELAS_DIARIO = { "QuestLogFrame", "QuestMapFrame", "QuestLogDetailFrame" }
+local ultimoDiario
+local function questSelecionadaNoDiario()
+  if C_QuestLog and C_QuestLog.GetSelectedQuest then
+    local id = C_QuestLog.GetSelectedQuest()
+    if id and id > 0 then return id end
+  end
+  if GetQuestLogSelection and GetQuestLogTitle then
+    local i = GetQuestLogSelection()
+    if i and i > 0 then
+      local _, _, _, cab, _, _, _, id = GetQuestLogTitle(i)
+      if not cab and id and id > 0 then return id end
+    end
+  end
+  return nil
+end
+function RC.conferirDiarioVale()
+  if QuestFrame and QuestFrame.IsShown and QuestFrame:IsShown() then return end -- o NPC já está mostrando
+  local janela
+  for _, nome in ipairs(JANELAS_DIARIO) do
+    local f = _G[nome]
+    if type(f) == "table" and f.IsShown and f:IsShown() then janela = f break end
+  end
+  if not janela then
+    if ultimoDiario and quadroVale then quadroVale:Hide() end
+    ultimoDiario = nil
+    return
+  end
+  local id = questSelecionadaNoDiario()
+  if id ~= ultimoDiario then
+    ultimoDiario = id
+    RC.mostrarValeAPena(id, janela)
+  end
+end
+RC.ouvir("PLAYER_LOGIN", function()
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(0.5, function() seguro("vale a pena", RC.conferirDiarioVale) end)
+  end
+end)
+RC.aoMudarOpcao.valeAPena = function(v) if not v and quadroVale then quadroVale:Hide() end end

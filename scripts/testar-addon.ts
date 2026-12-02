@@ -972,6 +972,29 @@ rodar(`TalentFrame:Hide() RafonCompanion.atualizarGuiaTalentos()`, 'fecha janela
 ok(json<boolean>('RafonGuiaTalentos._shown') === false && json<boolean>('RafonBrilhoTalento._shown') === false, 'fechou a janela de Talentos: o quadro some');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.31.0 ("Vale a pena?" ao pegar ou abrir uma quest):');
+const vale = (id: number) => json<Qualquer>(`RafonCompanion.valeAPena(${id})`);
+rodar(`_NIVEL = 15`, 'nível 15');
+ok(vale(255)?.selo === 'depois' && vale(255).motivos[0].includes('volte no nível 17'), `quest 4 níveis acima: deixe para depois (${vale(255)?.motivos?.[0]})`);
+ok(vale(1339)?.selo === 'vale' && vale(1339).motivos.some((m: string) => m.includes('XP cheio')), 'quest no seu nível: vale a pena (XP cheio)');
+ok(vale(291)?.selo === 'pular' && vale(291).motivos.some((m: string) => m.includes('pouco XP')), 'quest opcional 5 níveis abaixo sem recompensa boa: pode pular');
+ok(vale(6387)?.selo === 'vale' && vale(6387).motivos[0].startsWith('Rota principal'), 'quest da rota principal vale a pena mesmo de nível baixo');
+ok(vale(99999)?.selo === undefined && vale(99999).motivos[0].includes('não conhece'), 'quest fora do mapa: sem selo, avisa que o app não conhece');
+rodar(`CreateFrame("Frame", "QuestFrame") GetQuestID = function() return 255 end _disparar("QUEST_DETAIL")`, 'npc oferece');
+ok(json<boolean>('RafonValeAPena._shown') === true && limpa(json<string>('RafonValeAPena.titulo._texto')) === 'DEIXE PARA DEPOIS', 'NPC oferece a quest: o quadrinho aparece do lado');
+rodar(`_disparar("QUEST_FINISHED")`, 'fecha npc');
+ok(json<boolean>('RafonValeAPena._shown') === false, 'fechou a conversa: o quadrinho some');
+rodar(`QuestFrame:Hide() CreateFrame("Frame", "QuestLogFrame") C_QuestLog.GetSelectedQuest = function() return 418 end RafonCompanion.conferirDiarioVale()`, 'diário');
+ok(json<boolean>('RafonValeAPena._shown') === true && limpa(json<string>('RafonValeAPena.titulo._texto')) === 'VALE A PENA AGORA', 'quest aberta no diário também ganha o selo');
+rodar(`QuestLogFrame:Hide() RafonCompanion.conferirDiarioVale()`, 'fecha diário');
+ok(json<boolean>('RafonValeAPena._shown') === false, 'fechou o diário: o quadrinho some');
+rodar(`RafonCompanion.definirOpcao("valeAPena", false) GetQuestID = function() return 1339 end _disparar("QUEST_DETAIL")`, 'desligado');
+ok(json<boolean>('RafonValeAPena._shown') === false, 'caixinha "Vale a pena?" desligada: não aparece');
+rodar(`RafonCompanion.definirOpcao("valeAPena", true) RafonCompanion.rota(true) RafonCompanion.trocarAba("rota") RafonCompanion.atualizarPainel()`, 'rota com selo');
+const rotaTxt = limpa(json<string[]>('(function() local r = {} for _, b in ipairs(RafonCompanion.painel.rotaParadas) do r[#r + 1] = b.texto._texto end return r end)()').join('\n'));
+ok(/Pegar: .+ (vale|depois|pular)/.test(rotaTxt), 'paradas da Rota com o selo em cada "Pegar"');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

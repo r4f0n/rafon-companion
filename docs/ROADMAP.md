@@ -69,6 +69,9 @@
 - ⚠️ A rota só usa as quests do mapa do app. **Pantanal ainda não está no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
 - ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
 
+## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)
+- Selo ao pegar ou abrir uma quest (vale a pena agora / deixe para depois / pode pular) com os motivos, e o mesmo selo nas paradas da Rota
+
 ## Talentos do WoW Forever ✅ (addon 1.30.0, app 0.6.0)
 - Árvore real lida do jogo; build de Sombra nova (51 pontos) no app (tela Coach) e no addon
 - Na janela de Talentos: quadro com o próximo ponto e brilho no ícone
