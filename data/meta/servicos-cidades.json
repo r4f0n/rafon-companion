@@ -6288,6 +6288,32 @@
         "https://www.wowhead.com/classic/pt/object=32349"
       ],
       "verificado": true
+    },
+    {
+      "id": "ventobravo-transmog-1",
+      "categoria": "transmog",
+      "grupo": "comercio",
+      "titulo": "Transmogrificador",
+      "descricao": "Aplica as aparências que você tem (como as do pacote) na sua roupa. Do WoW Forever.",
+      "npcs": [
+        "Fyrenz Vishonar"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        48,
+        84
+      ],
+      "fonte": [
+        "https://www.warcrafttavern.com/forever/guides/transmog/",
+        "https://www.method.gg/wow-forever/how-transmog-works-in-wow-forever-transmogrifier-locations-situations-and-more"
+      ],
+      "verificado": false,
+      "naoVerificado": [
+        "coordenadas: vêm de guia (Warcraft Tavern), não do Wowhead; o Rafa confere no jogo"
+      ],
+      "manual": true
     }
   ]
 }
