@@ -855,6 +855,24 @@ rodar(`_DIARIO_ROTA = {} _POS.mapa = 9999 _disparar("QUEST_LOG_UPDATE") RafonCom
 ok((json<string[]>('_AVISOS_ROTA') ?? []).some((t) => t.startsWith('Rota feita!') && t.includes('estalagem')), 'aviso de fim da rota com a dica da estalagem');
 rodar(`_POS.mapa = 1432`, 'volta mapa');
 
+console.log('\n1.28.0 (seta maior + mapa com medalhas, tracejado e quadro da rota):');
+rodar(`_POS = { mapa = 1432, x = 0.30, y = 0.45 } _disparar("QUEST_LOG_UPDATE") RafonCompanion.mostrarSeta(true) RafonCompanion.atualizarSeta() _rodarTimers() RafonCompanion.atualizarSeta()`, 'seta longe');
+ok(/andando/.test(limpa(json<string>('RafonCompanion.seta.info._texto'))), `seta mostra o tempo andando (${limpa(json<string>('RafonCompanion.seta.info._texto'))})`);
+rodar(`SlashCmdList.RAFONCOMPANION("seta maior")`, 'seta maior');
+ok(json<number>('RafonCompanionDB.ui.seta.escala') === 1.6, '/rafon seta maior aumenta a seta (160%)');
+rodar(`SlashCmdList.RAFONCOMPANION("seta menor")`, 'seta menor');
+ok(json<number>('RafonCompanionDB.ui.seta.escala') === 1.4, '/rafon seta menor diminui');
+rodar(`local l = RafonCompanion.alvoInfo().l _POS = { mapa = l.m, x = l.x / 100, y = l.y / 100 } RafonCompanion.atualizarSeta()`, 'chegou');
+ok(limpa(json<string>('RafonCompanion.seta.texto._texto')) === 'Chegou!' && json<boolean>('RafonCompanion.seta.brilho._shown') === true, 'ao chegar: "Chegou!" com brilho');
+rodar(`_POS = { mapa = 1432, x = 0.30, y = 0.45 } RafonCompanion.atualizarMapaMundi()`, 'mapa');
+ok(json<number>('RafonCompanion.tracosVisiveis') >= 1, `mapa: tracejado de você até a parada 1 (${json<number>('RafonCompanion.tracosVisiveis')} traços)`);
+ok(json<boolean>('RafonQuadroRota._shown') === true && limpa(json<string>('RafonQuadroRota.linhas[1].texto._texto')).startsWith('1. '), `mapa: quadro da rota no canto (${limpa(json<string>('RafonQuadroRota.linhas[1].texto._texto'))})`);
+ok(limpa(json<string>('RafonQuadroRota.resumo._texto')).includes('XP'), 'quadro mostra paradas, XP e tempo');
+rodar(`RafonQuadroRota.linhas[2]._scripts.OnClick(RafonQuadroRota.linhas[2])`, 'clica no quadro');
+ok(json<boolean>('RafonCompanion.alvoInfo().manual') === true, 'clicar no quadro do mapa aponta a seta');
+rodar(`RafonQuadroRota.linhas[2]._scripts.OnClick(RafonQuadroRota.linhas[2])`, 'volta');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 rodar(
   `
   _VESTIDO[5] = "item:robeVelha"

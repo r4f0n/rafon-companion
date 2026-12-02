@@ -130,8 +130,18 @@ RC.ouvir("QUEST_TURNED_IN", function() alvoManual = nil end)
 RC.ouvir("QUEST_ACCEPTED", function() alvoManual = nil end)
 
 -- ---------- Seta ----------
-local seta, setaTex, setaTexto, setaNome
+local seta, setaTex, setaTexto, setaNome, setaInfo, setaIcone, setaPlaca, setaBrilho
 local dbSeta
+local PERTO_JARDAS = 30 -- a seta fica verde quando falta pouco
+local ICONE_SETA = {
+  da = "Interface\\GossipFrame\\AvailableQuestIcon",
+  rc = "Interface\\GossipFrame\\ActiveQuestIcon",
+  objetivo = "Interface\\CURSOR\\Attack",
+}
+
+local function aplicarEscalaSeta()
+  if seta and dbSeta then seta:SetScale(dbSeta.escala or 1.4) end
+end
 
 local function criarSeta()
   RafonCompanionDB.ui = RafonCompanionDB.ui or {}
@@ -139,7 +149,7 @@ local function criarSeta()
   dbSeta = RafonCompanionDB.ui.seta
 
   seta = CreateFrame("Frame", "RafonSeta", UIParent)
-  seta:SetSize(56, 76)
+  seta:SetSize(220, 120)
   seta:SetPoint(dbSeta.ponto or "TOP", UIParent, dbSeta.pontoRel or "TOP", dbSeta.x or 0, dbSeta.y or -120)
   seta:SetMovable(true)
   seta:EnableMouse(true)
@@ -152,17 +162,39 @@ local function criarSeta()
     dbSeta.ponto, dbSeta.pontoRel, dbSeta.x, dbSeta.y = p, pr, x, y
   end)
 
+  -- brilho rápido ao chegar
+  setaBrilho = seta:CreateTexture(nil, "BACKGROUND")
+  setaBrilho:SetSize(90, 90)
+  setaBrilho:SetPoint("TOP", 0, 8)
+  setaBrilho:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+  if setaBrilho.SetBlendMode then setaBrilho:SetBlendMode("ADD") end
+  setaBrilho:SetVertexColor(0.31, 0.85, 0.53)
+  setaBrilho:Hide()
+
   setaTex = seta:CreateTexture(nil, "ARTWORK")
-  setaTex:SetSize(42, 42)
+  setaTex:SetSize(64, 64)
   setaTex:SetPoint("TOP")
   setaTex:SetTexture("Interface\\Minimap\\MinimapArrow")
   setaTex:SetVertexColor(0.95, 0.8, 0.35)
 
-  setaTexto = seta:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  setaTexto:SetPoint("TOP", setaTex, "BOTTOM", 0, -1)
-  setaNome = seta:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  setaNome:SetPoint("TOP", setaTexto, "BOTTOM", 0, -1)
-  setaNome:SetWidth(200)
+  -- plaquinha escura atrás dos textos (lê bem em cenário claro)
+  setaPlaca = seta:CreateTexture(nil, "BACKGROUND")
+  setaPlaca:SetColorTexture(0.02, 0.04, 0.09, 0.6)
+
+  setaTexto = seta:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  setaTexto:SetPoint("TOP", setaTex, "BOTTOM", 0, -2)
+  setaIcone = seta:CreateTexture(nil, "OVERLAY")
+  setaIcone:SetSize(16, 16)
+  setaIcone:SetPoint("RIGHT", setaTexto, "LEFT", -4, 0)
+  setaNome = seta:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  setaNome:SetPoint("TOP", setaTexto, "BOTTOM", 0, -2)
+  setaNome:SetWidth(240)
+  setaInfo = seta:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  setaInfo:SetPoint("TOP", setaNome, "BOTTOM", 0, -2)
+  setaInfo:SetWidth(240)
+  setaPlaca:SetPoint("TOPLEFT", setaNome, "TOPLEFT", -6, 26)
+  setaPlaca:SetPoint("BOTTOMRIGHT", setaInfo, "BOTTOMRIGHT", 6, -4)
+  aplicarEscalaSeta()
 
   seta:SetScript("OnEnter", function(self)
     local info = RC.alvoInfo()
@@ -186,7 +218,33 @@ local function criarSeta()
     acumulado = 0
     seguro("seta", RC.atualizarSeta)
   end)
-  RC.seta = { quadro = seta, textura = setaTex, texto = setaTexto, nome = setaNome }
+  RC.seta = { quadro = seta, textura = setaTex, texto = setaTexto, nome = setaNome, info = setaInfo, icone = setaIcone, brilho = setaBrilho }
+end
+
+-- Extras da seta (ícone da ação, tempo andando, progresso do objetivo), recalculados a cada meio segundo
+local extrasEm, extrasTexto, chegouAlvo, brilhoAte = -10, "", nil, 0
+local function agoraSeta() return (GetTime and GetTime()) or 0 end
+local function tempoAndando(dist)
+  local v = (GetUnitSpeed and select(1, GetUnitSpeed("player"))) or 0
+  if type(v) ~= "number" or v < 1 then v = 7 end -- correndo a pé: ~7 jardas por segundo
+  local seg = dist / v
+  if seg < 60 then return "~" .. math.max(5, math.floor(seg / 5 + 0.5) * 5) .. " s andando" end
+  return "~" .. math.floor(seg / 60 + 0.5) .. " min andando"
+end
+local function progressoDoAlvo(id)
+  for _, e in ipairs(RC.roteiroNoDiario() or {}) do
+    if e.id == id then return RC.progressoTexto(e.diario) end
+  end
+  return nil
+end
+function RC.extrasDaSeta(info, dist)
+  local partes = {}
+  if dist and dist > CHEGOU_JARDAS then partes[#partes + 1] = tempoAndando(dist) end
+  if info.tipo == "objetivo" then
+    local prog = progressoDoAlvo(info.id)
+    if prog and prog ~= "" then partes[#partes + 1] = prog end
+  end
+  return table.concat(partes, "  -  ")
 end
 
 function RC.atualizarSeta()
@@ -194,10 +252,13 @@ function RC.atualizarSeta()
   if not dbSeta.ativa then seta:Hide() return end
   local info = RC.alvoInfo()
   if not info then seta:Hide() return end
+  setaIcone:SetTexture(ICONE_SETA[info.tipo] or ICONE_SETA.da)
+  setaBrilho:SetShown(agoraSeta() < brilhoAte)
   if not info.l then
     -- Fazendo a quest: não temos coordenada do objetivo
     setaTex:Hide()
     setaTexto:SetText(RC.CINZA .. "Faça o objetivo|r")
+    setaInfo:SetText(RC.CINZA .. (RC.extrasDaSeta(info, nil) or "") .. "|r")
     setaNome:SetText(info.q.n)
     seta:Show()
     return
@@ -216,15 +277,31 @@ function RC.atualizarSeta()
     return
   end
   if not dist then seta:Hide() return end
+  if agoraSeta() - extrasEm >= 0.5 then
+    extrasTexto = RC.extrasDaSeta(info, dist)
+    extrasEm = agoraSeta()
+  end
+  setaInfo:SetText(RC.CINZA .. extrasTexto .. "|r")
+  local chave = info.id .. info.tipo
   if dist <= CHEGOU_JARDAS then
     setaTex:Hide()
     setaTexto:SetText(RC.VERDE .. "Chegou!|r")
+    if chegouAlvo ~= chave then
+      chegouAlvo = chave
+      brilhoAte = agoraSeta() + 1.5
+      setaBrilho:Show()
+      local cfg = RafonCompanionDB.ui and RafonCompanionDB.ui.coach
+      if PlaySound and not (cfg and cfg.som == false) then seguro("som chegou", PlaySound, (SOUNDKIT and SOUNDKIT.MAP_PING) or 3175) end
+    end
     seta:Show()
     return
   end
+  if chegouAlvo == chave and dist > CHEGOU_JARDAS * 3 then chegouAlvo = nil end -- saiu de perto: pode avisar de novo
   setaTex:Show()
   if angulo and setaTex.SetRotation then setaTex:SetRotation(angulo) end
-  setaTexto:SetText(string.format("%s%d jardas|r", RC.COR, math.floor(dist)))
+  -- dourada longe, verde perto
+  if dist <= PERTO_JARDAS then setaTex:SetVertexColor(0.31, 0.85, 0.53) else setaTex:SetVertexColor(0.95, 0.8, 0.35) end
+  setaTexto:SetText(string.format("%s%d jardas|r", dist <= PERTO_JARDAS and RC.VERDE or RC.COR, math.floor(dist)))
   seta:Show()
 end
 
@@ -242,7 +319,17 @@ function RC.alternarSeta()
   RC.mostrarSeta(not dbSeta.ativa)
   print(RC.COR .. "Rafon Companion|r: seta " .. (dbSeta.ativa and "ligada" or "desligada") .. ".")
 end
-RC.comandos.seta = function() RC.alternarSeta() end
+RC.comandos.seta = function(resto)
+  if resto == "maior" or resto == "menor" then
+    if not dbSeta then return end
+    local e = (dbSeta.escala or 1.4) + (resto == "maior" and 0.2 or -0.2)
+    dbSeta.escala = math.floor(math.max(0.8, math.min(2.6, e)) * 10 + 0.5) / 10
+    aplicarEscalaSeta()
+    print(RC.COR .. "Rafon Companion|r: tamanho da seta " .. math.floor(dbSeta.escala * 100) .. "%. (/rafon seta maior | menor)")
+    return
+  end
+  RC.alternarSeta()
+end
 
 -- ---------- Marcadores (mapa-múndi e minimapa) ----------
 local ICONES = {
@@ -301,14 +388,41 @@ function RC.marcadores()
   return lista
 end
 
+local MASCARA_REDONDA = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+
+--- Círculo de uma cor (com máscara redonda quando o cliente deixa; senão fica quadradinho)
+local function circulo(pai, camada, tamanho, r, g, b, a)
+  local t = pai:CreateTexture(nil, camada)
+  t:SetSize(tamanho, tamanho)
+  t:SetPoint("CENTER")
+  t:SetColorTexture(r, g, b, a)
+  if pai.CreateMaskTexture then
+    local m = pai:CreateMaskTexture()
+    m:SetTexture(MASCARA_REDONDA)
+    m:SetAllPoints(t)
+    if t.AddMaskTexture then t:AddMaskTexture(m) end
+  end
+  return t
+end
+
 local function novoPino(pai, tamanho)
   local b = CreateFrame("Frame", nil, pai)
   b:SetSize(tamanho, tamanho)
   local t = b:CreateTexture(nil, "OVERLAY")
   t:SetAllPoints()
   b.icone = t
-  local n = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  n:SetPoint("BOTTOMRIGHT", 4, -2)
+  -- medalha numerada (paradas da rota): anel dourado, miolo escuro e o número no meio
+  b.brilho = b:CreateTexture(nil, "BACKGROUND")
+  b.brilho:SetSize(tamanho * 2.6, tamanho * 2.6)
+  b.brilho:SetPoint("CENTER")
+  b.brilho:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+  if b.brilho.SetBlendMode then b.brilho:SetBlendMode("ADD") end
+  b.brilho:SetVertexColor(1, 0.85, 0.35)
+  b.anel = circulo(b, "ARTWORK", tamanho * 1.3, 0.89, 0.74, 0.36, 1)
+  b.miolo = circulo(b, "ARTWORK", tamanho * 1.05, 0.04, 0.07, 0.13, 0.95)
+  if b.miolo.SetDrawLayer then b.miolo:SetDrawLayer("ARTWORK", 2) end
+  local n = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  n:SetPoint("CENTER", 0, 0)
   b.numero = n
   b:EnableMouse(true)
   b:SetScript("OnEnter", function(self)
@@ -323,8 +437,36 @@ local function novoPino(pai, tamanho)
   return b
 end
 
+--- Pino comum (ícone) ou medalha numerada (parada da rota). A parada 1 ganha o brilho que pisca.
+local function mostrarPino(p, m)
+  p.dados = m
+  local medalha = m.numero ~= nil
+  p.icone:SetShown(not medalha)
+  p.anel:SetShown(medalha)
+  p.miolo:SetShown(medalha)
+  p.brilho:SetShown(m.numero == 1)
+  p.piscar = m.numero == 1
+  if medalha then
+    p.numero:SetText(RC.COR .. m.numero .. "|r")
+  else
+    p.icone:SetTexture(ICONES[m.tipo])
+    p.numero:SetText("")
+  end
+end
+
+-- A próxima parada pisca de leve (no mapa e no minimapa)
+local pinosMapa, pinosMini = {}, {}
+local pisca = CreateFrame("Frame")
+pisca:SetScript("OnUpdate", function()
+  local a = 0.45 + 0.45 * math.abs(math.sin(((GetTime and GetTime()) or 0) * 3))
+  for _, lista in ipairs({ pinosMapa, pinosMini }) do
+    for _, p in ipairs(lista) do
+      if p.piscar and p:IsShown() then p.brilho:SetAlpha(a) end
+    end
+  end
+end)
+
 -- Mapa-múndi: pinos filhos da tela do mapa, posicionados pela coordenada
-local pinosMapa = {}
 function RC.atualizarMapaMundi()
   if not WorldMapFrame or not WorldMapFrame.ScrollContainer or not WorldMapFrame.ScrollContainer.Child then return end
   local tela = WorldMapFrame.ScrollContainer.Child
@@ -339,23 +481,35 @@ function RC.atualizarMapaMundi()
       n = n + 1
       local p = pinosMapa[n] or novoPino(tela, 18)
       pinosMapa[n] = p
-      p.dados = m
-      p.icone:SetTexture(ICONES[m.tipo])
-      p.numero:SetText(m.numero and (RC.COR .. m.numero .. "|r") or "")
+      mostrarPino(p, m)
       p:ClearAllPoints()
       p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100, -h * m.l.y / 100)
-      p:SetFrameLevel((tela:GetFrameLevel() or 1) + 20)
+      p:SetFrameLevel((tela:GetFrameLevel() or 1) + (m.numero and 30 or 20))
       p:Show()
     end
   end
   RC.pinosMapaVisiveis = n
   seguro("linha da rota", RC.desenharLinhaRota, tela, mapa, w, h)
+  seguro("quadro da rota", RC.atualizarQuadroRota)
 end
 
--- Linha ligando as paradas 1 -> 2 -> 3 no mapa-múndi (só se o cliente tiver CreateLine)
-local linhasMapa = {}
+-- Linhas no mapa-múndi (só se o cliente tiver CreateLine):
+-- dourada ligando as paradas 1 -> 2 -> 3 e tracejada de você até a parada 1
+local linhasMapa, tracos = {}, {}
+local function linha(lista, i, tela, grossura, r, g, b, a)
+  local l = lista[i]
+  if not l then
+    l = tela:CreateLine(nil, "OVERLAY")
+    lista[i] = l
+  end
+  l:SetThickness(grossura)
+  l:SetColorTexture(r, g, b, a)
+  return l
+end
 function RC.desenharLinhaRota(tela, mapa, w, h)
   for _, l in ipairs(linhasMapa) do l:Hide() end
+  for _, l in ipairs(tracos) do l:Hide() end
+  RC.linhasRotaVisiveis, RC.tracosVisiveis = 0, 0
   if not (tela.CreateLine and RC.opcao("rota") and RC.rota) then return end
   local paradas = RC.rota().paradas
   local n = 0
@@ -363,23 +517,102 @@ function RC.desenharLinhaRota(tela, mapa, w, h)
     local a, b = paradas[i - 1].l, paradas[i].l
     if a.m == mapa and b.m == mapa then
       n = n + 1
-      local linha = linhasMapa[n]
-      if not linha then
-        linha = tela:CreateLine(nil, "OVERLAY")
-        linha:SetThickness(3)
-        linha:SetColorTexture(0.89, 0.74, 0.36, 0.75)
-        linhasMapa[n] = linha
-      end
-      linha:SetStartPoint("TOPLEFT", tela, w * a.x / 100, -h * a.y / 100)
-      linha:SetEndPoint("TOPLEFT", tela, w * b.x / 100, -h * b.y / 100)
-      linha:Show()
+      local l = linha(linhasMapa, n, tela, 3, 0.89, 0.74, 0.36, 0.75)
+      l:SetStartPoint("TOPLEFT", tela, w * a.x / 100, -h * a.y / 100)
+      l:SetEndPoint("TOPLEFT", tela, w * b.x / 100, -h * b.y / 100)
+      l:Show()
     end
   end
   RC.linhasRotaVisiveis = n
+  -- tracejado: você -> parada 1
+  local p1 = paradas[1]
+  if not (p1 and p1.l.m == mapa and C_Map and C_Map.GetPlayerMapPosition) then return end
+  local pos = C_Map.GetPlayerMapPosition(mapa, "player")
+  if not pos then return end
+  local px, py = pos:GetXY()
+  if not px or (px == 0 and py == 0) then return end
+  px, py = px * 100, py * 100
+  local dx, dy = p1.l.x - px, p1.l.y - py
+  local total = math.sqrt(dx * dx + dy * dy)
+  if total < 0.5 then return end
+  local TRACO, VAO = 1.6, 1.2 -- em % do mapa
+  local k, d = 0, 0
+  while d < total and k < 60 do
+    local fim = math.min(total, d + TRACO)
+    k = k + 1
+    local l = linha(tracos, k, tela, 2, 1, 1, 1, 0.8)
+    l:SetStartPoint("TOPLEFT", tela, w * (px + dx * d / total) / 100, -h * (py + dy * d / total) / 100)
+    l:SetEndPoint("TOPLEFT", tela, w * (px + dx * fim / total) / 100, -h * (py + dy * fim / total) / 100)
+    l:Show()
+    d = fim + VAO
+  end
+  RC.tracosVisiveis = k
+end
+
+-- Quadro da rota no canto do mapa: resumo + paradas clicáveis (clique = a seta vai para ela)
+local quadroRota
+local MAX_LINHAS_QUADRO = 6
+local function criarQuadroRota()
+  local pai = WorldMapFrame.ScrollContainer
+  quadroRota = CreateFrame("Frame", "RafonQuadroRota", pai, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  quadroRota:SetSize(250, 40)
+  quadroRota:SetPoint("TOPLEFT", pai, "TOPLEFT", 8, -8)
+  quadroRota:SetFrameLevel((pai:GetFrameLevel() or 1) + 50)
+  if quadroRota.SetBackdrop then
+    quadroRota:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+    quadroRota:SetBackdropColor(0.04, 0.07, 0.13, 0.88)
+    quadroRota:SetBackdropBorderColor(0.89, 0.74, 0.36, 0.8)
+  end
+  quadroRota.titulo = quadroRota:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  quadroRota.titulo:SetPoint("TOPLEFT", 8, -6)
+  quadroRota.resumo = quadroRota:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  quadroRota.resumo:SetPoint("TOPLEFT", quadroRota.titulo, "BOTTOMLEFT", 0, -2)
+  quadroRota.linhas = {}
+  for i = 1, MAX_LINHAS_QUADRO do
+    local b = CreateFrame("Button", nil, quadroRota)
+    b:SetSize(236, 15)
+    b:SetPoint("TOPLEFT", quadroRota.resumo, "BOTTOMLEFT", 0, -3 - (i - 1) * 16)
+    b.texto = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.texto:SetAllPoints()
+    b.texto:SetJustifyH("LEFT")
+    b.indice = i
+    b:SetScript("OnClick", function(self) seguro("parada do mapa", RC.irParaParada, self.indice) end)
+    b:SetScript("OnEnter", function(self) self.texto:SetTextColor(1, 0.82, 0.3) end)
+    b:SetScript("OnLeave", function(self) self.texto:SetTextColor(1, 1, 1) end)
+    quadroRota.linhas[i] = b
+  end
+  RC.quadroRota = quadroRota
+end
+
+function RC.atualizarQuadroRota()
+  if not (WorldMapFrame and WorldMapFrame.ScrollContainer) then return end
+  if not quadroRota then criarQuadroRota() end
+  if not (RC.opcao("rota") and RC.rota) then quadroRota:Hide() return end
+  local r = RC.rota()
+  if #r.paradas == 0 then quadroRota:Hide() return end
+  quadroRota.titulo:SetText("Rota do dia")
+  local partes = { #r.paradas .. (#r.paradas == 1 and " parada" or " paradas"), "+" .. RC.num(r.xp) .. " XP" }
+  local ritmo = RC.ritmoXp and RC.ritmoXp()
+  if ritmo and ritmo.xph > 0 and r.xp > 0 then partes[#partes + 1] = "~" .. math.max(5, math.floor(r.xp / ritmo.xph * 60 / 5 + 0.5) * 5) .. " min" end
+  quadroRota.resumo:SetText(RC.CINZA .. table.concat(partes, "  -  ") .. "|r")
+  local mostradas = 0
+  for i, b in ipairs(quadroRota.linhas) do
+    local p = r.paradas[i]
+    if p then
+      local a = p.acoes[1]
+      local mais = #p.acoes > 1 and (RC.CINZA .. " +" .. (#p.acoes - 1) .. "|r") or ""
+      b.texto:SetText(RC.COR .. i .. ".|r " .. RC.textoAcaoRota(a) .. mais)
+      b:Show()
+      mostradas = i
+    else
+      b:Hide()
+    end
+  end
+  quadroRota:SetHeight(42 + mostradas * 16)
+  quadroRota:Show()
 end
 
 -- Minimapa: só o que está por perto
-local pinosMini = {}
 local RAIO_MINI = { [0] = 233, 200, 167, 133, 100, 67 } -- jardas por zoom (ao ar livre)
 function RC.atualizarMinimapa()
   if not Minimap then return end
@@ -405,9 +638,7 @@ function RC.atualizarMinimapa()
         n = n + 1
         local p = pinosMini[n] or novoPino(Minimap, 14)
         pinosMini[n] = p
-        p.dados = m
-        p.icone:SetTexture(ICONES[m.tipo])
-        p.numero:SetText(m.numero and (RC.COR .. m.numero .. "|r") or "")
+        mostrarPino(p, m)
         p:ClearAllPoints()
         p:SetPoint("CENTER", Minimap, "CENTER", sx / raio * meio, sy / raio * meio)
         p:Show()
@@ -416,6 +647,15 @@ function RC.atualizarMinimapa()
   end
   RC.pinosMiniVisiveis = n
 end
+
+-- Com o mapa aberto, atualiza a cada meio segundo (a linha tracejada acompanha você)
+RC.ouvir("PLAYER_LOGIN", function()
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(0.5, function()
+      if WorldMapFrame and WorldMapFrame:IsShown() then seguro("mapa", RC.atualizarMapaMundi) end
+    end)
+  end
+end)
 
 -- ---------- Ligações ----------
 RC.ouvir("PLAYER_LOGIN", function()
