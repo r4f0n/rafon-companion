@@ -80,6 +80,8 @@ end
 
 --- Alvo automático: segue o próximo passo
 local function alvoAutomatico()
+  local daRota = RC.alvoDaRota and RC.alvoDaRota()
+  if daRota then return daRota end
   local passo = RC.proximoPasso and RC.proximoPasso()
   if not passo then return nil end
   if passo.acao == "pegar" then return { id = passo.id, tipo = "da" } end
@@ -92,7 +94,7 @@ function RC.alvoInfo()
   if not a then return nil end
   local q = RC.questDoRoteiro(a.id)
   if not q then return nil end
-  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil }
+  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total }
 end
 
 function RC.alvoAtual()
@@ -108,6 +110,16 @@ function RC.definirAlvo(id)
   end
   if alvoManual and alvoManual.id == id then
     alvoManual = nil -- clicar de novo volta ao automático
+  else
+    alvoManual = { id = id, tipo = tipo }
+  end
+  if RC.atualizarPainel then RC.atualizarPainel() end
+  if RC.mostrarSeta then RC.mostrarSeta(true) end
+end
+--- Alvo fixo vindo da aba Rota (clique numa parada). Clicar de novo na mesma volta ao automático
+function RC.definirAlvoDireto(id, tipo)
+  if alvoManual and alvoManual.id == id and alvoManual.tipo == tipo then
+    alvoManual = nil
   else
     alvoManual = { id = id, tipo = tipo }
   end
@@ -191,10 +203,11 @@ function RC.atualizarSeta()
     return
   end
   local dist, angulo, motivo = RC.direcaoPara(info.l)
+  local prefixo = info.total and (RC.CINZA .. "Parada " .. info.parada .. " de " .. info.total .. "|r\n") or ""
   if info.tipo == "objetivo" then
-    setaNome:SetText("Objetivo: " .. info.q.n)
+    setaNome:SetText(prefixo .. "Objetivo: " .. info.q.n)
   else
-    setaNome:SetText((info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
+    setaNome:SetText(prefixo .. (info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
   end
   if motivo == "outro continente" then
     setaTex:Hide()
@@ -238,6 +251,7 @@ local ICONES = {
   estalagem = "Interface\\Minimap\\Tracking\\Innkeeper",
   voo = "Interface\\Minimap\\Tracking\\FlightMaster",
   treinador = "Interface\\Minimap\\Tracking\\Class",
+  fazer = "Interface\\CURSOR\\Attack",
 }
 
 --- Lista de marcadores do roteiro: { tipo, l (local), titulo, sub }
@@ -249,8 +263,23 @@ function RC.marcadores()
   local feitas = RC.concluidas()
   local noDiario = {}
   for _, e in ipairs(RC.roteiroNoDiario()) do noDiario[e.id] = e end
+  -- Rota ligada: cada parada vira um pino com o número dela; as quests da rota não repetem como pino solto
+  local naRota = {}
+  if RC.opcao("rota") and RC.rota then
+    for i, p in ipairs(RC.rota().paradas) do
+      local a = p.acoes[1]
+      local nomes = {}
+      for _, x in ipairs(p.acoes) do
+        naRota[x.id] = true
+        nomes[#nomes + 1] = RC.textoAcaoRota(x)
+      end
+      lista[#lista + 1] = { tipo = a.tipo, l = p.l, titulo = "Parada " .. i .. ": " .. (p.nome or "?"), sub = table.concat(nomes, "\n"), numero = i }
+    end
+  end
   for id, q in pairs(d.quests or {}) do
-    if noDiario[id] then
+    if naRota[id] then
+      -- já está numa parada da rota
+    elseif noDiario[id] then
       if q.rc and q.rc.x then lista[#lista + 1] = { tipo = "entregar", l = q.rc, titulo = q.n, sub = "Entregar para " .. (q.rc.n or "?") } end
     elseif not feitas[id] and (q.min or 1) <= nivel + 1 and (q.nv or 1) > nivel - 6 then
       local liberada = true
@@ -278,6 +307,9 @@ local function novoPino(pai, tamanho)
   local t = b:CreateTexture(nil, "OVERLAY")
   t:SetAllPoints()
   b.icone = t
+  local n = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+  n:SetPoint("BOTTOMRIGHT", 4, -2)
+  b.numero = n
   b:EnableMouse(true)
   b:SetScript("OnEnter", function(self)
     if not self.dados then return end
@@ -309,6 +341,7 @@ function RC.atualizarMapaMundi()
       pinosMapa[n] = p
       p.dados = m
       p.icone:SetTexture(ICONES[m.tipo])
+      p.numero:SetText(m.numero and (RC.COR .. m.numero .. "|r") or "")
       p:ClearAllPoints()
       p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100, -h * m.l.y / 100)
       p:SetFrameLevel((tela:GetFrameLevel() or 1) + 20)
@@ -347,6 +380,7 @@ function RC.atualizarMinimapa()
         pinosMini[n] = p
         p.dados = m
         p.icone:SetTexture(ICONES[m.tipo])
+        p.numero:SetText(m.numero and (RC.COR .. m.numero .. "|r") or "")
         p:ClearAllPoints()
         p:SetPoint("CENTER", Minimap, "CENTER", sx / raio * meio, sy / raio * meio)
         p:Show()
@@ -373,3 +407,228 @@ RC.ouvir("QUEST_LOG_UPDATE", function()
   if WorldMapFrame and WorldMapFrame:IsShown() then RC.atualizarMapaMundi() end
 end)
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon seta"
+
+-- ---------- 1.26.0: ROTA DO DIA ----------
+-- Junta tudo o que dá para fazer agora em PARADAS (um lugar = várias ações) e põe na ordem:
+-- sempre a parada mais perto de onde você está, respeitando pegar -> fazer -> entregar.
+-- Entra: quests do diário (entregar as prontas; fazer as outras, na área que o PRÓPRIO JOGO marca)
+-- e as liberadas no seu nível na zona onde você está. Só MOSTRA: quem anda é você.
+local PERTO_MESMO_LUGAR = 1.5 -- % do mapa: ações a essa distância viram a mesma parada
+local PERTO_OBJETIVO = 4      -- áreas de objetivo bem juntas também
+local DIFICIL_ACIMA = 3       -- quests mais de 3 níveis acima ficam de fora (perigosas)
+
+local function chaveLocal(l) return string.format("%d:%.1f:%.1f", l.m or 0, l.x or 0, l.y or 0) end
+
+local function distanciaMapa(a, b)
+  if not (a and b and a.m == b.m and a.x and b.x) then return nil end
+  return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2)
+end
+
+local function liberadaComRota(q, feitas, entregando)
+  local depois
+  for _, pre in ipairs(q.pre or {}) do
+    if RC.questDoRoteiro(pre) and not feitas[pre] then
+      if entregando[pre] then depois = pre else return false end
+    end
+  end
+  return true, depois
+end
+
+--- Monta a rota (sem cache): { paradas = { {l, nome, acoes = { {tipo, id, q, depois} }, dist} }, semLocal, xp, xpDesconhecido, dificeis }
+function RC.montarRota()
+  local r = { paradas = {}, semLocal = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
+  local dados = RafonCompanionDados
+  if not dados or not dados.quests then return r end
+  local nivel = UnitLevel("player") or 1
+  local mapa = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+  local feitas = RC.concluidas()
+  local acoes, noDiario, entregando = {}, {}, {}
+
+  for _, e in ipairs(RC.roteiroNoDiario()) do
+    noDiario[e.id] = true
+    if e.diario.completa then
+      entregando[e.id] = true
+      acoes[#acoes + 1] = { tipo = "entregar", id = e.id, q = e.q, l = e.q.rc, diario = e.diario }
+    else
+      acoes[#acoes + 1] = { tipo = "fazer", id = e.id, q = e.q, l = RC.posicaoDoObjetivo and RC.posicaoDoObjetivo(e.id), diario = e.diario }
+    end
+  end
+  if mapa then
+    for id, q in pairs(dados.quests) do
+      if not feitas[id] and not noDiario[id] and q.da and q.da.m == mapa and (q.min or 1) <= nivel and (q.nv or 1) > nivel - 6 then
+        local ok, depois = liberadaComRota(q, feitas, entregando)
+        if ok then
+          if (q.nv or nivel) > nivel + DIFICIL_ACIMA then
+            r.dificeis = r.dificeis + 1
+          else
+            acoes[#acoes + 1] = { tipo = "pegar", id = id, q = q, l = q.da, depois = depois }
+          end
+        end
+      end
+    end
+  end
+
+  -- XP: cada quest da rota conta uma vez (ao entregar)
+  local contadas = {}
+  for _, a in ipairs(acoes) do
+    if not contadas[a.id] then
+      contadas[a.id] = true
+      if a.q.xp then r.xp = r.xp + a.q.xp else r.xpDesconhecido = r.xpDesconhecido + 1 end
+    end
+  end
+
+  -- Agrupa em paradas (objetivos ficam separados dos NPCs)
+  local paradas = {}
+  for _, a in ipairs(acoes) do
+    if not (a.l and a.l.m and a.l.x) then
+      r.semLocal[#r.semLocal + 1] = a
+    else
+      local alvo
+      local ehObjetivo = a.tipo == "fazer"
+      for _, p in ipairs(paradas) do
+        local d = distanciaMapa(p.l, a.l)
+        local limite = ehObjetivo and PERTO_OBJETIVO or PERTO_MESMO_LUGAR
+        if d and d <= limite and ehObjetivo == p.objetivo then alvo = p break end
+      end
+      if not alvo then
+        alvo = { l = a.l, nome = a.l.n, acoes = {}, objetivo = ehObjetivo }
+        paradas[#paradas + 1] = alvo
+      end
+      alvo.acoes[#alvo.acoes + 1] = a
+    end
+  end
+  local ORDEM_ACAO = { entregar = 1, fazer = 2, pegar = 3 }
+  for _, p in ipairs(paradas) do
+    table.sort(p.acoes, function(a, b)
+      if ORDEM_ACAO[a.tipo] ~= ORDEM_ACAO[b.tipo] then return ORDEM_ACAO[a.tipo] < ORDEM_ACAO[b.tipo] end
+      return (a.q.o or 0) < (b.q.o or 0)
+    end)
+    p.chave = chaveLocal(p.l)
+    if p.objetivo then p.nome = "Área do objetivo" end
+  end
+
+  -- Ordem: a mais perto primeiro (no mundo, em jardas), respeitando "pegar depois de entregar"
+  local cj, jx, jy = RC.mundoDoJogador()
+  for _, p in ipairs(paradas) do p.cont, p.wx, p.wy = RC.mundoDe(p.l.m, p.l.x, p.l.y) end
+  local function dist(cont, x, y, p)
+    if cont and p.cont == cont and x then return math.sqrt((p.wx - x) ^ 2 + (p.wy - y) ^ 2) end
+    return nil
+  end
+  local entregaEm = {}
+  for _, p in ipairs(paradas) do
+    for _, a in ipairs(p.acoes) do if a.tipo == "entregar" then entregaEm[a.id] = p end end
+  end
+  local jaNaRota, restantes = {}, {}
+  for _, p in ipairs(paradas) do restantes[#restantes + 1] = p end
+  local cc, cx, cy = cj, jx, jy
+  while #restantes > 0 do
+    local melhor, melhorD, melhorI
+    for i, p in ipairs(restantes) do
+      local pronta = true
+      for _, a in ipairs(p.acoes) do
+        local antes = a.depois and entregaEm[a.depois]
+        if antes and antes ~= p and not jaNaRota[antes] then pronta = false end
+      end
+      if pronta then
+        local d = dist(cc, cx, cy, p) or 1e9
+        if not melhorD or d < melhorD then melhor, melhorD, melhorI = p, d, i end
+      end
+    end
+    if not melhor then melhor, melhorI = restantes[1], 1 end -- segurança: nunca trava
+    table.remove(restantes, melhorI)
+    jaNaRota[melhor] = true
+    r.paradas[#r.paradas + 1] = melhor
+    if melhor.cont then cc, cx, cy = melhor.cont, melhor.wx, melhor.wy end
+  end
+  for _, p in ipairs(r.paradas) do p.dist = dist(cj, jx, jy, p) end
+  return r
+end
+
+-- Cache curto: a seta pergunta a rota 20 vezes por segundo
+local rotaCache, rotaEm = nil, -100
+local function agoraRota() return (GetTime and GetTime()) or 0 end
+function RC.rota(forcar)
+  if forcar or not rotaCache or agoraRota() - rotaEm >= 1 then
+    rotaCache = RC.montarRota()
+    rotaEm = agoraRota()
+  end
+  return rotaCache
+end
+function RC.rotaVelha() rotaEm = -100 end
+for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED", "PLAYER_LEVEL_UP", "ZONE_CHANGED_NEW_AREA" }) do
+  RC.ouvir(ev, function() RC.rotaVelha() end)
+end
+
+local TIPO_ALVO = { entregar = "rc", pegar = "da", fazer = "objetivo" }
+--- Alvo da seta quando ela segue a rota: a 1ª ação da 1ª parada
+function RC.alvoDaRota()
+  if not (RC.opcao("rota") and RC.opcao("rotaSeta")) then return nil end
+  local r = RC.rota()
+  local p = r.paradas[1]
+  if not p then return nil end
+  local a = p.acoes[1]
+  return { id = a.id, tipo = TIPO_ALVO[a.tipo], parada = 1, total = #r.paradas }
+end
+
+--- Clicar numa parada do painel: a seta vai para ela
+function RC.irParaParada(i)
+  local p = RC.rota().paradas[i]
+  if not p then return end
+  local a = p.acoes[1]
+  RC.definirAlvoDireto(a.id, TIPO_ALVO[a.tipo])
+end
+
+-- ---------- Avisos da rota: parada feita, próxima e fim ----------
+local primeiraAntes, tinhaRota = nil, false
+local rotaInicio, rotaQuests, rotaXp = nil, 0, 0
+function RC.textoAcaoRota(a)
+  if a.tipo == "entregar" then return "entregar " .. a.q.n end
+  if a.tipo == "pegar" then return "pegar " .. a.q.n end
+  return "fazer " .. a.q.n
+end
+function RC.conferirRota()
+  if not RC.opcao("rota") then return end
+  local r = RC.rota(true)
+  local primeira = r.paradas[1]
+  if (#r.paradas > 0 or #r.semLocal > 0) and not rotaInicio then rotaInicio, rotaQuests, rotaXp = agoraRota(), 0, 0 end
+  if primeiraAntes and primeira and primeira.chave ~= primeiraAntes then
+    local aindaExiste = false
+    for _, p in ipairs(r.paradas) do if p.chave == primeiraAntes then aindaExiste = true end end
+    if not aindaExiste then
+      local d = primeira.dist and (" (" .. math.floor(primeira.dist) .. " jardas)") or ""
+      RC.avisar("rotaParada" .. primeiraAntes, "Parada feita! Próxima: " .. RC.textoAcaoRota(primeira.acoes[1]) .. d, "Interface\\GossipFrame\\ActiveQuestIcon", 1e9)
+    end
+  end
+  if tinhaRota and #r.paradas == 0 and #r.semLocal == 0 and rotaInicio then
+    local min = math.floor((agoraRota() - rotaInicio) / 60)
+    RC.avisar("rotaFim" .. math.floor(rotaInicio), "Rota feita! " .. rotaQuests .. " quests entregues, +" .. RC.num(rotaXp) .. " XP em " .. min .. " min. Dica: saia do jogo numa estalagem (XP descansado).", "Interface\\Minimap\\Tracking\\Innkeeper", 1e9)
+    rotaInicio = nil
+  end
+  primeiraAntes = primeira and primeira.chave or nil
+  tinhaRota = #r.paradas > 0 or #r.semLocal > 0
+end
+RC.ouvir("QUEST_TURNED_IN", function(_, _, xp)
+  if rotaInicio then
+    rotaQuests = rotaQuests + 1
+    rotaXp = rotaXp + (tonumber(xp) or 0)
+  end
+end)
+for _, ev in ipairs({ "QUEST_TURNED_IN", "QUEST_ACCEPTED" }) do
+  RC.ouvir(ev, function() RC.depois(1, "rota", RC.conferirRota) end)
+end
+local conferenciaPendente = false
+RC.ouvir("QUEST_LOG_UPDATE", function()
+  if conferenciaPendente then return end
+  conferenciaPendente = true
+  RC.depois(2, "rota", function()
+    conferenciaPendente = false
+    RC.conferirRota()
+  end)
+end)
+RC.ouvir("PLAYER_LOGIN", function() RC.depois(4, "rota", RC.conferirRota) end)
+
+RC.comandos.rota = function()
+  if RC.alternarPainel then RC.alternarPainel(true) end
+  if RC.trocarAba then RC.trocarAba("rota") end
+end
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon rota"

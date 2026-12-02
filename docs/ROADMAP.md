@@ -61,6 +61,11 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Rota do dia no jogo ✅ (addon 1.26.0, app 0.5.2)
+- Aba **Rota** no painel do addon: paradas na ordem (pegar → fazer → entregar), XP da rota, seta que segue a rota, números no mapa e avisos de parada feita / fim da rota
+- ⚠️ A rota só usa as quests do mapa do app. **Pantanal ainda não está no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
+- ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
+
 ## Fase 5: dupla online (Supabase + Vercel)
 - ✅ 5.1 Nuvem: SQL (`supabase/`), login por email e senha, envio automático da cópia, criar/entrar em dupla por código, lista dos personagens da dupla (Config)
 - 5.2 Site na Vercel para ver a dupla de qualquer lugar (celular)

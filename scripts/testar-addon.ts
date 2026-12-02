@@ -111,7 +111,8 @@ rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("resumo")`, 'slash resumo');
 ok(json<string[]>('_SAIDA').some((l) => l.includes('Nível 11')), '/rafon resumo mostra nível');
 
 console.log('\nFase B (painel):');
-rodar(`_rodarTimers() RafonCompanion.atualizarPainel()`, 'painel');
+// a seta das fases antigas segue o próximo passo; a Rota (1.26) é testada no fim
+rodar(`RafonCompanion.definirOpcao("rotaSeta", false) _rodarTimers() RafonCompanion.atualizarPainel()`, 'painel');
 const nomePainel = json<string>('RafonCompanion.painel.quest._texto') ?? '';
 ok(nomePainel.includes('Uma tarefa do Montanhista Lançatroz'), `próximo passo prioriza quest pronta para entregar (${nomePainel.replace(/\|c\w{8}|\|r/g, '')})`);
 ok((json<string>('RafonCompanion.painel.quest._texto') ?? '').replace(/\|c\w{8}|\|r/g, '').includes('PRONTA - entregar para'), 'mostra para quem entregar com coordenadas');
@@ -788,6 +789,77 @@ rodar(`SlashCmdList.RAFONCOMPANION("bicho")`, '/rafon bicho');
 ok(json<boolean>('RafonCompanion.opcao("bicho")') === false, '/rafon bicho liga e desliga');
 rodar(`SlashCmdList.RAFONCOMPANION("bicho")`, '/rafon bicho de novo');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
+console.log('\n1.26.0 (Rota do dia + durabilidade no boneco):');
+rodar(
+  `
+  RafonCompanion.definirOpcao("rotaSeta", true)
+  _NIVEL = 15
+  _POS = { mapa = 1432, x = 0.30, y = 0.45 }
+  _DIARIO_ROTA = {
+    { id = 416, titulo = "Caça ao rato", nivel = 11, completa = true, objetivos = {} },
+    { id = 307, titulo = "Patas nojentas", nivel = 15, completa = false, objetivos = { { texto = "Pata de Ratatúnel: 3/8", feito = false } } },
+  }
+  RafonCompanion.diarioDeQuests = function() return _DIARIO_ROTA end
+  RafonCompanion.questsConcluidas = function() return { 6387 } end
+  C_QuestLog.GetQuestsOnMap = function(m) if m == 1432 then return { { questID = 307, x = 0.26, y = 0.20 } } end return {} end
+  _disparar("QUEST_LOG_UPDATE")
+  _ROTA = RafonCompanion.rota(true)
+  _AVISOS_ROTA = {}
+  local avisarReal = RafonCompanion.avisar
+  RafonCompanion.avisar = function(chave, texto, ...) _AVISOS_ROTA[#_AVISOS_ROTA + 1] = texto return avisarReal(chave, texto, ...) end`,
+  'rota',
+);
+const rota = json<Qualquer>('{ n = #_ROTA.paradas, nome1 = _ROTA.paradas[1].nome, a1 = _ROTA.paradas[1].acoes[1].tipo, id1 = _ROTA.paradas[1].acoes[1].id, a2 = _ROTA.paradas[1].acoes[2] and _ROTA.paradas[1].acoes[2].tipo, id2 = _ROTA.paradas[1].acoes[2] and _ROTA.paradas[1].acoes[2].id, xp = _ROTA.xp, dificeis = _ROTA.dificeis }');
+ok(rota.n >= 3 && rota.nome1 === 'Montanhista Kadrell', `1ª parada = a mais perto (${rota.nome1}), ${rota.n} paradas`);
+ok(rota.a1 === 'entregar' && rota.id1 === 416 && rota.a2 === 'pegar' && rota.id2 === 1339, 'no mesmo NPC: entrega primeiro, depois pega a próxima');
+ok(json<boolean>('(function() for _, p in ipairs(_ROTA.paradas) do if p.objetivo and p.acoes[1].id == 307 then return true end end return false end)()'), 'fazer o objetivo vai para a área marcada pelo jogo');
+ok(rota.xp >= 875 + 1350 + 550 && rota.dificeis >= 1, `XP da rota (${rota.xp}) e quests difíceis de fora (${rota.dificeis})`);
+const alvoRota = json<Qualquer>('RafonCompanion.alvoInfo()');
+ok(alvoRota?.id === 416 && alvoRota.tipo === 'rc' && alvoRota.parada === 1 && alvoRota.total === rota.n, 'a seta segue a rota (parada 1, entregar)');
+rodar(`RafonCompanion.alternarPainel(true) RafonCompanion.trocarAba("rota")`, 'aba rota');
+const cabRota = limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto'));
+const p1 = limpa(json<string>('RafonCompanion.painel.rotaParadas[1].texto._texto'));
+ok(cabRota.startsWith('ROTA DO DIA') && cabRota.includes('Se fizer tudo: +'), `aba Rota: resumo com o XP (${cabRota.split('\n')[1]})`);
+ok(p1.includes('1. Montanhista Kadrell') && p1.includes('Entregar: Caça ao rato') && p1.includes('Pegar: Uma tarefa do Montanhista Lançatroz'), 'aba Rota: parada com as ações');
+ok(json<boolean>('RafonCompanion.painel.rotaParadas[1]._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'só a aba Rota aparece');
+rodar(`RafonCompanion.painel.rotaParadas[2]._scripts.OnClick(RafonCompanion.painel.rotaParadas[2])`, 'clica parada 2');
+const alvo2 = json<Qualquer>('RafonCompanion.alvoInfo()');
+ok(alvo2?.manual === true && alvo2.id === json<number>('_ROTA.paradas[2].acoes[1].id'), 'clicar numa parada aponta a seta para ela');
+rodar(`RafonCompanion.painel.rotaParadas[2]._scripts.OnClick(RafonCompanion.painel.rotaParadas[2])`, 'clica de novo');
+ok(json<boolean>('RafonCompanion.alvoInfo().manual') === false, 'clicar de novo volta a seguir a rota');
+ok(json<boolean>('(function() for _, m in ipairs(RafonCompanion.marcadores()) do if m.numero == 1 and m.l.x == _ROTA.paradas[1].l.x then return true end end return false end)()'), 'mapa: paradas numeradas');
+rodar(
+  `
+  RafonCompanion.conferirRota()
+  _DIARIO_ROTA = { { id = 307, titulo = "Patas nojentas", nivel = 15, completa = false, objetivos = {} }, { id = 1339, titulo = "Uma tarefa", nivel = 15, completa = false, objetivos = {} } }
+  RafonCompanion.questsConcluidas = function() return { 6387, 416 } end
+  _disparar("QUEST_LOG_UPDATE")
+  RafonCompanion.conferirRota()`,
+  'parada feita',
+);
+const avisosRota = json<string[]>('_AVISOS_ROTA') ?? [];
+ok(avisosRota.some((t) => t.startsWith('Parada feita! Próxima:')), `aviso de parada feita (${avisosRota[0]})`);
+rodar(`_DIARIO_ROTA = {} _POS.mapa = 9999 _disparar("QUEST_LOG_UPDATE") RafonCompanion.conferirRota()`, 'fim da rota');
+ok((json<string[]>('_AVISOS_ROTA') ?? []).some((t) => t.startsWith('Rota feita!') && t.includes('estalagem')), 'aviso de fim da rota com a dica da estalagem');
+rodar(`_POS.mapa = 1432`, 'volta mapa');
+
+rodar(
+  `
+  _VESTIDO[5] = "item:robeVelha"
+  _VESTIDO[7] = "item:robeNova"
+  GetInventoryItemDurability = function(slot) if slot == 5 then return 20, 50 end if slot == 7 then return 0, 40 end return nil end
+  RafonCompanion.definirOpcao("boneco", true)
+  RafonCompanion.atualizarBoneco()
+  function _DUR(slot) for _, b in ipairs(RafonCompanion.boneco.slots) do if b.slot == slot then return b.dur and b.dur.estado end end end`,
+  'durabilidade',
+);
+ok(json<string>('_DUR(5)') === 'gasto' && json<string>('_DUR(7)') === 'quebrado', 'boneco: peça a 40% fica laranja, peça quebrada fica vermelha');
+ok(limpa(json<string>('RafonCompanion.boneco.dica._texto')).startsWith('Conserte no ferreiro: 1 peça'), 'boneco: avisa para consertar');
+rodar(`GetInventoryItemDurability = function() return 50, 50 end _disparar("UPDATE_INVENTORY_DURABILITY")`, 'consertou');
+ok(json<string>('_DUR(5)') === 'ok' && !limpa(json<string>('RafonCompanion.boneco.dica._texto')).startsWith('Conserte'), 'consertou: volta ao normal sozinho');
+rodar(`_VESTIDO[7] = nil`, 'limpa');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 // ---- (testes das fases seguintes entram aqui) ----
 

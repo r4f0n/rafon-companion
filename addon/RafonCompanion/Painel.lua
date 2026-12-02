@@ -141,11 +141,18 @@ local function botaoTexto(pai, texto, largura, aoClicar, dica)
 end
 
 local conteudoTermos
+local cabecaRota, rodapeRota
+local botoesRota = {}
+local MAX_PARADAS = 8
 local function aplicarLarguras()
   if not painel then return end
   local w = (painel:GetWidth() or 260) - 20
-  for _, fs in ipairs({ conteudoQuest, conteudoCoach, conteudoTermos, xpTexto, rodape }) do
+  for _, fs in ipairs({ conteudoQuest, conteudoCoach, conteudoTermos, xpTexto, rodape, cabecaRota, rodapeRota }) do
     if fs then fs:SetWidth(w) end
+  end
+  for _, b in ipairs(botoesRota) do
+    b:SetWidth(w)
+    b.texto:SetWidth(w)
   end
   if barra then barra:SetWidth(w) end
   for _, l in ipairs(linhasDiario) do l:SetWidth(w) end
@@ -162,6 +169,10 @@ local function aplicarVisibilidade()
   conteudoCoach:SetShown(corpo and abaAtual() == "coach")
   conteudoTermos:SetShown(corpo and termos)
   if painel.opcoes then painel.opcoes:SetShown(corpo and abaAtual() == "opcoes") end
+  local rota = abaAtual() == "rota"
+  cabecaRota:SetShown(corpo and rota)
+  rodapeRota:SetShown(corpo and rota)
+  for _, b in ipairs(botoesRota) do b:SetShown(corpo and rota and b.ativa) end
   painel.paginaAnt:SetShown(corpo and termos)
   painel.paginaProx:SetShown(corpo and termos)
   for _, l in ipairs(linhasDiario) do l:SetShown(corpo and quest and l.ativa) end
@@ -189,7 +200,7 @@ local function criarPainel()
   db.ui.painel = db.ui.painel or { aberto = true }
   db = db.ui.painel
   if (db.h or 0) < 260 then db.h = 300 end -- o painel novo precisa de um pouco mais de altura
-  if (db.w or 0) < 320 then db.w = 320 end -- 4 abas + Seta + botões cabem a partir de 320
+  if (db.w or 0) < 360 then db.w = 360 end -- 5 abas + Seta + botões cabem a partir de 360
 
   painel = CreateFrame("Frame", "RafonPainel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   painel:SetSize(db.w or 300, db.h or 300)
@@ -203,8 +214,8 @@ local function criarPainel()
   end
   painel:SetMovable(true)
   painel:SetResizable(true)
-  if painel.SetResizeBounds then painel:SetResizeBounds(320, 160, 560, 700)
-  elseif painel.SetMinResize then painel:SetMinResize(320, 160) end
+  if painel.SetResizeBounds then painel:SetResizeBounds(360, 160, 600, 800)
+  elseif painel.SetMinResize then painel:SetMinResize(360, 160) end
   painel:EnableMouse(true)
   painel:RegisterForDrag("LeftButton")
   painel:SetScript("OnDragStart", function(self) if not db.fixo then self:StartMoving() end end)
@@ -215,9 +226,12 @@ local function criarPainel()
   abas.quest = botaoTexto(painel, "Quest", 40, function() RC.trocarAba("quest") end, "A quest do momento: o que fazer e como")
   abas.quest.rotulo = "Quest"
   abas.quest:SetPoint("TOPLEFT", 6, -6)
+  abas.rota = botaoTexto(painel, "Rota", 34, function() RC.trocarAba("rota") end, "Rota do dia: paradas na ordem certa (pegar, fazer, entregar) para andar menos")
+  abas.rota.rotulo = "Rota"
+  abas.rota:SetPoint("LEFT", abas.quest, "RIGHT", 2, 0)
   abas.coach = botaoTexto(painel, "Coach", 42, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
   abas.coach.rotulo = "Coach"
-  abas.coach:SetPoint("LEFT", abas.quest, "RIGHT", 2, 0)
+  abas.coach:SetPoint("LEFT", abas.rota, "RIGHT", 2, 0)
   abas.termos = botaoTexto(painel, "Termos", 46, function() RC.trocarAba("termos") end, "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
   abas.termos.rotulo = "Termos"
   abas.termos:SetPoint("LEFT", abas.coach, "RIGHT", 2, 0)
@@ -322,6 +336,46 @@ local function criarPainel()
   painel.paginaProx:SetPoint("TOPRIGHT", -6, -29)
   painel.paginaAnt = botaoTexto(painel, "<", 16, function() RC.paginaTermos(-1) end, "Página anterior")
   painel.paginaAnt:SetPoint("RIGHT", painel.paginaProx, "LEFT", -2, 0)
+  -- Aba Rota: resumo + paradas clicáveis (clique = a seta vai para ela) + o que não tem marca no mapa
+  cabecaRota = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  cabecaRota:SetPoint("TOPLEFT", 10, -32)
+  cabecaRota:SetJustifyH("LEFT")
+  cabecaRota:SetJustifyV("TOP")
+  if cabecaRota.SetSpacing then cabecaRota:SetSpacing(2) end
+  local antes = cabecaRota
+  for i = 1, MAX_PARADAS do
+    local b = CreateFrame("Button", nil, painel)
+    b:SetHeight(28)
+    b:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, i == 1 and -6 or -4)
+    local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    fs:SetPoint("TOPLEFT")
+    fs:SetJustifyH("LEFT")
+    fs:SetJustifyV("TOP")
+    if fs.SetSpacing then fs:SetSpacing(1) end
+    b.texto = fs
+    local luz = b:CreateTexture(nil, "BACKGROUND")
+    luz:SetAllPoints()
+    luz:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.12)
+    luz:Hide()
+    b.luz = luz
+    b.indice = i
+    b:SetScript("OnClick", function(self) if RC.irParaParada then seguro("parada", RC.irParaParada, self.indice) end end)
+    b:SetScript("OnEnter", function(self)
+      self.luz:Show()
+      GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+      GameTooltip:AddLine("Clique: a seta vai para esta parada", 1, 1, 1)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function(self) self.luz:Hide() GameTooltip:Hide() end)
+    botoesRota[i] = b
+    antes = b
+  end
+  rodapeRota = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  rodapeRota:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, -6)
+  rodapeRota:SetJustifyH("LEFT")
+  rodapeRota:SetJustifyV("TOP")
+  if rodapeRota.SetSpacing then rodapeRota:SetSpacing(2) end
+
   -- Aba Opções: uma caixinha por ajuda, em duas colunas
   local opcoes = CreateFrame("Frame", nil, painel)
   opcoes:SetPoint("TOPLEFT", 8, -30)
@@ -361,7 +415,7 @@ local function criarPainel()
   end)
   painel.grip = grip
 
-  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, termos = conteudoTermos, xp = xpTexto, rodape = rodape, linhas = linhasDiario }
+  RC.painel = { quadro = painel, quest = conteudoQuest, coach = conteudoCoach, termos = conteudoTermos, xp = xpTexto, rodape = rodape, linhas = linhasDiario, rotaCabeca = cabecaRota, rotaParadas = botoesRota, rotaRodape = rodapeRota }
   aplicarLarguras()
   aplicarVisibilidade()
   painel:SetShown(db.aberto ~= false)
@@ -619,6 +673,68 @@ function RC.textoTermos()
   return table.concat(b, "\n")
 end
 
+-- ---------- Conteúdo da aba Rota ----------
+local ICONE_ACAO = {
+  pegar = "|TInterface\\GossipFrame\\AvailableQuestIcon:12:12|t",
+  entregar = "|TInterface\\GossipFrame\\ActiveQuestIcon:12:12|t",
+  fazer = "|TInterface\\CURSOR\\Attack:12:12|t",
+}
+local VERBO = { pegar = "Pegar", entregar = "Entregar", fazer = "Fazer" }
+
+local function linhaAcao(a)
+  local extra = ""
+  if a.tipo == "entregar" and a.q.xp then extra = RC.CINZA .. "  +" .. RC.num(a.q.xp) .. " XP|r"
+  elseif a.tipo == "fazer" and a.diario then extra = RC.CINZA .. "  " .. RC.progressoTexto(a.diario) .. "|r"
+  elseif a.tipo == "pegar" then
+    extra = RC.CINZA .. "  [" .. (a.q.nv or "?") .. "]|r"
+    if a.depois then extra = extra .. RC.CINZA .. " (depois de entregar a anterior)|r" end
+  end
+  return "     " .. ICONE_ACAO[a.tipo] .. " " .. VERBO[a.tipo] .. ": " .. a.q.n .. extra
+end
+
+--- Textos da aba Rota: cabeçalho, uma string por parada e o rodapé
+function RC.textosRota()
+  local r = RC.rota and RC.rota() or { paradas = {}, semLocal = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
+  local cab = { TITULO("ROTA DO DIA") .. RC.CINZA .. "  (" .. #r.paradas .. (#r.paradas == 1 and " parada)" or " paradas)") .. "|r" }
+  if not RC.opcao("rota") then
+    cab[#cab + 1] = RC.CINZA .. "A rota está desligada. Ligue na aba Opções (Rota do dia).|r"
+    return table.concat(cab, "\n"), {}, ""
+  end
+  if #r.paradas == 0 and #r.semLocal == 0 then
+    cab[#cab + 1] = "Nenhuma quest do mapa do app por aqui agora."
+    cab[#cab + 1] = RC.CINZA .. "Zona nova? Mande prints das quests de lá para o app aprender (ex.: Pantanal).|r"
+    return table.concat(cab, "\n"), {}, ""
+  end
+  local falta = (UnitXPMax("player") or 0) - (UnitXP("player") or 0)
+  local nivel = UnitLevel("player") or 1
+  local xpLinha = "Se fizer tudo: " .. RC.COR .. "+" .. RC.num(r.xp) .. " XP|r"
+  if r.xpDesconhecido > 0 then xpLinha = xpLinha .. RC.CINZA .. " (+" .. r.xpDesconhecido .. " sem XP conhecido)|r" end
+  cab[#cab + 1] = xpLinha
+  if falta > 0 then
+    cab[#cab + 1] = r.xp >= falta and (RC.VERDE .. "Dá para subir para o nível " .. (nivel + 1) .. "!|r")
+      or (RC.CINZA .. "Depois disso ainda faltam " .. RC.num(falta - r.xp) .. " XP para o nível " .. (nivel + 1) .. ".|r")
+  end
+  local paradas = {}
+  local alvo = RC.alvoAtual and RC.alvoAtual()
+  for i, p in ipairs(r.paradas) do
+    if i > MAX_PARADAS then break end
+    local dist = p.dist and (RC.CINZA .. "  " .. math.floor(p.dist) .. " jardas|r") or (p.l.zn and (RC.CINZA .. "  " .. p.l.zn .. "|r") or "")
+    local marca = ""
+    for _, a in ipairs(p.acoes) do if a.id == alvo then marca = RC.COR .. "> |r" end end
+    local linhas = { marca .. RC.COR .. i .. ".|r " .. (p.nome or "?") .. dist }
+    for _, a in ipairs(p.acoes) do linhas[#linhas + 1] = linhaAcao(a) end
+    paradas[i] = table.concat(linhas, "\n")
+  end
+  local rod = {}
+  if #r.paradas > MAX_PARADAS then rod[#rod + 1] = RC.CINZA .. "+ " .. (#r.paradas - MAX_PARADAS) .. " paradas depois dessas|r" end
+  if #r.semLocal > 0 then
+    rod[#rod + 1] = TITULO("SEM MARCA NO MAPA") .. RC.CINZA .. "  (o jogo marca quando você chega perto)|r"
+    for _, a in ipairs(r.semLocal) do rod[#rod + 1] = linhaAcao(a) end
+  end
+  if r.dificeis > 0 then rod[#rod + 1] = RC.CINZA .. r.dificeis .. (r.dificeis == 1 and " quest difícil ficou" or " quests difíceis ficaram") .. " de fora (mais de 3 níveis acima).|r" end
+  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n")
+end
+
 -- ---------- Atualização ----------
 function RC.atualizarPainel()
   if not painel or not painel:IsShown() then return end
@@ -626,6 +742,19 @@ function RC.atualizarPainel()
   conteudoQuest:SetText(textoQuest(passo))
   conteudoCoach:SetText(textoCoach())
   conteudoTermos:SetText(RC.textoTermos())
+  if abaAtual() == "rota" then
+    local cab, paradas, rod = RC.textosRota()
+    cabecaRota:SetText(cab)
+    for i, b in ipairs(botoesRota) do
+      b.ativa = paradas[i] ~= nil and not db.minimizado
+      if paradas[i] then
+        b.texto:SetText(paradas[i])
+        local _, n = paradas[i]:gsub("\n", "")
+        b:SetHeight(math.max((b.texto.GetStringHeight and b.texto:GetStringHeight()) or 0, (n + 1) * 13) + 2)
+      end
+    end
+    rodapeRota:SetText(rod)
+  end
 
   local xp, max = UnitXP("player") or 0, UnitXPMax("player") or 1
   barra:SetValue(max > 0 and xp / max or 0)
@@ -688,11 +817,17 @@ RC.comandos.coach = function() RC.alternarPainel(true) RC.trocarAba("coach") end
 RC.comandos.quest = function() RC.alternarPainel(true) RC.trocarAba("quest") end
 RC.comandos.termos = function() RC.alternarPainel(true) RC.trocarAba("termos") end
 RC.comandos.opcoes = function() RC.alternarPainel(true) RC.trocarAba("opcoes") end
+-- a aba Rota acompanha a posição (a parada mais perto muda enquanto você anda)
+RC.ouvir("PLAYER_LOGIN", function()
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(1, function() if db and db.aba == "rota" and painel and painel:IsShown() then seguro("painel rota", RC.atualizarPainel) end end)
+  end
+end)
 RC.comandos.reset = function()
   if not painel then return end
   painel:ClearAllPoints()
   painel:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -220, -200)
-  painel:SetSize(320, 300)
+  painel:SetSize(360, 300)
   db.minimizado, db.fixo, db.h = false, false, 300
   aplicarVisibilidade()
   salvarPosicao()

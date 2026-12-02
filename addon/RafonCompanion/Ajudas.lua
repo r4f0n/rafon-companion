@@ -665,6 +665,11 @@ local function criarBoneco()
         GameTooltip:AddLine(self.nomeSlot .. ": vazio", 1, 1, 1)
       end
       GameTooltip:AddLine(RC.COR .. "Nota para o seu nível: |r" .. corDaNota(self.valor or 0) .. (self.valor or 0) .. "/100|r")
+      if self.dur then
+        local p = math.floor(self.dur.pct * 100 + 0.5)
+        local cor = self.dur.estado == "quebrado" and RC.VERMELHO or self.dur.estado == "ruim" and RC.VERMELHO or self.dur.estado == "gasto" and "|cffff9933" or RC.VERDE
+        GameTooltip:AddLine(RC.COR .. "Durabilidade: |r" .. cor .. self.dur.atual .. "/" .. self.dur.max .. " (" .. p .. "%)|r" .. (self.dur.estado ~= "ok" and "  - conserte no ferreiro" or ""))
+      end
       GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -677,6 +682,18 @@ local function criarBoneco()
   RC.boneco = boneco
 end
 
+-- Durabilidade da peça (1.26.0): laranja quando gasta (50% ou menos), vermelha quando
+-- muito gasta (20% ou menos) ou quebrada. Peça sem durabilidade (anel, colar...) = nil.
+local COR_DURABILIDADE = { gasto = { 1, 0.6, 0.2 }, ruim = { 0.94, 0.25, 0.25 }, quebrado = { 0.94, 0.25, 0.25 } }
+function RC.durabilidade(slot)
+  if not GetInventoryItemDurability then return nil end
+  local atual, max = GetInventoryItemDurability(slot)
+  if type(atual) ~= "number" or type(max) ~= "number" or max <= 0 then return nil end
+  local pct = atual / max
+  local estado = (atual <= 0 and "quebrado") or (pct <= 0.2 and "ruim") or (pct <= 0.5 and "gasto") or "ok"
+  return { atual = atual, max = max, pct = pct, estado = estado }
+end
+
 function RC.atualizarBoneco()
   if not boneco then return end
   if not RC.opcao("boneco") then boneco:Hide() return end
@@ -686,7 +703,8 @@ function RC.atualizarBoneco()
   if SetPortraitTexture then SetPortraitTexture(boneco.retrato, "player") end
   local geral, pior, piorNota, porSlot = RC.notaEquipamento()
   boneco.titulo:SetText("Equipamento " .. corDaNota(geral) .. geral .. "/100|r")
-  boneco.dica:SetText(pior and piorNota < 65 and ("Trocar primeiro: " .. pior .. " (" .. piorNota .. ")") or "Tudo bom para o seu nível!")
+  local dica = pior and piorNota < 65 and ("Trocar primeiro: " .. pior .. " (" .. piorNota .. ")") or "Tudo bom para o seu nível!"
+  local consertar = 0
   for _, b in ipairs(boneco.slots) do
     local s = porSlot[b.slot] or {}
     b.link, b.valor = s.link, s.nota or 0
@@ -695,11 +713,20 @@ function RC.atualizarBoneco()
     b.icone:SetAlpha(s.link and 1 or 0.35)
     local _, info = nil, nil
     if s.link then _, info = RC.notaItem(s.link) end
-    local c = COR_QUALIDADE[info and info.qualidade or -1] or { 0.25, 0.25, 0.3 }
+    local dur = s.link and RC.durabilidade(b.slot) or nil
+    b.dur = dur
+    local corDur = dur and COR_DURABILIDADE[dur.estado]
+    local c = corDur or COR_QUALIDADE[info and info.qualidade or -1] or { 0.25, 0.25, 0.3 }
     b.fundo:SetColorTexture(c[1], c[2], c[3], 0.9)
+    -- o ícone também fica laranja/vermelho, como o bonequinho de durabilidade do jogo
+    if corDur then b.icone:SetVertexColor(corDur[1], corDur[2] + 0.2, corDur[3] + 0.2) else b.icone:SetVertexColor(1, 1, 1) end
+    if dur and dur.estado ~= "ok" and dur.estado ~= "gasto" then consertar = consertar + 1 end
     b.nota:SetText(s.link and (corDaNota(b.valor) .. b.valor .. "|r") or "")
   end
+  if consertar > 0 then dica = RC.VERMELHO .. "Conserte no ferreiro: " .. consertar .. (consertar > 1 and " peças muito gastas" or " peça muito gasta") .. "|r" end
+  boneco.dica:SetText(dica)
 end
+RC.ouvir("UPDATE_INVENTORY_DURABILITY", function() seguro("boneco", RC.atualizarBoneco) end)
 
 RC.ouvir("PLAYER_LOGIN", function()
   seguro("criar boneco", criarBoneco)
