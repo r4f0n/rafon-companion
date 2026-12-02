@@ -23,6 +23,7 @@ local function criarAviso()
   aviso = CreateFrame("Frame", "RafonAviso", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   aviso:SetSize(380, 44)
   aviso:SetPoint("TOP", UIParent, "TOP", 0, -48)
+  if aviso.SetClampedToScreen then aviso:SetClampedToScreen(true) end
   aviso:SetFrameStrata("HIGH")
   if aviso.SetBackdrop then
     aviso:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
@@ -55,9 +56,25 @@ local function criarAviso()
   RC.aviso = { quadro = aviso, texto = avisoTexto }
 end
 
+-- 1.32.2: a faixa ficava em cima da seta (as duas no topo da tela). Com a seta na tela,
+-- a faixa aparece logo abaixo dos textos dela; sem a seta, no topo como antes.
+function RC.posicionarAviso()
+  if not aviso then return end
+  aviso:ClearAllPoints()
+  local s = RC.seta
+  if s and s.quadro and s.quadro.IsShown and s.quadro:IsShown() and s.info then
+    aviso:SetPoint("TOP", s.info, "BOTTOM", 0, -12)
+    RC.avisoAncora = "seta"
+  else
+    aviso:SetPoint("TOP", UIParent, "TOP", 0, -48)
+    RC.avisoAncora = "topo"
+  end
+end
+
 function RC.mostrarProximoAviso()
   local a = table.remove(fila, 1)
   if not a or not aviso then return end
+  seguro("posição do aviso", RC.posicionarAviso)
   avisoIcone:SetTexture(a.icone or "Interface\\Icons\\INV_Misc_Note_01")
   avisoTexto:SetText(a.texto)
   exibindoAte = agora() + 8
@@ -778,6 +795,8 @@ local NOMES_ARVORE = { disciplina = "Disciplina", sagrado = "Sagrado", sombra = 
 local CANDIDATOS = { "PlayerTalentFrame", "ClassTalentFrame", "TalentFrame", "PlayerSpellsFrame", "ClassicTalentFrame", "TalentUIFrame" }
 local janela, guia, brilhoTal, procuraEm = nil, nil, nil, -100
 
+function RC.esquecerJanelaTalentos() janela, procuraEm = nil, -100 end -- (testes)
+
 --- Acha a janela de Talentos do jogo: primeiro pelos nomes conhecidos; se não, procura uma janela aberta com "Talent" no nome
 function RC.acharJanelaTalentos()
   if janela and janela.IsShown then return janela end
@@ -790,8 +809,13 @@ function RC.acharJanelaTalentos()
     procuraEm = t
     local f = EnumerateFrames()
     while f do
-      local nome = f.GetName and f:GetName()
-      if nome and nome:find("Talent") and f:IsShown() and f.GetParent and f:GetParent() == UIParent then
+      -- 1.32.2: algumas janelas do jogo não têm IsShown/GetName (dava erro a cada 3 s)
+      local ok, achou = pcall(function()
+        local nome = f.GetName and f:GetName()
+        return type(nome) == "string" and nome:find("Talent") ~= nil and f.IsShown ~= nil and f:IsShown()
+          and f.GetParent ~= nil and f:GetParent() == UIParent
+      end)
+      if ok and achou then
         janela = f
         break
       end

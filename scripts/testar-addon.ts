@@ -1051,6 +1051,26 @@ rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("ir")`, 'ir sozinho');
 ok(json<Qualquer>('RafonCompanion.alvoServico()') === null && json<string[]>('_SAIDA').some((l) => l.includes('voltou para a rota')), '/rafon ir sozinho: a seta volta para a rota');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.32.2 (faixa do Coach não cobre a seta; guia de talentos sem erro):');
+rodar(`RafonCompanion.mostrarSeta(true) RafonCompanion.seta.quadro:Show() RafonCompanion.posicionarAviso()`, 'aviso com seta');
+ok(json<boolean>('RafonCompanion.aviso ~= nil') && json<string>('RafonCompanion.avisoAncora') === 'seta', 'com a seta na tela, a faixa do Coach fica embaixo dela');
+rodar(`RafonCompanion.seta.quadro:Hide() RafonCompanion.posicionarAviso()`, 'aviso sem seta');
+ok(json<string>('RafonCompanion.avisoAncora') === 'topo', 'sem a seta, a faixa volta para o topo');
+rodar(
+  `
+  RafonCompanionDB.erros = {}
+  RafonCompanion.esquecerJanelaTalentos()
+  TalentFrame = nil
+  _SEM_ISSHOWN = { GetName = function() return "AlgumaTalentCoisa" end }
+  _JANELA_OK = CreateFrame("Frame", "OutraTalentJanela")
+  _JANELA_OK._pai = UIParent
+  EnumerateFrames = function(f) if f == nil then return _SEM_ISSHOWN elseif f == _SEM_ISSHOWN then return _JANELA_OK end return nil end
+  _ACHADA = RafonCompanion.acharJanelaTalentos()`,
+  'janela sem IsShown',
+);
+ok(json<string>('_ACHADA and _ACHADA:GetName()') === 'OutraTalentJanela', 'janela do jogo sem IsShown não quebra a procura da janela de Talentos');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
