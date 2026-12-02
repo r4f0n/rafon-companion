@@ -153,6 +153,7 @@ local function aplicarLarguras()
   for _, b in ipairs(botoesRota) do
     b:SetWidth(w)
     b.texto:SetWidth(w)
+    for _, l in ipairs(b.linhas or {}) do l:SetWidth(w - 8) end
   end
   if barra then barra:SetWidth(w) end
   for _, l in ipairs(linhasDiario) do l:SetWidth(w) end
@@ -352,8 +353,9 @@ local function criarPainel()
     fs:SetJustifyH("LEFT")
     fs:SetJustifyV("TOP")
     if fs.SetSpacing then fs:SetSpacing(1) end
-    if fs.SetWordWrap then fs:SetWordWrap(false) end -- sem quebra torta: a linha comprida termina em "..."
+    fs:Hide() -- guarda o texto inteiro; na tela vão as linhas (uma por ação), cada uma cortada com "..."
     b.texto = fs
+    b.linhas = {}
     local cartao = b:CreateTexture(nil, "BACKGROUND")
     cartao:SetPoint("TOPLEFT", -4, 3)
     cartao:SetPoint("BOTTOMRIGHT", 2, -3)
@@ -807,9 +809,26 @@ function RC.atualizarPainel()
       b.ativa = false
       if paradas[i] and not db.minimizado then
         b.texto:SetText(paradas[i])
+        -- uma FontString por linha, sem quebrar: a linha comprida termina em "..." (o balão mostra tudo)
+        local n = 0
+        for texto in (paradas[i] .. "\n"):gmatch("(.-)\n") do
+          n = n + 1
+          local l = b.linhas[n]
+          if not l then
+            l = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            l:SetPoint("TOPLEFT", 4, -(n - 1) * 13)
+            l:SetJustifyH("LEFT")
+            l:SetHeight(13)
+            if l.SetWordWrap then l:SetWordWrap(false) end
+            l:SetWidth((painel:GetWidth() or 360) - 28)
+            b.linhas[n] = l
+          end
+          l:SetText(texto)
+          l:Show()
+        end
+        for k = n + 1, #b.linhas do b.linhas[k]:Hide() end
         b.completo = completos and completos[i]
-        local _, n = paradas[i]:gsub("\n", "")
-        local altura = math.max((b.texto.GetStringHeight and b.texto:GetStringHeight()) or 0, (n + 1) * 13) + 2
+        local altura = n * 13 + 2
         if i == 1 or sobra - (altura + 8) >= 0 then
           b:SetHeight(altura)
           sobra = sobra - (altura + 8)

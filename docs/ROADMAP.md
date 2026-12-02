@@ -61,7 +61,7 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
-## Rota do dia no jogo ✅ (addon 1.29.0, app 0.5.5)
+## Rota do dia no jogo ✅ (addon 1.29.1, app 0.5.6)
 - Aba **Rota** no painel do addon: paradas na ordem (pegar → fazer → entregar), XP da rota, seta que segue a rota, números no mapa e avisos de parada feita / fim da rota
 - 1.27: plano completo em cada parada (objetivo, onde entregar, XP), "vale pouco XP" separado, tempo estimado, linha no mapa-múndi e cartões
 - 1.28: seta maior (ajustável) que fica verde perto e avisa "Chegou!"; no mapa, medalhas numeradas, tracejado até você e quadro da rota; minimapa com a próxima parada piscando

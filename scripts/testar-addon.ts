@@ -886,6 +886,10 @@ rodar(
 ok(json<boolean>('(function() for _, m in ipairs(RafonCompanion.marcadores()) do if m.numero == 1 then return m.aoLado == true end end return false end)()'), 'medalha da parada com entrega fica ao lado do "?" do jogo');
 const balao1 = (json<string[]>('RafonCompanion.painel.rotaParadas[1].completo') ?? []).map(limpa).join(' | ');
 ok(balao1.includes('Entregar: Caça ao rato') && balao1.includes('Faça') === false && balao1.length > 20, `balão do cartão com o texto inteiro (${balao1.slice(0, 120)})`);
+// 1.29.1: o cartão mostra TODAS as linhas (na 1.29.0 só aparecia a primeira)
+const linhasCartao = json<string[]>('(function() local r = {} for _, l in ipairs(RafonCompanion.painel.rotaParadas[1].linhas) do if l._shown then r[#r + 1] = l._texto end end return r end)()') ?? [];
+ok(linhasCartao.length >= 2 && limpa(linhasCartao[0]).includes('1. Montanhista Kadrell') && limpa(linhasCartao[1]).includes('Entregar: Caça ao rato'), `cartão com uma linha por ação (${linhasCartao.length} linhas)`);
+ok(json<number>('RafonCompanion.painel.rotaParadas[1]._h') === linhasCartao.length * 13 + 2, 'altura do cartão = número de linhas');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 rodar(
