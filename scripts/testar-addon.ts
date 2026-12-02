@@ -1071,6 +1071,26 @@ rodar(
 ok(json<string>('_ACHADA and _ACHADA:GetName()') === 'OutraTalentJanela', 'janela do jogo sem IsShown não quebra a procura da janela de Talentos');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.32.3 ("Vale a pena?" não fica preso na tela; botão X):');
+rodar(
+  `
+  if QuestLogFrame then QuestLogFrame:Hide() end
+  QuestFrame:Hide()
+  CreateFrame("Frame", "QuestMapFrame")
+  QuestMapFrame.IsVisible = function() return false end -- "ligado" dentro do mapa fechado
+  C_QuestLog.GetSelectedQuest = function() return 418 end
+  RafonCompanion.conferirDiarioVale()`,
+  'diário dentro do mapa fechado',
+);
+ok(json<boolean>('RafonValeAPena._shown') === false, 'diário "ligado" dentro do mapa fechado: o quadrinho não aparece');
+rodar(`QuestFrame:Show() GetQuestID = function() return 1339 end _disparar("QUEST_DETAIL")`, 'npc oferece de novo');
+ok(json<boolean>('RafonValeAPena._shown') === true, 'NPC oferece a quest: aparece');
+rodar(`RafonValeAPena.fechar._scripts.OnClick()`, 'clica no X');
+ok(json<boolean>('RafonValeAPena._shown') === false, 'botão X fecha o quadrinho');
+rodar(`_disparar("QUEST_DETAIL") QuestFrame:Hide() RafonCompanion.conferirDiarioVale()`, 'npc some sem evento');
+ok(json<boolean>('RafonValeAPena._shown') === false, 'janela do NPC sumiu sem aviso do jogo: o quadrinho some também');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

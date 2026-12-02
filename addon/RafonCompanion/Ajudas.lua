@@ -913,6 +913,11 @@ local function criarQuadroVale()
   quadroVale.texto:SetWidth(218)
   quadroVale.texto:SetJustifyH("LEFT")
   if quadroVale.texto.SetSpacing then quadroVale.texto:SetSpacing(2) end
+  -- 1.32.3: X para fechar (pedido do Rafa). Fica fechado até aparecer outra quest.
+  quadroVale.fechar = CreateFrame("Button", nil, quadroVale, "UIPanelCloseButton")
+  quadroVale.fechar:SetSize(22, 22)
+  quadroVale.fechar:SetPoint("TOPRIGHT", 0, 0)
+  quadroVale.fechar:SetScript("OnClick", function() quadroVale:Hide() end)
   quadroVale:Hide()
   RC.quadroVale = quadroVale
 end
@@ -936,7 +941,7 @@ function RC.mostrarValeAPena(id, ancora)
   end
   quadroVale:SetHeight(((quadroVale.texto.GetStringHeight and quadroVale.texto:GetStringHeight()) or (#linhas * 14)) + 50)
   quadroVale:ClearAllPoints()
-  if ancora and ancora.IsShown and ancora:IsShown() then
+  if RC.visivel(ancora) then
     quadroVale:SetPoint("TOPLEFT", ancora, "TOPRIGHT", 4, -20)
   else
     quadroVale:SetPoint("RIGHT", UIParent, "CENTER", -260, 120)
@@ -954,6 +959,13 @@ end
 
 -- Quest aberta no diário: confere a cada meio segundo a quest selecionada
 local JANELAS_DIARIO = { "QuestLogFrame", "QuestMapFrame", "QuestLogDetailFrame" }
+--- Janela aparecendo de verdade na tela. IsShown só olha a própria janela: o diário fica "ligado"
+--- dentro do mapa fechado, e o quadrinho ficava preso na tela (1.32.3). IsVisible olha os pais também.
+function RC.visivel(f)
+  if type(f) ~= "table" then return false end
+  if f.IsVisible then return f:IsVisible() and true or false end
+  return f.IsShown ~= nil and f:IsShown() and true or false
+end
 local ultimoDiario
 local function questSelecionadaNoDiario()
   if C_QuestLog and C_QuestLog.GetSelectedQuest then
@@ -970,14 +982,15 @@ local function questSelecionadaNoDiario()
   return nil
 end
 function RC.conferirDiarioVale()
-  if QuestFrame and QuestFrame.IsShown and QuestFrame:IsShown() then return end -- o NPC já está mostrando
+  if RC.visivel(QuestFrame) then return end -- o NPC já está mostrando
   local janela
   for _, nome in ipairs(JANELAS_DIARIO) do
     local f = _G[nome]
-    if type(f) == "table" and f.IsShown and f:IsShown() then janela = f break end
+    if RC.visivel(f) then janela = f break end
   end
   if not janela then
-    if ultimoDiario and quadroVale then quadroVale:Hide() end
+    -- nem NPC nem diário na tela: o quadrinho não fica sobrando
+    if quadroVale then quadroVale:Hide() end
     ultimoDiario = nil
     return
   end
