@@ -704,17 +704,25 @@ local function curto(t, max)
   return corte .. "..."
 end
 
+-- Etiqueta grande do "Vale a pena?" (ícone de 16 px + palavra em maiúsculas, colorida)
+local PALAVRA_SELO = { vale = "VALE", depois = "DEPOIS", pular = "PULAR" }
+local ICONE_PULAR = "|TInterface\\RaidFrame\\ReadyCheck-NotReady:16:16:0:0:64:64:0:64:0:64:168:176:198|t"
+function RC.etiquetaSelo(id)
+  local v = RC.opcao("valeAPena") and RC.valeAPena and RC.valeAPena(id)
+  local s = v and v.selo and RC.SELOS[v.selo]
+  if not s then return "", nil end
+  local icone = s.icone and ("|T" .. s.icone .. ":16:16|t") or ICONE_PULAR
+  return icone .. " " .. s.cor .. PALAVRA_SELO[v.selo] .. "|r  ", v.selo
+end
+
 --- Uma ação da rota com o plano completo: o que fazer, onde entregar e quanto XP rende
 local function linhaAcao(a)
   local xp = a.q.xp and (XP_COR .. "  +" .. RC.num(a.q.xp) .. " XP|r") or ""
   local linhas = {}
   if a.tipo == "pegar" then
     local depois = a.depois and (RC.CINZA .. " (após entregar)|r") or ""
-    local selo = ""
-    local v = RC.opcao("valeAPena") and RC.valeAPena and RC.valeAPena(a.id)
-    local s = v and v.selo and RC.SELOS[v.selo]
-    if s then selo = "  " .. (s.icone and ("|T" .. s.icone .. ":12:12|t ") or "") .. s.cor .. (v.selo == "vale" and "vale" or v.selo == "depois" and "depois" or "pular") .. "|r" end
-    linhas[1] = "   " .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. selo .. depois
+    local selo = RC.etiquetaSelo(a.id)
+    linhas[1] = "   " .. selo .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. depois
     if a.q.ob and a.q.ob ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Faça: " .. curto(a.q.ob, 120) .. "|r" end
     if a.q.rc and a.q.rc.n and a.q.rc.n ~= (a.q.da and a.q.da.n) then
       linhas[#linhas + 1] = "        " .. RC.CINZA .. "Entregue: " .. a.q.rc.n .. (a.q.rc.zn and a.q.rc.zn ~= "" and (" (" .. a.q.rc.zn .. ")") or "") .. "|r"
@@ -759,7 +767,7 @@ function RC.textosRota()
     cab[#cab + 1] = r.xp >= falta and (RC.VERDE .. "Dá para subir para o nível " .. (nivel + 1) .. "!|r")
       or (RC.CINZA .. "Depois disso ainda faltam " .. RC.num(falta - r.xp) .. " XP para o nível " .. (nivel + 1) .. ".|r")
   end
-  local paradas, completos = {}, {}
+  local paradas, completos, selos = {}, {}, {}
   local alvo = RC.alvoAtual and RC.alvoAtual()
   for i, p in ipairs(r.paradas) do
     if i > MAX_PARADAS then break end
@@ -776,6 +784,14 @@ function RC.textosRota()
     end
     paradas[i] = table.concat(linhas, "\n")
     completos[i] = balao
+    local melhor
+    for _, a in ipairs(p.acoes) do
+      if a.tipo == "pegar" then
+        local _, selo = RC.etiquetaSelo(a.id)
+        if selo == "vale" then melhor = "vale" elseif selo == "depois" and melhor ~= "vale" then melhor = "depois" end
+      end
+    end
+    selos[i] = melhor
   end
   local rod = {}
   if #r.semLocal > 0 then
@@ -788,10 +804,18 @@ function RC.textosRota()
       if i > 4 then nomes[#nomes + 1] = "+" .. (#r.poucoXp - 4) break end
       nomes[#nomes + 1] = a.q.n .. " [" .. (a.q.nv or "?") .. "]"
     end
-    rod[#rod + 1] = TITULO("VALE POUCO XP") .. RC.CINZA .. "  (só se passar perto): " .. table.concat(nomes, ", ") .. "|r"
+    rod[#rod + 1] = ICONE_PULAR .. " " .. RC.SELOS.pular.cor .. "PODE PULAR|r" .. RC.CINZA .. "  (rende pouco XP): " .. table.concat(nomes, ", ") .. "|r"
   end
-  if r.dificeis > 0 then rod[#rod + 1] = RC.CINZA .. r.dificeis .. (r.dificeis == 1 and " quest difícil ficou" or " quests difíceis ficaram") .. " de fora (mais de 3 níveis acima).|r" end
-  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n"), #r.paradas, completos
+  if #(r.paraDepois or {}) > 0 then
+    local nomes = {}
+    local nivel = UnitLevel("player") or 1
+    for i, a in ipairs(r.paraDepois) do
+      if i > 4 then nomes[#nomes + 1] = "+" .. (#r.paraDepois - 4) break end
+      nomes[#nomes + 1] = a.q.n .. " (volte no " .. math.max(nivel + 1, (a.q.nv or nivel) - 2) .. ")"
+    end
+    rod[#rod + 1] = "|T" .. RC.SELOS.depois.icone .. ":16:16|t " .. RC.SELOS.depois.cor .. "PARA DEPOIS|r" .. RC.CINZA .. "  (difíceis agora): " .. table.concat(nomes, ", ") .. "|r"
+  end
+  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n"), #r.paradas, completos, selos
 end
 
 -- ---------- Atualização ----------
@@ -802,7 +826,7 @@ function RC.atualizarPainel()
   conteudoCoach:SetText(textoCoach())
   conteudoTermos:SetText(RC.textoTermos())
   if abaAtual() == "rota" then
-    local cab, paradas, rod, total, completos = RC.textosRota()
+    local cab, paradas, rod, total, completos, selos = RC.textosRota()
     cabecaRota:SetText(cab)
     -- só os cartões que cabem no painel (o resto vira "+ N paradas")
     local _, linhasCab = cab:gsub("\n", "")
@@ -820,9 +844,9 @@ function RC.atualizarPainel()
           local l = b.linhas[n]
           if not l then
             l = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            l:SetPoint("TOPLEFT", 4, -(n - 1) * 13)
+            l:SetPoint("TOPLEFT", 4, -(n - 1) * 15)
             l:SetJustifyH("LEFT")
-            l:SetHeight(13)
+            l:SetHeight(15)
             if l.SetWordWrap then l:SetWordWrap(false) end
             l:SetWidth((painel:GetWidth() or 360) - 28)
             b.linhas[n] = l
@@ -832,7 +856,11 @@ function RC.atualizarPainel()
         end
         for k = n + 1, #b.linhas do b.linhas[k]:Hide() end
         b.completo = completos and completos[i]
-        local altura = n * 13 + 2
+        -- faixa da esquerda com a cor do melhor selo da parada (verde = vale, amarela = só "depois")
+        local s = selos and selos[i] and RC.SELOS[selos[i]]
+        if s then b.faixa:SetColorTexture(s.r, s.g, s.b, 1) else b.faixa:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.9) end
+        b.selo = selos and selos[i]
+        local altura = n * 15 + 2
         if i == 1 or sobra - (altura + 8) >= 0 then
           b:SetHeight(altura)
           sobra = sobra - (altura + 8)

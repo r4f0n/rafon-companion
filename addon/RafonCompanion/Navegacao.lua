@@ -690,7 +690,7 @@ RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon seta"
 -- e as liberadas no seu nível na zona onde você está. Só MOSTRA: quem anda é você.
 local PERTO_MESMO_LUGAR = 1.5 -- % do mapa: ações a essa distância viram a mesma parada
 local PERTO_OBJETIVO = 4      -- áreas de objetivo bem juntas também
-local DIFICIL_ACIMA = 3       -- quests mais de 3 níveis acima ficam de fora (perigosas)
+local DIFICIL_ACIMA = 3       -- quests 3+ níveis acima ficam de fora: "para depois" (mesma regra do "Vale a pena?")
 local POUCO_XP_ABAIXO = 5     -- quests 5+ níveis abaixo rendem pouco XP: vão para o bloco "vale pouco XP"
 local PESO_XP = 1500          -- ordem: distância ÷ (1 + XP da parada ÷ 1500) = perto E vale XP vem antes
 
@@ -713,7 +713,7 @@ end
 
 --- Monta a rota (sem cache): { paradas = { {l, nome, acoes = { {tipo, id, q, depois} }, dist} }, semLocal, xp, xpDesconhecido, dificeis }
 function RC.montarRota()
-  local r = { paradas = {}, semLocal = {}, poucoXp = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
+  local r = { paradas = {}, semLocal = {}, poucoXp = {}, paraDepois = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
   local dados = RafonCompanionDados
   if not dados or not dados.quests then return r end
   local nivel = UnitLevel("player") or 1
@@ -735,8 +735,9 @@ function RC.montarRota()
       if not feitas[id] and not noDiario[id] and q.da and q.da.m == mapa and (q.min or 1) <= nivel and (q.nv or 1) > nivel - 6 then
         local ok, depois = liberadaComRota(q, feitas, entregando)
         if ok then
-          if (q.nv or nivel) > nivel + DIFICIL_ACIMA then
+          if (q.nv or nivel) >= nivel + DIFICIL_ACIMA then
             r.dificeis = r.dificeis + 1
+            r.paraDepois[#r.paraDepois + 1] = { tipo = "pegar", id = id, q = q, l = q.da }
           elseif (q.nv or nivel) <= nivel - POUCO_XP_ABAIXO then
             r.poucoXp[#r.poucoXp + 1] = { tipo = "pegar", id = id, q = q, l = q.da, depois = depois }
           else

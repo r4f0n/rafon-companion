@@ -827,7 +827,7 @@ ok(json<boolean>('RafonCompanion.painel.rotaParadas[1]._shown') === true && json
 ok(json<boolean>('(function() for _, a in ipairs(_ROTA.poucoXp) do if a.id == 6387 then return true end end return false end)()') && !json<boolean>('(function() for _, p in ipairs(_ROTA.paradas) do for _, a in ipairs(p.acoes) do if a.id == 6387 then return true end end end return false end)()'), 'quest de nível 10 no nível 15 vai para "vale pouco XP", fora das paradas');
 if (process.argv.includes('--mostrar-rota')) console.log(`${cabRota}\n${p1}\n${limpa(json<string>('RafonCompanion.painel.rotaParadas[2].texto._texto'))}`);
 ok(p1.includes('Faça: ') && p1.includes('Entregue: Montanhista Lançatroz') && p1.includes('+550 XP'), `pegar mostra o plano completo: objetivo, onde entregar e XP`);
-ok(limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('VALE POUCO XP'), 'rodapé lista as quests que valem pouco XP');
+ok(limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('PODE PULAR'), 'rodapé lista as quests que podem pular (pouco XP)');
 rodar(`RafonCompanion.ritmoXp = function() return { xph = 6000, fonte = "media" } end RafonCompanion.atualizarPainel()`, 'ritmo');
 ok(limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).includes('rota de ~') && limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).includes('ritmo médio'), `tempo estimado da rota (${limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).split('\n')[1]})`);
 const mostradas = json<number>('(function() local n = 0 for _, b in ipairs(RafonCompanion.painel.rotaParadas) do if b._shown then n = n + 1 end end return n end)()');
@@ -889,7 +889,7 @@ ok(balao1.includes('Entregar: Caça ao rato') && balao1.includes('Faça') === fa
 // 1.29.1: o cartão mostra TODAS as linhas (na 1.29.0 só aparecia a primeira)
 const linhasCartao = json<string[]>('(function() local r = {} for _, l in ipairs(RafonCompanion.painel.rotaParadas[1].linhas) do if l._shown then r[#r + 1] = l._texto end end return r end)()') ?? [];
 ok(linhasCartao.length >= 2 && limpa(linhasCartao[0]).includes('1. Montanhista Kadrell') && limpa(linhasCartao[1]).includes('Entregar: Caça ao rato'), `cartão com uma linha por ação (${linhasCartao.length} linhas)`);
-ok(json<number>('RafonCompanion.painel.rotaParadas[1]._h') === linhasCartao.length * 13 + 2, 'altura do cartão = número de linhas');
+ok(json<number>('RafonCompanion.painel.rotaParadas[1]._h') === linhasCartao.length * 15 + 2, 'altura do cartão = número de linhas');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 rodar(
@@ -992,7 +992,9 @@ rodar(`RafonCompanion.definirOpcao("valeAPena", false) GetQuestID = function() r
 ok(json<boolean>('RafonValeAPena._shown') === false, 'caixinha "Vale a pena?" desligada: não aparece');
 rodar(`RafonCompanion.definirOpcao("valeAPena", true) RafonCompanion.rota(true) RafonCompanion.trocarAba("rota") RafonCompanion.atualizarPainel()`, 'rota com selo');
 const rotaTxt = limpa(json<string[]>('(function() local r = {} for _, b in ipairs(RafonCompanion.painel.rotaParadas) do r[#r + 1] = b.texto._texto end return r end)()').join('\n'));
-ok(/Pegar: .+ (vale|depois|pular)/.test(rotaTxt), 'paradas da Rota com o selo em cada "Pegar"');
+ok(/(VALE|DEPOIS|PULAR) +Pegar: /.test(rotaTxt), 'paradas da Rota com a etiqueta grande antes de cada "Pegar"');
+ok(json<boolean>('(function() for _, b in ipairs(RafonCompanion.painel.rotaParadas) do if b.selo == "vale" then return true end end return false end)()'), 'faixa do cartão com a cor do selo (verde = vale)');
+ok(!rotaTxt.includes('Mercenários') && limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('PARA DEPOIS') && limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('Mercenários (volte no 17)'), 'quest 3+ acima sai da rota e vai para "PARA DEPOIS" com o nível para voltar');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 // ---- (testes das fases seguintes entram aqui) ----
