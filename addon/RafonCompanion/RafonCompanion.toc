@@ -3,7 +3,7 @@
 ## Notes: Anota quests, nível, XP, talentos e magias para o app Rafon Companion. Só observa: não automatiza nada.
 ## Notes-ptBR: Anota quests, nível, XP, talentos e magias para o app Rafon Companion. Só observa: não automatiza nada.
 ## Author: Rafa
-## Version: 1.28.0
+## Version: 1.29.0
 ## SavedVariables: RafonCompanionDB
 
 RafonCompanion_Dados.lua

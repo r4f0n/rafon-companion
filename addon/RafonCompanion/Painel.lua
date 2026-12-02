@@ -352,6 +352,7 @@ local function criarPainel()
     fs:SetJustifyH("LEFT")
     fs:SetJustifyV("TOP")
     if fs.SetSpacing then fs:SetSpacing(1) end
+    if fs.SetWordWrap then fs:SetWordWrap(false) end -- sem quebra torta: a linha comprida termina em "..."
     b.texto = fs
     local cartao = b:CreateTexture(nil, "BACKGROUND")
     cartao:SetPoint("TOPLEFT", -4, 3)
@@ -374,7 +375,8 @@ local function criarPainel()
     b:SetScript("OnEnter", function(self)
       self.luz:Show()
       GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-      GameTooltip:AddLine("Clique: a seta vai para esta parada", 1, 1, 1)
+      for _, linha in ipairs(self.completo or {}) do GameTooltip:AddLine(linha, 1, 1, 1, true) end
+      GameTooltip:AddLine("Clique: a seta vai para esta parada", 0.66, 0.69, 0.78)
       GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function(self) self.luz:Hide() GameTooltip:Hide() end)
@@ -705,9 +707,9 @@ local function linhaAcao(a)
   local xp = a.q.xp and (XP_COR .. "  +" .. RC.num(a.q.xp) .. " XP|r") or ""
   local linhas = {}
   if a.tipo == "pegar" then
-    local depois = a.depois and (RC.CINZA .. " (depois de entregar a anterior)|r") or ""
+    local depois = a.depois and (RC.CINZA .. " (após entregar)|r") or ""
     linhas[1] = "   " .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. depois
-    if a.q.ob and a.q.ob ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Faça: " .. curto(a.q.ob, 70) .. "|r" end
+    if a.q.ob and a.q.ob ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Faça: " .. curto(a.q.ob, 120) .. "|r" end
     if a.q.rc and a.q.rc.n and a.q.rc.n ~= (a.q.da and a.q.da.n) then
       linhas[#linhas + 1] = "        " .. RC.CINZA .. "Entregue: " .. a.q.rc.n .. (a.q.rc.zn and a.q.rc.zn ~= "" and (" (" .. a.q.rc.zn .. ")") or "") .. "|r"
     elseif a.q.rc and a.q.rc.n then
@@ -716,7 +718,7 @@ local function linhaAcao(a)
   elseif a.tipo == "fazer" then
     local prog = a.diario and (RC.CINZA .. "  " .. RC.progressoTexto(a.diario) .. "|r") or ""
     linhas[1] = "   " .. ICONE_ACAO.fazer .. " Fazer: " .. a.q.n .. prog
-    if a.q.qf and a.q.qf ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. curto(a.q.qf, 80) .. "|r" end
+    if a.q.qf and a.q.qf ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. curto(a.q.qf, 120) .. "|r" end
     if a.q.rc and a.q.rc.n then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Depois entregue para " .. a.q.rc.n .. "|r" .. xp end
   else
     linhas[1] = "   " .. ICONE_ACAO.entregar .. " Entregar: " .. a.q.n .. xp
@@ -751,7 +753,7 @@ function RC.textosRota()
     cab[#cab + 1] = r.xp >= falta and (RC.VERDE .. "Dá para subir para o nível " .. (nivel + 1) .. "!|r")
       or (RC.CINZA .. "Depois disso ainda faltam " .. RC.num(falta - r.xp) .. " XP para o nível " .. (nivel + 1) .. ".|r")
   end
-  local paradas = {}
+  local paradas, completos = {}, {}
   local alvo = RC.alvoAtual and RC.alvoAtual()
   for i, p in ipairs(r.paradas) do
     if i > MAX_PARADAS then break end
@@ -759,8 +761,15 @@ function RC.textosRota()
     local marca = ""
     for _, a in ipairs(p.acoes) do if a.id == alvo then marca = RC.COR .. "> |r" end end
     local linhas = { marca .. RC.COR .. i .. ".|r " .. (p.nome or "?") .. dist }
-    for _, a in ipairs(p.acoes) do linhas[#linhas + 1] = linhaAcao(a) end
+    local balao = { RC.COR .. i .. ". " .. (p.nome or "?") .. "|r" }
+    for _, a in ipairs(p.acoes) do
+      linhas[#linhas + 1] = linhaAcao(a)
+      balao[#balao + 1] = VERBO[a.tipo] .. ": " .. a.q.n .. (a.q.xp and ("  (+" .. RC.num(a.q.xp) .. " XP)") or "")
+      local como = (a.tipo == "fazer" and a.q.qf) or a.q.ob
+      if como and como ~= "" then balao[#balao + 1] = RC.CINZA .. "   " .. como .. "|r" end
+    end
     paradas[i] = table.concat(linhas, "\n")
+    completos[i] = balao
   end
   local rod = {}
   if #r.semLocal > 0 then
@@ -776,7 +785,7 @@ function RC.textosRota()
     rod[#rod + 1] = TITULO("VALE POUCO XP") .. RC.CINZA .. "  (só se passar perto): " .. table.concat(nomes, ", ") .. "|r"
   end
   if r.dificeis > 0 then rod[#rod + 1] = RC.CINZA .. r.dificeis .. (r.dificeis == 1 and " quest difícil ficou" or " quests difíceis ficaram") .. " de fora (mais de 3 níveis acima).|r" end
-  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n"), #r.paradas
+  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n"), #r.paradas, completos
 end
 
 -- ---------- Atualização ----------
@@ -787,7 +796,7 @@ function RC.atualizarPainel()
   conteudoCoach:SetText(textoCoach())
   conteudoTermos:SetText(RC.textoTermos())
   if abaAtual() == "rota" then
-    local cab, paradas, rod, total = RC.textosRota()
+    local cab, paradas, rod, total, completos = RC.textosRota()
     cabecaRota:SetText(cab)
     -- só os cartões que cabem no painel (o resto vira "+ N paradas")
     local _, linhasCab = cab:gsub("\n", "")
@@ -798,6 +807,7 @@ function RC.atualizarPainel()
       b.ativa = false
       if paradas[i] and not db.minimizado then
         b.texto:SetText(paradas[i])
+        b.completo = completos and completos[i]
         local _, n = paradas[i]:gsub("\n", "")
         local altura = math.max((b.texto.GetStringHeight and b.texto:GetStringHeight()) or 0, (n + 1) * 13) + 2
         if i == 1 or sobra - (altura + 8) >= 0 then

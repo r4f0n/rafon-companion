@@ -147,10 +147,14 @@ local function criarSeta()
   RafonCompanionDB.ui = RafonCompanionDB.ui or {}
   RafonCompanionDB.ui.seta = RafonCompanionDB.ui.seta or { ativa = true }
   dbSeta = RafonCompanionDB.ui.seta
+  if (dbSeta.posVersao or 0) < 2 then
+    dbSeta.ponto, dbSeta.pontoRel, dbSeta.x, dbSeta.y = nil, nil, nil, nil
+    dbSeta.posVersao = 2
+  end
 
   seta = CreateFrame("Frame", "RafonSeta", UIParent)
   seta:SetSize(220, 120)
-  seta:SetPoint(dbSeta.ponto or "TOP", UIParent, dbSeta.pontoRel or "TOP", dbSeta.x or 0, dbSeta.y or -120)
+  seta:SetPoint(dbSeta.ponto or "TOP", UIParent, dbSeta.pontoRel or "TOP", dbSeta.x or 0, dbSeta.y or -10)
   seta:SetMovable(true)
   seta:EnableMouse(true)
   seta:RegisterForDrag("LeftButton")
@@ -360,7 +364,9 @@ function RC.marcadores()
         naRota[x.id] = true
         nomes[#nomes + 1] = RC.textoAcaoRota(x)
       end
-      lista[#lista + 1] = { tipo = a.tipo, l = p.l, titulo = "Parada " .. i .. ": " .. (p.nome or "?"), sub = table.concat(nomes, "\n"), numero = i }
+      local temEntrega = false
+      for _, x in ipairs(p.acoes) do if x.tipo == "entregar" then temEntrega = true end end
+      lista[#lista + 1] = { tipo = a.tipo, l = p.l, titulo = "Parada " .. i .. ": " .. (p.nome or "?"), sub = table.concat(nomes, "\n"), numero = i, aoLado = temEntrega }
     end
   end
   for id, q in pairs(d.quests or {}) do
@@ -483,7 +489,8 @@ function RC.atualizarMapaMundi()
       pinosMapa[n] = p
       mostrarPino(p, m)
       p:ClearAllPoints()
-      p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100, -h * m.l.y / 100)
+      local dx = m.aoLado and 18 or 0 -- ao lado do "?" do jogo, para os dois aparecerem
+      p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100 + dx, -h * m.l.y / 100 + dx)
       p:SetFrameLevel((tela:GetFrameLevel() or 1) + (m.numero and 30 or 20))
       p:Show()
     end
@@ -640,7 +647,8 @@ function RC.atualizarMinimapa()
         pinosMini[n] = p
         mostrarPino(p, m)
         p:ClearAllPoints()
-        p:SetPoint("CENTER", Minimap, "CENTER", sx / raio * meio, sy / raio * meio)
+        local dx = m.aoLado and 10 or 0
+        p:SetPoint("CENTER", Minimap, "CENTER", sx / raio * meio + dx, sy / raio * meio + dx)
         p:Show()
       end
     end

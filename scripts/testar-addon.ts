@@ -871,6 +871,21 @@ ok(limpa(json<string>('RafonQuadroRota.resumo._texto')).includes('XP'), 'quadro 
 rodar(`RafonQuadroRota.linhas[2]._scripts.OnClick(RafonQuadroRota.linhas[2])`, 'clica no quadro');
 ok(json<boolean>('RafonCompanion.alvoInfo().manual') === true, 'clicar no quadro do mapa aponta a seta');
 rodar(`RafonQuadroRota.linhas[2]._scripts.OnClick(RafonQuadroRota.linhas[2])`, 'volta');
+
+console.log('\n1.29.0 (seta mais alta, medalha ao lado do "?" do jogo, cartão sem quebra torta):');
+ok(json<number>('RafonCompanionDB.ui.seta.posVersao') === 2, 'seta volta uma vez para o lugar novo, mais alto');
+rodar(
+  `
+  _DIARIO_ROTA = { { id = 416, titulo = "Caça ao rato", nivel = 11, completa = true, objetivos = {} } }
+  _disparar("QUEST_LOG_UPDATE")
+  RafonCompanion.rota(true)
+  RafonCompanion.trocarAba("rota")
+  RafonCompanion.atualizarPainel()`,
+  'rota com entrega',
+);
+ok(json<boolean>('(function() for _, m in ipairs(RafonCompanion.marcadores()) do if m.numero == 1 then return m.aoLado == true end end return false end)()'), 'medalha da parada com entrega fica ao lado do "?" do jogo');
+const balao1 = (json<string[]>('RafonCompanion.painel.rotaParadas[1].completo') ?? []).map(limpa).join(' | ');
+ok(balao1.includes('Entregar: Caça ao rato') && balao1.includes('Faça') === false && balao1.length > 20, `balão do cartão com o texto inteiro (${balao1.slice(0, 120)})`);
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 rodar(
