@@ -909,6 +909,69 @@ ok(json<string>('_DUR(5)') === 'ok' && !limpa(json<string>('RafonCompanion.bonec
 rodar(`_VESTIDO[7] = nil`, 'limpa');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.30.0 (árvore de talentos completa, só leitura):');
+rodar(
+  `
+  C_ClassTalents = { GetActiveConfigID = function() return 1 end }
+  C_Traits = {
+    GetConfigInfo = function() return { treeIDs = { 10 } } end,
+    GetTreeNodes = function() return { 1, 2, 3 } end,
+    GetNodeInfo = function(cfg, n)
+      if n == 1 then return { posX = 1800, posY = 1200, activeRank = 2, maxRanks = 2, entryIDs = { 101 }, visibleEdges = { { targetNode = 2 } } } end
+      if n == 2 then return { posX = 1800, posY = 1800, activeRank = 0, maxRanks = 5, entryIDs = { 102 } } end
+      return { posX = 9000, posY = 1200, activeRank = 0, maxRanks = 5, entryIDs = { 103 }, isVisible = false }
+    end,
+    GetEntryInfo = function(cfg, e) return { definitionID = e + 100 } end,
+    GetDefinitionInfo = function(d) return { spellID = d * 10 } end,
+    GetTreeCurrencyInfo = function() return { { quantity = 1 } } end,
+  }
+  C_Spell = {
+    GetSpellName = function(id) return ({ [2010] = "Especialização em Varinha", [2020] = "Força Mental" })[id] or "?" end,
+    GetSpellDescription = function(id) if id == 2010 then return "Aumenta o dano da varinha." end return "" end,
+  }
+  _disparar("TRAIT_CONFIG_UPDATED")
+  RafonCompanion.registrar("arvore")`,
+  'arvore',
+);
+const arv = json<Qualquer>('RafonCompanionDB.personagens.Rafon.arvoreTalentos');
+const no1 = arv?.nos?.[0];
+ok(arv?.nos?.length === 2 && arv.arvoreID === 10, `anota os talentos visíveis da árvore (${arv?.nos?.length})`);
+ok(no1?.nome === 'Especialização em Varinha' && no1.pontos === 2 && no1.max === 2 && no1.x === 1800 && no1.y === 1200 && no1.spell === 2010, 'cada talento com nome, pontos, máximo, posição e magia');
+ok(no1?.desc === 'Aumenta o dano da varinha.' && no1.libera?.[0] === 2 && arv.nos[1].desc === undefined, 'o que faz e o que libera (descrição vazia fica de fora)');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+// Guia de talentos: a árvore do jogo com os pontos que o Rafa tinha (nós reais do WoW Forever)
+rodar(dadosLua, 'dados de Sacerdote de novo (o teste do Bruxo apagou a build)');
+rodar(
+  `
+  _NOS = {
+    [105850] = { 2, 2, 1620, 2130 }, [105849] = { 2, 5, 2220, 2130 }, [110853] = { 1, 5, 1020, 2130 }, [105837] = { 1, 5, 2220, 2730 },
+    [105846] = { 1, 3, 2220, 3330 }, [105833] = { 0, 5, 10280, 2130 },
+  }
+  C_Traits.GetTreeNodes = function() local r = {} for id in pairs(_NOS) do r[#r + 1] = id end table.sort(r) return r end
+  C_Traits.GetNodeInfo = function(cfg, n) local x = _NOS[n] return { posX = x[3], posY = x[4], activeRank = x[1], maxRanks = x[2], entryIDs = { n } } end
+  C_Traits.GetEntryInfo = function(cfg, e) return { definitionID = e } end
+  C_Traits.GetDefinitionInfo = function(d) return { spellID = d } end
+  C_Spell.GetSpellName = function(id) return ({ [105850] = "Especialização em Varinha", [105849] = "Disciplinas Gêmeas", [110853] = "Poder na Luz", [105837] = "Força Mental", [105846] = "Palavra de Poder Aprimorada: Escudo", [105833] = "Transfusão de Espírito" })[id] end
+  local janela = CreateFrame("Frame", "TalentFrame")
+  local botao = CreateFrame("Button", nil, janela)
+  botao.nodeID = 105833
+  botao.GetChildren = function() return nil end
+  janela.GetChildren = function() return botao end
+  RafonCompanion.atualizarGuiaTalentos()`,
+  'guia de talentos',
+);
+const passoT = json<Qualquer>('RafonCompanion.passoDaBuild()');
+ok(passoT?.t === 'Transfusão de Espírito' && passoT.p === 1 && passoT.no === 105833, `próximo ponto pelos pontos de verdade: ${passoT?.t} ${passoT?.p}`);
+const guiaT = limpa(json<string>('RafonGuiaTalentos.texto._texto'));
+ok(json<boolean>('RafonGuiaTalentos._shown') === true && guiaT.includes('Ponha o ponto aqui:') && guiaT.includes('Transfusão de Espírito  1/5') && guiaT.includes('Magia Sombria, linha 1'), 'quadro do lado da janela de Talentos com o próximo ponto');
+ok(guiaT.includes('DEPOIS') && guiaT.includes('Palavra Sombria Aprimorada: Dor'), 'quadro mostra os próximos pontos');
+ok(guiaT.includes('Fora da build: Palavra de Poder Aprimorada: Escudo (1)'), 'avisa ponto fora da build');
+ok(json<boolean>('RafonBrilhoTalento._shown') === true && json<boolean>('RafonCompanion.guiaAchouBotao') === true, 'brilho dourado no ícone do talento certo');
+ok(json<Qualquer>('RafonCompanion.proximoTalento()')?.t === 'Transfusão de Espírito', 'aviso de ponto livre usa a build nova');
+rodar(`TalentFrame:Hide() RafonCompanion.atualizarGuiaTalentos()`, 'fecha janela');
+ok(json<boolean>('RafonGuiaTalentos._shown') === false && json<boolean>('RafonBrilhoTalento._shown') === false, 'fechou a janela de Talentos: o quadro some');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

@@ -100,6 +100,47 @@ local function magiasPendentes()
 end
 RC.magiasPendentes = magiasPendentes
 
+--- Pontos de verdade em cada talento (nó do jogo -> pontos), lidos agora. nil se o cliente não tiver o sistema novo
+function RC.pontosPorNo()
+  local a = RC.lerArvoreTalentos and seguro("arvore", RC.lerArvoreTalentos)
+  if not a or not a.nos or #a.nos == 0 then return nil end
+  local m = {}
+  for _, n in ipairs(a.nos) do m[n.id] = n.pontos or 0 end
+  return m
+end
+
+--- Próximo passo da build olhando os pontos de verdade (não depende da ordem em que você gastou).
+--- Devolve passo, índice, pontosPorNo. Sem nós na build (dados antigos) devolve nil.
+function RC.passoDaBuild()
+  local d = RafonCompanionDados
+  if not d or not d.build or not d.build[1] or not d.build[1].no then return nil end
+  local ranks = RC.pontosPorNo()
+  if not ranks then return nil end
+  for i, passo in ipairs(d.build) do
+    if passo.no and (ranks[passo.no] or 0) < passo.p then return passo, i, ranks end
+  end
+  return nil, nil, ranks
+end
+
+--- Talentos com mais pontos do que a build manda (pontos "fora da build")
+function RC.foraDaBuild(ranks)
+  local d = RafonCompanionDados
+  local plano, nomes = {}, {}
+  for _, p in ipairs((d and d.build) or {}) do
+    if p.no then
+      plano[p.no] = math.max(plano[p.no] or 0, p.p)
+      nomes[p.no] = p.t
+    end
+  end
+  local fora = {}
+  local a = RC.lerArvoreTalentos and seguro("arvore", RC.lerArvoreTalentos)
+  for _, n in ipairs((a and a.nos) or {}) do
+    local extra = (n.pontos or 0) - (plano[n.id] or 0)
+    if extra > 0 then fora[#fora + 1] = { nome = n.nome or nomes[n.id] or "?", pontos = extra } end
+  end
+  return fora
+end
+
 local function proximoTalento()
   local d = RafonCompanionDados
   local livres = UnitCharacterPoints and UnitCharacterPoints("player")
@@ -109,6 +150,9 @@ local function proximoTalento()
     livres = t and t.livres or 0
   end
   if not d or livres <= 0 then return nil, livres end
+  -- 1.30: com a árvore do jogo, o próximo passo vem dos pontos de verdade (build do WoW Forever)
+  local passo = RC.passoDaBuild and RC.passoDaBuild()
+  if passo then return passo, livres end
   local nivel = UnitLevel("player") or 1
   local gastos = (nivel - (d.nivelPrimeiroTalento or 10) + 1) - livres
   return (d.build or {})[gastos + 1], livres
@@ -724,3 +768,170 @@ RC.comandos.nomes = function()
   print(RC.COR .. "Rafon Companion|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon nomes (liga/desliga os nomes da barra)"
+
+
+-- ---------- 1.30.0: GUIA DE TALENTOS na janela de Talentos ----------
+-- Quando a janela de Talentos do jogo está aberta, mostra do lado: o próximo ponto da build
+-- (com o motivo), os 3 seguintes e o que está fora da build. O ícone do talento ganha um brilho.
+-- Só MOSTRA: quem clica e aplica é você.
+local NOMES_ARVORE = { disciplina = "Disciplina", sagrado = "Sagrado", sombra = "Magia Sombria" }
+local CANDIDATOS = { "PlayerTalentFrame", "ClassTalentFrame", "TalentFrame", "PlayerSpellsFrame", "ClassicTalentFrame", "TalentUIFrame" }
+local janela, guia, brilhoTal, procuraEm = nil, nil, nil, -100
+
+--- Acha a janela de Talentos do jogo: primeiro pelos nomes conhecidos; se não, procura uma janela aberta com "Talent" no nome
+function RC.acharJanelaTalentos()
+  if janela and janela.IsShown then return janela end
+  for _, nome in ipairs(CANDIDATOS) do
+    local f = _G[nome]
+    if type(f) == "table" and f.IsShown then janela = f return f end
+  end
+  local t = (GetTime and GetTime()) or 0
+  if EnumerateFrames and t - procuraEm > 3 then
+    procuraEm = t
+    local f = EnumerateFrames()
+    while f do
+      local nome = f.GetName and f:GetName()
+      if nome and nome:find("Talent") and f:IsShown() and f.GetParent and f:GetParent() == UIParent then
+        janela = f
+        break
+      end
+      f = EnumerateFrames(f)
+    end
+  end
+  if janela then
+    RafonCompanionDB.diagnostico = RafonCompanionDB.diagnostico or {}
+    RafonCompanionDB.diagnostico.janelaTalentos = janela.GetName and janela:GetName() or "?"
+  end
+  return janela
+end
+
+--- Procura, dentro da janela, o botão do talento (os botões do sistema novo guardam o nodeID)
+local function acharBotao(pai, no, prof)
+  if not pai or prof > 9 or not pai.GetChildren then return nil end
+  for _, filho in ipairs({ pai:GetChildren() }) do
+    local id = filho.nodeID or (filho.GetNodeID and filho:GetNodeID())
+    if id == no then return filho end
+    local achou = acharBotao(filho, no, prof + 1)
+    if achou then return achou end
+  end
+  return nil
+end
+RC.acharBotaoTalento = acharBotao
+
+local function criarGuia()
+  guia = CreateFrame("Frame", "RafonGuiaTalentos", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  guia:SetSize(270, 120)
+  guia:SetFrameStrata("DIALOG")
+  if guia.SetBackdrop then
+    guia:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+    guia:SetBackdropColor(0.04, 0.07, 0.13, 0.95)
+    guia:SetBackdropBorderColor(0.89, 0.74, 0.36, 0.9)
+  end
+  guia.texto = guia:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  guia.texto:SetPoint("TOPLEFT", 10, -10)
+  guia.texto:SetWidth(250)
+  guia.texto:SetJustifyH("LEFT")
+  guia.texto:SetJustifyV("TOP")
+  if guia.texto.SetSpacing then guia.texto:SetSpacing(2) end
+  guia:Hide()
+  -- brilho dourado em cima do ícone do talento certo
+  brilhoTal = CreateFrame("Frame", "RafonBrilhoTalento", UIParent)
+  brilhoTal:SetFrameStrata("DIALOG")
+  brilhoTal:SetSize(64, 64)
+  brilhoTal.tex = brilhoTal:CreateTexture(nil, "OVERLAY")
+  brilhoTal.tex:SetAllPoints()
+  brilhoTal.tex:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+  if brilhoTal.tex.SetBlendMode then brilhoTal.tex:SetBlendMode("ADD") end
+  brilhoTal.tex:SetVertexColor(1, 0.85, 0.3)
+  brilhoTal:SetScript("OnUpdate", function(self)
+    self.tex:SetAlpha(0.55 + 0.45 * math.abs(math.sin(((GetTime and GetTime()) or 0) * 3)))
+  end)
+  brilhoTal:Hide()
+  RC.guiaTalentos = guia
+  RC.brilhoTalento = brilhoTal
+end
+
+--- Texto do guia (testável sem janela)
+function RC.textoGuiaTalentos()
+  local d = RafonCompanionDados
+  local passo, i, ranks = RC.passoDaBuild()
+  if not ranks then return nil end
+  local b = { RC.COR .. "BUILD DE SOMBRA (para upar sozinho)|r" }
+  local livres = (RC.talentos and RC.talentos() or {}).livres or 0
+  if not passo then
+    b[#b + 1] = RC.VERDE .. "Build completa!|r"
+    return table.concat(b, "\n"), nil
+  end
+  b[#b + 1] = " "
+  b[#b + 1] = (livres > 0 and (RC.VERDE .. "Ponha " .. (livres > 1 and (livres .. " pontos") or "o ponto") .. " aqui:|r") or (RC.CINZA .. "Próximo ponto (no nível " .. passo.nv .. "):|r"))
+  b[#b + 1] = RC.COR .. passo.t .. "|r  " .. ((ranks[passo.no] or 0) + 1) .. "/" .. (passo.max or "?")
+  b[#b + 1] = RC.CINZA .. (NOMES_ARVORE[passo.a] or "?") .. ", linha " .. (passo.l or "?") .. "|r"
+  -- o motivo fica no 1º ponto daquele talento
+  local motivo = passo.m
+  if not motivo then
+    for _, p in ipairs(d.build) do if p.no == passo.no and p.m then motivo = p.m break end end
+  end
+  if motivo then b[#b + 1] = motivo end
+  local depois = {}
+  for k = i + 1, #d.build do
+    local p = d.build[k]
+    local ultimo = depois[#depois]
+    if ultimo and ultimo.no == p.no then ultimo.ate = p.p
+    else
+      if #depois >= 3 then break end
+      depois[#depois + 1] = { no = p.no, t = p.t, de = p.p, ate = p.p, nv = p.nv }
+    end
+  end
+  if #depois > 0 then
+    b[#b + 1] = " "
+    b[#b + 1] = RC.COR .. "DEPOIS|r"
+    for _, p in ipairs(depois) do
+      b[#b + 1] = "- " .. p.t .. RC.CINZA .. " (" .. (p.de == p.ate and p.de or (p.de .. " a " .. p.ate)) .. ", nível " .. p.nv .. ")|r"
+    end
+  end
+  local fora = RC.foraDaBuild(ranks)
+  if #fora > 0 then
+    local nomes = {}
+    for _, f in ipairs(fora) do nomes[#nomes + 1] = f.nome .. " (" .. f.pontos .. ")" end
+    b[#b + 1] = " "
+    b[#b + 1] = RC.VERMELHO .. "Fora da build: " .. table.concat(nomes, ", ") .. "|r"
+  end
+  b[#b + 1] = " "
+  b[#b + 1] = RC.CINZA .. "Sugestão do app: o WoW Forever não tem guia oficial de Sacerdote.|r"
+  return table.concat(b, "\n"), passo
+end
+
+function RC.atualizarGuiaTalentos()
+  if not guia then criarGuia() end
+  local j = RC.acharJanelaTalentos()
+  if not (j and j:IsShown()) then
+    guia:Hide()
+    brilhoTal:Hide()
+    return
+  end
+  local texto, passo = RC.textoGuiaTalentos()
+  if not texto then guia:Hide() brilhoTal:Hide() return end
+  guia.texto:SetText(texto)
+  guia:SetHeight(((guia.texto.GetStringHeight and guia.texto:GetStringHeight()) or 160) + 20)
+  guia:ClearAllPoints()
+  guia:SetPoint("TOPLEFT", j, "TOPRIGHT", 6, 0)
+  guia:Show()
+  local botao = passo and passo.no and acharBotao(j, passo.no, 0)
+  if botao and botao.IsVisible and botao:IsVisible() then
+    brilhoTal:ClearAllPoints()
+    brilhoTal:SetPoint("CENTER", botao, "CENTER")
+    local w = (botao.GetWidth and botao:GetWidth()) or 40
+    brilhoTal:SetSize(w * 1.7, w * 1.7)
+    brilhoTal:Show()
+  else
+    brilhoTal:Hide()
+  end
+  RC.guiaAchouBotao = botao ~= nil
+end
+
+-- Confere a cada meio segundo (barato quando a janela está fechada)
+RC.ouvir("PLAYER_LOGIN", function()
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(0.5, function() seguro("guia de talentos", RC.atualizarGuiaTalentos) end)
+  end
+end)

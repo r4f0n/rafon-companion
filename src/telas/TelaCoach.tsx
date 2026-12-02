@@ -179,7 +179,7 @@ export function TelaCoach() {
             </details>
           ) : null}
           <p className="mt-2 text-xs text-texto-suave">
-            Fonte: guia de Sombra do Wowhead Classic. Ele começa por Especialização em Varinha (Disciplina) e depois vai para Sombra.
+            Fonte: árvore de talentos lida do seu jogo pelo addon (o WoW Forever tem talentos diferentes do Classic). A ordem é uma sugestão do app ⚠️: não existe guia oficial de Sacerdote para o Forever. No jogo, abra a janela de Talentos: o addon mostra o próximo ponto do lado e faz o ícone brilhar.
           </p>
         </Secao>
 

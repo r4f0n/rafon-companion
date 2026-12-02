@@ -103,12 +103,20 @@ export function montarDadosAddon(dados: DadosJogo) {
     magias: (coach?.magias.magias ?? [])
       .filter((m) => !m.naoTreinador)
       .map((m) => ({ nv: m.nivel, n: m.nomePt, g: m.grau, id: m.spellId, e: m.essencial, v: m.verificado })),
-    build: (coach?.talentos.buildSolo ?? []).map((ps) => ({
-      nv: ps.nivel,
-      t: coach?.talentos.talentos.find((t) => t.id === ps.talentoId)?.nomePt ?? ps.talentoId,
-      p: ps.ponto,
-      m: ps.motivo ?? null,
-    })),
+    build: (coach?.talentos.buildSolo ?? []).map((ps) => {
+      const t = coach?.talentos.talentos.find((x) => x.id === ps.talentoId);
+      return {
+        nv: ps.nivel,
+        t: t?.nomePt ?? ps.talentoId,
+        p: ps.ponto,
+        m: ps.motivo ?? null,
+        // 1.30: nó do talento no jogo + árvore, linha e máximo (o addon acha o botão e confere os pontos de verdade)
+        no: t?.no ?? null,
+        a: t?.arvore ?? null,
+        l: t?.linha ?? null,
+        max: t?.maxPontos ?? null,
+      };
+    }),
     nivelPrimeiroTalento: coach?.talentos.nivelPrimeiroPonto ?? 10,
     estalagens: (coach?.guia.estalagens ?? []).map((e) => ({ id: e.id, n: e.nome, npc: local(e.npc), v: e.verificado })),
     voos: (coach?.guia.pontosDeVoo ?? []).map((v) => ({ id: v.id, n: v.nome, npc: local(v.npc), v: v.verificado })),

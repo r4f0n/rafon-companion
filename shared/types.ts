@@ -177,17 +177,24 @@ export interface DadosMagias {
 
 /** data/meta/sacerdote-talentos.json */
 export interface Talento {
-  /** id curto em kebab-case, ex.: "drenar-espirito" */
+  /** id curto em kebab-case, ex.: "transfusao-de-espirito" */
   id: string;
   arvore: 'disciplina' | 'sagrado' | 'sombra';
   nomePt: string;
+  /** vazio quando não foi conferido */
   nomeEn: string;
   /** Linha da árvore (1 = topo) */
   linha: number;
+  /** Coluna da árvore (0 = esquerda), lida do jogo */
+  coluna?: number;
   maxPontos: number;
-  /** 1 frase simples do que faz */
+  /** O que faz, como o jogo mostrou (vazio = o jogo não mostrou o texto) */
   descricao: string;
   spellId: number | null;
+  /** id do nó no sistema de talentos do jogo (C_Traits), para o addon achar o talento na janela */
+  no?: number;
+  /** ids dos talentos que este libera (setas da árvore) */
+  libera?: string[];
 }
 export interface PassoBuild {
   /** Nível do personagem em que gastar o ponto */

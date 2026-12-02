@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.29.1"
+RC.VERSAO = "1.30.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -246,6 +246,70 @@ function RC.talentosModernos(r)
   return r
 end
 
+-- ---------- 1.30.0: árvore de talentos COMPLETA (só leitura) ----------
+-- O WoW Forever tem talentos diferentes do Classic. Para a build certa, o addon anota a árvore
+-- inteira do jogo: cada talento com posição, pontos (atual e máximo), o que faz e o que libera.
+local arvoreCache, arvoreSuja = nil, true
+
+local function nomeEDescricao(spellID)
+  if not spellID then return nil, nil end
+  local nome = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spellID)) or (GetSpellInfo and GetSpellInfo(spellID))
+  local desc = (C_Spell and C_Spell.GetSpellDescription and C_Spell.GetSpellDescription(spellID)) or (GetSpellDescription and GetSpellDescription(spellID))
+  if desc == "" then desc = nil end
+  return nome, desc
+end
+
+function RC.lerArvoreTalentos()
+  if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_Traits and C_Traits.GetConfigInfo and C_Traits.GetTreeNodes and C_Traits.GetNodeInfo) then
+    return nil
+  end
+  local cfg = C_ClassTalents.GetActiveConfigID()
+  if not cfg then return nil end
+  local info = C_Traits.GetConfigInfo(cfg)
+  local r = { lidoEm = time(), nos = {} }
+  for _, arv in ipairs((info and info.treeIDs) or {}) do
+    r.arvoreID = arv
+    for _, no in ipairs(C_Traits.GetTreeNodes(arv) or {}) do
+      local ni = C_Traits.GetNodeInfo(cfg, no)
+      if ni and (ni.isVisible ~= false) then
+        local item = {
+          id = no, x = ni.posX, y = ni.posY, max = ni.maxRanks or 0,
+          pontos = ni.activeRank or ni.currentRank or 0,
+          sub = ni.subTreeID, tipo = ni.type, libera = {}, opcoes = {},
+        }
+        for _, aresta in ipairs(ni.visibleEdges or {}) do
+          if aresta.targetNode then item.libera[#item.libera + 1] = aresta.targetNode end
+        end
+        for _, entrada in ipairs(ni.entryIDs or {}) do
+          local ei = C_Traits.GetEntryInfo and C_Traits.GetEntryInfo(cfg, entrada)
+          local di = ei and ei.definitionID and C_Traits.GetDefinitionInfo and C_Traits.GetDefinitionInfo(ei.definitionID)
+          if di then
+            local nome, desc = nomeEDescricao(di.spellID)
+            item.opcoes[#item.opcoes + 1] = { entrada = entrada, spell = di.spellID, nome = di.overrideName or nome, desc = desc }
+          end
+        end
+        local o = item.opcoes[1]
+        if o then item.nome, item.spell, item.desc = o.nome, o.spell, o.desc end
+        r.nos[#r.nos + 1] = item
+      end
+    end
+  end
+  return r
+end
+
+-- Anotada uma vez e de novo só quando os talentos mudam (a árvore inteira é grande)
+RC.extras = RC.extras or {}
+RC.extras.arvoreTalentos = function(anterior)
+  if arvoreSuja or not arvoreCache then
+    local nova = seguro("arvore de talentos", RC.lerArvoreTalentos)
+    if nova and #nova.nos > 0 then arvoreCache, arvoreSuja = nova, false end
+  end
+  return arvoreCache or anterior
+end
+for _, ev in ipairs({ "TRAIT_CONFIG_UPDATED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "PLAYER_LEVEL_UP" }) do
+  RC.ouvir(ev, function() arvoreSuja = true end)
+end
+
 function RC.magiasConhecidas()
   local lista = {}
   if GetNumSpellTabs and GetSpellTabInfo and GetSpellBookItemName then
@@ -375,7 +439,7 @@ end
 
 local tempoJogado
 local voosAbertos = false
-RC.extras = {} -- outras partes do addon acrescentam campos: RC.extras.nome = function() return valor end
+RC.extras = RC.extras or {} -- outras partes do addon acrescentam campos: RC.extras.nome = function() return valor end
 
 function RC.registrar(motivo)
   local db = RafonCompanionDB

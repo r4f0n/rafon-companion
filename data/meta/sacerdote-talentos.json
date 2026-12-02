@@ -1,510 +1,981 @@
 {
-  "versaoJogo": "Classic Era",
+  "versaoJogo": "forever-1.60.1",
   "nivelPrimeiroPonto": 10,
   "talentos": [
     {
-      "id": "drenar-espirito",
-      "arvore": "sombra",
-      "nomePt": "Transfusão de Espírito",
-      "nomeEn": "Spirit Tap",
+      "id": "poder-na-luz",
+      "arvore": "disciplina",
+      "nomePt": "Poder na Luz",
+      "nomeEn": "",
       "linha": 1,
+      "coluna": 2,
       "maxPontos": 5,
-      "descricao": "Ao matar um alvo que dá XP, chance de dobrar seu Espírito por 15 s e regenerar mana mesmo lançando feitiços.",
-      "spellId": 15270
+      "descricao": "Seus feitiços Punição e Penitência causam 15% a mais de dano contra alvos afetados pelo seu Fogo Sagrado ou Palavra Sombria: Dor.",
+      "spellId": 1309969,
+      "no": 110853,
+      "libera": []
     },
     {
-      "id": "apagao",
-      "arvore": "sombra",
-      "nomePt": "Apagão",
-      "nomeEn": "Blackout",
-      "linha": 1,
-      "maxPontos": 5,
-      "descricao": "Seus feitiços de dano de Sombra têm chance de atordoar o inimigo por 3 s.",
-      "spellId": 15268
-    },
-    {
-      "id": "afinidade-sombra",
-      "arvore": "sombra",
-      "nomePt": "Afinidade com a Sombra",
-      "nomeEn": "Shadow Affinity",
+      "id": "determinacao-silenciosa",
+      "arvore": "disciplina",
+      "nomePt": "Determinação Silenciosa",
+      "nomeEn": "",
       "linha": 2,
+      "coluna": 2,
       "maxPontos": 3,
-      "descricao": "Reduz a ameaça gerada pelos seus feitiços de Sombra.",
-      "spellId": 15318
+      "descricao": "Reduz em 30% a ameaça gerada por seus feitiços e reduz em 15% a duração de efeitos de Atordoamento, Medo e Silêncio aplicados a você.",
+      "spellId": 14523,
+      "no": 105848,
+      "libera": []
     },
     {
-      "id": "palavra-sombria-dor-aprimorada",
-      "arvore": "sombra",
-      "nomePt": "Palavra Sombria Aprimorada: Dor",
-      "nomeEn": "Improved Shadow Word: Pain",
-      "linha": 2,
-      "maxPontos": 2,
-      "descricao": "Aumenta a duração da Palavra Sombria: Dor.",
-      "spellId": 15275
-    },
-    {
-      "id": "concentracao-sombria",
-      "arvore": "sombra",
-      "nomePt": "Concentração Sombria",
-      "nomeEn": "Shadow Focus",
-      "linha": 2,
-      "maxPontos": 5,
-      "descricao": "Reduz a chance do alvo resistir aos seus feitiços de Sombra.",
-      "spellId": 15260
-    },
-    {
-      "id": "grito-psiquico-aprimorado",
-      "arvore": "sombra",
-      "nomePt": "Grito Psíquico Aprimorado",
-      "nomeEn": "Improved Psychic Scream",
+      "id": "agilidade-mental",
+      "arvore": "disciplina",
+      "nomePt": "Agilidade Mental",
+      "nomeEn": "",
       "linha": 3,
-      "maxPontos": 2,
-      "descricao": "Diminui a recarga do Grito Psíquico.",
-      "spellId": 15392
-    },
-    {
-      "id": "impacto-mental-aprimorado",
-      "arvore": "sombra",
-      "nomePt": "Impacto Mental Aprimorado",
-      "nomeEn": "Improved Mind Blast",
-      "linha": 3,
-      "maxPontos": 5,
-      "descricao": "Reduz a recarga do Impacto Mental.",
-      "spellId": 15273
-    },
-    {
-      "id": "acoite-mental",
-      "arvore": "sombra",
-      "nomePt": "Açoite Mental",
-      "nomeEn": "Mind Flay",
-      "linha": 3,
-      "maxPontos": 1,
-      "descricao": "Feitiço canalizado que causa dano de Sombra e deixa o alvo 50% mais lento.",
-      "spellId": 15407
-    },
-    {
-      "id": "desvanecer-aprimorado",
-      "arvore": "sombra",
-      "nomePt": "Desvanecer Aprimorado",
-      "nomeEn": "Improved Fade",
-      "linha": 4,
-      "maxPontos": 2,
-      "descricao": "Diminui a recarga do Desvanecer.",
-      "spellId": 15274
-    },
-    {
-      "id": "alcance-sombrio",
-      "arvore": "sombra",
-      "nomePt": "Alcance Sombrio",
-      "nomeEn": "Shadow Reach",
-      "linha": 4,
+      "coluna": 2,
       "maxPontos": 3,
-      "descricao": "Aumenta o alcance dos seus feitiços de dano de Sombra.",
-      "spellId": 17322
+      "descricao": "",
+      "spellId": 14520,
+      "no": 105842,
+      "libera": []
     },
     {
-      "id": "trama-sombria",
-      "arvore": "sombra",
-      "nomePt": "Trama Sombria",
-      "nomeEn": "Shadow Weaving",
+      "id": "fogo-interior-aprimorado",
+      "arvore": "disciplina",
+      "nomePt": "Fogo Interior Aprimorado",
+      "nomeEn": "",
       "linha": 4,
-      "maxPontos": 5,
-      "descricao": "Seus feitiços de Sombra deixam o alvo mais vulnerável a dano de Sombra (acumula até 5 vezes).",
-      "spellId": 15257
+      "coluna": 2,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 14747,
+      "no": 105841,
+      "libera": []
     },
     {
-      "id": "silencio",
-      "arvore": "sombra",
-      "nomePt": "Silêncio",
-      "nomeEn": "Silence",
-      "linha": 5,
-      "maxPontos": 1,
-      "descricao": "Silencia o alvo por 5 s, impedindo que ele lance feitiços.",
-      "spellId": 15487
-    },
-    {
-      "id": "abraco-vampirico",
-      "arvore": "sombra",
-      "nomePt": "Abraço Vampírico",
-      "nomeEn": "Vampiric Embrace",
-      "linha": 5,
-      "maxPontos": 1,
-      "descricao": "O grupo recebe cura equivalente a parte do dano de Sombra que você causa ao alvo.",
-      "spellId": 15286
-    },
-    {
-      "id": "abraco-vampirico-aprimorado",
-      "arvore": "sombra",
-      "nomePt": "Abraço Vampírico Aprimorado",
-      "nomeEn": "Improved Vampiric Embrace",
-      "linha": 5,
-      "maxPontos": 2,
-      "descricao": "Aumenta a porcentagem de cura do Abraço Vampírico.",
-      "spellId": 27839
-    },
-    {
-      "id": "trevas",
-      "arvore": "sombra",
-      "nomePt": "Trevas",
-      "nomeEn": "Darkness",
-      "linha": 6,
-      "maxPontos": 5,
-      "descricao": "Aumenta o seu dano mágico de Sombra.",
-      "spellId": 15259
-    },
-    {
-      "id": "forma-de-sombra",
-      "arvore": "sombra",
-      "nomePt": "Forma de Sombra",
-      "nomeEn": "Shadowform",
-      "linha": 7,
-      "maxPontos": 1,
-      "descricao": "Assume a Forma de Sombra: mais dano de Sombra e menos dano físico recebido, mas sem feitiços Sagrados.",
-      "spellId": 15473
-    },
-    {
-      "id": "especializacao-varinha",
+      "id": "especializacao-em-varinha",
       "arvore": "disciplina",
       "nomePt": "Especialização em Varinha",
-      "nomeEn": "Wand Specialization",
+      "nomeEn": "",
       "linha": 1,
-      "maxPontos": 5,
-      "descricao": "Aumenta o dano das suas Varinhas (até 25%).",
-      "spellId": 14524
+      "coluna": 3,
+      "maxPontos": 2,
+      "descricao": "Aumenta em 25% seu dano com Varinhas.",
+      "spellId": 14524,
+      "no": 105850,
+      "libera": []
     },
     {
-      "id": "palavra-poder-escudo-aprimorada",
+      "id": "precisao-sagrada",
       "arvore": "disciplina",
-      "nomePt": "Palavra de Poder Aprimorada: Escudo",
-      "nomeEn": "Improved Power Word: Shield",
+      "nomePt": "Precisão Sagrada",
+      "nomeEn": "",
       "linha": 2,
+      "coluna": 3,
       "maxPontos": 3,
-      "descricao": "Aumenta o dano absorvido pela Palavra de Poder: Escudo.",
-      "spellId": 14748
-    },
-    {
-      "id": "palavra-poder-fortitude-aprimorada",
-      "arvore": "disciplina",
-      "nomePt": "Palavra de Poder Aprimorada: Fortitude",
-      "nomeEn": "Improved Power Word: Fortitude",
-      "linha": 2,
-      "maxPontos": 2,
-      "descricao": "Aumenta o efeito de Palavra de Poder: Fortitude e Prece da Fortitude.",
-      "spellId": 14749
-    },
-    {
-      "id": "martirio",
-      "arvore": "disciplina",
-      "nomePt": "Martírio",
-      "nomeEn": "Martyrdom",
-      "linha": 2,
-      "maxPontos": 2,
-      "descricao": "Ao receber acerto crítico, chance de não ter o lançamento atrasado por dano.",
-      "spellId": 14531
+      "descricao": "",
+      "spellId": 1309957,
+      "no": 110852,
+      "libera": []
     },
     {
       "id": "concentracao-interior",
       "arvore": "disciplina",
       "nomePt": "Concentração Interior",
-      "nomeEn": "Inner Focus",
+      "nomeEn": "",
       "linha": 3,
+      "coluna": 3,
       "maxPontos": 1,
-      "descricao": "Seu próximo feitiço custa 0 de mana e tem mais chance de crítico (recarga de 3 min).",
-      "spellId": 14751
+      "descricao": "",
+      "spellId": 14751,
+      "no": 105844,
+      "libera": []
+    },
+    {
+      "id": "exaurir-mana-aprimorado",
+      "arvore": "disciplina",
+      "nomePt": "Exaurir Mana Aprimorado",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 3,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 14750,
+      "no": 105838,
+      "libera": []
+    },
+    {
+      "id": "penitencia",
+      "arvore": "disciplina",
+      "nomePt": "Penitência",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 402174,
+      "no": 105834,
+      "libera": [
+        "infusao-de-poder"
+      ]
+    },
+    {
+      "id": "infusao-de-poder",
+      "arvore": "disciplina",
+      "nomePt": "Infusão de Poder",
+      "nomeEn": "",
+      "linha": 7,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 10060,
+      "no": 105836,
+      "libera": []
+    },
+    {
+      "id": "disciplinas-gemeas",
+      "arvore": "disciplina",
+      "nomePt": "Disciplinas Gêmeas",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "Aumenta em 5% o dano e a cura dos seus feitiços de lançamento instantâneo.",
+      "spellId": 1225132,
+      "no": 105849,
+      "libera": []
+    },
+    {
+      "id": "forca-mental",
+      "arvore": "disciplina",
+      "nomePt": "Força Mental",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "Aumenta em 15% seu Intelecto total.",
+      "spellId": 18551,
+      "no": 105837,
+      "libera": []
+    },
+    {
+      "id": "palavra-de-poder-aprimorada-escudo",
+      "arvore": "disciplina",
+      "nomePt": "Palavra de Poder Aprimorada: Escudo",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 4,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 14748,
+      "no": 105846,
+      "libera": [
+        "protecao-animica"
+      ]
+    },
+    {
+      "id": "protecao-animica",
+      "arvore": "disciplina",
+      "nomePt": "Proteção Anímica",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 4,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 402000,
+      "no": 105839,
+      "libera": [
+        "esperanca-renovada"
+      ]
+    },
+    {
+      "id": "esperanca-renovada",
+      "arvore": "disciplina",
+      "nomePt": "Esperança Renovada",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "Suas curas com Cura Célere, Cura Inferior, Cura, Cura Maior e Penitência ganham 10% a mais de chance de acerto crítico quando o lançamento é em alvos com Alma Enfraquecida, e reduzem em 5 s a duração restante de Alma Enfraquecida no alvo.",
+      "spellId": 425280,
+      "no": 105835,
+      "libera": []
+    },
+    {
+      "id": "egide-divina",
+      "arvore": "disciplina",
+      "nomePt": "Égide Divina",
+      "nomeEn": "",
+      "linha": 6,
+      "coluna": 4,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 431622,
+      "no": 105840,
+      "libera": []
+    },
+    {
+      "id": "martirio",
+      "arvore": "disciplina",
+      "nomePt": "Martírio",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 5,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 14531,
+      "no": 105845,
+      "libera": []
     },
     {
       "id": "meditacao",
       "arvore": "disciplina",
       "nomePt": "Meditação",
-      "nomeEn": "Meditation",
+      "nomeEn": "",
       "linha": 3,
+      "coluna": 5,
       "maxPontos": 3,
-      "descricao": "Parte da regeneração de mana continua enquanto você lança feitiços.",
-      "spellId": 14521
+      "descricao": "",
+      "spellId": 14521,
+      "no": 105843,
+      "libera": []
     },
     {
-      "id": "foco-de-cura",
+      "id": "foco-do-crepusculo",
       "arvore": "sagrado",
-      "nomePt": "Foco de Cura",
-      "nomeEn": "Healing Focus",
+      "nomePt": "Foco do Crepúsculo",
+      "nomeEn": "",
       "linha": 1,
-      "maxPontos": 2,
-      "descricao": "Chance de não ser interrompido por dano ao lançar feitiços.",
-      "spellId": 14913
-    },
-    {
-      "id": "especializacao-sagrada",
-      "arvore": "sagrado",
-      "nomePt": "Especialização Sagrada",
-      "nomeEn": "Holy Specialization",
-      "linha": 1,
-      "maxPontos": 5,
-      "descricao": "Aumenta a chance de crítico dos seus feitiços Sagrados.",
-      "spellId": 14889
-    },
-    {
-      "id": "furia-divina",
-      "arvore": "sagrado",
-      "nomePt": "Fúria Divina",
-      "nomeEn": "Divine Fury",
-      "linha": 2,
-      "maxPontos": 5,
-      "descricao": "Reduz o tempo de lançamento de Punição, Fogo Sagrado, Cura e Cura Maior.",
-      "spellId": 18530
+      "coluna": 2,
+      "maxPontos": 3,
+      "descricao": "Concede aos seus feitiços 70% de chance de não perder tempo de lançamento quando você recebe dano.",
+      "spellId": 14913,
+      "no": 105867,
+      "libera": []
     },
     {
       "id": "nova-sagrada",
       "arvore": "sagrado",
       "nomePt": "Nova Sagrada",
-      "nomeEn": "Holy Nova",
+      "nomeEn": "",
       "linha": 3,
+      "coluna": 2,
       "maxPontos": 1,
-      "descricao": "Explosão ao seu redor que fere inimigos próximos e cura aliados do grupo.",
-      "spellId": 15237
-    },
-    {
-      "id": "inspiracao",
-      "arvore": "sagrado",
-      "nomePt": "Inspiração",
-      "nomeEn": "Inspiration",
-      "linha": 3,
-      "maxPontos": 3,
-      "descricao": "Quando sua cura acerta crítico, o alvo ganha mais armadura por 15 s.",
-      "spellId": 14892
-    },
-    {
-      "id": "luz-calcinante",
-      "arvore": "sagrado",
-      "nomePt": "Luz Calcinante",
-      "nomeEn": "Searing Light",
-      "linha": 4,
-      "maxPontos": 2,
-      "descricao": "Aumenta o dano de Punição e Fogo Sagrado.",
-      "spellId": 14909
-    },
-    {
-      "id": "cura-aprimorada",
-      "arvore": "sagrado",
-      "nomePt": "Cura Aprimorada",
-      "nomeEn": "Improved Healing",
-      "linha": 4,
-      "maxPontos": 3,
-      "descricao": "Reduz o custo de mana de Cura Inferior, Cura e Cura Maior.",
-      "spellId": 14912
+      "descricao": "",
+      "spellId": 15237,
+      "no": 105862,
+      "libera": []
     },
     {
       "id": "alcance-sagrado",
       "arvore": "sagrado",
       "nomePt": "Alcance Sagrado",
-      "nomeEn": "Holy Reach",
+      "nomeEn": "",
       "linha": 4,
+      "coluna": 2,
       "maxPontos": 2,
-      "descricao": "Aumenta o alcance de Punição e Fogo Sagrado e o raio de Prece de Cura e Nova Sagrada.",
-      "spellId": 27789
+      "descricao": "",
+      "spellId": 27789,
+      "no": 105859,
+      "libera": []
+    },
+    {
+      "id": "litania-da-luz",
+      "arvore": "sagrado",
+      "nomePt": "Litania da Luz",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 2,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 1317006,
+      "no": 105855,
+      "libera": []
+    },
+    {
+      "id": "renovar-aprimorado",
+      "arvore": "sagrado",
+      "nomePt": "Renovar Aprimorado",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 3,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 14908,
+      "no": 105866,
+      "libera": []
+    },
+    {
+      "id": "protecao-contra-feiticos",
+      "arvore": "sagrado",
+      "nomePt": "Proteção contra Feitiços",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 3,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 27900,
+      "no": 105864,
+      "libera": []
+    },
+    {
+      "id": "recuperacao-abencoada",
+      "arvore": "sagrado",
+      "nomePt": "Recuperação Abençoada",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 3,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 27811,
+      "no": 105861,
+      "libera": []
+    },
+    {
+      "id": "cura-aprimorada",
+      "arvore": "sagrado",
+      "nomePt": "Cura Aprimorada",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 3,
+      "maxPontos": 3,
+      "descricao": "Reduz em 15% o custo de mana dos seus feitiços Cura Inferior, Cura, Cura Maior, Penitência e Prece da Recomposição.",
+      "spellId": 14912,
+      "no": 105858,
+      "libera": []
+    },
+    {
+      "id": "espirito-da-redencao",
+      "arvore": "sagrado",
+      "nomePt": "Espírito da Redenção",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 20711,
+      "no": 105854,
+      "libera": [
+        "prece-da-recomposicao"
+      ]
+    },
+    {
+      "id": "prece-da-recomposicao",
+      "arvore": "sagrado",
+      "nomePt": "Prece da Recomposição",
+      "nomeEn": "",
+      "linha": 7,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 401859,
+      "no": 105851,
+      "libera": []
+    },
+    {
+      "id": "especializacao-sagrada",
+      "arvore": "sagrado",
+      "nomePt": "Especialização Sagrada",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 14889,
+      "no": 110855,
+      "libera": []
+    },
+    {
+      "id": "furia-divina",
+      "arvore": "sagrado",
+      "nomePt": "Fúria Divina",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 18530,
+      "no": 105863,
+      "libera": [
+        "luz-calcinante"
+      ]
+    },
+    {
+      "id": "luz-calcinante",
+      "arvore": "sagrado",
+      "nomePt": "Luz Calcinante",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 4,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 14909,
+      "no": 105857,
+      "libera": []
     },
     {
       "id": "orientacao-espiritual",
       "arvore": "sagrado",
       "nomePt": "Orientação Espiritual",
-      "nomeEn": "Spiritual Guidance",
+      "nomeEn": "",
       "linha": 5,
+      "coluna": 4,
       "maxPontos": 5,
-      "descricao": "Aumenta sua cura e dano mágico com base no seu Espírito.",
-      "spellId": 14901
+      "descricao": "Aumenta em até 25% do seu total de Espírito a cura realizada pelos seus feitiços e em até 8% do seu total de Espírito o dano mágico causado pelos seus feitiços.",
+      "spellId": 14901,
+      "no": 105853,
+      "libera": []
     },
     {
       "id": "cura-espiritual",
       "arvore": "sagrado",
       "nomePt": "Cura Espiritual",
-      "nomeEn": "Spiritual Healing",
+      "nomeEn": "",
       "linha": 6,
+      "coluna": 4,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 14898,
+      "no": 105852,
+      "libera": []
+    },
+    {
+      "id": "inspiracao",
+      "arvore": "sagrado",
+      "nomePt": "Inspiração",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 5,
+      "maxPontos": 3,
+      "descricao": "",
+      "spellId": 14892,
+      "no": 105860,
+      "libera": []
+    },
+    {
+      "id": "vinculo-sagrado",
+      "arvore": "sagrado",
+      "nomePt": "Vínculo Sagrado",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 5,
+      "maxPontos": 1,
+      "descricao": "Sempre que curar um alvo que não seja você com Cura Célere, você recupera uma quantidade de pontos de vida equivalente a 50% dessa cura. Essa cura não gera ameaça.",
+      "spellId": 1328569,
+      "no": 105856,
+      "libera": []
+    },
+    {
+      "id": "concentracao-sombria",
+      "arvore": "sombra",
+      "nomePt": "Concentração Sombria",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 2,
       "maxPontos": 5,
-      "descricao": "Aumenta a eficácia dos seus feitiços de cura.",
-      "spellId": 14898
+      "descricao": "Aumenta em 5% a sua chance de acerto com feitiços de Sombra.",
+      "spellId": 15260,
+      "no": 110851,
+      "libera": []
+    },
+    {
+      "id": "impacto-mental-aprimorado",
+      "arvore": "sombra",
+      "nomePt": "Impacto Mental Aprimorado",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 2,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 15273,
+      "no": 105831,
+      "libera": []
+    },
+    {
+      "id": "inspiracao-sombria",
+      "arvore": "sombra",
+      "nomePt": "Inspiração Sombria",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 2,
+      "maxPontos": 5,
+      "descricao": "Seu Impacto Mental e Açoite Mental canalizado até o fim concedem Inspiração Sombria, aumentando em 15% o seu Espírito e o do seu grupo por 10 s.",
+      "spellId": 1326159,
+      "no": 105823,
+      "libera": []
+    },
+    {
+      "id": "silencio",
+      "arvore": "sombra",
+      "nomePt": "Silêncio",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 2,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 15487,
+      "no": 105824,
+      "libera": []
+    },
+    {
+      "id": "morte-prematura",
+      "arvore": "sombra",
+      "nomePt": "Morte Prematura",
+      "nomeEn": "",
+      "linha": 6,
+      "coluna": 2,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 1310076,
+      "no": 110854,
+      "libera": []
+    },
+    {
+      "id": "apagao",
+      "arvore": "sombra",
+      "nomePt": "Apagão",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 3,
+      "maxPontos": 5,
+      "descricao": "Seus feitiços de dano de Sombra têm 10% de chance de atordoar o alvo por 3 s.",
+      "spellId": 15326,
+      "no": 105832,
+      "libera": [
+        "grito-psiquico-aprimorado"
+      ]
+    },
+    {
+      "id": "grito-psiquico-aprimorado",
+      "arvore": "sombra",
+      "nomePt": "Grito Psíquico Aprimorado",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 3,
+      "maxPontos": 2,
+      "descricao": "Diminui em 4 s o tempo de recarga do feitiço Grito Psíquico.",
+      "spellId": 15392,
+      "no": 105828,
+      "libera": []
+    },
+    {
+      "id": "abraco-vampirico",
+      "arvore": "sombra",
+      "nomePt": "Abraço Vampírico",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "Aflige o alvo com energia de Sombra. Todos os integrantes do grupo serão curados em 10% do dano mágico de Sombra que você causar por 30 s. Você recebe 100% a mais de cura em si mesmo com este efeito.",
+      "spellId": 15286,
+      "no": 105820,
+      "libera": [
+        "forma-de-sombra"
+      ]
+    },
+    {
+      "id": "forma-de-sombra",
+      "arvore": "sombra",
+      "nomePt": "Forma de Sombra",
+      "nomeEn": "",
+      "linha": 7,
+      "coluna": 3,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 15473,
+      "no": 105817,
+      "libera": []
+    },
+    {
+      "id": "transfusao-de-espirito",
+      "arvore": "sombra",
+      "nomePt": "Transfusão de Espírito",
+      "nomeEn": "",
+      "linha": 1,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 15270,
+      "no": 105833,
+      "libera": []
+    },
+    {
+      "id": "palavra-sombria-aprimorada-dor",
+      "arvore": "sombra",
+      "nomePt": "Palavra Sombria Aprimorada: Dor",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 4,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 15275,
+      "no": 105830,
+      "libera": []
+    },
+    {
+      "id": "acoite-mental",
+      "arvore": "sombra",
+      "nomePt": "Açoite Mental",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 4,
+      "maxPontos": 1,
+      "descricao": "",
+      "spellId": 15407,
+      "no": 105826,
+      "libera": [
+        "acoite-mental-aprimorado"
+      ]
+    },
+    {
+      "id": "trama-sombria",
+      "arvore": "sombra",
+      "nomePt": "Trama Sombria",
+      "nomeEn": "",
+      "linha": 4,
+      "coluna": 4,
+      "maxPontos": 3,
+      "descricao": "Seus feitiços de dano de Sombra têm 100% de chance de aumentar em 2% o dano de Sombra que o alvo recebe de você por 15 s. Acumula até 5 vezes.",
+      "spellId": 15257,
+      "no": 105821,
+      "libera": []
+    },
+    {
+      "id": "contagio-devorador",
+      "arvore": "sombra",
+      "nomePt": "Contágio Devorador",
+      "nomeEn": "",
+      "linha": 5,
+      "coluna": 4,
+      "maxPontos": 2,
+      "descricao": "Reduz em 50% o custo de mana da sua Peste Devoradora. Quando um alvo morre enquanto Peste Devoradora está ativa, ela se propaga para 2 inimigos próximos em um raio de 10 m e permanece pela duração restante.",
+      "spellId": 1309950,
+      "no": 105819,
+      "libera": []
+    },
+    {
+      "id": "trevas",
+      "arvore": "sombra",
+      "nomePt": "Trevas",
+      "nomeEn": "",
+      "linha": 6,
+      "coluna": 4,
+      "maxPontos": 5,
+      "descricao": "",
+      "spellId": 15259,
+      "no": 105818,
+      "libera": []
+    },
+    {
+      "id": "alcance-sombrio",
+      "arvore": "sombra",
+      "nomePt": "Alcance Sombrio",
+      "nomeEn": "",
+      "linha": 2,
+      "coluna": 5,
+      "maxPontos": 2,
+      "descricao": "",
+      "spellId": 17322,
+      "no": 105829,
+      "libera": []
+    },
+    {
+      "id": "acoite-mental-aprimorado",
+      "arvore": "sombra",
+      "nomePt": "Açoite Mental Aprimorado",
+      "nomeEn": "",
+      "linha": 3,
+      "coluna": 5,
+      "maxPontos": 2,
+      "descricao": "Cada instância de dano de Açoite Mental causa mais 20% de dano que a instância de dano anterior.",
+      "spellId": 1225139,
+      "no": 105825,
+      "libera": []
     }
   ],
   "buildSolo": [
     {
       "nivel": 10,
-      "talentoId": "especializacao-varinha",
+      "talentoId": "especializacao-em-varinha",
       "ponto": 1,
-      "motivo": "A varinha é sua arma principal agora: +25% de dano e quase nenhum gasto de mana."
+      "motivo": "Varinha é o seu ataque principal enquanto sobe: +25% de dano com ela (ponto já gasto)."
     },
     {
       "nivel": 11,
-      "talentoId": "especializacao-varinha",
+      "talentoId": "especializacao-em-varinha",
       "ponto": 2
     },
     {
       "nivel": 12,
-      "talentoId": "especializacao-varinha",
-      "ponto": 3
+      "talentoId": "disciplinas-gemeas",
+      "ponto": 1,
+      "motivo": "Mais dano e cura nos feitiços instantâneos (Dor, Escudo, Renovar) (ponto já gasto)."
     },
     {
       "nivel": 13,
-      "talentoId": "especializacao-varinha",
-      "ponto": 4
+      "talentoId": "disciplinas-gemeas",
+      "ponto": 2
     },
     {
       "nivel": 14,
-      "talentoId": "especializacao-varinha",
-      "ponto": 5
+      "talentoId": "poder-na-luz",
+      "ponto": 1,
+      "motivo": "Mais dano de Punição em alvo com Dor (ponto já gasto)."
     },
     {
       "nivel": 15,
-      "talentoId": "drenar-espirito",
+      "talentoId": "forca-mental",
       "ponto": 1,
-      "motivo": "Ao matar, você regenera mana mais rápido e descansa menos."
+      "motivo": "+Intelecto = mais mana (ponto já gasto)."
     },
     {
       "nivel": 16,
-      "talentoId": "drenar-espirito",
-      "ponto": 2
+      "talentoId": "transfusao-de-espirito",
+      "ponto": 1,
+      "motivo": "Talento clássico de quem upa de Sombra: no Classic, recupera mana depois de cada morte e você descansa menos. ⚠️ O jogo não mostrou o texto deste talento no Forever."
     },
     {
       "nivel": 17,
-      "talentoId": "drenar-espirito",
-      "ponto": 3
-    },
-    {
-      "nivel": 18,
-      "talentoId": "drenar-espirito",
-      "ponto": 4
-    },
-    {
-      "nivel": 19,
-      "talentoId": "drenar-espirito",
-      "ponto": 5
-    },
-    {
-      "nivel": 20,
-      "talentoId": "concentracao-sombria",
-      "ponto": 1,
-      "motivo": "Seus feitiços de Sombra resistem menos."
-    },
-    {
-      "nivel": 21,
-      "talentoId": "concentracao-sombria",
+      "talentoId": "transfusao-de-espirito",
       "ponto": 2
     },
     {
-      "nivel": 22,
-      "talentoId": "concentracao-sombria",
+      "nivel": 18,
+      "talentoId": "transfusao-de-espirito",
       "ponto": 3
     },
     {
-      "nivel": 23,
-      "talentoId": "palavra-sombria-dor-aprimorada",
+      "nivel": 19,
+      "talentoId": "transfusao-de-espirito",
+      "ponto": 4
+    },
+    {
+      "nivel": 20,
+      "talentoId": "transfusao-de-espirito",
+      "ponto": 5
+    },
+    {
+      "nivel": 21,
+      "talentoId": "palavra-sombria-aprimorada-dor",
       "ponto": 1,
-      "motivo": "Mais duração na Palavra Sombria: Dor."
+      "motivo": "Dor dura mais: mais dano por mana, seu feitiço principal ao upar. ⚠️ Texto não lido no jogo."
+    },
+    {
+      "nivel": 22,
+      "talentoId": "palavra-sombria-aprimorada-dor",
+      "ponto": 2
+    },
+    {
+      "nivel": 23,
+      "talentoId": "impacto-mental-aprimorado",
+      "ponto": 1,
+      "motivo": "Impacto Mental mais vezes por luta = mobs morrem mais rápido. ⚠️ Texto não lido no jogo."
     },
     {
       "nivel": 24,
-      "talentoId": "palavra-sombria-dor-aprimorada",
+      "talentoId": "impacto-mental-aprimorado",
       "ponto": 2
     },
     {
       "nivel": 25,
-      "talentoId": "acoite-mental",
-      "ponto": 1,
-      "motivo": "Dá um feitiço extra que deixa o inimigo lento."
-    },
-    {
-      "nivel": 26,
-      "talentoId": "grito-psiquico-aprimorado",
-      "ponto": 1,
-      "motivo": "Grito Psíquico volta mais rápido, bom para quando puxa mobs demais."
-    },
-    {
-      "nivel": 27,
-      "talentoId": "grito-psiquico-aprimorado",
-      "ponto": 2
-    },
-    {
-      "nivel": 28,
-      "talentoId": "apagao",
-      "ponto": 1,
-      "motivo": "Chance de atordoar o inimigo e diminuir o risco."
-    },
-    {
-      "nivel": 29,
-      "talentoId": "apagao",
-      "ponto": 2
-    },
-    {
-      "nivel": 30,
-      "talentoId": "alcance-sombrio",
-      "ponto": 1,
-      "motivo": "Começa a luta de mais longe, com menos dano recebido."
-    },
-    {
-      "nivel": 31,
-      "talentoId": "alcance-sombrio",
-      "ponto": 2
-    },
-    {
-      "nivel": 32,
-      "talentoId": "alcance-sombrio",
+      "talentoId": "impacto-mental-aprimorado",
       "ponto": 3
     },
     {
-      "nivel": 33,
-      "talentoId": "apagao",
-      "ponto": 3,
-      "motivo": "Mais chance de atordoar (4/5)."
+      "nivel": 26,
+      "talentoId": "acoite-mental",
+      "ponto": 1,
+      "motivo": "Libera o Açoite Mental: dano canalizado que deixa o inimigo lento (ótimo para matar antes que ele chegue). ⚠️ Texto não lido no jogo."
     },
     {
-      "nivel": 34,
-      "talentoId": "apagao",
+      "nivel": 27,
+      "talentoId": "acoite-mental-aprimorado",
+      "ponto": 1,
+      "motivo": "Cada pulso do Açoite Mental bate 20% mais forte que o anterior."
+    },
+    {
+      "nivel": 28,
+      "talentoId": "acoite-mental-aprimorado",
+      "ponto": 2
+    },
+    {
+      "nivel": 29,
+      "talentoId": "impacto-mental-aprimorado",
       "ponto": 4
     },
     {
-      "nivel": 35,
-      "talentoId": "silencio",
+      "nivel": 30,
+      "talentoId": "impacto-mental-aprimorado",
+      "ponto": 5
+    },
+    {
+      "nivel": 31,
+      "talentoId": "trama-sombria",
       "ponto": 1,
-      "motivo": "Silêncio é muito útil, principalmente contra jogadores. O Abraço Vampírico também serve neste nível."
+      "motivo": "Seus feitiços de Sombra aumentam em 2% o dano de Sombra no alvo (acumula 5 vezes): mais dano em tudo."
+    },
+    {
+      "nivel": 32,
+      "talentoId": "trama-sombria",
+      "ponto": 2
+    },
+    {
+      "nivel": 33,
+      "talentoId": "trama-sombria",
+      "ponto": 3
+    },
+    {
+      "nivel": 34,
+      "talentoId": "abraco-vampirico",
+      "ponto": 1,
+      "motivo": "Cura você (e o grupo) com parte do dano de Sombra: menos parada para descansar. Libera a Forma de Sombra."
+    },
+    {
+      "nivel": 35,
+      "talentoId": "inspiracao-sombria",
+      "ponto": 1,
+      "motivo": "Impacto Mental e Açoite Mental aumentam seu Espírito em 15% por 10 s: mais mana."
     },
     {
       "nivel": 36,
-      "talentoId": "trama-sombria",
+      "talentoId": "contagio-devorador",
       "ponto": 1,
-      "motivo": "Abre caminho na árvore; o ideal é completar só mais tarde."
+      "motivo": "Peste Devoradora custa metade da mana e pula para 2 inimigos quando o alvo morre."
     },
     {
       "nivel": 37,
-      "talentoId": "trama-sombria",
+      "talentoId": "contagio-devorador",
       "ponto": 2
     },
     {
       "nivel": 38,
-      "talentoId": "abraco-vampirico",
+      "talentoId": "silencio",
       "ponto": 1,
-      "motivo": "Obrigatório para chegar na Forma de Sombra e ajuda a se curar. Ponto não detalhado no guia; escolhido para liberar Trevas e Forma de Sombra."
+      "motivo": "Silencia quem lança feitiço (bom contra mobs que curam ou atacam de longe). ⚠️ Texto não lido no jogo."
     },
     {
       "nivel": 39,
-      "talentoId": "trama-sombria",
-      "ponto": 3,
-      "motivo": "Ponto de transição (3/5). Ponto não detalhado no guia; escolhido para liberar Trevas e Forma de Sombra."
+      "talentoId": "concentracao-sombria",
+      "ponto": 1,
+      "motivo": "+5% de chance de acerto com feitiços de Sombra: menos \"Errou\"."
     },
     {
       "nivel": 40,
+      "talentoId": "concentracao-sombria",
+      "ponto": 2
+    },
+    {
+      "nivel": 41,
       "talentoId": "trevas",
       "ponto": 1,
-      "motivo": "Aumenta seu dano de Sombra; o guia manda gastar os pontos seguintes em Trevas."
+      "motivo": "Mais dano de Sombra em todos os seus feitiços. ⚠️ Texto não lido no jogo."
+    },
+    {
+      "nivel": 42,
+      "talentoId": "trevas",
+      "ponto": 2
+    },
+    {
+      "nivel": 43,
+      "talentoId": "trevas",
+      "ponto": 3
+    },
+    {
+      "nivel": 44,
+      "talentoId": "trevas",
+      "ponto": 4
+    },
+    {
+      "nivel": 45,
+      "talentoId": "trevas",
+      "ponto": 5
+    },
+    {
+      "nivel": 46,
+      "talentoId": "forma-de-sombra",
+      "ponto": 1,
+      "motivo": "Forma de Sombra: muito mais dano de Sombra e menos dano físico recebido. É o objetivo da build. ⚠️ Texto não lido no jogo."
+    },
+    {
+      "nivel": 47,
+      "talentoId": "concentracao-sombria",
+      "ponto": 3
+    },
+    {
+      "nivel": 48,
+      "talentoId": "concentracao-sombria",
+      "ponto": 4
+    },
+    {
+      "nivel": 49,
+      "talentoId": "concentracao-sombria",
+      "ponto": 5
+    },
+    {
+      "nivel": 50,
+      "talentoId": "morte-prematura",
+      "ponto": 1,
+      "motivo": "Depois da Forma de Sombra. ⚠️ Texto não lido no jogo."
+    },
+    {
+      "nivel": 51,
+      "talentoId": "morte-prematura",
+      "ponto": 2
+    },
+    {
+      "nivel": 52,
+      "talentoId": "inspiracao-sombria",
+      "ponto": 2
+    },
+    {
+      "nivel": 53,
+      "talentoId": "inspiracao-sombria",
+      "ponto": 3
+    },
+    {
+      "nivel": 54,
+      "talentoId": "inspiracao-sombria",
+      "ponto": 4
+    },
+    {
+      "nivel": 55,
+      "talentoId": "inspiracao-sombria",
+      "ponto": 5
+    },
+    {
+      "nivel": 56,
+      "talentoId": "alcance-sombrio",
+      "ponto": 1,
+      "motivo": "Mais alcance para os feitiços de Sombra. ⚠️ Texto não lido no jogo."
+    },
+    {
+      "nivel": 57,
+      "talentoId": "alcance-sombrio",
+      "ponto": 2
+    },
+    {
+      "nivel": 58,
+      "talentoId": "apagao",
+      "ponto": 1,
+      "motivo": "Seus feitiços de Sombra têm 10% de chance de atordoar o alvo por 3 s."
+    },
+    {
+      "nivel": 59,
+      "talentoId": "apagao",
+      "ponto": 2
+    },
+    {
+      "nivel": 60,
+      "talentoId": "apagao",
+      "ponto": 3
     }
   ],
   "buildCura": {
-    "titulo": "Sacerdote Sagrado/Disciplina para grupo (build de subida como curandeiro)",
+    "titulo": "Sagrado/Disciplina para grupo",
     "passos": [
-      "Níveis 10 a 19: Especialização em Varinha 5/5 e Transfusão de Espírito 5/5, igual a quem sobe de Sombra.",
-      "Níveis 20 a 39: Palavra de Poder Aprimorada: Escudo 3/3, depois Palavra de Poder Aprimorada: Fortitude 2/2 (ou Martírio se quiser menos atraso ao lançar).",
-      "Pegue Concentração Interior e Meditação 3/3 para ter mais mana nas lutas longas.",
-      "Depois Foco de Cura 2/2, Especialização Sagrada 5/5 e Fúria Divina 5/5.",
-      "Termine essa fase com Nova Sagrada para puxar mobs e causar dano extra quando sobrar mana.",
-      "A partir do nível 40: Inspiração 3/3, um ponto extra em Especialização Sagrada, Luz Calcinante e Cura Aprimorada.",
-      "Depois ponha os pontos que sobrarem em Orientação Espiritual, que aumenta cura e dano com base no seu Espírito.",
-      "No fim da subida: Cura Espiritual 5/5 e o resto em Alcance Sagrado."
+      "Ainda não montada para o WoW Forever: os talentos daqui são diferentes do Classic. Peça ao Claude quando quiser jogar de curandeiro."
     ]
   },
   "reset": {
@@ -520,22 +991,16 @@
     "observacao": "Antes de resetar, veja o preço no treinador, porque ele varia conforme quantos resets você fez recentemente."
   },
   "fonte": [
-    "https://www.wowhead.com/classic/guide/classes/priest/shadow/leveling-tips",
-    "https://www.wowhead.com/classic/guide/wow-classic-holy-priest-healer-leveling-talent-build-1-60",
-    "https://www.wowhead.com/classic/guide/classes/priest/shadow/dps-talent-builds-pve",
-    "https://nether.wowhead.com/classic/data/talents-classic",
-    "https://nether.wowhead.com/classic/pt/tooltip/spell/15270",
+    "Árvore de talentos lida do próprio jogo pelo addon RafonCompanion 1.30 (C_Traits), personagem Rafon, nível 16, em 02/12/2026",
+    "https://www.wowhead.com/forever/talent-calc/priest (existe, mas não deu para ler sem navegador)",
     "https://forums.blizzard.com/en/wow/t/talent-reset-cost-decay/342966"
   ],
   "verificado": false,
   "naoVerificado": [
-    "Níveis 38 e 39 da build solo: o guia do Wowhead não detalha esses 2 pontos; foram escolhidos (Abraço Vampírico e Trama Sombria 3/5) para chegar aos 25 pontos de Sombra que liberam Trevas e a Forma de Sombra.",
-    "Ordem exata dentro dos níveis 10 a 19 (Especialização em Varinha e Transfusão de Espírito): o guia só diz que são os 10 primeiros pontos.",
-    "No nível 35 o guia aceita Silêncio ou Abraço Vampírico; foi escolhido Silêncio e o Abraço entra no nível 38.",
-    "Esta build mantém 5 pontos em Disciplina (Especialização em Varinha), então a Forma de Sombra só vem depois do nível 40 (guia: nível 45, ou respec no 42+).",
-    "Regra de queda do preço do reset (5 ouros por mês, mínimo 15) vem só de posts de fórum; confirme no treinador.",
-    "Os nomes PT-BR vêm do tooltip do Wowhead PT. Os ids curtos seguem o pedido (ex.: drenar-espirito), não o nome oficial Transfusão de Espírito.",
-    "A build de cura (buildCura) é um resumo do guia do Wowhead de nível 10-60 de Sacerdote Sagrado; os pontos exatos por nível não foram listados.",
-    "Os textos das descrições são resumos próprios, conferidos com os tooltips PT do Wowhead."
+    "A ordem da build de Sombra é SUGESTÃO do Claude: o WoW Forever não tem guia oficial de Sacerdote no Wowhead (conferido em 02/12/2026). Montada com os talentos reais do jogo e a regra de 5 pontos por linha.",
+    "Os níveis 10 a 15 são os pontos que o Rafa já tinha gasto em Disciplina (Especialização em Varinha 2/2, Disciplinas Gêmeas 2/5, Poder na Luz 1/5, Força Mental 1/5); a ordem exata entre eles não importa.",
+    "O jogo não mostrou o texto destes talentos na leitura (descrição vazia): Agilidade Mental, Fogo Interior Aprimorado, Precisão Sagrada, Concentração Interior, Exaurir Mana Aprimorado, Penitência, Infusão de Poder, Palavra de Poder Aprimorada: Escudo, Proteção Anímica, Égide Divina, Martírio, Meditação, Nova Sagrada, Alcance Sagrado, Litania da Luz, Renovar Aprimorado, Proteção contra Feitiços, Recuperação Abençoada, Espírito da Redenção, Prece da Recomposição, Especialização Sagrada, Fúria Divina, Luz Calcinante, Cura Espiritual, Inspiração, Impacto Mental Aprimorado, Silêncio, Morte Prematura, Forma de Sombra, Transfusão de Espírito, Palavra Sombria Aprimorada: Dor, Açoite Mental, Trevas, Alcance Sombrio. Os motivos deles na build vêm do que o talento faz no Classic e estão marcados com ⚠️.",
+    "Contágio Devorador depende de você ter a magia Peste Devoradora: confirme no treinador.",
+    "Regra de queda do preço do reset (5 ouros por mês, mínimo 15) vem só de posts de fórum; confirme no treinador."
   ]
 }

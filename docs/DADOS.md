@@ -8,7 +8,7 @@
 | `data/quests/<zona>.json` | Lista de quests da zona (tipo `Quest`) |
 | `data/meta/xp-cata.json` | XP necessário para passar de cada nível ao próximo (1 a 59 iguais ao Classic) |
 | `data/meta/sacerdote-magias.json` | Magias do treinador por nível (`DadosMagias`). Os custos ainda estão `null` (⚠️ não confirmados) |
-| `data/meta/sacerdote-talentos.json` | Talentos, build solo de Sombra ponto a ponto, build de cura e custo de reset (`DadosTalentos`) |
+| `data/meta/sacerdote-talentos.json` | Talentos **do WoW Forever** (lidos do jogo pelo addon 1.30: nó `no`, linha, coluna, máximo, o que libera e a descrição que o jogo mostrou), build solo de Sombra ponto a ponto (sugestão, ⚠️ sem guia oficial), build de cura e custo de reset (`DadosTalentos`). Os talentos do Forever **não são os do Classic** (ex.: Especialização em Varinha vai até 2) |
 | `data/meta/guia-regiao.json` | Pontos de voo, estalagens (Pedra de Regresso), profissões e dicas de ouro (`GuiaRegiao`) |
 | `data/meta/npcs-pt.json` | Cache do conferidor: nome EN do NPC → id do Wowhead + nome PT-BR oficial |
 | `%APPDATA%\RafonCompanion\progresso.json` | Progresso do usuário (tipo `EstadoSalvo`) |

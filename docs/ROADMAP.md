@@ -69,6 +69,13 @@
 - ⚠️ A rota só usa as quests do mapa do app. **Pantanal ainda não está no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
 - ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
 
+## Talentos do WoW Forever ✅ (addon 1.30.0, app 0.6.0)
+- Árvore real lida do jogo; build de Sombra nova (51 pontos) no app (tela Coach) e no addon
+- Na janela de Talentos: quadro com o próximo ponto e brilho no ícone
+- ⚠️ A ordem é sugestão do app (sem guia oficial do Forever). 34 talentos vieram sem texto do jogo: os motivos deles vêm do Classic
+- ⚠️ A confirmar no jogo: se o brilho acha o botão (depende do nome da janela e do `nodeID` dos botões)
+- Pendente: build de cura (Sagrado/Disciplina) para jogar com o amigo
+
 ## Fase 5: dupla online (Supabase + Vercel)
 - ✅ 5.1 Nuvem: SQL (`supabase/`), login por email e senha, envio automático da cópia, criar/entrar em dupla por código, lista dos personagens da dupla (Config)
 - 5.2 Site na Vercel para ver a dupla de qualquer lugar (celular)
