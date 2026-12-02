@@ -10,6 +10,7 @@
 | `data/meta/sacerdote-magias.json` | Magias do treinador por nível (`DadosMagias`). Os custos ainda estão `null` (⚠️ não confirmados) |
 | `data/meta/sacerdote-talentos.json` | Talentos **do WoW Forever** (lidos do jogo pelo addon 1.30: nó `no`, linha, coluna, máximo, o que libera e a descrição que o jogo mostrou), build solo de Sombra ponto a ponto (sugestão, ⚠️ sem guia oficial), build de cura e custo de reset (`DadosTalentos`). Os talentos do Forever **não são os do Classic** (ex.: Especialização em Varinha vai até 2) |
 | `data/meta/guia-regiao.json` | Pontos de voo, estalagens (Pedra de Regresso), profissões e dicas de ouro (`GuiaRegiao`) |
+| `data/meta/servicos-cidades.json` | **Serviços das cidades** (`ServicosCidades`): leilão, banco, correio, conserto, reagentes, varinhas, roupas de tecido, comida, vendedores, treinadores de classe e de profissão, mestre de armas, montaria, voo, estalagem, estábulo, guilda e mestre de batalha. Um item por pino: `categoria`, `grupo` (filtro do addon), `titulo` (o que é), `descricao` (o que faz), `npcs` (nomes PT-BR juntos no mesmo lugar), `uiMapId`, `coords` e `fonte`. **Gerado por `npm run servicos:buscar`** (veja abaixo). Itens com `manual: true` (ex.: Transmogrificador do WoW Forever, que não existe no Classic) só entram com a posição que o Rafa confirmar no jogo e a busca não apaga |
 | `data/meta/npcs-pt.json` | Cache do conferidor: nome EN do NPC → id do Wowhead + nome PT-BR oficial |
 | `%APPDATA%\RafonCompanion\progresso.json` | Progresso do usuário (tipo `EstadoSalvo`) |
 | `%APPDATA%\RafonCompanion\backups\` | Cópia diária automática (últimas 14) |
@@ -46,6 +47,16 @@
 3. Rode `npm run conferir:wowhead` para confirmar os nomes PT-BR.
 4. Rode `npm run validar:dados`. Erros (❌) param o build; avisos (⚠️) só informam.
 5. `npm start`. O progresso do usuário não é tocado.
+
+## Serviços das cidades (`npm run servicos:buscar`)
+- Zonas: Altaforja, Ventobravo, Darnassus, Dun Morogh (Kharanos), Loch Modan (Thelsamar), Pantanal (Menethil), Floresta de Elwynn e Teldrassil. Para incluir outra, acrescente em `ZONAS` no `scripts/buscar-servicos.ts` (id da zona no Wowhead Classic).
+- De onde vem cada coisa (nada inventado):
+  - a **função** vem da etiqueta do NPC na lista da zona do Wowhead Classic PT-BR (ex.: "Caixa do Banco", "Treinamento de Sacerdotes"); leiloeiros pelo nome ("Leiloeiro ...");
+  - as **coordenadas** vêm do tooltip do NPC (`nether.wowhead.com`, campo `map`); só entra NPC que está na própria zona;
+  - **"Pode consertar"** vem da página do NPC (só é aberta para vendedores);
+  - o **uiMapID** vem do mapa das caixas de correio (objeto 32349), que traz o número que o jogo usa.
+- NPCs do mesmo serviço a menos de 3% do mapa viram **um pino só** (ex.: os 3 leiloeiros lado a lado).
+- O Wowhead bloqueia quem pede rápido demais: o script vai devagar e guarda tudo em `%TEMP%afon-wowhead-cache`. Se parar no meio, é só rodar de novo.
 
 ## Regras de verificação
 - **Nunca inventar.** Na dúvida, use `null` e liste em `naoVerificado`.

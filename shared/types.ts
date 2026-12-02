@@ -139,6 +139,8 @@ export interface DadosJogo {
   xp: TabelaXp;
   /** Magias, talentos e guia da região (null se os arquivos ainda não existirem) */
   coach: DadosCoach | null;
+  /** NPCs de serviço das cidades (data/meta/servicos-cidades.json), null se o arquivo não existir */
+  servicos?: ServicosCidades | null;
 }
 
 // ---------- Dados do Coach (data/meta/*.json) ----------
@@ -255,6 +257,41 @@ export interface GuiaRegiao {
   profissoes: Profissao[];
   dicasGold: string[];
   fonte: string[];
+}
+
+/** data/meta/servicos-cidades.json: NPCs de serviço das cidades (pinos do mapa no addon) */
+export type CategoriaServico =
+  | 'leilao' | 'banco' | 'correio' | 'conserto' | 'reagentes' | 'varinhas' | 'tecido' | 'comida' | 'vendedor' | 'transmog'
+  | 'classe' | 'profissao' | 'armas' | 'montaria'
+  | 'voo' | 'estalagem' | 'estabulo' | 'guilda' | 'batalha';
+/** Filtro da aba Opções do addon */
+export type GrupoServico = 'comercio' | 'treino' | 'viagem' | 'outros';
+export interface ServicoCidade {
+  id: string;
+  categoria: CategoriaServico;
+  grupo: GrupoServico;
+  /** O que é (ex.: "Leilão", "Treinador de Sacerdote") */
+  titulo: string;
+  /** O que faz, em 1 frase simples */
+  descricao: string;
+  /** NPCs juntos neste pino (ex.: os 3 leiloeiros lado a lado) */
+  npcs: string[];
+  cidade: string;
+  zonaId: string;
+  /** uiMapID do mapa do jogo (vem do Wowhead) */
+  uiMapId: number;
+  coords: [number, number];
+  fonte: string[];
+  verificado: boolean;
+  naoVerificado?: string[];
+  /** Posição confirmada pelo Rafa no jogo (ex.: Transmogrificador do WoW Forever); a busca não apaga */
+  manual?: boolean;
+}
+export interface ServicosCidades {
+  atualizadoEm: string;
+  fonte: string[];
+  zonas: { id: string; nome: string; onde: string; zonaWowhead: number }[];
+  servicos: ServicoCidade[];
 }
 
 export interface DadosCoach {

@@ -10,6 +10,7 @@ import type {
   GuiaRegiao,
   Mundo,
   Quest,
+  ServicosCidades,
   TabelaXp,
   Zona,
 } from '../shared/types';
@@ -63,6 +64,9 @@ export function carregarDadosJogo(): DadosJogo {
     quests,
     xp,
     coach: carregarDadosCoach(pastaMeta),
+    servicos: fs.existsSync(path.join(pastaMeta, 'servicos-cidades.json'))
+      ? lerJson<ServicosCidades>(path.join(pastaMeta, 'servicos-cidades.json'))
+      : null,
   };
 }
 

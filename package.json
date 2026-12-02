@@ -1,6 +1,6 @@
 {
   "name": "rafon-companion",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "private": true,
   "description": "Rafon Companion: guia de quests e coach local para World of Warcraft (conteúdo Classic)",
   "author": "Rafa",
@@ -21,6 +21,7 @@
     "validar:dados": "tsx scripts/validar-dados.ts",
     "conferir:wowhead": "tsx scripts/conferir-wowhead.ts",
     "achar": "tsx scripts/achar-quest.ts",
+    "servicos:buscar": "tsx scripts/buscar-servicos.ts",
     "addon:dados": "tsx scripts/gerar-dados-addon.ts",
     "addon:testar": "tsx scripts/testar-addon.ts",
     "linha:testar": "tsx scripts/testar-linha.ts",

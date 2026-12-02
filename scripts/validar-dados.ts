@@ -69,6 +69,24 @@ if (!dados.coach) {
   console.log(`Coach: ${magias.magias.length} magias, ${talentos.talentos.length} talentos, build de ${talentos.buildSolo.length} pontos, ${guia.pontosDeVoo.length} voos, ${guia.estalagens.length} estalagens.`);
 }
 
+// ---------- Serviços das cidades (pinos do mapa no addon) ----------
+if (dados.servicos) {
+  const vistos = new Set<string>();
+  for (const s of dados.servicos.servicos) {
+    const ref = `Serviço ${s.id}`;
+    if (vistos.has(s.id)) erros.push(`${ref}: id repetido`);
+    vistos.add(s.id);
+    if (!s.titulo || !s.descricao || !s.npcs?.length) erros.push(`${ref}: falta título, descrição ou NPC`);
+    if (!Number.isInteger(s.uiMapId)) erros.push(`${ref}: sem uiMapId`);
+    const [x, y] = s.coords ?? [];
+    if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) erros.push(`${ref}: coordenadas fora do mapa`);
+    if (!Array.isArray(s.fonte) || s.fonte.length === 0) erros.push(`${ref}: sem fonte`);
+    if (typeof s.verificado !== 'boolean') erros.push(`${ref}: falta "verificado"`);
+    if (!s.verificado && !s.naoVerificado?.length) erros.push(`${ref}: não verificado sem dizer o quê (naoVerificado)`);
+  }
+  console.log(`Serviços das cidades: ${dados.servicos.servicos.length} pinos em ${dados.servicos.zonas.length} zonas.`);
+}
+
 const xpNiveis = Object.keys(dados.xp.xpParaProximo ?? {}).length;
 if (xpNiveis < 20) erros.push(`Tabela de XP incompleta (${xpNiveis} níveis)`);
 

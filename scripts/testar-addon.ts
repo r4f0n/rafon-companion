@@ -997,6 +997,59 @@ ok(json<boolean>('(function() for _, b in ipairs(RafonCompanion.painel.rotaParad
 ok(!rotaTxt.includes('Mercenários') && limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('PARA DEPOIS') && limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('Mercenários (volte no 17)'), 'quest 3+ acima sai da rota e vai para "PARA DEPOIS" com o nível para voltar');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.32.0 (serviços das cidades no mapa e /rafon ir):');
+if (fs.existsSync(path.join(raiz, 'data', 'meta', 'servicos-cidades.json'))) {
+  const reais = json<Qualquer[]>('RafonCompanionDados.servicos') ?? [];
+  ok(reais.length > 50 && reais.every((s) => s.m && s.x >= 0 && s.x <= 100 && s.t && s.n && s.d), `dados reais: ${reais.length} serviços com mapa, coordenada, nome e o que faz`);
+  ok(reais.some((s) => s.c === 'leilao' && s.zn === 'Altaforja') && reais.some((s) => s.c === 'correio') && reais.some((s) => s.t === 'Treinador de Sacerdote'), 'dados reais: leilão de Altaforja, correio e treinador de Sacerdote');
+}
+rodar(
+  `
+  _POS = { mapa = 1432, x = 0.30, y = 0.45 }
+  RafonCompanionDados.servicos = {
+    { c = "leilao", g = "comercio", t = "Leilão", d = "Compre e venda itens com outros jogadores.", n = "Leiloeiro Um, Leiloeira Dois", zn = "Loch Modan", m = 1432, x = 35, y = 48, v = true },
+    { c = "correio", g = "comercio", t = "Caixa de correio", d = "Mande e receba cartas.", n = "Caixa de Correio", zn = "Loch Modan", m = 1432, x = 60, y = 80, v = true },
+    { c = "correio", g = "comercio", t = "Caixa de correio", d = "Mande e receba cartas.", n = "Caixa de Correio", zn = "Loch Modan", m = 1432, x = 31, y = 46, v = true },
+    { c = "classe", g = "treino", t = "Treinador de Mago", d = "Treinador de outra classe.", n = "Mago Fulano", zn = "Loch Modan", m = 1432, x = 36, y = 46, v = true },
+    { c = "voo", g = "viagem", t = "Ponto de voo", d = "Viaje voando.", n = "Thorgrum Borrelson", zn = "Loch Modan", m = 1432, x = 33.9, y = 51.0, v = true },
+    { c = "banco", g = "comercio", t = "Banco", d = "Guarde itens.", n = "Caixa Fulano", zn = "Altaforja", m = 1455, x = 35, y = 60, v = true },
+  }
+  RafonCompanion.recarregarServicos()
+  _CONTA_SERV = function()
+    local n, cats = 0, {}
+    for _, m in ipairs(RafonCompanion.marcadores(true)) do
+      if m.servico and m.l.m == 1432 then n = n + 1 cats[#cats + 1] = m.servico.c end
+    end
+    return { n = n, cats = table.concat(cats, ",") }
+  end
+  RafonCompanion.atualizarMapaMundi()`,
+  'serviços',
+);
+const serv = json<Qualquer>('_CONTA_SERV()');
+ok(serv.n === 4 && serv.cats.includes('leilao') && serv.cats.includes('classe') && !serv.cats.includes('banco'), `pinos dos serviços só no mapa aberto (${serv.cats})`);
+ok(!serv.cats.includes('voo'), 'não repete o ponto de voo que já tem pino');
+ok(json<number>('#RafonCompanion.marcadores()') < json<number>('#RafonCompanion.marcadores(true)'), 'minimapa não recebe os serviços (só o mapa M)');
+const pinoLeilao = json<Qualquer>('(function() for _, m in ipairs(RafonCompanion.marcadores(true)) do if m.servico and m.servico.c == "leilao" then return { t = m.titulo, sub = m.sub, desc = m.desc, icone = m.icone } end end end)()');
+ok(pinoLeilao?.t === 'Leilão' && pinoLeilao.sub === 'Leiloeiro Um, Leiloeira Dois' && pinoLeilao.desc.startsWith('Compre e venda') && pinoLeilao.icone.includes('Auctioneer'), 'pino mostra o que é, o nome dos NPCs e o que fazem');
+rodar(`RafonCompanion.definirOpcao("servTreino", false)`, 'sem treinadores');
+ok(!json<Qualquer>('_CONTA_SERV()').cats.includes('classe'), 'caixinha "Mapa: treinadores" desligada: some o treinador');
+rodar(`RafonCompanion.definirOpcao("servTreino", true) RafonCompanion.definirOpcao("servicos", false)`, 'sem serviços');
+ok(json<Qualquer>('_CONTA_SERV()').n === 0, 'caixinha "Serviços no mapa" desligada: nenhum pino de serviço');
+rodar(`RafonCompanion.definirOpcao("servicos", true) _SAIDA = {} SlashCmdList.RAFONCOMPANION("ir leilão")`, 'ir leilao');
+const alvoServ = json<Qualquer>('RafonCompanion.alvoInfo()');
+ok(alvoServ?.tipo === 'servico' && alvoServ.q.n === 'Leilão' && json<string[]>('_SAIDA').some((l) => l.includes('seta apontando para Leilão (Leiloeiro Um, Leiloeira Dois)')), '/rafon ir leilão (com acento) aponta a seta para o leilão');
+rodar(`RafonCompanion.atualizarSeta()`, 'seta serviço');
+ok(limpa(json<string>('RafonCompanion.seta.nome._texto')) === 'Leilão: Leiloeiro Um, Leiloeira Dois', 'seta mostra o serviço e o NPC');
+rodar(`SlashCmdList.RAFONCOMPANION("ir correio")`, 'ir correio');
+ok(json<number>('RafonCompanion.alvoInfo().l.x') === 31, 'com duas caixas de correio, vai na mais perto');
+rodar(`SlashCmdList.RAFONCOMPANION("ir mago")`, 'ir mago');
+ok(json<string>('RafonCompanion.alvoInfo().q.n') === 'Treinador de Mago', '/rafon ir acha pelo nome do treinador');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("ir transmog")`, 'ir transmog');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Transmogrificador é do WoW Forever')), 'transmog sem dado: explica e pede as coordenadas (não inventa)');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("ir")`, 'ir sozinho');
+ok(json<Qualquer>('RafonCompanion.alvoServico()') === null && json<string[]>('_SAIDA').some((l) => l.includes('voltou para a rota')), '/rafon ir sozinho: a seta volta para a rota');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

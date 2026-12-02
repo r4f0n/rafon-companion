@@ -92,6 +92,11 @@ end
 function RC.alvoInfo()
   local a = alvoManual or alvoAutomatico()
   if not a then return nil end
+  if a.tipo == "servico" then
+    -- 1.32: alvo é um serviço da cidade (/rafon ir leilao, ou clique no pino do mapa)
+    local s = a.servico
+    return { id = "servico:" .. (s.t or "?") .. ":" .. (s.x or 0), tipo = "servico", q = { n = s.t or "Serviço" }, l = s, manual = true, icone = a.icone, servico = s }
+  end
   local q = RC.questDoRoteiro(a.id)
   if not q then return nil end
   return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total }
@@ -116,6 +121,19 @@ function RC.definirAlvo(id)
   if RC.atualizarPainel then RC.atualizarPainel() end
   if RC.mostrarSeta then RC.mostrarSeta(true) end
 end
+--- 1.32: a seta aponta para um serviço da cidade (s = entrada de RafonCompanionDados.servicos); nil volta ao automático
+function RC.definirAlvoServico(s, icone)
+  if s == nil or (alvoManual and alvoManual.servico == s) then
+    alvoManual = nil
+  else
+    alvoManual = { id = "servico", tipo = "servico", servico = s, icone = icone }
+  end
+  if RC.atualizarPainel then RC.atualizarPainel() end
+  if RC.mostrarSeta then RC.mostrarSeta(true) end
+  return alvoManual ~= nil
+end
+function RC.alvoServico() return alvoManual and alvoManual.servico or nil end
+
 --- Alvo fixo vindo da aba Rota (clique numa parada). Clicar de novo na mesma volta ao automático
 function RC.definirAlvoDireto(id, tipo)
   if alvoManual and alvoManual.id == id and alvoManual.tipo == tipo then
@@ -205,7 +223,11 @@ local function criarSeta()
     if not info then return end
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
     GameTooltip:AddLine(info.q.n, 0.89, 0.74, 0.36)
-    if info.tipo == "objetivo" then
+    if info.tipo == "servico" then
+      GameTooltip:AddLine(info.l.n or "?", 1, 1, 1, true)
+      if info.l.d then GameTooltip:AddLine(info.l.d, 0.66, 0.69, 0.78, true) end
+      GameTooltip:AddLine("Digite /rafon ir para a seta voltar à rota.", 0.66, 0.69, 0.78, true)
+    elseif info.tipo == "objetivo" then
       GameTooltip:AddLine(info.l and "Área do objetivo (marcada pelo jogo no mapa)" or "O jogo não marcou a área deste objetivo no mapa", 1, 1, 1)
     elseif info.l then
       GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1)
@@ -256,7 +278,7 @@ function RC.atualizarSeta()
   if not dbSeta.ativa then seta:Hide() return end
   local info = RC.alvoInfo()
   if not info then seta:Hide() return end
-  setaIcone:SetTexture(ICONE_SETA[info.tipo] or ICONE_SETA.da)
+  setaIcone:SetTexture(info.icone or ICONE_SETA[info.tipo] or ICONE_SETA.da)
   setaBrilho:SetShown(agoraSeta() < brilhoAte)
   if not info.l then
     -- Fazendo a quest: não temos coordenada do objetivo
@@ -269,7 +291,9 @@ function RC.atualizarSeta()
   end
   local dist, angulo, motivo = RC.direcaoPara(info.l)
   local prefixo = info.total and (RC.CINZA .. "Parada " .. info.parada .. " de " .. info.total .. "|r\n") or ""
-  if info.tipo == "objetivo" then
+  if info.tipo == "servico" then
+    setaNome:SetText(info.q.n .. ": " .. (info.l.n or ""))
+  elseif info.tipo == "objetivo" then
     setaNome:SetText(prefixo .. "Objetivo: " .. info.q.n)
   else
     setaNome:SetText(prefixo .. (info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
@@ -346,7 +370,7 @@ local ICONES = {
 }
 
 --- Lista de marcadores do roteiro: { tipo, l (local), titulo, sub }
-function RC.marcadores()
+function RC.marcadores(comServicos)
   local lista = {}
   local d = RafonCompanionDados
   if not d then return lista end
@@ -391,6 +415,8 @@ function RC.marcadores()
   for _, t in ipairs(d.treinadores or {}) do
     if t.x then lista[#lista + 1] = { tipo = "treinador", l = t, titulo = "Treinador de Sacerdote", sub = t.n } end
   end
+  -- 1.32: serviços das cidades (Servicos.lua), só no mapa-múndi
+  if comServicos and RC.marcadoresServicos then seguro("serviços no mapa", RC.marcadoresServicos, lista) end
   return lista
 end
 
@@ -435,9 +461,17 @@ local function novoPino(pai, tamanho)
     if not self.dados then return end
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:AddLine(self.dados.titulo, 0.89, 0.74, 0.36)
-    GameTooltip:AddLine(self.dados.sub, 1, 1, 1)
+    GameTooltip:AddLine(self.dados.sub, 1, 1, 1, self.dados.servico ~= nil)
+    if self.dados.desc then GameTooltip:AddLine(self.dados.desc, 0.66, 0.69, 0.78, true) end
     GameTooltip:AddLine(RC.coordsTexto(self.dados.l), 0.66, 0.69, 0.78)
+    if self.dados.servico then GameTooltip:AddLine("Clique: a seta aponta para cá.", 0.31, 0.75, 0.53) end
     GameTooltip:Show()
+  end)
+  b:SetScript("OnMouseUp", function(self)
+    if self.dados and self.dados.servico and RC.definirAlvoServico then
+      local ligou = RC.definirAlvoServico(self.dados.servico, self.dados.icone)
+      print(RC.COR .. "Rafon Companion|r: " .. (ligou and ("seta apontando para " .. self.dados.titulo .. " (" .. (self.dados.servico.n or "") .. ").") or "seta voltou para a rota."))
+    end
   end)
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return b
@@ -455,7 +489,7 @@ local function mostrarPino(p, m)
   if medalha then
     p.numero:SetText(RC.COR .. m.numero .. "|r")
   else
-    p.icone:SetTexture(ICONES[m.tipo])
+    p.icone:SetTexture(m.icone or ICONES[m.tipo])
     p.numero:SetText("")
   end
 end
@@ -482,16 +516,17 @@ function RC.atualizarMapaMundi()
   local w, h = tela:GetWidth() or 0, tela:GetHeight() or 0
   if w == 0 or h == 0 then return end
   local n = 0
-  for _, m in ipairs(RC.marcadores()) do
+  for _, m in ipairs(RC.marcadores(true)) do
     if m.l.m == mapa then
       n = n + 1
       local p = pinosMapa[n] or novoPino(tela, 18)
       pinosMapa[n] = p
       mostrarPino(p, m)
+      p:SetSize(m.servico and 16 or 18, m.servico and 16 or 18)
       p:ClearAllPoints()
       local dx = m.aoLado and 18 or 0 -- ao lado do "?" do jogo, para os dois aparecerem
       p:SetPoint("CENTER", tela, "TOPLEFT", w * m.l.x / 100 + dx, -h * m.l.y / 100 + dx)
-      p:SetFrameLevel((tela:GetFrameLevel() or 1) + (m.numero and 30 or 20))
+      p:SetFrameLevel((tela:GetFrameLevel() or 1) + (m.numero and 30 or m.servico and 12 or 20))
       p:Show()
     end
   end

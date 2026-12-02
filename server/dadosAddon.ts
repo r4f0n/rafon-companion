@@ -121,6 +121,19 @@ export function montarDadosAddon(dados: DadosJogo) {
     estalagens: (coach?.guia.estalagens ?? []).map((e) => ({ id: e.id, n: e.nome, npc: local(e.npc), v: e.verificado })),
     voos: (coach?.guia.pontosDeVoo ?? []).map((v) => ({ id: v.id, n: v.nome, npc: local(v.npc), v: v.verificado })),
     treinadores: (coach?.magias.treinadores ?? []).map(local),
+    // 1.32: serviços das cidades (leilão, banco, correio, treinadores...) para os pinos do mapa e /rafon ir
+    servicos: (dados.servicos?.servicos ?? []).map((s) => ({
+      c: s.categoria,
+      g: s.grupo,
+      t: s.titulo,
+      d: s.descricao,
+      n: s.npcs.join(', '),
+      zn: s.cidade,
+      m: s.uiMapId,
+      x: s.coords[0],
+      y: s.coords[1],
+      v: s.verificado,
+    })),
   };
 }
 

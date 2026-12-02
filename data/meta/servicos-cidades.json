@@ -1,0 +1,6293 @@
+{
+  "atualizadoEm": "2026-12-02",
+  "fonte": [
+    "https://www.wowhead.com/classic/pt (lista de NPCs de cada zona + mapa da página de cada NPC)"
+  ],
+  "zonas": [
+    {
+      "id": "altaforja",
+      "nome": "Altaforja",
+      "onde": "cidade",
+      "zonaWowhead": 1537
+    },
+    {
+      "id": "ventobravo",
+      "nome": "Ventobravo",
+      "onde": "cidade",
+      "zonaWowhead": 1519
+    },
+    {
+      "id": "darnassus",
+      "nome": "Darnassus",
+      "onde": "cidade",
+      "zonaWowhead": 1657
+    },
+    {
+      "id": "dun-morogh",
+      "nome": "Dun Morogh",
+      "onde": "Kharanos e vilas",
+      "zonaWowhead": 1
+    },
+    {
+      "id": "loch-modan",
+      "nome": "Loch Modan",
+      "onde": "Thelsamar e vilas",
+      "zonaWowhead": 38
+    },
+    {
+      "id": "pantanal",
+      "nome": "Pantanal",
+      "onde": "Porto de Menethil",
+      "zonaWowhead": 11
+    },
+    {
+      "id": "floresta-de-elwynn",
+      "nome": "Floresta de Elwynn",
+      "onde": "Vila de Goldshire e vilas",
+      "zonaWowhead": 12
+    },
+    {
+      "id": "teldrassil",
+      "nome": "Teldrassil",
+      "onde": "Dolanaar e Rut'theran",
+      "zonaWowhead": 141
+    }
+  ],
+  "servicos": [
+    {
+      "id": "altaforja-batalha-1",
+      "categoria": "batalha",
+      "grupo": "outros",
+      "titulo": "Mestre de Batalha",
+      "descricao": "Mestre de Batalha da Bacia Arathi: entra na fila do campo de batalha (PvP).",
+      "npcs": [
+        "Donal Obom",
+        "Glordrum Barbaço",
+        "Lylandris"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        70.3,
+        89.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=857",
+        "https://www.wowhead.com/classic/pt/npc=12197",
+        "https://www.wowhead.com/classic/pt/npc=14982"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-2",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Profissional: aprenda e suba esta profissão. / Alquimista Perita: aprenda e suba esta profissão.",
+      "npcs": [
+        "Vosur Brakthel",
+        "Altina Frisamora"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        66.7,
+        55
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1246",
+        "https://www.wowhead.com/classic/pt/npc=5177"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-3",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Couraria",
+      "descricao": "Coureira Profissional: aprenda e suba esta profissão. / Coureiro Perito: aprenda e suba esta profissão.",
+      "npcs": [
+        "Gretta Fusofino",
+        "Fimble Fusofino"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        39.5,
+        33.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1466",
+        "https://www.wowhead.com/classic/pt/npc=5127"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-voo-4",
+      "categoria": "voo",
+      "grupo": "viagem",
+      "titulo": "Ponto de voo",
+      "descricao": "Viaje voando para os pontos que você já descobriu.",
+      "npcs": [
+        "Grif Trovino"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        55.6,
+        47.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1573"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-5",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alfaiataria",
+      "descricao": "Alfaiate Profissional: aprenda e suba esta profissão. / Alfaiate Perito: aprenda e suba esta profissão.",
+      "npcs": [
+        "Uthrar Threx",
+        "Iormund Pedracenho"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        43.4,
+        28.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1703",
+        "https://www.wowhead.com/classic/pt/npc=5153"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-6",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Kelstrum Quebrapedra",
+        "Bilban Lançachave"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        66.8,
+        88.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1901",
+        "https://www.wowhead.com/classic/pt/npc=5114"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-banco-7",
+      "categoria": "banco",
+      "grupo": "comercio",
+      "titulo": "Banco",
+      "descricao": "Guarde itens fora das bolsas.",
+      "npcs": [
+        "Barnum Itamanto",
+        "Bailey Itamanto"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        35,
+        60
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2460",
+        "https://www.wowhead.com/classic/pt/npc=2461"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-8",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de portais",
+      "descricao": "Ensina portais aos Magos.",
+      "npcs": [
+        "Milstaff Intempestivus"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        25.6,
+        7.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2489"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-9",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Mineração",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Geofram Digisseixo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        50.2,
+        26
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4254"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-10",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Ferraria",
+      "descricao": "Ferreiro Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Bengus Baixaforja",
+        "Rotgath Barbarrocha",
+        "Groum Barbarrocha"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        51.9,
+        42.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4258",
+        "https://www.wowhead.com/classic/pt/npc=10276",
+        "https://www.wowhead.com/classic/pt/npc=10277"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-guilda-11",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Tabardo de guilda",
+      "descricao": "Cria o tabardo da guilda.",
+      "npcs": [
+        "Liesa Testaço"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        36,
+        85.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5049"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-banco-12",
+      "categoria": "banco",
+      "grupo": "comercio",
+      "titulo": "Banco",
+      "descricao": "Guarde itens fora das bolsas.",
+      "npcs": [
+        "Sol Itamanto"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        36.5,
+        62.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5099"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-vendedor-13",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Mercadorias Diversas. / Vende: Bolsas.",
+      "npcs": [
+        "Bryllia Marcaferro",
+        "Paviocurto"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        38.6,
+        74.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5101",
+        "https://www.wowhead.com/classic/pt/npc=5132"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-14",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas.",
+      "npcs": [
+        "Dolman Furiácero",
+        "Grenil Furiácero"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        36.4,
+        65.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5102",
+        "https://www.wowhead.com/classic/pt/npc=5103"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-15",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras Pesadas. / Conserta seu equipamento. Vende: Armaduras Leves.",
+      "npcs": [
+        "Bromiir Canhostrondo",
+        "Mangorn Pederterlo",
+        "Raena Pedertelo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        32,
+        58
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5106",
+        "https://www.wowhead.com/classic/pt/npc=5107",
+        "https://www.wowhead.com/classic/pt/npc=5108"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-comida-16",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Padeira: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Mira Tingaarde"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        23,
+        61.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5109"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-reagentes-17",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Barim Jurgenstaad"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        19.5,
+        56.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5110"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-estalagem-18",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Aguardente"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        18.5,
+        51.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5111"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-19",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Kelv Severomalho"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        70.2,
+        90.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5113"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-20",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Daera Setalume"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        70.7,
+        89.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5115"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-21",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Olmin Barbardente",
+        "Regnus Granitrondo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        70.1,
+        83.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5116",
+        "https://www.wowhead.com/classic/pt/npc=5117"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-22",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Machados.",
+      "npcs": [
+        "Hegnar Celeraxa",
+        "Brenwyn Invernácero",
+        "Kelomir Maniferro",
+        "Thalgus Punhostrondo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        61.9,
+        88.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5119",
+        "https://www.wowhead.com/classic/pt/npc=5120",
+        "https://www.wowhead.com/classic/pt/npc=5121",
+        "https://www.wowhead.com/classic/pt/npc=7976"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-23",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Arcos. / Conserta seu equipamento. Vende: Armas.",
+      "npcs": [
+        "Skolmin Furiouro",
+        "Bretta Furiouro"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        72,
+        66.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5122",
+        "https://www.wowhead.com/classic/pt/npc=5123"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-comida-24",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Açougueiro: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Sognar Barbapenha"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        55.4,
+        81.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5124"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-25",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Malha.",
+      "npcs": [
+        "Dolkin Elmorrocha",
+        "Olthran Elmorrocha",
+        "Lissyphus Fusofino"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        54.4,
+        88.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5125",
+        "https://www.wowhead.com/classic/pt/npc=5126",
+        "https://www.wowhead.com/classic/pt/npc=5129"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-guilda-26",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Mestre de Guilda",
+      "descricao": "Vende a carta para criar uma guilda.",
+      "npcs": [
+        "Jondor Testaço"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        35.6,
+        84.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5130"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-varinhas-27",
+      "categoria": "varinhas",
+      "grupo": "comercio",
+      "titulo": "Varinhas",
+      "descricao": "Vende varinhas (arma que Sacerdote usa).",
+      "npcs": [
+        "Harick Batesseixo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        22.6,
+        16.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5133"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-28",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Reyna Galhopétreo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        55.5,
+        58.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5137"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-29",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Theodrus Gelabarba",
+        "Braenna Rochassílex",
+        "Toldren Ferrofundo",
+        "Sumo Sacerdote Rohan"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        24.3,
+        8.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5141",
+        "https://www.wowhead.com/classic/pt/npc=5142",
+        "https://www.wowhead.com/classic/pt/npc=5143",
+        "https://www.wowhead.com/classic/pt/npc=11406"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-30",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Bink",
+        "Juli Tachofundo",
+        "Dink"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        26.6,
+        8.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5144",
+        "https://www.wowhead.com/classic/pt/npc=5145",
+        "https://www.wowhead.com/classic/pt/npc=7312"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-31",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Nitlebur Faiscrispa"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        25.4,
+        4.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5146"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-32",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Valgar Sumaforja",
+        "Beldruk Cenhomal",
+        "Brandur Ferromalho"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        23.9,
+        5.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5147",
+        "https://www.wowhead.com/classic/pt/npc=5148",
+        "https://www.wowhead.com/classic/pt/npc=5149"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-33",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Primeiros Socorros",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Nissa Pederneira"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        54.8,
+        58.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5150"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-reagentes-34",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Ginny Longafruta"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        31.2,
+        27.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5151"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-35",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas.",
+      "npcs": [
+        "Bingos"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        22.5,
+        16.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5152"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-36",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Tecido. / Conserta seu equipamento. Vende: Vestes.",
+      "npcs": [
+        "Ingrys Pedracenho",
+        "Maeva Trançaneve"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        38.5,
+        5.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5155",
+        "https://www.wowhead.com/classic/pt/npc=5156"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-37",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Encantamento",
+      "descricao": "Encantador Perito: aprenda e suba esta profissão. / Encantador Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Gimbo Cardunça",
+        "Thonys Pedrapilar"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        60.3,
+        44.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5157",
+        "https://www.wowhead.com/classic/pt/npc=11065"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-38",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Culinária",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Daryl Ricinum"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        60.2,
+        37.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5159"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-39",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Pesca",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Grimnur Marcapedra"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        48.3,
+        6.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5161"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-40",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Hulfdan Barbanegra",
+        "Ormyr Pedernolho",
+        "Degrauzinho"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        51.9,
+        14.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5165",
+        "https://www.wowhead.com/classic/pt/npc=5166",
+        "https://www.wowhead.com/classic/pt/npc=5167"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-conserto-41",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Lâminas.",
+      "npcs": [
+        "Hjoldir Gumepedra"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        45.5,
+        6.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5170"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-42",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Cardossangue",
+        "Cravespinho",
+        "Alexander Caldeira"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        50.4,
+        6.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5171",
+        "https://www.wowhead.com/classic/pt/npc=5172",
+        "https://www.wowhead.com/classic/pt/npc=5173"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-43",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Engenharia",
+      "descricao": "Engenheiro Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Carretemola Fungrenagem",
+        "Jemma Trocarrápida",
+        "Trixie Trocarrápida"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        68.1,
+        44
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5174",
+        "https://www.wowhead.com/classic/pt/npc=11028",
+        "https://www.wowhead.com/classic/pt/npc=11029"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-44",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Esfolamento",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Balthus Esfolapedra"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        39.5,
+        32.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6291"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-45",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Jubahl Catadefunto"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        53.1,
+        6.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6382"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-profissao-46",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Engenharia",
+      "descricao": "Engenharia Gnômica (especialização).",
+      "npcs": [
+        "Mestre-faz-tudo Superchispa"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        69.8,
+        50.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=7944"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-comida-47",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comerciante de Frutas: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Bimbo Longafruta"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        20.2,
+        23.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=7978"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-leilao-48",
+      "categoria": "leilao",
+      "grupo": "comercio",
+      "titulo": "Leilão",
+      "descricao": "Compre e venda itens com outros jogadores.",
+      "npcs": [
+        "Leiloeiro Broquel",
+        "Leiloeira Belarruiva",
+        "Leiloeira Lympkin"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        24.9,
+        73.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=8671",
+        "https://www.wowhead.com/classic/pt/npc=8720",
+        "https://www.wowhead.com/classic/pt/npc=9859"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-estabulo-49",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Ulbrek Flamão"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        69.5,
+        83.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=9984"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-classe-50",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Bélia Granitrondo"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        70.8,
+        85.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10090"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-armas-51",
+      "categoria": "armas",
+      "grupo": "treino",
+      "titulo": "Mestre de Armas",
+      "descricao": "Ensina a usar tipos novos de arma.",
+      "npcs": [
+        "Bulif Manopedra",
+        "Bixi Bateagita"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        61.7,
+        89.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11865",
+        "https://www.wowhead.com/classic/pt/npc=13084"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-correio-52",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        21.3,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-correio-53",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        33.3,
+        65
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-correio-54",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        71,
+        72.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "altaforja-correio-55",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Altaforja",
+      "zonaId": "altaforja",
+      "uiMapId": 1455,
+      "coords": [
+        72.3,
+        49.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-voo-1",
+      "categoria": "voo",
+      "grupo": "viagem",
+      "titulo": "Ponto de voo",
+      "descricao": "Viaje voando para os pontos que você já descobriu.",
+      "npcs": [
+        "Dungar Tragolongo"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        66.1,
+        62.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=352"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-2",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Alta-sacerdotisa Laurena",
+        "Irmão Benjamin",
+        "Irmão Josué"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        39,
+        26.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=376",
+        "https://www.wowhead.com/classic/pt/npc=5484",
+        "https://www.wowhead.com/classic/pt/npc=5489"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-3",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Joyce Lopes",
+        "Úrsula Deline",
+        "Sandahl"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        25.9,
+        78.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=461",
+        "https://www.wowhead.com/classic/pt/npc=5495",
+        "https://www.wowhead.com/classic/pt/npc=5496"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-4",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Abner Germano",
+        "Wu Shen",
+        "Ilsa Cletes"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        78.5,
+        46.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=914",
+        "https://www.wowhead.com/classic/pt/npc=5479",
+        "https://www.wowhead.com/classic/pt/npc=5480"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-5",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Osborne, o Homem da Madrugada"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        74.3,
+        52.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=918"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-6",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Lorde Grayson Quebrassombra",
+        "Artur, o Fiel",
+        "Katherine, a Pura"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        37.8,
+        32.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=928",
+        "https://www.wowhead.com/classic/pt/npc=5491",
+        "https://www.wowhead.com/classic/pt/npc=5492"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-7",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Ferraria",
+      "descricao": "Ferreiro Profissional: aprenda e suba esta profissão. / Ferreiro Perito: aprenda e suba esta profissão.",
+      "npcs": [
+        "Bino Galizeu",
+        "Therum Baixaforja"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        57,
+        16.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=957",
+        "https://www.wowhead.com/classic/pt/npc=5511"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-reagentes-8",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Kavia Bórgia"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        56.2,
+        65
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1275"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-vendedor-9",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Mercadorias Diversas.",
+      "npcs": [
+        "Túlio Malheiros"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        58.1,
+        61.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1285"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-10",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas.",
+      "npcs": [
+        "Marcia Weller",
+        "Gunther Weller",
+        "Carla Granger",
+        "Freitas Mourão",
+        "Lara Mourão"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        55.8,
+        56.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1287",
+        "https://www.wowhead.com/classic/pt/npc=1289",
+        "https://www.wowhead.com/classic/pt/npc=1291",
+        "https://www.wowhead.com/classic/pt/npc=1294",
+        "https://www.wowhead.com/classic/pt/npc=1295"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-11",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Esfolamento",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Maris Granger"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        67.8,
+        49
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1292"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-12",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas e Arcos. / Conserta seu equipamento. Vende: Arcos e Flechas.",
+      "npcs": [
+        "Lina Fornalha",
+        "Frederico Fornalha"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        50.4,
+        57.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1297",
+        "https://www.wowhead.com/classic/pt/npc=1298"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-13",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alfaiataria",
+      "descricao": "Alfaiate Profissional: aprenda e suba esta profissão. / Alfaiate Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Lawrence Armarinho",
+        "Georgio Bolero"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        43.4,
+        73.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1300",
+        "https://www.wowhead.com/classic/pt/npc=1346"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-reagentes-14",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Anísio Nonato"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        36,
+        74.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1308"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-15",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Vestes. / Conserta seu equipamento. Vende: Armaduras Leves.",
+      "npcs": [
+        "Manoela Galante",
+        "Cassiano Duncan"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        42.6,
+        75.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1309",
+        "https://www.wowhead.com/classic/pt/npc=1314"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-varinhas-16",
+      "categoria": "varinhas",
+      "grupo": "comercio",
+      "titulo": "Varinhas",
+      "descricao": "Vende varinhas (arma que Sacerdote usa).",
+      "npcs": [
+        "Adriana Cailen"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        42.9,
+        65.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1312"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-17",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Cajados.",
+      "npcs": [
+        "Alan Montezzi"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        43.1,
+        65.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1315"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-18",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Encantamento",
+      "descricao": "Encantador Perito: aprenda e suba esta profissão. / Encantadora Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Lucas Cordel",
+        "Betty Quin"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        43.1,
+        64.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1317",
+        "https://www.wowhead.com/classic/pt/npc=11068"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-19",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Escudos.",
+      "npcs": [
+        "Marques Martinho"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        64.4,
+        42.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1319"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-20",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Couro.",
+      "npcs": [
+        "Renan Bardello"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        67.5,
+        48.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1320"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-vendedor-21",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Bolsas.",
+      "npcs": [
+        "Alícia Bardello"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        67.5,
+        49
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1321"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-22",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras Pesadas. / Conserta seu equipamento. Vende: Armaduras de Malha.",
+      "npcs": [
+        "Larso Norde",
+        "Ingmaro Norde"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        74.4,
+        47.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1323",
+        "https://www.wowhead.com/classic/pt/npc=1341"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-23",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Lâminas.",
+      "npcs": [
+        "Heleno Rocha"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        74.2,
+        42.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1324"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-24",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas de Duas Mãos.",
+      "npcs": [
+        "Xavier Gomes"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        69,
+        42.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1333"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-25",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Maças e Cajados.",
+      "npcs": [
+        "Gregório Ardus"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        36.9,
+        39.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1348"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-26",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Malha. / Conserta seu equipamento. Vende: Vestes.",
+      "npcs": [
+        "Augusto Moulaine",
+        "Theresa Moulaine"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        43.7,
+        43.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1349",
+        "https://www.wowhead.com/classic/pt/npc=1350"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-reagentes-27",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Irmão Cassius"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        43.4,
+        26.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1351"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-28",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Primeiros Socorros",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Suzi Lira"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        42.7,
+        26.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2327"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-banco-29",
+      "categoria": "banco",
+      "grupo": "comercio",
+      "titulo": "Banco",
+      "descricao": "Guarde itens fora das bolsas.",
+      "npcs": [
+        "Didi Ardelado",
+        "Mumu Ardelado",
+        "Zaca Ardelado"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        57,
+        72.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2455",
+        "https://www.wowhead.com/classic/pt/npc=2456",
+        "https://www.wowhead.com/classic/pt/npc=2457"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-30",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de portais",
+      "descricao": "Ensina portais aos Magos.",
+      "npcs": [
+        "Larimaine Purdue"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        39.5,
+        79.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2485"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-31",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Karrina Mekenda"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        61.6,
+        15.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2879"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-comida-32",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Padeiro: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Tomás Miller"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        52.2,
+        60.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3518"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-guilda-33",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Mestre de Guilda",
+      "descricao": "Vende a carta para criar uma guilda.",
+      "npcs": [
+        "Altamiro Beltron"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        57,
+        67.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4974"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-guilda-34",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Tabardo de guilda",
+      "descricao": "Cria o tabardo da guilda.",
+      "npcs": [
+        "Marilde Beltron"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        57.5,
+        68.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5193"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-35",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Culinária",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Stephen Ryback"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        75.5,
+        37.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5482"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-36",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Pesca",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Arnoldo Gurjão"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        45.8,
+        58.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5493"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-37",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Jana Catão",
+        "Elsharin"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        37.9,
+        80.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5497",
+        "https://www.wowhead.com/classic/pt/npc=5498"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-38",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Perita: aprenda e suba esta profissão. / Alquimista Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Lilyssa Umbrísia",
+        "Tel'Athir"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        46.4,
+        79.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5499",
+        "https://www.wowhead.com/classic/pt/npc=5500"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-39",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Shylamiir"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        15.3,
+        49.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5502"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-40",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Druida",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Sheldras Lunárvore"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        21,
+        55.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5504"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-41",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Druida",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Theridran",
+        "Maldryn"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        20.3,
+        52
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5505",
+        "https://www.wowhead.com/classic/pt/npc=5506"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-42",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Machados.",
+      "npcs": [
+        "Kathrum Mão de Acha"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        51.5,
+        12.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5509"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-conserto-43",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armas de Fogo.",
+      "npcs": [
+        "Thulman Rochassílex"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        54.5,
+        15.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5510"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-44",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Mineração",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Gelman Manopedra"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        51,
+        17.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5513"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-45",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Einris Setalume",
+        "Ulfir Barbaférrea",
+        "Thorfin Escudopétreo"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        62,
+        15.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5515",
+        "https://www.wowhead.com/classic/pt/npc=5516",
+        "https://www.wowhead.com/classic/pt/npc=5517"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-46",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Engenharia",
+      "descricao": "Engenheiro Perito: aprenda e suba esta profissão. / Engenheira Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Lilo Chispafuso",
+        "Lorien Grenagem"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        54.8,
+        8.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5518",
+        "https://www.wowhead.com/classic/pt/npc=11026"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-47",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Spackle Cardopomo"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        25.7,
+        77.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5520"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-48",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Couraria",
+      "descricao": "Coureiro Perito: aprenda e suba esta profissão. / Coureiro Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Simão Correia",
+        "Hubert Acosta"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        67.4,
+        49.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5564",
+        "https://www.wowhead.com/classic/pt/npc=11096"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-49",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Tannysa"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        44.6,
+        77.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5566"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-profissao-50",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alfaiataria",
+      "descricao": "Alfaiate Perito: aprenda e suba esta profissão.",
+      "npcs": [
+        "Sellandus"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        42,
+        76.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5567"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-estalagem-51",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeira Cristine"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        52.6,
+        65.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6740"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-batalha-52",
+      "categoria": "batalha",
+      "grupo": "outros",
+      "titulo": "Mestre de Batalha",
+      "descricao": "Mestre de Batalha do Vale Alterac: entra na fila do campo de batalha (PvP).",
+      "npcs": [
+        "Thelman Petrapunho",
+        "Elfarran",
+        "Lady Hoteshem"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        78.1,
+        17.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=7410",
+        "https://www.wowhead.com/classic/pt/npc=14981",
+        "https://www.wowhead.com/classic/pt/npc=15008"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-leilao-53",
+      "categoria": "leilao",
+      "grupo": "comercio",
+      "titulo": "Leilão",
+      "descricao": "Compre e venda itens com outros jogadores.",
+      "npcs": [
+        "Leiloeiro Chilton",
+        "Leiloeiro Fitch",
+        "Leiloeira Jasona"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        53.4,
+        60
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=8670",
+        "https://www.wowhead.com/classic/pt/npc=8719",
+        "https://www.wowhead.com/classic/pt/npc=15659"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-estabulo-54",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Sylista"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        29.5,
+        51.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=9977"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-estabulo-55",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Jenova Escudopétreo"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        61,
+        17.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11069"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-56",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Nara Midaras"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        20.7,
+        50.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11397"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-armas-57",
+      "categoria": "armas",
+      "grupo": "treino",
+      "titulo": "Mestre de Armas",
+      "descricao": "Ensina a usar tipos novos de arma.",
+      "npcs": [
+        "Woo Ping"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        57,
+        57.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11867"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-classe-58",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Lorde Tony Romano"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        78.2,
+        57.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=13283"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-correio-59",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        22.2,
+        57.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-correio-60",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        39.9,
+        84.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-correio-61",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        54.5,
+        66.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-correio-62",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        70.9,
+        40.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-batalha-1",
+      "categoria": "batalha",
+      "grupo": "outros",
+      "titulo": "Mestre de Batalha",
+      "descricao": "Mestre de Batalha da Bacia Arathi: entra na fila do campo de batalha (PvP). / Mestre de Batalha da Ravina Brado Guerreiro: entra na fila do campo de batalha (PvP).",
+      "npcs": [
+        "Keras Coração de Lobo",
+        "Aethalas"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        58.2,
+        36.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=907",
+        "https://www.wowhead.com/classic/pt/npc=2302"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-reagentes-2",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Alaindia"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        29.4,
+        70
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3562"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-3",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Arias'ta Cantalâmina",
+        "Darnath Cantalâmina"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        58.4,
+        35.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4087",
+        "https://www.wowhead.com/classic/pt/npc=7315"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-4",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Sildanair"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        61.8,
+        42.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4089"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-5",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Astarii Mirestela",
+        "Jandria",
+        "Sacerdotisa Alathea"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        38.7,
+        81.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4090",
+        "https://www.wowhead.com/classic/pt/npc=4091",
+        "https://www.wowhead.com/classic/pt/npc=11401"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-6",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Lariia"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        40.2,
+        88.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4092"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-7",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Jeen'ra Velonyx"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        39.5,
+        5.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4138"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-8",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Jocasta",
+        "Dorion"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        41.2,
+        8.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4146",
+        "https://www.wowhead.com/classic/pt/npc=4205"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-banco-9",
+      "categoria": "banco",
+      "grupo": "comercio",
+      "titulo": "Banco",
+      "descricao": "Guarde itens fora das bolsas.",
+      "npcs": [
+        "Idriana",
+        "Lairn",
+        "Garryeth"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        39.9,
+        42.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4155",
+        "https://www.wowhead.com/classic/pt/npc=4208",
+        "https://www.wowhead.com/classic/pt/npc=4209"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-10",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Pesca",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Astaia"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        47.5,
+        56.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4156"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-11",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alfaiataria",
+      "descricao": "Alfaiate Perita: aprenda e suba esta profissão. / Alfaiate Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Me'lynn",
+        "Trianna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        63.3,
+        22
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4159",
+        "https://www.wowhead.com/classic/pt/npc=11050"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-12",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Ainethil",
+        "Milla Fairancora",
+        "Sylvanna Silvoluna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        55.6,
+        23.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4160",
+        "https://www.wowhead.com/classic/pt/npc=11041",
+        "https://www.wowhead.com/classic/pt/npc=11042"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-guilda-13",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Mestre de Guilda",
+      "descricao": "Vende a carta para criar uma guilda.",
+      "npcs": [
+        "Lysheana"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        69.5,
+        23.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4161"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-14",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Syurna",
+        "Anishar"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        37.3,
+        21.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4163",
+        "https://www.wowhead.com/classic/pt/npc=4215"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-15",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armoreira Noctiélfica. / Conserta seu equipamento. Vende: Armas.",
+      "npcs": [
+        "Cylania",
+        "Ariyell Caelumbra"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        58.8,
+        45.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4164",
+        "https://www.wowhead.com/classic/pt/npc=4203"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-16",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de portais",
+      "descricao": "Ensina portais aos Magos.",
+      "npcs": [
+        "Elissa Dumas"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        40.3,
+        81.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4165"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-comida-17",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comes & Bebes: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Dendrythis"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        33.2,
+        16.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4167"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-comida-18",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Açougueira: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Jaeana"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        59.8,
+        66.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4169"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-vendedor-19",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Mercadorias Diversas. / Vende: Bolsas.",
+      "npcs": [
+        "Ellandrieth",
+        "Yldan"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        65,
+        52.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4170",
+        "https://www.wowhead.com/classic/pt/npc=4230"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-20",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Lâminas.",
+      "npcs": [
+        "Merelyssa",
+        "Kieran",
+        "Glorandiir",
+        "Mythidan"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        64.9,
+        59.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4171",
+        "https://www.wowhead.com/classic/pt/npc=4231",
+        "https://www.wowhead.com/classic/pt/npc=4232",
+        "https://www.wowhead.com/classic/pt/npc=4233"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-21",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Vestes. / Conserta seu equipamento. Vende: Cajados.",
+      "npcs": [
+        "Anadyia",
+        "Andrus"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        55.7,
+        89.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4172",
+        "https://www.wowhead.com/classic/pt/npc=4234"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-22",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Arcos. / Conserta seu equipamento. Vende: Armas de Arremesso.",
+      "npcs": [
+        "Landria",
+        "Turian"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        62.8,
+        66.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4173",
+        "https://www.wowhead.com/classic/pt/npc=4235"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-23",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Tecido. / Conserta seu equipamento. Vende: Armas de Duas Mãos.",
+      "npcs": [
+        "Vinasia",
+        "Ealyshia Murmorvalho"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        60.7,
+        72.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4175",
+        "https://www.wowhead.com/classic/pt/npc=4180"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-24",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Malha. / Conserta seu equipamento. Vende: Escudos.",
+      "npcs": [
+        "Melía",
+        "Caynrus"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        57.1,
+        77
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4177",
+        "https://www.wowhead.com/classic/pt/npc=4240"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-comida-25",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comes & Bebes: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Fyrenna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        69.5,
+        44.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4181"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-26",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Firodren Clamaluna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        48,
+        68.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4204"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-27",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Culinária",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Alegorn"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        49.4,
+        21.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4210"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-28",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Primeiros Socorros",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Dannelor"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        51.6,
+        12.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4211"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-29",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Couraria",
+      "descricao": "Coureiro Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Telonis",
+        "Faldron",
+        "Darianna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        64.5,
+        21.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4212",
+        "https://www.wowhead.com/classic/pt/npc=11081",
+        "https://www.wowhead.com/classic/pt/npc=11083"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-30",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Encantamento",
+      "descricao": "Encantador Perito: aprenda e suba esta profissão. / Encantadora Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Taladan",
+        "Lalina Lunestio"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        58.9,
+        13.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4213",
+        "https://www.wowhead.com/classic/pt/npc=11070"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-31",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Erion Umbrurmúrio"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        34.7,
+        25.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4214"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-32",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Druida",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Mathrengyl Ursivagus",
+        "Denatharion",
+        "Fylerian Noturnala"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        34.4,
+        8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4217",
+        "https://www.wowhead.com/classic/pt/npc=4218",
+        "https://www.wowhead.com/classic/pt/npc=4219"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-reagentes-33",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Cyroen"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        34.2,
+        9.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4220"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-comida-34",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comerciante de Peixe: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Talaelar"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        47.3,
+        56.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4221"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-conserto-35",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Couro.",
+      "npcs": [
+        "Cyridan"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        53.2,
+        79.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4236"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-vendedor-36",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Mercadorias Diversas.",
+      "npcs": [
+        "Mydrannul"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        70.4,
+        44.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4241"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-montaria-37",
+      "categoria": "montaria",
+      "grupo": "treino",
+      "titulo": "Montaria",
+      "descricao": "Tratadora de Tigres-de-sabre: vende montarias (nível 40). / Treinamento de Montaria em Sabres-da-noite: montaria a partir do nível 40.",
+      "npcs": [
+        "Lelanai",
+        "Jartsam"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        38.5,
+        15.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4730",
+        "https://www.wowhead.com/classic/pt/npc=4753"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-guilda-38",
+      "categoria": "guilda",
+      "grupo": "outros",
+      "titulo": "Tabardo de guilda",
+      "descricao": "Cria o tabardo da guilda.",
+      "npcs": [
+        "Laércia",
+        "Shalumon"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        70,
+        22.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5047",
+        "https://www.wowhead.com/classic/pt/npc=5191"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-batalha-39",
+      "categoria": "batalha",
+      "grupo": "outros",
+      "titulo": "Mestre de Batalha",
+      "descricao": "Mestre de Batalha do Vale Alterac: entra na fila do campo de batalha (PvP).",
+      "npcs": [
+        "Brogun Escudopétreo"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        57.8,
+        44.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5118"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-profissao-40",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Esfolamento",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Eladriel"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        64.2,
+        21.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6292"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-estalagem-41",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeira Saliennte"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        67.2,
+        15.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6735"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-leilao-42",
+      "categoria": "leilao",
+      "grupo": "comercio",
+      "titulo": "Leilão",
+      "descricao": "Compre e venda itens com outros jogadores.",
+      "npcs": [
+        "Leiloeiro Dolon",
+        "Leiloeiro Golothas",
+        "Leiloeiro Silva'las",
+        "Leiloeiro Castro"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        56.4,
+        53.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=8669",
+        "https://www.wowhead.com/classic/pt/npc=8723",
+        "https://www.wowhead.com/classic/pt/npc=15678",
+        "https://www.wowhead.com/classic/pt/npc=15679"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-estabulo-43",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Alassin"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        39.6,
+        10.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10056"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-classe-44",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Silvaria"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        42.2,
+        8.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10089"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-armas-45",
+      "categoria": "armas",
+      "grupo": "treino",
+      "titulo": "Mestre de Armas",
+      "descricao": "Ensina a usar tipos novos de arma.",
+      "npcs": [
+        "Ilyenia Flameluna"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        57.4,
+        46.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11866"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "darnassus-correio-46",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Darnassus",
+      "zonaId": "darnassus",
+      "uiMapId": 1457,
+      "coords": [
+        41.6,
+        42.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-1",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Alamar Carranca"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.6,
+        66.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=460"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-vendedor-2",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Adlin Altanário"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        30,
+        71.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=829"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-3",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Tecido e Couro.",
+      "npcs": [
+        "Durnan Cortapelo",
+        "Rybrad Friamargem",
+        "Grundel Harkin"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.7,
+        67.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=836",
+        "https://www.wowhead.com/classic/pt/npc=945",
+        "https://www.wowhead.com/classic/pt/npc=1104"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-4",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Branstock Khalder"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.6,
+        66.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=837"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-5",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Thorgas Grimson"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        29,
+        67.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=895"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-6",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Thran Khorman"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.8,
+        67.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=912"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-7",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Solm Hargrin"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.4,
+        67.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=916"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-8",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Bromos Grummner"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.8,
+        68.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=926"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-9",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Marryk Nurribit"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.6,
+        66.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=944"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-10",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Maxan Begurno"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.2,
+        52.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1226"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-11",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Magis Fagulhamanto"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.4,
+        52
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1228"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-12",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Granis Celeraxa"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.2,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1229"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-13",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Grif Selvacuore"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        45.8,
+        53
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1231"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-14",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Avar Marroforte"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.5,
+        52
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1232"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-15",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Hogral Bakkan"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.6,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1234"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-comida-16",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comes e Bebes: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Kazan Mogosh"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        68.5,
+        54.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1237"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-17",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Tecido e Couro.",
+      "npcs": [
+        "Gamili Courogelo",
+        "Boran Tilintaço",
+        "Grawn Thromwyn"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        45.2,
+        51.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1238",
+        "https://www.wowhead.com/classic/pt/npc=1240",
+        "https://www.wowhead.com/classic/pt/npc=1273"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-18",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Ferraria",
+      "descricao": "Ferreiro Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Tognus Pederfogo"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        45.2,
+        52
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1241"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-19",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Fabricante de Armas de Fogo.",
+      "npcs": [
+        "Hegnar Estremetiro"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        40.6,
+        65
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1243"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-estalagem-20",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Belm"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.4,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1247"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-montaria-21",
+      "categoria": "montaria",
+      "grupo": "treino",
+      "titulo": "Montaria",
+      "descricao": "Criador de Carneiros: vende montarias (nível 40). / Treinamento de Montaria em Carneiros: montaria a partir do nível 40.",
+      "npcs": [
+        "Veron Ambarmanso",
+        "Ultham Chifrerro"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        63.7,
+        50.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1261",
+        "https://www.wowhead.com/classic/pt/npc=4772"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-22",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Culinária",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Cozinheiro Ghilm"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        68.4,
+        54.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1355"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-vendedor-23",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos. / Vende: Comerciante.",
+      "npcs": [
+        "Kreg Bilmn",
+        "Golorn Gelabarba"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        46.9,
+        53
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1691",
+        "https://www.wowhead.com/classic/pt/npc=1692"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-comida-24",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Cerveja e Vinho: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Jado Cerver"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        30.4,
+        46
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1697"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-25",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armeiro Aprendiz.",
+      "npcs": [
+        "Frast Dokner"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        68.8,
+        55.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1698"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-26",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Culinária",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Gremlock Pilsnor"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.6,
+        52.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1699"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-27",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Mineração",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Dank Chuviscorte"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        69.2,
+        55.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1701"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-28",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Engenharia",
+      "descricao": "Engenheiro Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Bronk Gargrenagem"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        50.2,
+        50.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1702"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-29",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Peria Lamenur"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        46.6,
+        53.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=2878"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-30",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Couro.",
+      "npcs": [
+        "Burdrak Harglhelm"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        30.2,
+        45.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3162"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-conserto-31",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria Enânica.",
+      "npcs": [
+        "Turuk Ambarmanso"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        63,
+        49.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3177"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-profissao-32",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Mineração",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Yarr Malhapedra"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        50,
+        50.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5392"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-33",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Gimrizz Umbrenagem"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.2,
+        53.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=5612"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-34",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Dannie Silvombida"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47.2,
+        53.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6328"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-classe-35",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Wren Molapreta"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        28.8,
+        66.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6376"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-montaria-36",
+      "categoria": "montaria",
+      "grupo": "treino",
+      "titulo": "Montaria",
+      "descricao": "Concessionária de Mecanostruzes: vende montarias (nível 40).",
+      "npcs": [
+        "Milli Penapita"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        49.2,
+        48
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=7955"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-estabulo-37",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Shelby Pedrerneira"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        46.9,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=9980"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "dun-morogh-correio-38",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Dun Morogh",
+      "zonaId": "dun-morogh",
+      "uiMapId": 1426,
+      "coords": [
+        47,
+        52.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-conserto-1",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Ferreiro.",
+      "npcs": [
+        "Morthan Linguacupra"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        34,
+        46.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=167"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-conserto-2",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Fabricante de Maças.",
+      "npcs": [
+        "Nillen Andemar"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        42.8,
+        10
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=222"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-conserto-3",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Couro.",
+      "npcs": [
+        "Tata Sansão",
+        "Irene Tirocerto",
+        "Cliff Filoneiro"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        82.9,
+        63.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=954",
+        "https://www.wowhead.com/classic/pt/npc=1686",
+        "https://www.wowhead.com/classic/pt/npc=1687"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-conserto-4",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armoraria.",
+      "npcs": [
+        "Gothor Brumn"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        24,
+        18
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1362"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-vendedor-5",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Comerciante. / Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Drac Cortesseco",
+        "Yanni Cuoreforte"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        35.2,
+        48.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1465",
+        "https://www.wowhead.com/classic/pt/npc=1682"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-conserto-6",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Fabricante de Armas de Fogo.",
+      "npcs": [
+        "Vrok Soltagafe"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        35.6,
+        43.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1469"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-profissao-7",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Ghak Toquecura"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        37,
+        49.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1470"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-voo-8",
+      "categoria": "voo",
+      "grupo": "viagem",
+      "titulo": "Ponto de voo",
+      "descricao": "Viaje voando para os pontos que você já descobriu.",
+      "npcs": [
+        "Thorgrum Borrelson"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        33.8,
+        50.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1572"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-profissao-9",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Mineração",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Brock Buscapedra"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        37.1,
+        47.3
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1681"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-vendedor-10",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Xandar Boabarba"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        82.5,
+        63.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1685"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-profissao-11",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Engenharia",
+      "descricao": "Engenheiro Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Deek Crepitante"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        45.8,
+        13.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3290"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-classe-12",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Claude Senotorto"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        82.2,
+        62.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3545"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-comida-13",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Padeira: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Honni Douravena"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        35.2,
+        49.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3948"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-estalagem-14",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Fornalenha"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        35.4,
+        48.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6734"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-estabulo-15",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Lina Fornalenha"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        34.5,
+        48
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=9989"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-classe-16",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Dargh Miracerta"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        82.3,
+        62.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10930"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "loch-modan-correio-17",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Loch Modan",
+      "zonaId": "loch-modan",
+      "uiMapId": 1432,
+      "coords": [
+        34.8,
+        47.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-conserto-1",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria.",
+      "npcs": [
+        "Brak Durnad",
+        "Brahnmar",
+        "Naela Trance",
+        "Murndan Derth",
+        "Eduína Monzor"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        11.3,
+        59.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1441",
+        "https://www.wowhead.com/classic/pt/npc=1450",
+        "https://www.wowhead.com/classic/pt/npc=1459",
+        "https://www.wowhead.com/classic/pt/npc=1461",
+        "https://www.wowhead.com/classic/pt/npc=1462"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-vendedor-2",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Gruham Patego"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        12,
+        57.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1452"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-vendedor-3",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Comerciante.",
+      "npcs": [
+        "Kersok Prond"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        10.4,
+        60.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1456"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-profissao-4",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Telurinon Umbraluna"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        8,
+        55.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1458"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-montaria-5",
+      "categoria": "montaria",
+      "grupo": "treino",
+      "titulo": "Montaria",
+      "descricao": "Criador de Cavalos: vende montarias (nível 40).",
+      "npcs": [
+        "Ungro Persevero"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        8.5,
+        54.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1460"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-reagentes-6",
+      "categoria": "reagentes",
+      "grupo": "comercio",
+      "titulo": "Reagentes",
+      "descricao": "Vende componentes de magias.",
+      "npcs": [
+        "Falcan Armonis"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        8.4,
+        56.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1463"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-estalagem-7",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Inféretro"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        10.6,
+        60.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1464"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-voo-8",
+      "categoria": "voo",
+      "grupo": "viagem",
+      "titulo": "Ponto de voo",
+      "descricao": "Viaje voando para os pontos que você já descobriu.",
+      "npcs": [
+        "Sula Brondir"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        9.5,
+        59.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1571"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-profissao-9",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Pesca",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Haroldo Reis"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        8.1,
+        58.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3179"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-profissao-10",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Primeiros Socorros",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Fremal Dotreco"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        10.8,
+        61.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3181"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-estabulo-11",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Betânia Pedertelo"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        10.5,
+        59.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10046"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "pantanal-correio-12",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Pantanal",
+      "zonaId": "pantanal",
+      "uiMapId": 1437,
+      "coords": [
+        10.8,
+        59.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-conserto-1",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria.",
+      "npcs": [
+        "Corina Ácero",
+        "Torren Ácero",
+        "André Cravo"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        41.5,
+        65.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=54",
+        "https://www.wowhead.com/classic/pt/npc=74",
+        "https://www.wowhead.com/classic/pt/npc=2046"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-conserto-2",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria.",
+      "npcs": [
+        "Janos Punhoforte",
+        "Dálvaro João",
+        "Godrico Rothgar"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        47.5,
+        41.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=78",
+        "https://www.wowhead.com/classic/pt/npc=190",
+        "https://www.wowhead.com/classic/pt/npc=1213"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-vendedor-3",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Brog Atolão"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        43.8,
+        66
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=151"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-vendedor-4",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Irmão Dânio"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        47.5,
+        41.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=152"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-5",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Gaspar Melchior"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        49.5,
+        39.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=198"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-estalagem-6",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Fábio"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        43.8,
+        65.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=295"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-7",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Mago",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Zaldimar Wefhellt"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        43.2,
+        66.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=328"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-8",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Sacerdotisa Anita"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        49.8,
+        39.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=375"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-9",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Sacerdotisa Joselita"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        43.4,
+        65.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=377"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-10",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Drusilla La Salle"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        49.8,
+        42.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=459"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-11",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Ferraria",
+      "descricao": "Ferreiro Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Ferreiro Argus"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        41.6,
+        65.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=514"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-comida-12",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comerciante de Frutas: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Homer Campedra"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        33.6,
+        83
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=894"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-conserto-13",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaduras de Couro.",
+      "npcs": [
+        "Veldan Pisaleve",
+        "Intendente Uchoa",
+        "Intendente C. Lúcio"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        25.2,
+        73.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=896",
+        "https://www.wowhead.com/classic/pt/npc=1249",
+        "https://www.wowhead.com/classic/pt/npc=1645"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-14",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Bruxo",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Wagner Nascimento"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        44.4,
+        66
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=906"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-15",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Hipólito Valentim"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        50.2,
+        42.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=911"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-16",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Lyria Du Lac"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        41,
+        65.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=913"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-17",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Rufino Raposo"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        50.5,
+        39.9
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=915"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-18",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Anabela Cabreira"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        43.8,
+        65.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=917"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-19",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Irmão Samuel"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        50.4,
+        42
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=925"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-20",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Paladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Irmão Guilhermino"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        41,
+        66
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=927"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-21",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alfaiataria",
+      "descricao": "Alfaiate Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Elgin"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        79.2,
+        69
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1103"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-conserto-22",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Arcos.",
+      "npcs": [
+        "Ricardo Fino"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        83.2,
+        66
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1198"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-23",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Alquimista Malheiro"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        39.8,
+        48.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1215"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-24",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Herborismo",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Herborista Pomeroy"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        39.8,
+        48.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1218"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-25",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Couraria",
+      "descricao": "Coureira Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Adélia Campeira"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        46.4,
+        62.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=1632"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-26",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Dimas Victório"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        50,
+        42.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6373"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-classe-27",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de demônios",
+      "descricao": "Ensina habilidades aos demônios de Bruxo.",
+      "npcs": [
+        "Cylina Corenero"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        44.4,
+        66
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6374"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-estabulo-28",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Erma"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        42.8,
+        65.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6749"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-profissao-29",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Encantamento",
+      "descricao": "Encantadora Artífice: aprenda e suba esta profissão.",
+      "npcs": [
+        "Kitta Ventígnea"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        64.8,
+        70.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=11072"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "floresta-de-elwynn-correio-30",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Floresta de Elwynn",
+      "zonaId": "floresta-de-elwynn",
+      "uiMapId": 1429,
+      "coords": [
+        42.9,
+        65.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-1",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de mascotes",
+      "descricao": "Ensina habilidades aos mascotes de Caçador.",
+      "npcs": [
+        "Keldas"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.8,
+        59.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3306"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-vendedor-2",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Lyrai"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59.5,
+        41
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3587"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-conserto-3",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria.",
+      "npcs": [
+        "Khardan Laminaltiva",
+        "Keina",
+        "Freja Noturnala",
+        "Andiss"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59,
+        40.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3588",
+        "https://www.wowhead.com/classic/pt/npc=3589",
+        "https://www.wowhead.com/classic/pt/npc=3591",
+        "https://www.wowhead.com/classic/pt/npc=3592"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-4",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Alyissia"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59.5,
+        38.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3593"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-5",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Frahun Umbrurmúrio"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59.5,
+        38.7
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3594"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-6",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Shanda"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59.2,
+        40.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3595"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-7",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Ayanna Perenanda"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        58.6,
+        40.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3596"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-8",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Druida",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Mardant Carvalhaço"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        58.6,
+        40.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3597"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-9",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Guerreiro",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Kyra Laminéola"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.2,
+        59.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3598"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-10",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Ladino",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Jannok Brisacanto"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.2,
+        60
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3599"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-11",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Sacerdote",
+      "descricao": "Aprenda as magias novas aqui (sai magia nova a cada 2 níveis).",
+      "npcs": [
+        "Laurna Luzalbor"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        55.5,
+        56.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3600"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-12",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Caçador",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Dazalar"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.6,
+        59.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3601"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-classe-13",
+      "categoria": "classe",
+      "grupo": "treino",
+      "titulo": "Treinador de Druida",
+      "descricao": "Treinador de outra classe.",
+      "npcs": [
+        "Kal"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56,
+        61.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3602"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-profissao-14",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Alquimia",
+      "descricao": "Alquimista Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Cyndra Murmuramável"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        57.6,
+        60.6
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3603"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-profissao-15",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Couraria",
+      "descricao": "Coureira Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Nadyia Tecegrenhas"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        41.8,
+        49.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3605"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-profissao-16",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Encantamento",
+      "descricao": "Encantadora Profissional: aprenda e suba esta profissão.",
+      "npcs": [
+        "Aline Corvolhar"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        36.8,
+        34.2
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3606"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-vendedor-17",
+      "categoria": "vendedor",
+      "grupo": "comercio",
+      "titulo": "Vendedor",
+      "descricao": "Vende: Suprimentos Sortidos.",
+      "npcs": [
+        "Áldia"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        55.5,
+        57.1
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3608"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-conserto-18",
+      "categoria": "conserto",
+      "grupo": "comercio",
+      "titulo": "Conserto",
+      "descricao": "Conserta seu equipamento. Vende: Armaria.",
+      "npcs": [
+        "Shalomon",
+        "Jiyna Penarco",
+        "Sinda",
+        "Meri Teceferro"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.1,
+        59.4
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3609",
+        "https://www.wowhead.com/classic/pt/npc=3610",
+        "https://www.wowhead.com/classic/pt/npc=3612",
+        "https://www.wowhead.com/classic/pt/npc=3613"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-voo-19",
+      "categoria": "voo",
+      "grupo": "viagem",
+      "titulo": "Ponto de voo",
+      "descricao": "Viaje voando para os pontos que você já descobriu.",
+      "npcs": [
+        "Vesprystus"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        58.4,
+        94
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=3838"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-comida-20",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comes & Bebes: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Danlyia"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        55.4,
+        57
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=4266"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-comida-21",
+      "categoria": "comida",
+      "grupo": "comercio",
+      "titulo": "Comida e bebida",
+      "descricao": "Comes & Bebes: comida e bebida para recuperar vida e mana.",
+      "npcs": [
+        "Delailah"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        59.5,
+        40.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6091"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-profissao-22",
+      "categoria": "profissao",
+      "grupo": "treino",
+      "titulo": "Treinador de Primeiros Socorros",
+      "descricao": "Aprenda e suba esta profissão.",
+      "npcs": [
+        "Byonsa"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        55.2,
+        56.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6094"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-estalagem-23",
+      "categoria": "estalagem",
+      "grupo": "viagem",
+      "titulo": "Estalagem",
+      "descricao": "Marque a Pedra de Regresso aqui. Ficar na estalagem deixa você \"descansado\" (XP extra).",
+      "npcs": [
+        "Estalajadeiro Keldamyr"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        55.6,
+        59.8
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=6736"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-estabulo-24",
+      "categoria": "estabulo",
+      "grupo": "outros",
+      "titulo": "Estábulo",
+      "descricao": "Guarda mascotes de Caçador.",
+      "npcs": [
+        "Seriadne"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.6,
+        59.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/npc=10051"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "teldrassil-correio-25",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Teldrassil",
+      "zonaId": "teldrassil",
+      "uiMapId": 1438,
+      "coords": [
+        56.1,
+        58.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/object=32349"
+      ],
+      "verificado": true
+    }
+  ]
+}
