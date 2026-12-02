@@ -751,6 +751,44 @@ ok(ultimoEv('peca')?.s === 5 && ultimoEv('peca')?.de === 'Toga Gasta' && ultimoE
 ok(evs.filter((e) => e.t === 'zona' && e.z === 'Pantanal').length === 1, 'zona nova anotada uma vez só');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
+console.log('\n1.25.0 (quadrinho "Bicho do amigo"):');
+rodar(
+  `
+  RegisterUnitWatch = function(f) f._watch = true end
+  UnregisterUnitWatch = function(f) f._watch = false end
+  local existe = UnitExists
+  UnitExists = function(u) if u == "partypet1" then return true end return existe(u) end
+  local nomeDe = UnitName
+  UnitName = function(u) if u == "partypet1" then return "Hathvhug" end return nomeDe(u) end
+  local nivelDe = UnitLevel
+  UnitLevel = function(u) if u == "partypet1" then return 11 end return nivelDe(u) end
+  _VIDA_BICHO = 120
+  UnitHealth = function(u) if u == "partypet1" then return _VIDA_BICHO end return 100 end
+  UnitHealthMax = function(u) if u == "partypet1" then return 300 end return 100 end
+  RafonCompanion.aplicarBicho()
+  _disparar("UNIT_HEALTH", "partypet1")`,
+  'bicho',
+);
+ok(json<string>('RafonBicho1._attr.unit') === 'partypet1' && json<string>('RafonBicho1._attr.type1') === 'target', 'quadro do jogo para o bicho do grupo: clique seleciona o bicho');
+ok(json<boolean>('RafonBicho1._watch') === true && json<number>('#RafonCompanion.bichos') === 4, 'o jogo mostra/esconde sozinho (até 4 bichos no grupo)');
+ok(
+  json<number>('RafonBicho1.barra._valor') === 120 && json<number>('RafonBicho1.barra._max') === 300 && json<string>('RafonBicho1.vida._texto') === '120 / 300',
+  `barra e número da vida (${json<string>('RafonBicho1.vida._texto')})`,
+);
+ok(limpa(json<string>('RafonBicho1.nome._texto')) === 'Hathvhug  nv 11' && json<number[]>('RafonBicho1.barra._cor')[1] === 0.72, 'nome, nível e cor amarela com 40% de vida');
+rodar(`local real = issecretvalue issecretvalue = function(v) return v == 90 end _VIDA_BICHO = 90 _disparar("UNIT_HEALTH", "partypet1") issecretvalue = real`, 'vida secreta');
+ok(json<number>('RafonBicho1.barra._valor') === 90 && json<string>('RafonBicho1.vida._texto') === '', 'vida secreta: a barra recebe o valor direto, sem número e sem erro');
+rodar(`RafonCompanion.definirOpcao("bicho", false)`, 'desliga');
+ok(json<boolean>('RafonBicho1._watch') === false && json<boolean>('RafonBicho1._shown') === false, 'caixinha desligada esconde o quadrinho');
+rodar(`InCombatLockdown = function() return true end RafonCompanion.definirOpcao("bicho", true)`, 'liga em combate');
+ok(json<boolean>('RafonBicho1._watch') === false, 'em combate não mexe (quadro protegido do jogo)');
+rodar(`InCombatLockdown = function() return false end _disparar("PLAYER_REGEN_ENABLED")`, 'fim do combate');
+ok(json<boolean>('RafonBicho1._watch') === true, 'liga quando a luta acaba');
+rodar(`SlashCmdList.RAFONCOMPANION("bicho")`, '/rafon bicho');
+ok(json<boolean>('RafonCompanion.opcao("bicho")') === false, '/rafon bicho liga e desliga');
+rodar(`SlashCmdList.RAFONCOMPANION("bicho")`, '/rafon bicho de novo');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

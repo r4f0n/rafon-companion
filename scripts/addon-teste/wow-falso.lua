@@ -60,6 +60,11 @@ local function novoObjeto(tipo, nome)
     if k == "IsMouseOver" then return function() return false end end
     if k == "GetChildren" then return function() return nil end end
     if k == "GetZoom" then return function() return 0 end end
+    if k == "SetAttribute" then return function(self, a, v) local t = rawget(self, "_attr") or {} rawset(self, "_attr", t) t[a] = v end end
+    if k == "GetAttribute" then return function(self, a) local t = rawget(self, "_attr") return t and t[a] end end
+    if k == "SetValue" then return function(self, v) self._valor = v end end
+    if k == "SetMinMaxValues" then return function(self, a, b) self._min, self._max = a, b end end
+    if k == "SetStatusBarColor" then return function(self, r, g, b) self._cor = { r, g, b } end end
     if k:match("^Get") or k:match("^Is") or k:match("^Has") then return function() return nil end end
     return function(self) return self end
   end

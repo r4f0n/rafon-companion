@@ -20,7 +20,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 | `Painel.lua` | Painel no jogo e `RC.proximoPasso()` (roteiro) |
 | `Navegacao.lua`, `Tooltips.lua`, `Coach.lua` | Fases C, D e E |
 | `Ajudas.lua` | Ajudas na tela (1.20): vida e mana baixa, buffs, botão certo acende, por que morri, lixo, checklist de nível, resumo da sessão, ouro/h, dicas nas magias |
-| `Dupla.lua` | Dupla no jogo (1.20): troca nível e quests do diário com o parceiro pela API de mensagens de addon (canal do grupo) |
+| `Dupla.lua` | Dupla no jogo (1.20): troca nível e quests do diário com o parceiro pela API de mensagens de addon (canal do grupo). Desde a 1.25: quadrinho "Bicho do amigo" |
 | `Bindings.xml` | Atalhos de teclado |
 
 ### `RafonCompanionDados` (gerado)
@@ -39,6 +39,7 @@ Cliente: **WoW Forever 1.60.1** (API Classic, Lua 5.1). O `.toc` usa `## Interfa
 - `/rafon nomes`: liga/desliga o nomezinho em cima dos botões da barra.
 - `/rafon opcoes`: abre a aba **Opções** (uma caixinha para cada ajuda; fica salvo em `RafonCompanionDB.ui.opcoes`).
 - `/rafon boneco`: liga/desliga o bonequinho do equipamento (arraste para mudar de lugar).
+- `/rafon bicho`: liga/desliga o quadrinho com a vida do bicho do amigo (clique = selecionar; botão direito e arraste = mover).
 - `/rafon apelido <nome>`: nome em cima do bonequinho.
 - `/rafon minimapa` (liga/desliga), `/rafon minimapa maior` / `menor`: minimapa quadrado e o tamanho.
 - `/rafon sessao`: resumo desta sessão (tempo, XP, quests, mortes, ouro).
@@ -134,5 +135,6 @@ Usa sempre o grau mais alto conhecido, guarda uma cópia (`RafonCompanionDB.ui.b
 | 1.21.1 | **Achado no jogo:** o cliente devolve vida e mana como **valor secreto** ("attempt to perform arithmetic on a secret number value"). Alertas de vida/mana e o botão certo não conseguem ler: agora checam `issecretvalue` e ficam quietos (sem erro). A sondagem da API anota `issecretvalue`, `UnitHealthPercent`, `UnitPowerPercent`, `C_CurveUtil` para refazer o alerta de vida do jeito permitido |
 | 1.22.0 | **Pedido do Rafa:** nome discreto + carinha (`SetPortraitTexture`) em cima do bonequinho; o nome é o apelido (`/rafon apelido <nome>`; padrão "Rafon Bruxo" quando o personagem é "Rafon", senão o nome dele). Boneco nasce logo abaixo do minimapa. **Minimapa quadrado e maior** (caixinha "Minimapa quadrado"): máscara quadrada, borda dourada, sem o contorno redondo, escala 120% (`/rafon minimapa maior|menor`), zoom mais aberto ao entrar e rodinha para zoom se o jogo não tiver. Não mexe em combate. Desligar volta ao redondo |
 | 1.22.1 | **Pedido do Rafa:** nome do bonequinho em dourado (#E3BD5C, o mesmo das mensagens do addon) com sombra preta. O nome em cima da cabeça do personagem é do jogo: ligar em Opções → Interface → Nomes → "Meu nome" (`/console UnitNameOwn 1`); a cor e o texto dele o addon não muda |
+| 1.25.0 | **Pedido do Rafa:** quadrinho **"Bicho do amigo"** (`RafonBichos` com `RafonBicho1..4`, unidades `partypet1..4`): nome, nível e barra de vida do mascote de quem está no grupo. Usa o modelo oficial `SecureUnitButtonTemplate` (`type1 = "target"`: o clique seleciona o bicho, igual aos quadros do jogo) e `RegisterUnitWatch` (o jogo mostra/esconde sozinho, até em combate). A barra recebe `UnitHealth`/`UnitHealthMax` direto, sem conta, então funciona com valor secreto; o número e a cor (verde > 50%, amarelo > 25%, vermelho) só aparecem quando dá para ler. Ligar/desligar e mover só fora de combate (quadro protegido). Caixinha "Bicho do amigo" e `/rafon bicho`. ⚠️ A confirmar no jogo: a barra mexendo em combate |
 | 1.24.0 | **Pedido do Rafa (Linha do Tempo):** anota a **ficha** (`ficha`: `UnitStat` 1–5, `UnitArmor`, `UnitHealthMax`, `UnitPowerMax(0)`, maior `GetSpellBonusDamage` 2–7, `GetSpellBonusHealing`, `GetSpellCritChance(2)`), já com equipamento e buffs. Valor secreto (`issecretvalue`) ou função ausente = campo vazio. Anota **acontecimentos** com horário em `personagens[nome].eventos` (últimos 200): `nivel` (v), `quest` (id, xp, din), `peca` (s, de, para, q), `morte` (z) e `zona` nova (z; a 1ª zona com o addon é só guardada em `zonasVisitadas`). Camisa e tabardo não contam |
 | 1.23.0 | **Pedido do Rafa:** aba **Termos** com letra maior (`GameFontHighlight`) e linha em branco entre os termos. Página 1 virou **"Atributos para Sacerdote"**: todos os atributos com **ícone do jogo** (`\|T...\|t`; o WoW não mostra emoji) e **estrelas** (ícone de marcar alvo) de 0 a 3, mais o bloco "Bônus nas peças" (dano e cura com magias, mana a cada 5 s, crítico com magias). Ordem igual à nota das peças em `Tooltips.lua`: Int = Esp > Vig > Armadura (antes a página dizia Int > Vig > Esp) |

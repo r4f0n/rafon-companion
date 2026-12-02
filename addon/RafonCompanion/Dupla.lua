@@ -134,3 +134,146 @@ RC.ouvir("GROUP_ROSTER_UPDATE", function()
   RC.depois(2, "dupla", function() RC.enviarDupla(true) end)
 end)
 RC.ouvir("QUEST_LOG_UPDATE", function() seguro("dupla", RC.enviarDupla) end)
+
+-- ---------- 1.25.0: quadrinho "Bicho do amigo" ----------
+-- Mostra a vida do bicho (mascote) de quem está no grupo com você, igual ao seu quadro.
+-- Clique = selecionar o bicho (o mesmo clique dos quadros do jogo; o addon não faz nada sozinho).
+-- Arraste com o botão direito (fora de combate). Caixinha "Bicho do amigo" e /rafon bicho.
+-- O jogo pode entregar a vida como "valor secreto": a barra recebe o valor direto (sem conta);
+-- o número e a cor só aparecem quando dá para ler.
+local function secreto(v) return issecretvalue and issecretvalue(v) end
+local function emCombateTrava() return InCombatLockdown and InCombatLockdown() end
+
+local suporte, botoesBicho = nil, {}
+local bichoPendente = false
+
+local function corDaVida(p)
+  if p > 0.5 then return 0.31, 0.75, 0.53 end -- verde
+  if p > 0.25 then return 0.95, 0.72, 0.29 end -- amarelo
+  return 0.94, 0.42, 0.42 -- vermelho
+end
+
+local function atualizarBotao(b)
+  local u = b.unidade
+  if not (UnitExists and UnitExists(u)) then return end
+  local nome = (UnitName and UnitName(u)) or "?"
+  local nivel = UnitLevel and UnitLevel(u)
+  b.nome:SetText(nome .. ((type(nivel) == "number" and not secreto(nivel) and nivel > 0) and (RC.CINZA .. "  nv " .. nivel .. "|r") or ""))
+  -- barra: o jogo deixa passar o valor (mesmo secreto) direto para a barra
+  local okBarra = pcall(function()
+    b.barra:SetMinMaxValues(0, UnitHealthMax(u))
+    b.barra:SetValue(UnitHealth(u))
+  end)
+  -- número e cor: só se der para ler de verdade
+  local max, v = UnitHealthMax and UnitHealthMax(u), UnitHealth and UnitHealth(u)
+  if type(max) == "number" and type(v) == "number" and not secreto(max) and not secreto(v) and max > 0 then
+    b.barra:SetStatusBarColor(corDaVida(v / max))
+    b.vida:SetText(v .. " / " .. max)
+  else
+    b.barra:SetStatusBarColor(0.31, 0.75, 0.53)
+    b.vida:SetText(okBarra and "" or "vida escondida pelo jogo")
+  end
+end
+
+function RC.atualizarBichos()
+  for _, b in ipairs(botoesBicho) do seguro("bicho", atualizarBotao, b) end
+end
+
+--- Liga ou desliga os quadrinhos (só fora de combate: são quadros protegidos do jogo)
+function RC.aplicarBicho()
+  if not suporte then return end
+  if emCombateTrava() then bichoPendente = true return end
+  bichoPendente = false
+  local ligado = RC.opcao("bicho")
+  for _, b in ipairs(botoesBicho) do
+    if ligado then
+      if RegisterUnitWatch then RegisterUnitWatch(b) end -- o jogo mostra/esconde sozinho quando o bicho existe
+    else
+      if UnregisterUnitWatch then UnregisterUnitWatch(b) end
+      b:Hide()
+    end
+  end
+  RC.atualizarBichos()
+end
+
+local function criarBichos()
+  if suporte or not CreateFrame then return end
+  if emCombateTrava() then bichoPendente = true return end
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.bicho = RafonCompanionDB.ui.bicho or {}
+  local pos = RafonCompanionDB.ui.bicho
+  suporte = CreateFrame("Frame", "RafonBichos", UIParent)
+  suporte:SetSize(160, 40)
+  suporte:SetPoint(pos.ponto or "TOPLEFT", UIParent, pos.pontoRel or pos.ponto or "TOPLEFT", pos.x or 340, pos.y or -440)
+  suporte:SetMovable(true)
+  local modelo = "SecureUnitButtonTemplate" .. (BackdropTemplateMixin and ",BackdropTemplate" or "")
+  for i = 1, 4 do
+    local b = CreateFrame("Button", "RafonBicho" .. i, suporte, modelo)
+    b.unidade = "partypet" .. i
+    b:SetSize(160, 38)
+    b:SetPoint("TOPLEFT", 0, -(i - 1) * 42)
+    b:SetAttribute("unit", b.unidade)
+    b:SetAttribute("type1", "target") -- clique esquerdo = selecionar (igual aos quadros do jogo)
+    if b.RegisterForClicks then b:RegisterForClicks("AnyUp") end
+    if b.SetBackdrop then
+      b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+      b:SetBackdropColor(0.04, 0.07, 0.13, 0.85)
+      b:SetBackdropBorderColor(0.89, 0.74, 0.36, 0.6)
+    end
+    b.nome = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.nome:SetPoint("TOPLEFT", 6, -4)
+    b.nome:SetJustifyH("LEFT")
+    b.barra = CreateFrame("StatusBar", nil, b)
+    b.barra:SetPoint("BOTTOMLEFT", 5, 5)
+    b.barra:SetPoint("BOTTOMRIGHT", -5, 5)
+    b.barra:SetHeight(14)
+    b.barra:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+    b.barra:SetMinMaxValues(0, 1)
+    b.barra:SetValue(1)
+    b.fundo = b.barra:CreateTexture(nil, "BACKGROUND")
+    b.fundo:SetAllPoints()
+    b.fundo:SetColorTexture(0, 0, 0, 0.6)
+    b.vida = b.barra:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.vida:SetPoint("CENTER", 0, 0)
+    if b.RegisterForDrag then b:RegisterForDrag("RightButton") end
+    b:SetScript("OnDragStart", function() if not emCombateTrava() then suporte:StartMoving() end end)
+    b:SetScript("OnDragStop", function()
+      suporte:StopMovingOrSizing()
+      local p, _, pr, x, y = suporte:GetPoint()
+      pos.ponto, pos.pontoRel, pos.x, pos.y = p, pr, x, y
+    end)
+    b:SetScript("OnShow", function(self) seguro("bicho", atualizarBotao, self) end)
+    b:SetScript("OnEnter", function(self)
+      if GameTooltip and GameTooltip.SetUnit then
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetUnit(self.unidade)
+        GameTooltip:AddLine("Clique: selecionar. Botão direito e arraste: mover.", 0.66, 0.69, 0.78)
+        GameTooltip:Show()
+      end
+    end)
+    b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    b:Hide()
+    botoesBicho[i] = b
+  end
+  RC.bichos = botoesBicho
+  RC.aplicarBicho()
+end
+
+RC.ouvir("PLAYER_LOGIN", function() seguro("bicho", criarBichos) end)
+RC.ouvir("PLAYER_REGEN_ENABLED", function()
+  if not suporte then seguro("bicho", criarBichos)
+  elseif bichoPendente then seguro("bicho", RC.aplicarBicho) end
+end)
+for _, ev in ipairs({ "UNIT_HEALTH", "UNIT_MAXHEALTH", "UNIT_PET", "UNIT_NAME_UPDATE", "UNIT_LEVEL", "GROUP_ROSTER_UPDATE" }) do
+  RC.ouvir(ev, function(_, unidade)
+    if type(unidade) == "string" and not (unidade:match("^partypet") or unidade:match("^party%d")) then return end
+    RC.atualizarBichos()
+  end)
+end
+RC.aoMudarOpcao.bicho = function() RC.aplicarBicho() end
+RC.comandos = RC.comandos or {}
+RC.comandos.bicho = function()
+  RC.definirOpcao("bicho", not RC.opcao("bicho"))
+  print(RC.COR .. "Rafon Companion|r: bicho do amigo " .. (RC.opcao("bicho") and "ligado (aparece quando ele invocar o bicho)." or "desligado. /rafon bicho liga de novo."))
+end
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon bicho"
