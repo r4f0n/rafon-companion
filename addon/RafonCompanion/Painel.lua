@@ -346,15 +346,26 @@ local function criarPainel()
   for i = 1, MAX_PARADAS do
     local b = CreateFrame("Button", nil, painel)
     b:SetHeight(28)
-    b:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, i == 1 and -6 or -4)
+    b:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, i == 1 and -9 or -8)
     local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    fs:SetPoint("TOPLEFT")
+    fs:SetPoint("TOPLEFT", 4, 0)
     fs:SetJustifyH("LEFT")
     fs:SetJustifyV("TOP")
     if fs.SetSpacing then fs:SetSpacing(1) end
     b.texto = fs
-    local luz = b:CreateTexture(nil, "BACKGROUND")
-    luz:SetAllPoints()
+    local cartao = b:CreateTexture(nil, "BACKGROUND")
+    cartao:SetPoint("TOPLEFT", -4, 3)
+    cartao:SetPoint("BOTTOMRIGHT", 2, -3)
+    cartao:SetColorTexture(0.09, 0.14, 0.27, 0.85)
+    b.cartao = cartao
+    local faixa = b:CreateTexture(nil, "BORDER")
+    faixa:SetPoint("TOPLEFT", cartao, "TOPLEFT")
+    faixa:SetPoint("BOTTOMLEFT", cartao, "BOTTOMLEFT")
+    faixa:SetWidth(2)
+    faixa:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.9)
+    b.faixa = faixa
+    local luz = b:CreateTexture(nil, "BORDER")
+    luz:SetAllPoints(cartao)
     luz:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.12)
     luz:Hide()
     b.luz = luz
@@ -371,7 +382,7 @@ local function criarPainel()
     antes = b
   end
   rodapeRota = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  rodapeRota:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, -6)
+  rodapeRota:SetPoint("TOPLEFT", antes, "BOTTOMLEFT", 0, -10)
   rodapeRota:SetJustifyH("LEFT")
   rodapeRota:SetJustifyV("TOP")
   if rodapeRota.SetSpacing then rodapeRota:SetSpacing(2) end
@@ -681,15 +692,36 @@ local ICONE_ACAO = {
 }
 local VERBO = { pegar = "Pegar", entregar = "Entregar", fazer = "Fazer" }
 
+local XP_COR = "|cffc9a6ff"
+local function curto(t, max)
+  t = t or ""
+  if #t <= max then return t end
+  local corte = t:sub(1, max):match("^(.*)%s") or t:sub(1, max)
+  return corte .. "..."
+end
+
+--- Uma ação da rota com o plano completo: o que fazer, onde entregar e quanto XP rende
 local function linhaAcao(a)
-  local extra = ""
-  if a.tipo == "entregar" and a.q.xp then extra = RC.CINZA .. "  +" .. RC.num(a.q.xp) .. " XP|r"
-  elseif a.tipo == "fazer" and a.diario then extra = RC.CINZA .. "  " .. RC.progressoTexto(a.diario) .. "|r"
-  elseif a.tipo == "pegar" then
-    extra = RC.CINZA .. "  [" .. (a.q.nv or "?") .. "]|r"
-    if a.depois then extra = extra .. RC.CINZA .. " (depois de entregar a anterior)|r" end
+  local xp = a.q.xp and (XP_COR .. "  +" .. RC.num(a.q.xp) .. " XP|r") or ""
+  local linhas = {}
+  if a.tipo == "pegar" then
+    local depois = a.depois and (RC.CINZA .. " (depois de entregar a anterior)|r") or ""
+    linhas[1] = "   " .. ICONE_ACAO.pegar .. " Pegar: " .. a.q.n .. RC.CINZA .. " [" .. (a.q.nv or "?") .. "]|r" .. xp .. depois
+    if a.q.ob and a.q.ob ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Faça: " .. curto(a.q.ob, 70) .. "|r" end
+    if a.q.rc and a.q.rc.n and a.q.rc.n ~= (a.q.da and a.q.da.n) then
+      linhas[#linhas + 1] = "        " .. RC.CINZA .. "Entregue: " .. a.q.rc.n .. (a.q.rc.zn and a.q.rc.zn ~= "" and (" (" .. a.q.rc.zn .. ")") or "") .. "|r"
+    elseif a.q.rc and a.q.rc.n then
+      linhas[#linhas + 1] = "        " .. RC.CINZA .. "Entregue aqui mesmo, no mesmo NPC|r"
+    end
+  elseif a.tipo == "fazer" then
+    local prog = a.diario and (RC.CINZA .. "  " .. RC.progressoTexto(a.diario) .. "|r") or ""
+    linhas[1] = "   " .. ICONE_ACAO.fazer .. " Fazer: " .. a.q.n .. prog
+    if a.q.qf and a.q.qf ~= "" then linhas[#linhas + 1] = "        " .. RC.CINZA .. curto(a.q.qf, 80) .. "|r" end
+    if a.q.rc and a.q.rc.n then linhas[#linhas + 1] = "        " .. RC.CINZA .. "Depois entregue para " .. a.q.rc.n .. "|r" .. xp end
+  else
+    linhas[1] = "   " .. ICONE_ACAO.entregar .. " Entregar: " .. a.q.n .. xp
   end
-  return "     " .. ICONE_ACAO[a.tipo] .. " " .. VERBO[a.tipo] .. ": " .. a.q.n .. extra
+  return table.concat(linhas, "\n")
 end
 
 --- Textos da aba Rota: cabeçalho, uma string por parada e o rodapé
@@ -709,6 +741,11 @@ function RC.textosRota()
   local nivel = UnitLevel("player") or 1
   local xpLinha = "Se fizer tudo: " .. RC.COR .. "+" .. RC.num(r.xp) .. " XP|r"
   if r.xpDesconhecido > 0 then xpLinha = xpLinha .. RC.CINZA .. " (+" .. r.xpDesconhecido .. " sem XP conhecido)|r" end
+  local ritmo = RC.ritmoXp and RC.ritmoXp()
+  if ritmo and ritmo.xph > 0 and r.xp > 0 then
+    local min = math.max(5, math.floor(r.xp / ritmo.xph * 60 / 5 + 0.5) * 5)
+    xpLinha = xpLinha .. RC.CINZA .. "  -  rota de ~" .. (min >= 60 and (math.floor(min / 60) .. " h " .. (min % 60 > 0 and (min % 60 .. " min") or "")) or (min .. " min")) .. (ritmo.fonte == "sessao" and " no seu ritmo de hoje" or " no seu ritmo médio") .. "|r"
+  end
   cab[#cab + 1] = xpLinha
   if falta > 0 then
     cab[#cab + 1] = r.xp >= falta and (RC.VERDE .. "Dá para subir para o nível " .. (nivel + 1) .. "!|r")
@@ -718,7 +755,7 @@ function RC.textosRota()
   local alvo = RC.alvoAtual and RC.alvoAtual()
   for i, p in ipairs(r.paradas) do
     if i > MAX_PARADAS then break end
-    local dist = p.dist and (RC.CINZA .. "  " .. math.floor(p.dist) .. " jardas|r") or (p.l.zn and (RC.CINZA .. "  " .. p.l.zn .. "|r") or "")
+    local dist = p.dist and (RC.COR .. "  " .. math.floor(p.dist) .. " jardas|r") or (p.l.zn and (RC.CINZA .. "  " .. p.l.zn .. "|r") or "")
     local marca = ""
     for _, a in ipairs(p.acoes) do if a.id == alvo then marca = RC.COR .. "> |r" end end
     local linhas = { marca .. RC.COR .. i .. ".|r " .. (p.nome or "?") .. dist }
@@ -726,13 +763,20 @@ function RC.textosRota()
     paradas[i] = table.concat(linhas, "\n")
   end
   local rod = {}
-  if #r.paradas > MAX_PARADAS then rod[#rod + 1] = RC.CINZA .. "+ " .. (#r.paradas - MAX_PARADAS) .. " paradas depois dessas|r" end
   if #r.semLocal > 0 then
     rod[#rod + 1] = TITULO("SEM MARCA NO MAPA") .. RC.CINZA .. "  (o jogo marca quando você chega perto)|r"
     for _, a in ipairs(r.semLocal) do rod[#rod + 1] = linhaAcao(a) end
   end
+  if #(r.poucoXp or {}) > 0 then
+    local nomes = {}
+    for i, a in ipairs(r.poucoXp) do
+      if i > 4 then nomes[#nomes + 1] = "+" .. (#r.poucoXp - 4) break end
+      nomes[#nomes + 1] = a.q.n .. " [" .. (a.q.nv or "?") .. "]"
+    end
+    rod[#rod + 1] = TITULO("VALE POUCO XP") .. RC.CINZA .. "  (só se passar perto): " .. table.concat(nomes, ", ") .. "|r"
+  end
   if r.dificeis > 0 then rod[#rod + 1] = RC.CINZA .. r.dificeis .. (r.dificeis == 1 and " quest difícil ficou" or " quests difíceis ficaram") .. " de fora (mais de 3 níveis acima).|r" end
-  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n")
+  return table.concat(cab, "\n"), paradas, table.concat(rod, "\n"), #r.paradas
 end
 
 -- ---------- Atualização ----------
@@ -743,16 +787,32 @@ function RC.atualizarPainel()
   conteudoCoach:SetText(textoCoach())
   conteudoTermos:SetText(RC.textoTermos())
   if abaAtual() == "rota" then
-    local cab, paradas, rod = RC.textosRota()
+    local cab, paradas, rod, total = RC.textosRota()
     cabecaRota:SetText(cab)
+    -- só os cartões que cabem no painel (o resto vira "+ N paradas")
+    local _, linhasCab = cab:gsub("\n", "")
+    local sobra = (painel:GetHeight() or 300) - 32 - (linhasCab + 1) * 14 - 80
+    local ultimo = cabecaRota
+    local mostradas = 0
     for i, b in ipairs(botoesRota) do
-      b.ativa = paradas[i] ~= nil and not db.minimizado
-      if paradas[i] then
+      b.ativa = false
+      if paradas[i] and not db.minimizado then
         b.texto:SetText(paradas[i])
         local _, n = paradas[i]:gsub("\n", "")
-        b:SetHeight(math.max((b.texto.GetStringHeight and b.texto:GetStringHeight()) or 0, (n + 1) * 13) + 2)
+        local altura = math.max((b.texto.GetStringHeight and b.texto:GetStringHeight()) or 0, (n + 1) * 13) + 2
+        if i == 1 or sobra - (altura + 8) >= 0 then
+          b:SetHeight(altura)
+          sobra = sobra - (altura + 8)
+          b.ativa = true
+          ultimo = b
+          mostradas = i
+        end
       end
     end
+    rodapeRota:ClearAllPoints()
+    rodapeRota:SetPoint("TOPLEFT", ultimo, "BOTTOMLEFT", 0, -10)
+    local mais = (total or 0) - mostradas
+    if mais > 0 then rod = RC.CINZA .. "+ " .. mais .. (mais == 1 and " parada depois dessa" or " paradas depois dessas") .. " (aumente o painel para ver)|r" .. (rod ~= "" and ("\n" .. rod) or "") end
     rodapeRota:SetText(rod)
   end
 

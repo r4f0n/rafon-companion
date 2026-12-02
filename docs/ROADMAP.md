@@ -61,8 +61,9 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
-## Rota do dia no jogo ✅ (addon 1.26.0, app 0.5.2)
+## Rota do dia no jogo ✅ (addon 1.27.0, app 0.5.3)
 - Aba **Rota** no painel do addon: paradas na ordem (pegar → fazer → entregar), XP da rota, seta que segue a rota, números no mapa e avisos de parada feita / fim da rota
+- 1.27: plano completo em cada parada (objetivo, onde entregar, XP), "vale pouco XP" separado, tempo estimado, linha no mapa-múndi e cartões
 - ⚠️ A rota só usa as quests do mapa do app. **Pantanal ainda não está no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
 - ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
 

@@ -349,6 +349,33 @@ function RC.atualizarMapaMundi()
     end
   end
   RC.pinosMapaVisiveis = n
+  seguro("linha da rota", RC.desenharLinhaRota, tela, mapa, w, h)
+end
+
+-- Linha ligando as paradas 1 -> 2 -> 3 no mapa-múndi (só se o cliente tiver CreateLine)
+local linhasMapa = {}
+function RC.desenharLinhaRota(tela, mapa, w, h)
+  for _, l in ipairs(linhasMapa) do l:Hide() end
+  if not (tela.CreateLine and RC.opcao("rota") and RC.rota) then return end
+  local paradas = RC.rota().paradas
+  local n = 0
+  for i = 2, #paradas do
+    local a, b = paradas[i - 1].l, paradas[i].l
+    if a.m == mapa and b.m == mapa then
+      n = n + 1
+      local linha = linhasMapa[n]
+      if not linha then
+        linha = tela:CreateLine(nil, "OVERLAY")
+        linha:SetThickness(3)
+        linha:SetColorTexture(0.89, 0.74, 0.36, 0.75)
+        linhasMapa[n] = linha
+      end
+      linha:SetStartPoint("TOPLEFT", tela, w * a.x / 100, -h * a.y / 100)
+      linha:SetEndPoint("TOPLEFT", tela, w * b.x / 100, -h * b.y / 100)
+      linha:Show()
+    end
+  end
+  RC.linhasRotaVisiveis = n
 end
 
 -- Minimapa: só o que está por perto
@@ -416,6 +443,8 @@ RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon seta"
 local PERTO_MESMO_LUGAR = 1.5 -- % do mapa: ações a essa distância viram a mesma parada
 local PERTO_OBJETIVO = 4      -- áreas de objetivo bem juntas também
 local DIFICIL_ACIMA = 3       -- quests mais de 3 níveis acima ficam de fora (perigosas)
+local POUCO_XP_ABAIXO = 5     -- quests 5+ níveis abaixo rendem pouco XP: vão para o bloco "vale pouco XP"
+local PESO_XP = 1500          -- ordem: distância ÷ (1 + XP da parada ÷ 1500) = perto E vale XP vem antes
 
 local function chaveLocal(l) return string.format("%d:%.1f:%.1f", l.m or 0, l.x or 0, l.y or 0) end
 
@@ -436,7 +465,7 @@ end
 
 --- Monta a rota (sem cache): { paradas = { {l, nome, acoes = { {tipo, id, q, depois} }, dist} }, semLocal, xp, xpDesconhecido, dificeis }
 function RC.montarRota()
-  local r = { paradas = {}, semLocal = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
+  local r = { paradas = {}, semLocal = {}, poucoXp = {}, xp = 0, xpDesconhecido = 0, dificeis = 0 }
   local dados = RafonCompanionDados
   if not dados or not dados.quests then return r end
   local nivel = UnitLevel("player") or 1
@@ -460,6 +489,8 @@ function RC.montarRota()
         if ok then
           if (q.nv or nivel) > nivel + DIFICIL_ACIMA then
             r.dificeis = r.dificeis + 1
+          elseif (q.nv or nivel) <= nivel - POUCO_XP_ABAIXO then
+            r.poucoXp[#r.poucoXp + 1] = { tipo = "pegar", id = id, q = q, l = q.da, depois = depois }
           else
             acoes[#acoes + 1] = { tipo = "pegar", id = id, q = q, l = q.da, depois = depois }
           end
@@ -505,6 +536,8 @@ function RC.montarRota()
     end)
     p.chave = chaveLocal(p.l)
     if p.objetivo then p.nome = "Área do objetivo" end
+    p.xp = 0
+    for _, a in ipairs(p.acoes) do p.xp = p.xp + (a.q.xp or 0) end
   end
 
   -- Ordem: a mais perto primeiro (no mundo, em jardas), respeitando "pegar depois de entregar"
@@ -530,7 +563,7 @@ function RC.montarRota()
         if antes and antes ~= p and not jaNaRota[antes] then pronta = false end
       end
       if pronta then
-        local d = dist(cc, cx, cy, p) or 1e9
+        local d = (dist(cc, cx, cy, p) or 1e9) / (1 + p.xp / PESO_XP)
         if not melhorD or d < melhorD then melhor, melhorD, melhorI = p, d, i end
       end
     end
@@ -542,6 +575,22 @@ function RC.montarRota()
   end
   for _, p in ipairs(r.paradas) do p.dist = dist(cj, jx, jy, p) end
   return r
+end
+
+--- XP por hora para estimar o tempo da rota: { xph, fonte = "sessao" | "media" } ou nil
+function RC.ritmoXp()
+  local agoraXph = RC.xpPorHora and RC.xpPorHora() or 0
+  if agoraXph > 0 then return { xph = agoraXph, fonte = "sessao" } end
+  local p = RafonCompanionDB.personagens and RafonCompanionDB.personagens[RC.chave()]
+  local xp, seg = 0, 0
+  for _, s in ipairs((p and p.sessoes) or {}) do
+    local dur = (s.fim or 0) - (s.inicio or 0)
+    if dur >= 600 and (s.xp or 0) > 0 then
+      xp, seg = xp + s.xp, seg + dur
+    end
+  end
+  if seg >= 1800 then return { xph = math.floor(xp / (seg / 3600)), fonte = "media" } end
+  return nil
 end
 
 -- Cache curto: a seta pergunta a rota 20 vezes por segundo

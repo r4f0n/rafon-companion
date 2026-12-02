@@ -801,7 +801,7 @@ rodar(
     { id = 307, titulo = "Patas nojentas", nivel = 15, completa = false, objetivos = { { texto = "Pata de Ratatúnel: 3/8", feito = false } } },
   }
   RafonCompanion.diarioDeQuests = function() return _DIARIO_ROTA end
-  RafonCompanion.questsConcluidas = function() return { 6387 } end
+  RafonCompanion.questsConcluidas = function() return {} end
   C_QuestLog.GetQuestsOnMap = function(m) if m == 1432 then return { { questID = 307, x = 0.26, y = 0.20 } } end return {} end
   _disparar("QUEST_LOG_UPDATE")
   _ROTA = RafonCompanion.rota(true)
@@ -823,6 +823,17 @@ const p1 = limpa(json<string>('RafonCompanion.painel.rotaParadas[1].texto._texto
 ok(cabRota.startsWith('ROTA DO DIA') && cabRota.includes('Se fizer tudo: +'), `aba Rota: resumo com o XP (${cabRota.split('\n')[1]})`);
 ok(p1.includes('1. Montanhista Kadrell') && p1.includes('Entregar: Caça ao rato') && p1.includes('Pegar: Uma tarefa do Montanhista Lançatroz'), 'aba Rota: parada com as ações');
 ok(json<boolean>('RafonCompanion.painel.rotaParadas[1]._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'só a aba Rota aparece');
+// 1.27.0: plano completo, pouco XP, tempo, linha no mapa e cartões que cabem no painel
+ok(json<boolean>('(function() for _, a in ipairs(_ROTA.poucoXp) do if a.id == 6387 then return true end end return false end)()') && !json<boolean>('(function() for _, p in ipairs(_ROTA.paradas) do for _, a in ipairs(p.acoes) do if a.id == 6387 then return true end end end return false end)()'), 'quest de nível 10 no nível 15 vai para "vale pouco XP", fora das paradas');
+if (process.argv.includes('--mostrar-rota')) console.log(`${cabRota}\n${p1}\n${limpa(json<string>('RafonCompanion.painel.rotaParadas[2].texto._texto'))}`);
+ok(p1.includes('Faça: ') && p1.includes('Entregue: Montanhista Lançatroz') && p1.includes('+550 XP'), `pegar mostra o plano completo: objetivo, onde entregar e XP`);
+ok(limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('VALE POUCO XP'), 'rodapé lista as quests que valem pouco XP');
+rodar(`RafonCompanion.ritmoXp = function() return { xph = 6000, fonte = "media" } end RafonCompanion.atualizarPainel()`, 'ritmo');
+ok(limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).includes('rota de ~') && limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).includes('ritmo médio'), `tempo estimado da rota (${limpa(json<string>('RafonCompanion.painel.rotaCabeca._texto')).split('\n')[1]})`);
+const mostradas = json<number>('(function() local n = 0 for _, b in ipairs(RafonCompanion.painel.rotaParadas) do if b._shown then n = n + 1 end end return n end)()');
+ok(mostradas >= 1 && mostradas < rota.n && limpa(json<string>('RafonCompanion.painel.rotaRodape._texto')).includes('aumente o painel'), `só os cartões que cabem no painel (${mostradas} de ${rota.n})`);
+rodar(`WorldMapFrame.ScrollContainer.Child.CreateLine = function(self) return CreateFrame("Line") end RafonCompanion.atualizarMapaMundi()`, 'linha no mapa');
+ok(json<number>('RafonCompanion.linhasRotaVisiveis') >= 1, `mapa-múndi: linha ligando as paradas (${json<number>('RafonCompanion.linhasRotaVisiveis')} trechos)`);
 rodar(`RafonCompanion.painel.rotaParadas[2]._scripts.OnClick(RafonCompanion.painel.rotaParadas[2])`, 'clica parada 2');
 const alvo2 = json<Qualquer>('RafonCompanion.alvoInfo()');
 ok(alvo2?.manual === true && alvo2.id === json<number>('_ROTA.paradas[2].acoes[1].id'), 'clicar numa parada aponta a seta para ela');
