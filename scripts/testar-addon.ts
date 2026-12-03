@@ -1175,6 +1175,14 @@ ok(json<string[]>('_SAIDA').some((l) => l.includes('já está arrumada')), 'roda
 rodar(`EditModeManagerFrame = nil C_EditMode = nil`, 'limpa edit mode');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.33.1 (sem símbolo que a fonte do jogo não tem):');
+{
+  const pasta = path.join(raiz, 'addon', 'RafonCompanion');
+  const comSeta = fs.readdirSync(pasta).filter((f) => f.endsWith('.lua') && f !== 'RafonCompanion_Dados.lua')
+    .filter((f) => fs.readFileSync(path.join(pasta, f), 'utf8').split('\n').some((l) => l.includes('→') && !l.trim().startsWith('--')));
+  ok(comSeta.length === 0, `nenhum texto do addon usa "→" (vira quadradinho no jogo) ${comSeta.join(', ')}`);
+}
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

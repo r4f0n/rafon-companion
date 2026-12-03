@@ -176,7 +176,7 @@ local function mostrarCaixa(texto, mudou, nomeAntigo)
   caixa.passos:SetText(
     RC.CINZA .. "Muda: " .. table.concat(mudou, "; ") .. ".|r\n\n"
       .. "1. Clique no texto de baixo e aperte Ctrl+C (já fica todo selecionado).\n"
-      .. "2. Esc → Modo de Edição → na lista de layouts, Importar.\n"
+      .. "2. Esc > Modo de Edição > na lista de layouts, Importar.\n"
       .. "3. Ctrl+V, confirme o nome \"" .. NOME_LAYOUT .. "\" e salve.\n"
       .. RC.CINZA .. "Não gostou? No Modo de Edição, escolha " .. voltar .. " de novo.|r"
   )
@@ -202,7 +202,7 @@ RC.comandos.visual = function()
   if not texto then
     local motivo = (not l and mudou) or "o jogo não deixou gerar o texto do layout."
     print(RC.COR .. "Rafon Companion|r: " .. motivo)
-    print(RC.CINZA .. "Dá para fazer na mão: Esc → Modo de Edição. Centralize as 3 barras de baixo uma em cima da outra, "
+    print(RC.CINZA .. "Dá para fazer na mão: Esc > Modo de Edição. Centralize as 3 barras de baixo uma em cima da outra, "
       .. "deixe as 3 do mesmo tamanho, marque \"Esconder arte da barra\" e ponha o seu retrato do lado esquerdo das barras, "
       .. "espelhado com o do alvo.|r")
     return
