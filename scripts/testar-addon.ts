@@ -352,10 +352,10 @@ rodar(
   'barra',
 );
 const slot = (n: number) => json<[string, number] | null>(`_BARRA[${n}]`);
-ok(slot(61)?.[1] === 594, 'barra de cima: Palavra Sombria: Dor no grau mais alto (2)');
-ok(slot(62)?.[1] === 8092 && slot(64)?.[1] === 5019, 'barra de cima: Impacto Mental e Disparar (varinha)');
-ok(slot(1)?.[1] === 17 && slot(3)?.[1] === 2053 && slot(10)?.[1] === 1243, 'barra de baixo: Escudo (1), Cura Inferior (3) e Fortitude (0)');
-ok(slot(11)?.[1] === 4536 && slot(12)?.[1] === 159 && slot(72)?.[1] === 6948, 'comida (-), água (=) e Pedra de Regresso no fim da barra de cima');
+ok(slot(62)?.[1] === 594, 'barra do meio: Palavra Sombria: Dor no grau mais alto (2), na tecla E');
+ok(slot(61)?.[1] === 5019 && slot(63)?.[1] === 585 && slot(64)?.[1] === 8092, 'barra do meio: Disparar (varinha, tecla Q), Punição e Impacto Mental');
+ok(slot(1)?.[1] === 2053 && slot(3)?.[1] === 17 && slot(10)?.[1] === 1243, 'barra de baixo: Cura Inferior (1), Escudo (3) e Fortitude (0)');
+ok(slot(11)?.[1] === 4536 && slot(12)?.[1] === 159 && slot(72)?.[1] === 6948, 'comida (-), água (=) e Pedra de Regresso no fim da barra do meio');
 ok(slot(2) === null && slot(5) === null, 'magia ainda não aprendida deixa o lugar vazio (nada de ícone velho)');
 ok(json<string[]>('_SAIDA').some((l) => l.includes('Ainda não aprendidas')), 'avisa as magias que ainda faltam aprender');
 rodar(`SlashCmdList.RAFONCOMPANION("barra desfazer")`, 'desfazer');
@@ -468,17 +468,17 @@ rodar(
 `,
   'barra 1.19',
 );
-ok(slot(67)?.[1] === 1259823 && slot(68)?.[1] === 1277455, 'Eureca! e Clarão Desconcertante entram na barra de cima');
+ok(slot(69)?.[1] === 1259823 && slot(68)?.[1] === 1277455, 'Eureca! e Clarão Desconcertante entram na barra do meio');
 ok(slot(11)?.[1] === 4536 && slot(12)?.[1] === 159, 'comida e água funcionam no cliente novo (C_Item.GetItemSpell)');
 const nome = (botao: string) => limpa(json<string>(`(rawget(_G["${botao}"], "rafonNome") and rawget(_G["${botao}"], "rafonNome")._texto) or ""`));
-ok(nome('ActionButton1') === 'Escudo' && nome('ActionButton3') === 'Cura' && nome('ActionButton10') === '+Vida', 'nomes em cima da barra de baixo: Escudo, Cura, +Vida');
-ok(nome('MultiBarBottomLeftButton1') === 'Dano lento' && nome('MultiBarBottomLeftButton4') === 'Varinha' && nome('MultiBarBottomLeftButton8') === 'Confunde', 'nomes em cima da barra de cima: Dano lento, Varinha, Confunde');
-ok(nome('ActionButton11') === 'Comer' && nome('ActionButton12') === 'Beber' && nome('MultiBarBottomLeftButton12') === 'Ir p/ casa', 'comida, água e Pedra também ganham nome');
+ok(nome('ActionButton1') === 'Cura' && nome('ActionButton3') === 'Escudo' && nome('ActionButton10') === '+Vida', 'nomes em cima da barra de baixo: Cura, Escudo, +Vida');
+ok(nome('MultiBarBottomLeftButton1') === 'Varinha' && nome('MultiBarBottomLeftButton2') === 'Dor' && nome('MultiBarBottomLeftButton8') === 'Tonto', 'nomes em cima da barra do meio: Varinha, Dor, Tonto');
+ok(nome('ActionButton11') === 'Comer' && nome('ActionButton12') === 'Beber' && nome('MultiBarBottomLeftButton12') === 'Casa', 'comida, água e Pedra também ganham nome');
 ok(nome('ActionButton5') === '', 'lugar vazio fica sem nome');
 rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'desliga nomes');
 ok(nome('ActionButton1') === '' && json<boolean>('RafonCompanion.opcao("nomes")') === false, '/rafon nomes desliga os nomes');
 rodar(`SlashCmdList.RAFONCOMPANION("nomes")`, 'liga nomes');
-ok(nome('ActionButton1') === 'Escudo', '/rafon nomes liga de novo');
+ok(nome('ActionButton1') === 'Cura', '/rafon nomes liga de novo');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
 
 console.log('\n1.20.0 (aba Opções + ajudas na tela + dupla):');
@@ -548,7 +548,7 @@ rodar(
 `,
   'botão certo',
 );
-ok(json<string>('RafonCompanion.botaoAceso') === 'Palavra Sombria: Dor' && json<boolean>('rawget(MultiBarBottomLeftButton1, "rafonBrilho")._shown') === true, 'alvo sem Dor: acende "Dano lento" (Dor)');
+ok(json<string>('RafonCompanion.botaoAceso') === 'Palavra Sombria: Dor' && json<boolean>('rawget(MultiBarBottomLeftButton2, "rafonBrilho")._shown') === true, 'alvo sem Dor: acende o botão "Dor"');
 rodar(`_AURAS.target = { ["Palavra Sombria: Dor"] = {} } RafonCompanion.atualizarBotaoCerto()`, 'com dor');
 ok(json<string>('RafonCompanion.botaoAceso') === 'Impacto Mental', 'Dor já no alvo: acende Impacto Mental');
 rodar(`_VIDA.target = 20 RafonCompanion.atualizarBotaoCerto()`, 'alvo 20');
@@ -556,7 +556,7 @@ ok(json<string>('RafonCompanion.botaoAceso') === 'Disparar', 'alvo quase morto: 
 rodar(`_VIDA.player = 30 RafonCompanion.atualizarBotaoCerto()`, 'eu 30');
 ok(json<string>('RafonCompanion.botaoAceso') === 'Palavra de Poder: Escudo', 'sua vida baixa: acende o Escudo');
 rodar(`RafonCompanion.definirOpcao("botaoCerto", false)`, 'desliga');
-ok(json<boolean>('rawget(ActionButton1, "rafonBrilho")._shown') === false, 'caixinha desligada apaga a luz');
+ok(json<boolean>('rawget(ActionButton3, "rafonBrilho")._shown') === false, 'caixinha desligada apaga a luz');
 rodar(`RafonCompanion.definirOpcao("botaoCerto", true) _VIDA.player = 100 _ALVO = nil _AURAS = {} RafonCompanion.magiasConhecidas = _MAGIAS_SALVAS _disparar("SPELLS_CHANGED")`, 'restaura');
 
 // 5. Por que eu morri? (sem o registro de combate, que o jogo proíbe)
@@ -656,7 +656,7 @@ ok(json<number>('RafonCompanionDB.ui.ultimaSessao.ouro') === 5000, 'guarda a ses
 
 // 14. Nomes (dentro / maiores) e 15. Dicas nas magias
 rodar(`RafonCompanion.definirOpcao("nomesDentro", true) RafonCompanion.definirOpcao("nomesGrandes", true)`, 'nomes dentro');
-ok(limpa(json<string>('rawget(ActionButton1, "rafonNome")._texto')) === 'Escudo', 'nomes continuam certos com "dentro do botão" e "maiores"');
+ok(limpa(json<string>('rawget(ActionButton1, "rafonNome")._texto')) === 'Cura', 'nomes continuam certos com "dentro do botão" e "maiores"');
 rodar(`RafonCompanion.definirOpcao("nomesDentro", false) RafonCompanion.definirOpcao("nomesGrandes", false) _TOOLTIP_LINHAS = {} RafonCompanion.tooltipMagia(GameTooltip, 594)`, 'dica');
 ok(json<string[]>('_TOOLTIP_LINHAS').map(limpa).some((l) => l.startsWith('Dica: Dano aos poucos')), 'mouse na magia: dica em português simples');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, 'nenhum erro anotado');
@@ -1092,6 +1092,87 @@ rodar(`RafonValeAPena.fechar._scripts.OnClick()`, 'clica no X');
 ok(json<boolean>('RafonValeAPena._shown') === false, 'botão X fecha o quadrinho');
 rodar(`_disparar("QUEST_DETAIL") QuestFrame:Hide() RafonCompanion.conferirDiarioVale()`, 'npc some sem evento');
 ok(json<boolean>('RafonValeAPena._shown') === false, 'janela do NPC sumiu sem aviso do jogo: o quadrinho some também');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
+console.log('\n1.33.0 (barras mais arrumadas: consumíveis em cima e nomes curtos):');
+rodar(
+  `
+  InCombatLockdown = function() return false end
+  RafonCompanion.outraClasse = nil
+  for i = 1, 12 do CreateFrame("CheckButton", "MultiBarBottomRightButton" .. i) end
+  local nomes = { [588] = "Fogo Interior", [1243] = "Palavra de Poder: Fortitude", [2053] = "Cura Inferior", [5019] = "Disparar",
+    [594] = "Palavra Sombria: Dor", [777] = "Magia que o Rafa pôs" }
+  C_Spell.GetSpellName = function(id) return nomes[id] end
+  RafonCompanion.magiasConhecidas = function() return { { id = 588, nome = "Fogo Interior" }, { id = 1243, nome = "Palavra de Poder: Fortitude" },
+    { id = 2053, nome = "Cura Inferior" }, { id = 594, nome = "Palavra Sombria: Dor" } } end
+  C_Item.GetItemSpell = function(id)
+    if id == 4536 then return "Comer" elseif id == 159 then return "Beber" elseif id == 118 then return "Healing Potion"
+    elseif id == 2455 then return "Restaurar Mana" end
+  end
+  _BOLSA[0] = { 4536, 159, 6948, 118, 2455 }
+  _BARRA[49] = { "spell", 588 } -- Fogo Interior repetido (também vai para o meio)
+  _BARRA[51] = { "spell", 777 } -- magia que o Rafa pôs: fica
+  _BARRA[52] = { "spell", 1243 } -- Fortitude repetida
+  _BARRA[53] = { "item", 2672 } -- item qualquer do Rafa: fica
+  _SAIDA = {}
+  SlashCmdList.RAFONCOMPANION("barra")
+`,
+  'barra 1.33',
+);
+ok(slot(49)?.[1] === 118 && slot(50)?.[1] === 2455, 'barra de cima: poção de vida (49) e de mana (50), pelo nome do efeito (EN ou PT)');
+ok(slot(51)?.[1] === 777 && slot(53)?.[1] === 2672, 'barra de cima: o que o Rafa pôs e não é repetido fica onde está');
+ok(slot(52) === null && slot(70)?.[1] === 588 && slot(10)?.[1] === 1243, 'magia repetida sai da barra de cima (Fogo Interior e Fortitude ficam só embaixo/meio)');
+ok(nome('MultiBarBottomRightButton1') === 'Vida' && nome('MultiBarBottomRightButton2') === 'Mana', 'barra de cima ganha nome: Vida e Mana');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Em cima: poções')), 'mensagem explica as 3 barras');
+rodar(`SlashCmdList.RAFONCOMPANION("barra desfazer")`, 'desfazer 1.33');
+ok(slot(52)?.[1] === 1243 && slot(49)?.[0] === 'spell' && slot(49)?.[1] === 588, '/rafon barra desfazer volta a barra de cima como estava');
+rodar(`SlashCmdList.RAFONCOMPANION("barra") _BOLSA[0] = { 4536, 159, 6948, 118 } SlashCmdList.RAFONCOMPANION("barra")`, 'mana acabou');
+ok(slot(50)?.[1] === 2455, 'poção de mana acabou na bolsa: o botão fica no lugar (para quando comprar mais)');
+const nomesCurtos = ['Cura', 'Cura+', 'Escudo', 'Renova', 'Rápida', 'Dissipa', 'Doença', '-Aggro', 'Soltar', '+Vida', '+Armad', '+10%', 'Dor', 'Dano+', 'Dano', 'Varinha', 'Canal', 'Fogo', 'Tonto', 'Medo', 'Reviver', 'Casa', 'Bandag'];
+ok(nomesCurtos.every((n) => [...n].length <= 7), 'nenhum nome passa de 7 letras (não encavala)');
+
+// /rafon visual: sem Modo de Edição no cliente, só explica (não quebra)
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("visual")`, 'visual sem edit mode');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Modo de Edição')), '/rafon visual sem Modo de Edição: explica como fazer na mão');
+rodar(
+  `
+  Enum = Enum or {}
+  Enum.EditModeSystem = { ActionBar = 0, UnitFrame = 3 }
+  Enum.EditModeActionBarSystemIndices = { MainBar = 1, Bar2 = 2, Bar3 = 3 }
+  Enum.EditModeActionBarSetting = { IconSize = 3, IconPadding = 4, HideBarArt = 6, HideBarScrolling = 8, AlwaysShowButtons = 9 }
+  Enum.EditModeUnitFrameSystemIndices = { Player = 1, Target = 2 }
+  Enum.EditModeLayoutType = { Account = 1 }
+  local function barra(idx, x, y, arte)
+    local s = { { setting = 3, value = 5 }, { setting = 4, value = 2 }, { setting = 9, value = 1 } }
+    if arte then s[#s + 1] = { setting = 6, value = 0 } s[#s + 1] = { setting = 8, value = 0 } end
+    return { system = 0, systemIndex = idx, isInDefaultPosition = false, settings = s,
+      anchorInfo = { point = "BOTTOM", relativeTo = "UIParent", relativePoint = "BOTTOM", offsetX = x, offsetY = y } }
+  end
+  _LAYOUT_RAFA = { layoutName = "rafael", layoutType = 1, systems = {
+    barra(1, -52.7, 67.8, true), barra(2, -51.8, 127.4), barra(3, -50.9, 186.5),
+    { system = 3, systemIndex = 1, isInDefaultPosition = false, settings = {},
+      anchorInfo = { point = "CENTER", relativeTo = "UIParent", relativePoint = "CENTER", offsetX = -1198.3, offsetY = -1.5 } },
+    { system = 3, systemIndex = 2, isInDefaultPosition = true, settings = {},
+      anchorInfo = { point = "BOTTOMLEFT", relativeTo = "UIParent", relativePoint = "BOTTOM", offsetX = 300, offsetY = 250 } },
+  } }
+  EditModeManagerFrame = { GetActiveLayoutInfo = function() return _LAYOUT_RAFA end }
+  C_EditMode = { ConvertLayoutInfoToString = function(l) _LAYOUT_PRO = l return "1 5 0 0 TEXTO-DO-LAYOUT" end }
+  _SAIDA = {}
+  SlashCmdList.RAFONCOMPANION("visual")
+`,
+  'visual',
+);
+const pro = (expr: string) => json<unknown>(`(function() local l = _LAYOUT_PRO return ${expr} end)()`);
+ok(pro('l.layoutName') === 'Rafon Pro' && pro('_LAYOUT_RAFA.layoutName') === 'rafael', 'monta um layout novo "Rafon Pro" (o "rafael" do Rafa fica intacto)');
+ok(pro('l.systems[1].anchorInfo.offsetX') === 0 && pro('l.systems[2].anchorInfo.offsetX') === 0 && pro('l.systems[3].anchorInfo.offsetX') === 0 && pro('l.systems[3].anchorInfo.offsetY') === 186.5, 'as 3 barras de baixo ficam centralizadas e alinhadas (altura mantida)');
+ok(pro('_LAYOUT_RAFA.systems[1].anchorInfo.offsetX') === -52.7, 'o layout original não é alterado (só lido)');
+ok(pro('l.systems[1].settings[4].value') === 1 && pro('l.systems[1].settings[5].value') === 1, 'barra principal sem arte de fundo e sem setinhas de página');
+ok(pro('l.systems[4].anchorInfo.point') === 'BOTTOMRIGHT' && pro('l.systems[4].anchorInfo.offsetX') === -300 && pro('l.systems[4].anchorInfo.offsetY') === 250, 'seu retrato espelhado com o do alvo (-300, 250)');
+ok(json<string>('RafonVisual.texto._texto') === '1 5 0 0 TEXTO-DO-LAYOUT' && json<boolean>('RafonVisual._shown') === true, 'caixinha mostra o texto para copiar e importar no Modo de Edição');
+ok(limpa(json<string>('RafonVisual.passos._texto')).includes('Importar') && limpa(json<string>('RafonVisual.passos._texto')).includes('"rafael"'), 'caixinha explica Importar e como voltar para o layout "rafael"');
+rodar(`_LAYOUT_RAFA = _LAYOUT_PRO _SAIDA = {} SlashCmdList.RAFONCOMPANION("visual")`, 'visual de novo');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('já está arrumada')), 'rodar de novo no layout já arrumado: avisa que não há nada para mudar');
+rodar(`EditModeManagerFrame = nil C_EditMode = nil`, 'limpa edit mode');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 // ---- (testes das fases seguintes entram aqui) ----

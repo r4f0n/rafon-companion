@@ -74,6 +74,7 @@
 - `/rafon ir leilao` (ou clique no pino): a seta leva até lá
 - ✅ Transmogrificador (do WoW Forever): Fyrenz Vishonar em Ventobravo (48, 84,5), confirmada no Wowhead Forever (addon 1.32.4)
 - ✅ Ventobravo com as coordenadas do WoW Forever, que tem o mapa da cidade diferente do Classic (addon 1.32.4, app 0.6.7). No Forever só aparecem 2 caixas de correio de Ventobravo (perto do leilão e da estalagem)
+- ✅ Barras arrumadas: consumíveis em cima, nomes curtos sem encavalar, teclas Q/E/R mantidas; `/rafon visual` gera o layout "Rafon Pro" para importar no Modo de Edição (addon 1.33.0, app 0.6.8)
 
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)
 - Selo ao pegar ou abrir uma quest (vale a pena agora / deixe para depois / pode pular) com os motivos, e o mesmo selo nas paradas da Rota

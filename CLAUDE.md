@@ -50,6 +50,7 @@ supabase/ SQL da Nuvem e dupla (colar no SQL Editor, parte 1 → 2 → 3)
   - O app só **lê** o SavedVariables.
   - A única escrita na pasta do WoW é instalar ou atualizar o addon, quando o Rafa clica.
   - Exceção aprovada: `/rafon barra` arruma a barra de ações quando o Rafa digita (fora de combate, com cópia e `desfazer`). Nada além disso mexe no jogo.
+  - `/rafon visual` só **lê** o layout do Modo de Edição e mostra o texto de um layout novo; quem importa e aplica é o Rafa, no próprio jogo.
   - Mudou o addon? Suba `## Version` no `.toc` e `VERSAO` no `.lua`.
 - **Nunca perder progresso.** Mudou o formato de `EstadoSalvo`? Suba `VERSAO_ESTADO` e crie a migração em `server/armazenamento.ts`.
 - Não inventar regra de negócio: na dúvida, perguntar ao Rafa.

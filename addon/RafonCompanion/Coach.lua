@@ -497,38 +497,53 @@ RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon silenciar, /rafon avisos, /ra
 -- guarda a barra antes e /rafon barra desfazer volta tudo. É só arrumação visual:
 -- o addon não usa magia, não ataca e não joga por você.
 
--- Pedido do Rafa: CURA embaixo (barra principal, teclas 1 a =) e DANO em cima
--- (segunda barra, ações 61 a 72). Lugares de magias que ainda não aprendeu ficam vazios,
--- já reservados para quando aprender.
+-- Pedido do Rafa: CURA embaixo (barra principal, teclas 1 a =) e DANO no meio
+-- (barra inferior esquerda, ações 61 a 72). Lugares de magias que ainda não aprendeu ficam
+-- vazios, já reservados para quando aprender.
+-- 1.33.0 (pedido do Rafa, 03/12/2026): ordem que ele já usava na barra de baixo
+-- (Cura, Cura forte, Escudo, Renovar), Varinha e Dor nos lugares onde ele pôs as teclas Q e E,
+-- e a barra de cima (inferior direita, 49 a 60) só para consumíveis.
 local LAYOUT = {
   -- Barra de baixo: cura, defesa, buffs e consumíveis
-  { slot = 1, magia = "Palavra de Poder: Escudo" },
-  { slot = 2, magia = "Renovar" },
-  { slot = 3, magia = "Cura Inferior" },
-  { slot = 4, magia = "Cura" }, -- nível 16
+  { slot = 1, magia = "Cura Inferior" },
+  { slot = 2, magia = "Cura" }, -- nível 16
+  { slot = 3, magia = "Palavra de Poder: Escudo" },
+  { slot = 4, magia = "Renovar" },
   { slot = 5, magia = "Cura Célere" }, -- nível 20
   { slot = 6, magia = "Dissipar Magia" }, -- nível 18
   { slot = 7, magia = "Curar Doença" }, -- nível 14
   { slot = 8, magia = "Desvanecer" },
   { slot = 9, magiaId = 20589 }, -- Artista da Fuga (racial de gnomo)
   { slot = 10, magia = "Palavra de Poder: Fortitude" },
-  { slot = 11, comida = true },
-  { slot = 12, agua = true },
-  -- Barra de cima: dano e controle (+ fora de combate no fim)
-  { slot = 61, magia = "Palavra Sombria: Dor" },
-  { slot = 62, magia = "Impacto Mental" },
+  { slot = 11, consumivel = "comida" },
+  { slot = 12, consumivel = "agua" },
+  -- Barra do meio: dano e controle (+ fora de combate no fim)
+  { slot = 61, magiaId = 5019 }, -- Disparar (varinha), tecla Q do Rafa
+  { slot = 62, magia = "Palavra Sombria: Dor" }, -- tecla E do Rafa
   { slot = 63, magia = "Punição" },
-  { slot = 64, magiaId = 5019 }, -- Disparar (varinha)
+  { slot = 64, magia = "Impacto Mental" },
   { slot = 65, magia = "Açoite Mental" }, -- nível 20 (talento de Sombra)
   { slot = 66, magia = "Fogo Sagrado" }, -- nível 20
-  { slot = 67, magiaId = 1259823 }, -- Eureca! (racial de gnomo no Forever, conferida no Wowhead Forever)
+  { slot = 67, magia = "Grito Psíquico" }, -- nível 14
   { slot = 68, magiaId = 1277455 }, -- Clarão Desconcertante (Forever, nível 10, conferida no Wowhead Forever)
-  { slot = 69, magia = "Grito Psíquico" }, -- nível 14
+  { slot = 69, magiaId = 1259823 }, -- Eureca! (racial de gnomo no Forever, conferida no Wowhead Forever)
   { slot = 70, magia = "Fogo Interior" },
-  { slot = 71, magia = "Ressurreição" },
+  { slot = 71, magia = "Ressurreição" }, -- tecla R do Rafa
   { slot = 72, itemId = 6948 }, -- Pedra de Regresso
+  -- Barra de cima: só consumíveis. Sem o item na bolsa, o lugar NÃO é apagado
+  -- (o resto da barra de cima é seu; só some magia repetida de outra barra).
+  { slot = 49, consumivel = "vida", manter = true },
+  { slot = 50, consumivel = "mana", manter = true },
+  { slot = 51, consumivel = "bandagem", manter = true },
 }
+-- Barra de cima inteira: só tira dela magia que já está em outra barra (repetida)
+local BARRA_DE_CIMA = { 49, 60 }
 RC.LAYOUT_BARRA = LAYOUT
+
+local function nomeDaMagia(id)
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  if GetSpellInfo then return (GetSpellInfo(id)) end
+end
 
 local function grauNumero(g)
   return tonumber(tostring(g or ""):match("(%d+)")) or 0
@@ -578,6 +593,10 @@ local function tipoConsumivel(id)
   local magia = lerMagia and lerMagia(id)
   magia = magia and magia:lower() or ""
   if magia:find("beb") or magia:find("drink") then return "agua" end
+  -- 1.33.0: poções e bandagem, pelo nome do efeito do item (PT ou EN). Não achou? fica nil.
+  if magia:find("mana") then return "mana" end
+  if magia:find("socorro") or magia:find("first aid") or magia:find("bandag") then return "bandagem" end
+  if magia:find("cura") or magia:find("heal") then return "vida" end
   if magia:find("com") or magia:find("food") then return "comida" end
   return nil
 end
@@ -596,10 +615,12 @@ function RC.organizarBarra()
   db.ui = db.ui or {}
   -- cópia da barra atual (só dos lugares que vamos mexer)
   local copia = {}
-  for _, l in ipairs(LAYOUT) do
-    local tipo, id = GetActionInfo(l.slot)
-    copia[l.slot] = { tipo = tipo or "vazio", id = id }
+  local function copiar(slot)
+    local tipo, id = GetActionInfo(slot)
+    copia[slot] = { tipo = tipo or "vazio", id = id }
   end
+  for _, l in ipairs(LAYOUT) do copiar(l.slot) end
+  for slot = BARRA_DE_CIMA[1], BARRA_DE_CIMA[2] do copiar(slot) end
   db.ui.barraCopia = { quando = time(), acoes = copia }
 
   local magias = magiasPorNome()
@@ -610,30 +631,52 @@ function RC.organizarBarra()
   end
   local nivel = UnitLevel("player") or 1
   local feitos, faltando = 0, {}
+  local colocadas = {} -- nomes das magias que o layout pôs na barra (para achar repetidas)
+  local mexidos = {}
   if ClearCursor then ClearCursor() end
   for _, l in ipairs(LAYOUT) do
     local ok = false
     if l.magiaId then
-      if RC.conheceMagia(l.magiaId) and pegarMagia(l.magiaId) then ok = true end
+      if RC.conheceMagia(l.magiaId) and pegarMagia(l.magiaId) then
+        ok = true
+        colocadas[nomeDaMagia(l.magiaId) or ""] = true
+      end
     elseif l.magia then
       local m = magias[l.magia]
-      if m and m.id and m.id > 0 and pegarMagia(m.id) then ok = true end
+      if m and m.id and m.id > 0 and pegarMagia(m.id) then ok = true colocadas[l.magia] = true end
       -- só avisa das que você JÁ pode aprender no treinador
       if not m and (nivelDaMagia[l.magia] or 99) <= nivel then faltando[#faltando + 1] = l.magia end
     elseif l.itemId then
       local b, s = acharNaBolsa(function(id) return id == l.itemId end)
       if b and pegarItemDaBolsa(b, s) then ok = true end
-    elseif l.comida or l.agua then
-      local b, s = acharNaBolsa(function(id) return tipoConsumivel(id) == (l.comida and "comida" or "agua") end)
+    elseif l.consumivel then
+      local b, s = acharNaBolsa(function(id) return tipoConsumivel(id) == l.consumivel end)
       if b and pegarItemDaBolsa(b, s) then ok = true end
+      -- sem nenhum na bolsa: se o lugar já tem um item do mesmo tipo (ex.: poção acabou), deixa lá
+      if not ok then
+        local tipo, id = GetActionInfo(l.slot)
+        if tipo == "item" and id and tipoConsumivel(id) == l.consumivel then mexidos[l.slot] = true end
+      end
     end
     if ok then
       colocar(l.slot)
       feitos = feitos + 1
-    elseif PickupAction then
+      mexidos[l.slot] = true
+    elseif not mexidos[l.slot] and not l.manter and PickupAction then
       -- lugar reservado e ainda sem nada: esvazia (não deixa ícone velho repetido)
       PickupAction(l.slot)
       if ClearCursor then ClearCursor() end
+      mexidos[l.slot] = true
+    end
+  end
+  -- barra de cima: tira só magia repetida (que já foi para outra barra). O resto é seu.
+  for slot = BARRA_DE_CIMA[1], BARRA_DE_CIMA[2] do
+    if not mexidos[slot] and PickupAction then
+      local tipo, id = GetActionInfo(slot)
+      if tipo == "spell" and id and colocadas[nomeDaMagia(id) or ""] then
+        PickupAction(slot)
+        if ClearCursor then ClearCursor() end
+      end
     end
   end
   if ClearCursor then ClearCursor() end
@@ -673,7 +716,7 @@ RC.comandos.barra = function(resto)
   end
   local n, faltando = RC.organizarBarra()
   if not n then print(RC.COR .. "Rafon Companion|r: " .. faltando) return end
-  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Embaixo (1 a =): cura, defesa e buffs. Em cima: dano e controle.")
+  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Embaixo (1 a =): cura, defesa e buffs. No meio: dano e controle. Em cima: poções e bandagem.")
   if type(faltando) == "table" and #faltando > 0 then
     print(RC.CINZA .. "Ainda não aprendidas (já pode no treinador): " .. table.concat(faltando, ", ") .. ". Rode /rafon barra de novo depois do treinador.|r")
   end
@@ -689,35 +732,35 @@ local COR_CAT = {
   cura = "|cff5fd07a", def = "|cff6aa6ff", buff = "|cfff2d04b",
   dano = "|cffff7a5c", ctrl = "|cffc58fd1", util = "|cffe9edf5",
 }
+-- 1.33.0: nomes com no máximo 7 letras, para não encavalarem com o botão do lado
 local ROTULOS = {
   ["Palavra de Poder: Escudo"] = { "Escudo", "def" },
-  ["Renovar"] = { "Cura lenta", "cura" },
+  ["Renovar"] = { "Renova", "cura" },
   ["Cura Inferior"] = { "Cura", "cura" },
-  ["Cura"] = { "Cura forte", "cura" },
-  ["Cura Célere"] = { "Cura veloz", "cura" },
-  ["Dissipar Magia"] = { "Tira magia", "cura" },
-  ["Curar Doença"] = { "Antidoença", "cura" },
-  ["Desvanecer"] = { "Tira aggro", "def" },
-  ["Artista da Fuga"] = { "Se soltar", "def" },
+  ["Cura"] = { "Cura+", "cura" },
+  ["Cura Célere"] = { "Rápida", "cura" },
+  ["Dissipar Magia"] = { "Dissipa", "cura" },
+  ["Curar Doença"] = { "Doença", "cura" },
+  ["Desvanecer"] = { "-Aggro", "def" },
+  ["Artista da Fuga"] = { "Soltar", "def" },
   ["Palavra de Poder: Fortitude"] = { "+Vida", "buff" },
-  ["Fogo Interior"] = { "+Armadura", "buff" },
-  ["Eureca!"] = { "+10% 8s", "buff" },
-  ["Palavra Sombria: Dor"] = { "Dano lento", "dano" },
-  ["Impacto Mental"] = { "Dano forte", "dano" },
+  ["Fogo Interior"] = { "+Armad", "buff" },
+  ["Eureca!"] = { "+10%", "buff" },
+  ["Palavra Sombria: Dor"] = { "Dor", "dano" },
+  ["Impacto Mental"] = { "Dano+", "dano" },
   ["Punição"] = { "Dano", "dano" },
   ["Disparar"] = { "Varinha", "dano" },
-  ["Açoite Mental"] = { "Dano canal", "dano" },
-  ["Fogo Sagrado"] = { "Dano fogo", "dano" },
+  ["Açoite Mental"] = { "Canal", "dano" },
+  ["Fogo Sagrado"] = { "Fogo", "dano" },
   ["Atacar"] = { "Soco", "dano" },
-  ["Clarão Desconcertante"] = { "Confunde", "ctrl" },
+  ["Clarão Desconcertante"] = { "Tonto", "ctrl" },
   ["Grito Psíquico"] = { "Medo", "ctrl" },
   ["Ressurreição"] = { "Reviver", "util" },
 }
-
-local function nomeDaMagia(id)
-  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
-  if GetSpellInfo then return (GetSpellInfo(id)) end
-end
+local ROTULO_CONSUMIVEL = {
+  comida = { "Comer", "util" }, agua = { "Beber", "util" },
+  vida = { "Vida", "cura" }, mana = { "Mana", "def" }, bandagem = { "Bandag", "cura" },
+}
 
 local function rotuloDoLugar(slot)
   local tipo, id = GetActionInfo(slot)
@@ -725,16 +768,16 @@ local function rotuloDoLugar(slot)
     local r = ROTULOS[nomeDaMagia(id) or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
   elseif tipo == "item" and id then
-    if id == 6948 then return COR_CAT.util .. "Ir p/ casa|r" end
-    local t = tipoConsumivel(id)
-    if t == "comida" then return COR_CAT.util .. "Comer|r" end
-    if t == "agua" then return COR_CAT.util .. "Beber|r" end
+    if id == 6948 then return COR_CAT.util .. "Casa|r" end
+    local r = ROTULO_CONSUMIVEL[tipoConsumivel(id) or ""]
+    if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
   end
   return ""
 end
 
 local function botaoDoLugar(slot)
   if slot >= 1 and slot <= 12 then return _G["ActionButton" .. slot] end
+  if slot >= 49 and slot <= 60 then return _G["MultiBarBottomRightButton" .. (slot - 48)] end
   if slot >= 61 and slot <= 72 then return _G["MultiBarBottomLeftButton" .. (slot - 60)] end
 end
 
@@ -748,7 +791,7 @@ function RC.atualizarNomesBarra()
   nomesPendentes = false
   local ligado = nomesLigados()
   local dentro, grande = RC.opcao("nomesDentro"), RC.opcao("nomesGrandes")
-  for _, faixa in ipairs({ { 1, 12 }, { 61, 72 } }) do
+  for _, faixa in ipairs({ { 1, 12 }, { 49, 60 }, { 61, 72 } }) do
     for slot = faixa[1], faixa[2] do
       local b = botaoDoLugar(slot)
       if b then

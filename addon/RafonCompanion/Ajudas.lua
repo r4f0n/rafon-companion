@@ -214,12 +214,13 @@ end)
 -- ---------- 4. Botão certo acende (só ilumina; quem aperta é você) ----------
 local function botaoDoLugar(slot)
   if slot >= 1 and slot <= 12 then return _G["ActionButton" .. slot] end
+  if slot >= 49 and slot <= 60 then return _G["MultiBarBottomRightButton" .. (slot - 48)] end
   if slot >= 61 and slot <= 72 then return _G["MultiBarBottomLeftButton" .. (slot - 60)] end
 end
 
 local function lugarDaMagia(nome)
   if not GetActionInfo then return nil end
-  for _, faixa in ipairs({ { 1, 12 }, { 61, 72 } }) do
+  for _, faixa in ipairs({ { 1, 12 }, { 61, 72 }, { 49, 60 } }) do
     for slot = faixa[1], faixa[2] do
       local tipo, id = GetActionInfo(slot)
       if tipo == "spell" and id and nomeDaMagia(id) == nome then return slot end
