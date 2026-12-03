@@ -72,7 +72,8 @@
 ## Serviços das cidades no mapa ✅ (addon 1.32.0, app 0.6.3)
 - Pinos de leilão, banco, correio, conserto, treinadores, voo, estalagem e mais em Altaforja, Ventobravo, Darnassus e nas vilas (Kharanos, Thelsamar, Menethil, Goldshire, Teldrassil), com nome do NPC e o que faz
 - `/rafon ir leilao` (ou clique no pino): a seta leva até lá
-- ⚠️ Transmogrificador (do WoW Forever, não existe no Classic): Fyrenz Vishonar em Ventobravo (48, 84), posição tirada de guia (addon 1.32.1). Falta o Rafa confirmar no jogo
+- ✅ Transmogrificador (do WoW Forever): Fyrenz Vishonar em Ventobravo (48, 84,5), confirmada no Wowhead Forever (addon 1.32.4)
+- ✅ Ventobravo com as coordenadas do WoW Forever, que tem o mapa da cidade diferente do Classic (addon 1.32.4, app 0.6.7). No Forever só aparecem 2 caixas de correio de Ventobravo (perto do leilão e da estalagem)
 
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)
 - Selo ao pegar ou abrir uma quest (vale a pena agora / deixe para depois / pode pular) com os motivos, e o mesmo selo nas paradas da Rota

@@ -1002,7 +1002,10 @@ if (fs.existsSync(path.join(raiz, 'data', 'meta', 'servicos-cidades.json'))) {
   const reais = json<Qualquer[]>('RafonCompanionDados.servicos') ?? [];
   ok(reais.length > 50 && reais.every((s) => s.m && s.x >= 0 && s.x <= 100 && s.t && s.n && s.d), `dados reais: ${reais.length} serviços com mapa, coordenada, nome e o que faz`);
   ok(reais.some((s) => s.c === 'leilao' && s.zn === 'Altaforja') && reais.some((s) => s.c === 'correio') && reais.some((s) => s.t === 'Treinador de Sacerdote'), 'dados reais: leilão de Altaforja, correio e treinador de Sacerdote');
-  ok(reais.some((s) => s.c === 'transmog' && s.zn === 'Ventobravo' && s.v === false), 'dados reais: Transmogrificador de Ventobravo marcado como não confirmado');
+  ok(reais.some((s) => s.c === 'transmog' && s.zn === 'Ventobravo' && s.v !== false && Math.abs(s.x - 48) < 1 && Math.abs(s.y - 84.5) < 1), 'dados reais: Transmogrificador de Ventobravo confirmado no Wowhead Forever (48, 84,5)');
+  // 1.32.4: Ventobravo usa o mapa do WoW Forever (banco 64,80; no Classic seria 57,72)
+  const bancoVb = reais.find((s) => s.c === 'banco' && s.zn === 'Ventobravo');
+  ok(!!bancoVb && bancoVb.x > 62 && bancoVb.y > 78, `dados reais: banco de Ventobravo na coordenada do Forever (${bancoVb?.x}, ${bancoVb?.y})`);
 }
 rodar(
   `

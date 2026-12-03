@@ -32,8 +32,8 @@
       "nome": "Ponto de voo de Ventobravo",
       "zona": "Ventobravo",
       "zonaId": null,
-      "npc": { "nome": "Dungar Tragolongo", "nomeEn": "Dungar Longdrink", "zona": "Ventobravo", "coords": [66.3, 62.1] },
-      "fonte": ["https://nether.wowhead.com/classic/pt/tooltip/npc/352", "https://classicdb.ch/?npc=352"],
+      "npc": { "nome": "Dungar Tragolongo", "nomeEn": "Dungar Longdrink", "zona": "Ventobravo", "coords": [71.1, 72.5] },
+      "fonte": ["https://nether.wowhead.com/forever/pt/tooltip/npc/352", "https://classicdb.ch/?npc=352"],
       "verificado": true
     }
   ],

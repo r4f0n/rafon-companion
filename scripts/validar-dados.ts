@@ -83,6 +83,8 @@ if (dados.servicos) {
     if (!Array.isArray(s.fonte) || s.fonte.length === 0) erros.push(`${ref}: sem fonte`);
     if (typeof s.verificado !== 'boolean') erros.push(`${ref}: falta "verificado"`);
     if (!s.verificado && !s.naoVerificado?.length) erros.push(`${ref}: não verificado sem dizer o quê (naoVerificado)`);
+    // O mapa de Ventobravo do WoW Forever é diferente do Classic: as coordenadas têm que vir da seção Forever
+    if (s.zonaId === 'ventobravo' && !s.manual && !s.fonte?.some((f) => f.includes('/forever/'))) erros.push(`${ref}: Ventobravo precisa de coordenada do Wowhead Forever`);
   }
   console.log(`Serviços das cidades: ${dados.servicos.servicos.length} pinos em ${dados.servicos.zonas.length} zonas.`);
 }

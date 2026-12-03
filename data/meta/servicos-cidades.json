@@ -1,7 +1,8 @@
 {
-  "atualizadoEm": "2026-12-02",
+  "atualizadoEm": "2026-12-03",
   "fonte": [
-    "https://www.wowhead.com/classic/pt (lista de NPCs de cada zona + mapa da página de cada NPC)"
+    "https://www.wowhead.com/classic/pt (lista de NPCs de cada zona + mapa da página de cada NPC)",
+    "https://www.wowhead.com/forever/pt (Ventobravo: o mapa do WoW Forever é diferente)"
   ],
   "zonas": [
     {
@@ -1298,11 +1299,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        66.1,
-        62.5
+        71.1,
+        72.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=352"
+        "https://www.wowhead.com/forever/pt/npc=352"
       ],
       "verificado": true
     },
@@ -1321,13 +1322,13 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        39,
-        26.5
+        50.2,
+        45.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=376",
-        "https://www.wowhead.com/classic/pt/npc=5484",
-        "https://www.wowhead.com/classic/pt/npc=5489"
+        "https://www.wowhead.com/forever/pt/npc=376",
+        "https://www.wowhead.com/forever/pt/npc=5484",
+        "https://www.wowhead.com/forever/pt/npc=5489"
       ],
       "verificado": true
     },
@@ -1346,13 +1347,13 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        25.9,
-        78.2
+        39.6,
+        84.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=461",
-        "https://www.wowhead.com/classic/pt/npc=5495",
-        "https://www.wowhead.com/classic/pt/npc=5496"
+        "https://www.wowhead.com/forever/pt/npc=461",
+        "https://www.wowhead.com/forever/pt/npc=5495",
+        "https://www.wowhead.com/forever/pt/npc=5496"
       ],
       "verificado": true
     },
@@ -1371,13 +1372,13 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        78.5,
-        46.1
+        80.4,
+        59.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=914",
-        "https://www.wowhead.com/classic/pt/npc=5479",
-        "https://www.wowhead.com/classic/pt/npc=5480"
+        "https://www.wowhead.com/forever/pt/npc=914",
+        "https://www.wowhead.com/forever/pt/npc=5479",
+        "https://www.wowhead.com/forever/pt/npc=5480"
       ],
       "verificado": true
     },
@@ -1394,11 +1395,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        74.3,
-        52.7
+        77.4,
+        65.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=918"
+        "https://www.wowhead.com/forever/pt/npc=918"
       ],
       "verificado": true
     },
@@ -1417,13 +1418,13 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        37.8,
-        32.4
+        48.9,
+        49.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=928",
-        "https://www.wowhead.com/classic/pt/npc=5491",
-        "https://www.wowhead.com/classic/pt/npc=5492"
+        "https://www.wowhead.com/forever/pt/npc=928",
+        "https://www.wowhead.com/forever/pt/npc=5491",
+        "https://www.wowhead.com/forever/pt/npc=5492"
       ],
       "verificado": true
     },
@@ -1441,12 +1442,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        57,
-        16.4
+        63.9,
+        37.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=957",
-        "https://www.wowhead.com/classic/pt/npc=5511"
+        "https://www.wowhead.com/forever/pt/npc=957",
+        "https://www.wowhead.com/forever/pt/npc=5511"
       ],
       "verificado": true
     },
@@ -1463,11 +1464,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        56.2,
-        65
+        63.2,
+        74.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1275"
+        "https://www.wowhead.com/forever/pt/npc=1275"
       ],
       "verificado": true
     },
@@ -1484,11 +1485,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        58.1,
-        61.5
+        64.5,
+        72
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1285"
+        "https://www.wowhead.com/forever/pt/npc=1285"
       ],
       "verificado": true
     },
@@ -1509,15 +1510,15 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        55.8,
-        56.2
+        62.9,
+        67.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1287",
-        "https://www.wowhead.com/classic/pt/npc=1289",
-        "https://www.wowhead.com/classic/pt/npc=1291",
-        "https://www.wowhead.com/classic/pt/npc=1294",
-        "https://www.wowhead.com/classic/pt/npc=1295"
+        "https://www.wowhead.com/forever/pt/npc=1287",
+        "https://www.wowhead.com/forever/pt/npc=1289",
+        "https://www.wowhead.com/forever/pt/npc=1291",
+        "https://www.wowhead.com/forever/pt/npc=1294",
+        "https://www.wowhead.com/forever/pt/npc=1295"
       ],
       "verificado": true
     },
@@ -1534,11 +1535,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        67.8,
-        49
+        72,
+        62.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1292"
+        "https://www.wowhead.com/forever/pt/npc=1292"
       ],
       "verificado": true
     },
@@ -1556,12 +1557,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        50.4,
-        57.5
+        58.5,
+        69
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1297",
-        "https://www.wowhead.com/classic/pt/npc=1298"
+        "https://www.wowhead.com/forever/pt/npc=1297",
+        "https://www.wowhead.com/forever/pt/npc=1298"
       ],
       "verificado": true
     },
@@ -1570,21 +1571,23 @@
       "categoria": "profissao",
       "grupo": "treino",
       "titulo": "Treinador de Alfaiataria",
-      "descricao": "Alfaiate Profissional: aprenda e suba esta profissão. / Alfaiate Artífice: aprenda e suba esta profissão.",
+      "descricao": "Alfaiate Profissional: aprenda e suba esta profissão.",
       "npcs": [
         "Lawrence Armarinho",
-        "Georgio Bolero"
+        "Georgio Bolero",
+        "Sellandus"
       ],
       "cidade": "Ventobravo",
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        43.4,
-        73.7
+        53,
+        82.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1300",
-        "https://www.wowhead.com/classic/pt/npc=1346"
+        "https://www.wowhead.com/forever/pt/npc=1300",
+        "https://www.wowhead.com/forever/pt/npc=1346",
+        "https://www.wowhead.com/forever/pt/npc=5567"
       ],
       "verificado": true
     },
@@ -1601,11 +1604,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        36,
-        74.8
+        47.5,
+        82.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1308"
+        "https://www.wowhead.com/forever/pt/npc=1308"
       ],
       "verificado": true
     },
@@ -1623,12 +1626,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        42.6,
-        75.4
+        52.7,
+        82.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1309",
-        "https://www.wowhead.com/classic/pt/npc=1314"
+        "https://www.wowhead.com/forever/pt/npc=1309",
+        "https://www.wowhead.com/forever/pt/npc=1314"
       ],
       "verificado": true
     },
@@ -1645,11 +1648,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        42.9,
-        65.1
+        52.9,
+        74.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1312"
+        "https://www.wowhead.com/forever/pt/npc=1312"
       ],
       "verificado": true
     },
@@ -1666,11 +1669,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        43.1,
-        65.1
+        52.9,
+        74.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1315"
+        "https://www.wowhead.com/forever/pt/npc=1315"
       ],
       "verificado": true
     },
@@ -1688,12 +1691,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        43.1,
-        64.2
+        53,
+        74
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1317",
-        "https://www.wowhead.com/classic/pt/npc=11068"
+        "https://www.wowhead.com/forever/pt/npc=1317",
+        "https://www.wowhead.com/forever/pt/npc=11068"
       ],
       "verificado": true
     },
@@ -1710,11 +1713,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        64.4,
-        42.9
+        69.5,
+        57.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1319"
+        "https://www.wowhead.com/forever/pt/npc=1319"
       ],
       "verificado": true
     },
@@ -1731,11 +1734,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        67.5,
-        48.8
+        72,
+        62.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1320"
+        "https://www.wowhead.com/forever/pt/npc=1320"
       ],
       "verificado": true
     },
@@ -1752,11 +1755,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        67.5,
-        49
+        71.8,
+        62.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1321"
+        "https://www.wowhead.com/forever/pt/npc=1321"
       ],
       "verificado": true
     },
@@ -1774,12 +1777,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        74.4,
-        47.7
+        77.2,
+        61.4
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1323",
-        "https://www.wowhead.com/classic/pt/npc=1341"
+        "https://www.wowhead.com/forever/pt/npc=1323",
+        "https://www.wowhead.com/forever/pt/npc=1341"
       ],
       "verificado": true
     },
@@ -1796,11 +1799,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        74.2,
-        42.8
+        77,
+        57.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1324"
+        "https://www.wowhead.com/forever/pt/npc=1324"
       ],
       "verificado": true
     },
@@ -1817,11 +1820,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        69,
-        42.5
+        73.3,
+        57.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1333"
+        "https://www.wowhead.com/forever/pt/npc=1333"
       ],
       "verificado": true
     },
@@ -1838,11 +1841,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        36.9,
-        39.5
+        48.2,
+        54.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1348"
+        "https://www.wowhead.com/forever/pt/npc=1348"
       ],
       "verificado": true
     },
@@ -1860,12 +1863,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        43.7,
-        43.4
+        53.5,
+        57.9
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1349",
-        "https://www.wowhead.com/classic/pt/npc=1350"
+        "https://www.wowhead.com/forever/pt/npc=1349",
+        "https://www.wowhead.com/forever/pt/npc=1350"
       ],
       "verificado": true
     },
@@ -1882,11 +1885,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        43.4,
-        26.8
+        53.2,
+        45.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=1351"
+        "https://www.wowhead.com/forever/pt/npc=1351"
       ],
       "verificado": true
     },
@@ -1903,11 +1906,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        42.7,
-        26.6
+        52.8,
+        44.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=2327"
+        "https://www.wowhead.com/forever/pt/npc=2327"
       ],
       "verificado": true
     },
@@ -1926,13 +1929,13 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        57,
-        72.8
+        63.7,
+        80.7
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=2455",
-        "https://www.wowhead.com/classic/pt/npc=2456",
-        "https://www.wowhead.com/classic/pt/npc=2457"
+        "https://www.wowhead.com/forever/pt/npc=2455",
+        "https://www.wowhead.com/forever/pt/npc=2456",
+        "https://www.wowhead.com/forever/pt/npc=2457"
       ],
       "verificado": true
     },
@@ -1949,11 +1952,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        39.5,
-        79.5
+        50.2,
+        86
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=2485"
+        "https://www.wowhead.com/forever/pt/npc=2485"
       ],
       "verificado": true
     },
@@ -1970,11 +1973,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        61.6,
-        15.8
+        67.5,
+        36.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=2879"
+        "https://www.wowhead.com/forever/pt/npc=2879"
       ],
       "verificado": true
     },
@@ -1991,11 +1994,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        52.2,
-        60.4
+        59.8,
+        70
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=3518"
+        "https://www.wowhead.com/forever/pt/npc=3518"
       ],
       "verificado": true
     },
@@ -2012,11 +2015,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        57,
-        67.8
+        63.8,
+        77
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=4974"
+        "https://www.wowhead.com/forever/pt/npc=4974"
       ],
       "verificado": true
     },
@@ -2033,11 +2036,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        57.5,
-        68.2
+        64,
+        77.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5193"
+        "https://www.wowhead.com/forever/pt/npc=5193"
       ],
       "verificado": true
     },
@@ -2054,11 +2057,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        75.5,
-        37.1
+        78.2,
+        53
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5482"
+        "https://www.wowhead.com/forever/pt/npc=5482"
       ],
       "verificado": true
     },
@@ -2075,11 +2078,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        45.8,
-        58.2
+        55,
+        69.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5493"
+        "https://www.wowhead.com/forever/pt/npc=5493"
       ],
       "verificado": true
     },
@@ -2097,12 +2100,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        37.9,
-        80.5
+        49,
+        86.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5497",
-        "https://www.wowhead.com/classic/pt/npc=5498"
+        "https://www.wowhead.com/forever/pt/npc=5497",
+        "https://www.wowhead.com/forever/pt/npc=5498"
       ],
       "verificado": true
     },
@@ -2120,12 +2123,12 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        46.4,
-        79.3
+        55.5,
+        85.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5499",
-        "https://www.wowhead.com/classic/pt/npc=5500"
+        "https://www.wowhead.com/forever/pt/npc=5499",
+        "https://www.wowhead.com/forever/pt/npc=5500"
       ],
       "verificado": true
     },
@@ -2142,11 +2145,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        15.3,
-        49.7
+        31.5,
+        63
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5502"
+        "https://www.wowhead.com/forever/pt/npc=5502"
       ],
       "verificado": true
     },
@@ -2157,27 +2160,7 @@
       "titulo": "Treinador de Druida",
       "descricao": "Treinador de outra classe.",
       "npcs": [
-        "Sheldras Lunárvore"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        21,
-        55.5
-      ],
-      "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5504"
-      ],
-      "verificado": true
-    },
-    {
-      "id": "ventobravo-classe-41",
-      "categoria": "classe",
-      "grupo": "treino",
-      "titulo": "Treinador de Druida",
-      "descricao": "Treinador de outra classe.",
-      "npcs": [
+        "Sheldras Lunárvore",
         "Theridran",
         "Maldryn"
       ],
@@ -2185,17 +2168,18 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        20.3,
-        52
+        35.6,
+        65.4
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5505",
-        "https://www.wowhead.com/classic/pt/npc=5506"
+        "https://www.wowhead.com/forever/pt/npc=5504",
+        "https://www.wowhead.com/forever/pt/npc=5505",
+        "https://www.wowhead.com/forever/pt/npc=5506"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-conserto-42",
+      "id": "ventobravo-conserto-41",
       "categoria": "conserto",
       "grupo": "comercio",
       "titulo": "Conserto",
@@ -2207,16 +2191,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        51.5,
-        12.3
+        59.5,
+        34
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5509"
+        "https://www.wowhead.com/forever/pt/npc=5509"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-conserto-43",
+      "id": "ventobravo-conserto-42",
       "categoria": "conserto",
       "grupo": "comercio",
       "titulo": "Conserto",
@@ -2228,16 +2212,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        54.5,
-        15.3
+        61.8,
+        36.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5510"
+        "https://www.wowhead.com/forever/pt/npc=5510"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-profissao-44",
+      "id": "ventobravo-profissao-43",
       "categoria": "profissao",
       "grupo": "treino",
       "titulo": "Treinador de Mineração",
@@ -2249,16 +2233,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        51,
-        17.2
+        59,
+        37.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5513"
+        "https://www.wowhead.com/forever/pt/npc=5513"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-classe-45",
+      "id": "ventobravo-classe-44",
       "categoria": "classe",
       "grupo": "treino",
       "titulo": "Treinador de Caçador",
@@ -2272,18 +2256,18 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        62,
-        15.1
+        67.7,
+        36.2
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5515",
-        "https://www.wowhead.com/classic/pt/npc=5516",
-        "https://www.wowhead.com/classic/pt/npc=5517"
+        "https://www.wowhead.com/forever/pt/npc=5515",
+        "https://www.wowhead.com/forever/pt/npc=5516",
+        "https://www.wowhead.com/forever/pt/npc=5517"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-profissao-46",
+      "id": "ventobravo-profissao-45",
       "categoria": "profissao",
       "grupo": "treino",
       "titulo": "Treinador de Engenharia",
@@ -2296,17 +2280,17 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        54.8,
-        8.3
+        62,
+        30.6
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5518",
-        "https://www.wowhead.com/classic/pt/npc=11026"
+        "https://www.wowhead.com/forever/pt/npc=5518",
+        "https://www.wowhead.com/forever/pt/npc=11026"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-classe-47",
+      "id": "ventobravo-classe-46",
       "categoria": "classe",
       "grupo": "treino",
       "titulo": "Treinador de demônios",
@@ -2318,16 +2302,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        25.7,
-        77.6
+        39.5,
+        84.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5520"
+        "https://www.wowhead.com/forever/pt/npc=5520"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-profissao-48",
+      "id": "ventobravo-profissao-47",
       "categoria": "profissao",
       "grupo": "treino",
       "titulo": "Treinador de Couraria",
@@ -2340,17 +2324,17 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        67.4,
-        49.5
+        71.9,
+        62.7
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5564",
-        "https://www.wowhead.com/classic/pt/npc=11096"
+        "https://www.wowhead.com/forever/pt/npc=5564",
+        "https://www.wowhead.com/forever/pt/npc=11096"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-profissao-49",
+      "id": "ventobravo-profissao-48",
       "categoria": "profissao",
       "grupo": "treino",
       "titulo": "Treinador de Herborismo",
@@ -2362,37 +2346,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        44.6,
-        77.5
+        54.4,
+        84
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5566"
+        "https://www.wowhead.com/forever/pt/npc=5566"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-profissao-50",
-      "categoria": "profissao",
-      "grupo": "treino",
-      "titulo": "Treinador de Alfaiataria",
-      "descricao": "Alfaiate Perito: aprenda e suba esta profissão.",
-      "npcs": [
-        "Sellandus"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        42,
-        76.5
-      ],
-      "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=5567"
-      ],
-      "verificado": true
-    },
-    {
-      "id": "ventobravo-estalagem-51",
+      "id": "ventobravo-estalagem-49",
       "categoria": "estalagem",
       "grupo": "viagem",
       "titulo": "Estalagem",
@@ -2404,16 +2367,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        52.6,
-        65.5
+        60.5,
+        75.1
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=6740"
+        "https://www.wowhead.com/forever/pt/npc=6740"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-batalha-52",
+      "id": "ventobravo-batalha-50",
       "categoria": "batalha",
       "grupo": "outros",
       "titulo": "Mestre de Batalha",
@@ -2427,18 +2390,18 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        78.1,
-        17.4
+        80,
+        37.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=7410",
-        "https://www.wowhead.com/classic/pt/npc=14981",
-        "https://www.wowhead.com/classic/pt/npc=15008"
+        "https://www.wowhead.com/forever/pt/npc=7410",
+        "https://www.wowhead.com/forever/pt/npc=14981",
+        "https://www.wowhead.com/forever/pt/npc=15008"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-leilao-53",
+      "id": "ventobravo-leilao-51",
       "categoria": "leilao",
       "grupo": "comercio",
       "titulo": "Leilão",
@@ -2452,18 +2415,18 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        53.4,
-        60
+        61,
+        70.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=8670",
-        "https://www.wowhead.com/classic/pt/npc=8719",
-        "https://www.wowhead.com/classic/pt/npc=15659"
+        "https://www.wowhead.com/forever/pt/npc=8670",
+        "https://www.wowhead.com/forever/pt/npc=8719",
+        "https://www.wowhead.com/forever/pt/npc=15659"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-estabulo-54",
+      "id": "ventobravo-estabulo-52",
       "categoria": "estabulo",
       "grupo": "outros",
       "titulo": "Estábulo",
@@ -2475,16 +2438,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        29.5,
-        51.1
+        42.5,
+        64
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=9977"
+        "https://www.wowhead.com/forever/pt/npc=9977"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-estabulo-55",
+      "id": "ventobravo-estabulo-53",
       "categoria": "estabulo",
       "grupo": "outros",
       "titulo": "Estábulo",
@@ -2496,16 +2459,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        61,
-        17.4
+        67,
+        37.5
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=11069"
+        "https://www.wowhead.com/forever/pt/npc=11069"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-classe-56",
+      "id": "ventobravo-classe-54",
       "categoria": "classe",
       "grupo": "treino",
       "titulo": "Treinador de Sacerdote",
@@ -2517,16 +2480,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        20.7,
-        50.5
+        35.6,
+        63
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=11397"
+        "https://www.wowhead.com/forever/pt/npc=11397"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-armas-57",
+      "id": "ventobravo-armas-55",
       "categoria": "armas",
       "grupo": "treino",
       "titulo": "Mestre de Armas",
@@ -2538,16 +2501,16 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        57,
-        57.5
+        63.8,
+        69
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=11867"
+        "https://www.wowhead.com/forever/pt/npc=11867"
       ],
       "verificado": true
     },
     {
-      "id": "ventobravo-classe-58",
+      "id": "ventobravo-classe-56",
       "categoria": "classe",
       "grupo": "treino",
       "titulo": "Treinador de Ladino",
@@ -2559,11 +2522,53 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        78.2,
-        57.6
+        80.2,
+        68.8
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/npc=13283"
+        "https://www.wowhead.com/forever/pt/npc=13283"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-transmog-57",
+      "categoria": "transmog",
+      "grupo": "comercio",
+      "titulo": "Transmogrificador",
+      "descricao": "Muda a aparência dos seus itens (use as aparências da sua coleção).",
+      "npcs": [
+        "Fyrenz Vishonar"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        48,
+        84.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/forever/pt/npc=270581"
+      ],
+      "verificado": true
+    },
+    {
+      "id": "ventobravo-correio-58",
+      "categoria": "correio",
+      "grupo": "comercio",
+      "titulo": "Caixa de correio",
+      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
+      "npcs": [
+        "Caixa de Correio"
+      ],
+      "cidade": "Ventobravo",
+      "zonaId": "ventobravo",
+      "uiMapId": 1453,
+      "coords": [
+        61.7,
+        70.5
+      ],
+      "fonte": [
+        "https://www.wowhead.com/forever/pt/object=32349"
       ],
       "verificado": true
     },
@@ -2580,74 +2585,11 @@
       "zonaId": "ventobravo",
       "uiMapId": 1453,
       "coords": [
-        22.2,
-        57.5
+        61.8,
+        76
       ],
       "fonte": [
-        "https://www.wowhead.com/classic/pt/object=32349"
-      ],
-      "verificado": true
-    },
-    {
-      "id": "ventobravo-correio-60",
-      "categoria": "correio",
-      "grupo": "comercio",
-      "titulo": "Caixa de correio",
-      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
-      "npcs": [
-        "Caixa de Correio"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        39.9,
-        84.4
-      ],
-      "fonte": [
-        "https://www.wowhead.com/classic/pt/object=32349"
-      ],
-      "verificado": true
-    },
-    {
-      "id": "ventobravo-correio-61",
-      "categoria": "correio",
-      "grupo": "comercio",
-      "titulo": "Caixa de correio",
-      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
-      "npcs": [
-        "Caixa de Correio"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        54.5,
-        66.5
-      ],
-      "fonte": [
-        "https://www.wowhead.com/classic/pt/object=32349"
-      ],
-      "verificado": true
-    },
-    {
-      "id": "ventobravo-correio-62",
-      "categoria": "correio",
-      "grupo": "comercio",
-      "titulo": "Caixa de correio",
-      "descricao": "Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.",
-      "npcs": [
-        "Caixa de Correio"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        70.9,
-        40.4
-      ],
-      "fonte": [
-        "https://www.wowhead.com/classic/pt/object=32349"
+        "https://www.wowhead.com/forever/pt/object=32349"
       ],
       "verificado": true
     },
@@ -6288,32 +6230,6 @@
         "https://www.wowhead.com/classic/pt/object=32349"
       ],
       "verificado": true
-    },
-    {
-      "id": "ventobravo-transmog-1",
-      "categoria": "transmog",
-      "grupo": "comercio",
-      "titulo": "Transmogrificador",
-      "descricao": "Aplica as aparências que você tem (como as do pacote) na sua roupa. Do WoW Forever.",
-      "npcs": [
-        "Fyrenz Vishonar"
-      ],
-      "cidade": "Ventobravo",
-      "zonaId": "ventobravo",
-      "uiMapId": 1453,
-      "coords": [
-        48,
-        84
-      ],
-      "fonte": [
-        "https://www.warcrafttavern.com/forever/guides/transmog/",
-        "https://www.method.gg/wow-forever/how-transmog-works-in-wow-forever-transmogrifier-locations-situations-and-more"
-      ],
-      "verificado": false,
-      "naoVerificado": [
-        "coordenadas: vêm de guia (Warcraft Tavern), não do Wowhead; o Rafa confere no jogo"
-      ],
-      "manual": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo Sacerdote, Aliança), no servidor **WoW Forever**. Tem um mapa mental interativo das quests e um coach que evita erros de iniciante. Roda no PC do Rafa (Windows), em `http://127.0.0.1:4747`, e funciona offline. Opcional: **Nuvem e dupla** (Supabase) manda uma cópia do progresso para jogar com o amigo.
 
-**Versão do jogo:** o conteúdo de quests é o **Classic**. A prova é que "Cerveja Tremeluz" (Shimmer Stout, q413) existe no servidor, e ela foi removida no Cataclysm. O servidor permite Sacerdote gnomo, o que não existe no Classic original. Todos os dados vêm do Wowhead **Classic**.
+**Versão do jogo:** o conteúdo de quests é o **Classic**. A prova é que "Cerveja Tremeluz" (Shimmer Stout, q413) existe no servidor, e ela foi removida no Cataclysm. O servidor permite Sacerdote gnomo, o que não existe no Classic original. Todos os dados vêm do Wowhead **Classic**. **Exceção: coordenadas em Ventobravo** vêm do Wowhead **Forever** (`/forever/`), porque o mapa da cidade no servidor é diferente (veja `docs/DADOS.md`).
 
 ## Stack
 - Node 20+ (o PC tem o 24) + TypeScript 6
@@ -25,7 +25,7 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 | `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
 | `npm run conferir:wowhead [-- zona ...]` | Confirma nome, objetivo e NPCs em PT-BR de cada quest no Wowhead Classic |
 | `npm run achar -- "Nome da quest"` | Acha a quest no Wowhead (PT ou EN) e diz se já está no mapa |
-| `npm run servicos:buscar` | Refaz `data/meta/servicos-cidades.json` (NPCs de serviço das cidades) no Wowhead Classic |
+| `npm run servicos:buscar` | Refaz `data/meta/servicos-cidades.json` (NPCs de serviço das cidades) no Wowhead Classic (Ventobravo: seção Forever) |
 
 **Fluxo combinado:** o Rafa manda print das quests que não aparecem no mapa. Use `npm run achar` para identificá-las e encaixe no JSON da zona, seguindo `docs/DADOS.md`.
 

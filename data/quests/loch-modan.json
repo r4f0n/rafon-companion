@@ -1412,8 +1412,8 @@
       "nomeEn": "Furen Longbeard",
       "zona": "Ventobravo",
       "coords": [
-        58.09,
-        16.53
+        64.5,
+        37.4
       ]
     },
     "preRequisitos": [
@@ -1435,7 +1435,8 @@
       "https://nether.wowhead.com/classic/pt/tooltip/quest/1338",
       "https://classicdb.ch/?quest=1338",
       "https://www.wowhead.com/classic/pt/npc=1343",
-      "https://www.wowhead.com/classic/pt/npc=5413"
+      "https://www.wowhead.com/classic/pt/npc=5413",
+      "https://nether.wowhead.com/forever/pt/tooltip/npc/5413"
     ],
     "verificado": true,
     "naoVerificado": [

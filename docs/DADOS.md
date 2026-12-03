@@ -10,7 +10,7 @@
 | `data/meta/sacerdote-magias.json` | Magias do treinador por nível (`DadosMagias`). Os custos ainda estão `null` (⚠️ não confirmados) |
 | `data/meta/sacerdote-talentos.json` | Talentos **do WoW Forever** (lidos do jogo pelo addon 1.30: nó `no`, linha, coluna, máximo, o que libera e a descrição que o jogo mostrou), build solo de Sombra ponto a ponto (sugestão, ⚠️ sem guia oficial), build de cura e custo de reset (`DadosTalentos`). Os talentos do Forever **não são os do Classic** (ex.: Especialização em Varinha vai até 2) |
 | `data/meta/guia-regiao.json` | Pontos de voo, estalagens (Pedra de Regresso), profissões e dicas de ouro (`GuiaRegiao`) |
-| `data/meta/servicos-cidades.json` | **Serviços das cidades** (`ServicosCidades`): leilão, banco, correio, conserto, reagentes, varinhas, roupas de tecido, comida, vendedores, treinadores de classe e de profissão, mestre de armas, montaria, voo, estalagem, estábulo, guilda e mestre de batalha. Um item por pino: `categoria`, `grupo` (filtro do addon), `titulo` (o que é), `descricao` (o que faz), `npcs` (nomes PT-BR juntos no mesmo lugar), `uiMapId`, `coords` e `fonte`. **Gerado por `npm run servicos:buscar`** (veja abaixo). Itens com `manual: true` (ex.: Transmogrificador do WoW Forever, que não existe no Classic) só entram com a posição que o Rafa confirmar no jogo e a busca não apaga |
+| `data/meta/servicos-cidades.json` | **Serviços das cidades** (`ServicosCidades`): leilão, banco, correio, conserto, reagentes, varinhas, roupas de tecido, comida, vendedores, treinadores de classe e de profissão, mestre de armas, montaria, voo, estalagem, estábulo, guilda e mestre de batalha. Um item por pino: `categoria`, `grupo` (filtro do addon), `titulo` (o que é), `descricao` (o que faz), `npcs` (nomes PT-BR juntos no mesmo lugar), `uiMapId`, `coords` e `fonte`. **Gerado por `npm run servicos:buscar`** (veja abaixo). Itens com `manual: true` (posição de guia ou que o Rafa confirmou no jogo) a busca não apaga, a não ser que o Wowhead passe a trazer o mesmo serviço na mesma cidade (foi o que aconteceu com o Transmogrificador) |
 | `data/meta/npcs-pt.json` | Cache do conferidor: nome EN do NPC → id do Wowhead + nome PT-BR oficial |
 | `%APPDATA%\RafonCompanion\progresso.json` | Progresso do usuário (tipo `EstadoSalvo`) |
 | `%APPDATA%\RafonCompanion\backups\` | Cópia diária automática (últimas 14) |
@@ -55,8 +55,11 @@
   - as **coordenadas** vêm do tooltip do NPC (`nether.wowhead.com`, campo `map`); só entra NPC que está na própria zona;
   - **"Pode consertar"** vem da página do NPC (só é aberta para vendedores);
   - o **uiMapID** vem do mapa das caixas de correio (objeto 32349), que traz o número que o jogo usa.
+- **Ventobravo usa a seção WoW Forever do Wowhead** (`secao: 'forever'` em `ZONAS`). O mapa de Ventobravo do servidor tem outro tamanho, então as coordenadas do Classic ficam deslocadas no jogo (banco: 57,72 no Classic e 64,80 no Forever). O Wowhead Forever ainda guarda pontos velhos do Classic junto com os novos: o script tira os pontos iguais aos do Classic e fica só com o que foi visto no Forever. NPC que o Forever não conhece fica de fora. As outras zonas foram conferidas e são iguais nas duas seções. O `validar:dados` dá erro se um pino de Ventobravo não tiver fonte `/forever/`.
+- **Qualquer coordenada em Ventobravo** (quest, voo, guia) tem que vir do Wowhead Forever (`nether.wowhead.com/forever/pt/tooltip/npc/ID`), não do Classic.
 - NPCs do mesmo serviço a menos de 3% do mapa viram **um pino só** (ex.: os 3 leiloeiros lado a lado).
-- O Wowhead bloqueia quem pede rápido demais: o script vai devagar e guarda tudo em `%TEMP%afon-wowhead-cache`. Se parar no meio, é só rodar de novo.
+- O Wowhead bloqueia quem pede rápido demais: o script vai devagar e guarda tudo em `%TEMP%
+afon-wowhead-cache`. Se parar no meio, é só rodar de novo.
 
 ## Regras de verificação
 - **Nunca inventar.** Na dúvida, use `null` e liste em `naoVerificado`.

@@ -1,4 +1,4 @@
-// Busca no Wowhead Classic os NPCs de serviço das cidades (leilão, banco, correio, treinadores...)
+// Busca no Wowhead Classic (Ventobravo: seção WoW Forever) os NPCs de serviço das cidades (leilão, banco, correio, treinadores...)
 // e grava data/meta/servicos-cidades.json com nome PT-BR, função e coordenadas de cada um.
 // Uso: npm run servicos:buscar
 // Nada é inventado: a função vem da "etiqueta" do NPC no Wowhead, as coordenadas vêm do mapa
@@ -10,10 +10,18 @@ import type { CategoriaServico, GrupoServico, ServicoCidade, ServicosCidades } f
 
 const SAIDA = path.join(process.cwd(), 'data', 'meta', 'servicos-cidades.json');
 
+/**
+ * Seção do Wowhead de onde vêm as coordenadas. Quase tudo usa a Classic. Ventobravo usa a do
+ * WoW Forever: o servidor tem um mapa de Ventobravo de outro tamanho, então as coordenadas do
+ * Classic ficam deslocadas no mapa do jogo (banco 57,72 no Classic = 64,80 no Forever).
+ * As outras zonas foram conferidas e são iguais nas duas seções.
+ */
+type Secao = 'classic' | 'forever';
+
 /** Zonas (id de zona do Wowhead Classic). As vilas entram pela zona onde ficam. */
-const ZONAS: { id: string; nome: string; zona: number; onde: string }[] = [
+const ZONAS: { id: string; nome: string; zona: number; onde: string; secao?: Secao }[] = [
   { id: 'altaforja', nome: 'Altaforja', zona: 1537, onde: 'cidade' },
-  { id: 'ventobravo', nome: 'Ventobravo', zona: 1519, onde: 'cidade' },
+  { id: 'ventobravo', nome: 'Ventobravo', zona: 1519, onde: 'cidade', secao: 'forever' },
   { id: 'darnassus', nome: 'Darnassus', zona: 1657, onde: 'cidade' },
   { id: 'dun-morogh', nome: 'Dun Morogh', zona: 1, onde: 'Kharanos e vilas' },
   { id: 'loch-modan', nome: 'Loch Modan', zona: 38, onde: 'Thelsamar e vilas' },
@@ -81,6 +89,7 @@ function classificar(nome: string, tag: string | undefined): Classificado | null
   if (t === 'Varinhas') return { categoria: 'varinhas', titulo: 'Varinhas', descricao: 'Vende varinhas (arma que Sacerdote usa).' };
   if (t === 'Vestes' || t === 'Armaduras de Tecido') return { categoria: 'tecido', titulo: 'Roupas de tecido', descricao: 'Vende armadura de tecido (a que Sacerdote veste).' };
   if (COMIDA.includes(t)) return { categoria: 'comida', titulo: 'Comida e bebida', descricao: `${t}: comida e bebida para recuperar vida e mana.` };
+  if (/^Transmogrificador(a)?$/.test(t)) return { categoria: 'transmog', titulo: 'Transmogrificador', descricao: 'Muda a aparência dos seus itens (use as aparências da sua coleção).' };
   if (VENDEDOR.includes(t)) return { categoria: 'vendedor', titulo: 'Vendedor', descricao: `Vende: ${t}.` };
   return null;
 }
@@ -90,7 +99,8 @@ const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Cache em disco (pasta temporária do Windows): se o Wowhead bloquear no meio, rodar de novo retoma de onde parou
 const CACHE = path.join(os.tmpdir(), 'rafon-wowhead-cache');
 fs.mkdirSync(CACHE, { recursive: true });
-async function pagina(url: string, pausa = 2500): Promise<string> {
+/** `seNaoExistir`: o que devolver quando o Wowhead diz 404 (ex.: NPC que não está na seção Forever) */
+async function pagina(url: string, pausa = 2500, seNaoExistir?: string): Promise<string> {
   const arquivo = path.join(CACHE, url.replace(/[^a-z0-9]+/gi, '_') + '.html');
   if (fs.existsSync(arquivo)) return fs.readFileSync(arquivo, 'utf8');
   for (let tentativa = 1; tentativa <= 5; tentativa++) {
@@ -101,6 +111,10 @@ async function pagina(url: string, pausa = 2500): Promise<string> {
         fs.writeFileSync(arquivo, html, 'utf8');
         await espera(pausa); // devagar para o Wowhead não bloquear
         return html;
+      }
+      if (r.status === 404 && seNaoExistir !== undefined) {
+        fs.writeFileSync(arquivo, seNaoExistir, 'utf8');
+        return seNaoExistir;
       }
       console.log(`  Wowhead respondeu ${r.status}; esperando ${tentativa} min...`);
     } catch {
@@ -113,8 +127,24 @@ async function pagina(url: string, pausa = 2500): Promise<string> {
 
 /** Tooltip do Wowhead (nome, etiqueta e coordenadas). Servidor separado, bem mais leve que a página. */
 interface Tooltip { name?: string; map?: { zone: number; coords: Record<string, [number, number][]> } }
-async function tooltip(tipo: 'npc' | 'object', id: number): Promise<Tooltip> {
-  return JSON.parse(await pagina(`https://nether.wowhead.com/classic/pt/tooltip/${tipo}/${id}`, 300)) as Tooltip;
+async function tooltip(tipo: 'npc' | 'object', id: number, secao: Secao = 'classic'): Promise<Tooltip> {
+  return JSON.parse(await pagina(`https://nether.wowhead.com/${secao}/pt/tooltip/${tipo}/${id}`, 300, '{}')) as Tooltip;
+}
+
+/**
+ * O Wowhead Forever ainda guarda alguns pontos antigos do Classic junto com os novos.
+ * Tira da lista os pontos que são iguais aos do Classic: sobra só o que foi visto no Forever.
+ */
+const MESMO_PONTO = 0.5; // % do mapa
+function semPontosDoClassic(pontos: [number, number][], classic: [number, number][]): [number, number][] {
+  return pontos.filter((p) => !classic.some((c) => dist(p, c) < MESMO_PONTO));
+}
+function tooltipSoForever(forever: Tooltip, classic: Tooltip): Tooltip {
+  if (!forever.map) return forever;
+  const velhos = Object.values(classic.map?.coords ?? {}).flat();
+  const coords: Record<string, [number, number][]> = {};
+  for (const [k, v] of Object.entries(forever.map.coords ?? {})) coords[k] = semPontosDoClassic(v ?? [], velhos);
+  return { ...forever, map: { ...forever.map, coords } };
 }
 
 interface NpcLista { id: number; name: string; tag?: string; react?: (number | null)[] }
@@ -171,14 +201,18 @@ function juntar(pontos: Ponto[], zona: (typeof ZONAS)[number]): ServicoCidade[] 
   });
 }
 
-async function buscarZona(zona: (typeof ZONAS)[number], correio: Record<string, Mapa[]>): Promise<ServicoCidade[]> {
+type Correio = Record<Secao, Record<string, Mapa[]>>;
+
+async function buscarZona(zona: (typeof ZONAS)[number], correios: Correio): Promise<ServicoCidade[]> {
+  const secao: Secao = zona.secao ?? 'classic';
+  const correio = correios[secao];
   // uiMapID da zona: vem do mapa das caixas de correio (a página do Wowhead traz o número que o jogo usa)
   const uiMapId = correio[String(zona.zona)]?.[0]?.uiMapId;
   if (!uiMapId) {
     console.log(`${zona.nome}: sem uiMapId no Wowhead, fica de fora`);
     return [];
   }
-  const html = await pagina(`https://www.wowhead.com/classic/pt/zone=${zona.zona}`);
+  const html = await pagina(`https://www.wowhead.com/${secao}/pt/zone=${zona.zona}`);
   const npcs = listaDaZona(html, 'npcs').filter((n) => n.react?.[0] === 1); // amigável para a Aliança
   const pontos: Ponto[] = [];
   let lidos = 0;
@@ -186,12 +220,14 @@ async function buscarZona(zona: (typeof ZONAS)[number], correio: Record<string, 
     const c = classificar(n.name, n.tag);
     const talvezConserta = n.tag ? TALVEZ_CONSERTA.test(n.tag) : false;
     if (!c && !talvezConserta) continue;
-    const url = `https://www.wowhead.com/classic/pt/npc=${n.id}`;
-    const onde = pontoNaZona(await tooltip('npc', n.id), zona.zona, uiMapId);
+    const url = `https://www.wowhead.com/${secao}/pt/npc=${n.id}`;
+    const t = secao === 'forever' ? tooltipSoForever(await tooltip('npc', n.id, 'forever'), await tooltip('npc', n.id)) : await tooltip('npc', n.id);
+    const onde = pontoNaZona(t, zona.zona, uiMapId);
     lidos++;
     if (!onde) continue; // sem coordenada no Wowhead: fica de fora (não inventa)
     // "Pode consertar" só aparece na página do NPC: abre só a dos vendedores
-    const conserta = talvezConserta ? (await pagina(url)).includes('Pode consertar') : false;
+    // (página Classic: o NPC é o mesmo, e ela já fica guardada no cache)
+    const conserta = talvezConserta ? (await pagina(`https://www.wowhead.com/classic/pt/npc=${n.id}`)).includes('Pode consertar') : false;
     const base = { nome: n.name, tag: n.tag ?? null, xy: onde.xy, uiMapId: onde.uiMapId, fonte: url };
     if (conserta) {
       pontos.push({ ...base, categoria: 'conserto', titulo: 'Conserto', descricao: `Conserta seu equipamento. Vende: ${n.tag ?? 'itens'}.` });
@@ -202,9 +238,10 @@ async function buscarZona(zona: (typeof ZONAS)[number], correio: Record<string, 
     }
   }
   // Caixas de correio da zona
-  const urlCorreio = `https://www.wowhead.com/classic/pt/object=${CAIXA_DE_CORREIO}`;
+  const urlCorreio = `https://www.wowhead.com/${secao}/pt/object=${CAIXA_DE_CORREIO}`;
+  const velhos = secao === 'forever' ? (correios.classic[String(zona.zona)] ?? []).flatMap((m) => m.coords ?? []) : [];
   for (const m of correio[String(zona.zona)] ?? []) {
-    for (const xy of m.coords ?? []) {
+    for (const xy of semPontosDoClassic(m.coords ?? [], velhos)) {
       pontos.push({ nome: 'Caixa de Correio', tag: null, xy, uiMapId: m.uiMapId, fonte: urlCorreio, categoria: 'correio', titulo: 'Caixa de correio', descricao: 'Mande e receba cartas, itens e dinheiro. O que você vende no leilão chega aqui.' });
     }
   }
@@ -212,18 +249,24 @@ async function buscarZona(zona: (typeof ZONAS)[number], correio: Record<string, 
   return juntar(pontos, zona);
 }
 
-const correio = mapaDaPagina(await pagina(`https://www.wowhead.com/classic/pt/object=${CAIXA_DE_CORREIO}`));
+const correios: Correio = {
+  classic: mapaDaPagina(await pagina(`https://www.wowhead.com/classic/pt/object=${CAIXA_DE_CORREIO}`)),
+  forever: mapaDaPagina(await pagina(`https://www.wowhead.com/forever/pt/object=${CAIXA_DE_CORREIO}`)),
+};
 const servicos: ServicoCidade[] = [];
-for (const z of ZONAS) servicos.push(...(await buscarZona(z, correio)));
+for (const z of ZONAS) servicos.push(...(await buscarZona(z, correios)));
 
-// O Transmogrificador é do WoW Forever (não existe no Classic): só entra com a posição que o Rafa confirmar no jogo.
+// Pinos manuais (dados de guias) ficam, a não ser que o Wowhead já traga o mesmo serviço na mesma cidade
 const anterior: ServicosCidades | null = fs.existsSync(SAIDA) ? JSON.parse(fs.readFileSync(SAIDA, 'utf8')) : null;
-const manuais = (anterior?.servicos ?? []).filter((s) => s.manual);
+const manuais = (anterior?.servicos ?? []).filter((s) => s.manual && !servicos.some((a) => a.zonaId === s.zonaId && a.categoria === s.categoria));
 servicos.push(...manuais);
 
 const saida: ServicosCidades = {
   atualizadoEm: new Date().toISOString().slice(0, 10),
-  fonte: ['https://www.wowhead.com/classic/pt (lista de NPCs de cada zona + mapa da página de cada NPC)'],
+  fonte: [
+    'https://www.wowhead.com/classic/pt (lista de NPCs de cada zona + mapa da página de cada NPC)',
+    'https://www.wowhead.com/forever/pt (Ventobravo: o mapa do WoW Forever é diferente)',
+  ],
   zonas: ZONAS.map((z) => ({ id: z.id, nome: z.nome, onde: z.onde, zonaWowhead: z.zona })),
   servicos,
 };
