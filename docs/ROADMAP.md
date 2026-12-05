@@ -80,6 +80,7 @@
 - ✅ Fase 1: gerenciador de addons (app 0.7.0): pasta do WoW com Procurar, versão do cliente, lista com Interface diferente em amarelo, instalar .zip com backup, desativar/reativar/remover sem apagar, aviso de WoW aberto, link do Auctionator (CurseForge, versão Forever)
 - ✅ Fase 2 (addon 1.34.0, app 0.8.0): card "Mochila e leilão" na tela Personagem com os preços do Auctionator (só leitura), leilão x vendedor, "Vale leiloar" / "Vende no vendedor", última varredura com aviso de mais de 3 dias. Formato do arquivo conferido no código do Auctionator 358
 - ✅ Seta segue a quest clicada na lista de missões do jogo, inclusive fora do roteiro, com aviso quando o jogo não informa o caminho (addon 1.35.0, app 0.8.1). ⚠️ Confirmar no jogo se o clique dispara o aviso de quest acompanhada
+- ✅ Quest selecionada no Mapa e Registro de Missões: seta diz o mapa (e o continente) e depois o lugar; o mapa troca para o da quest com pino dourado; entrada de masmorra quando o jogo informa; corrigido o erro da velocidade "secreta" na seta (addon 1.36.0, app 0.8.2). ⚠️ Conferir no diagnóstico quais APIs de mapa o WoW Forever tem
 - ⚠️ Pendente: confirmar no jogo a conta do depósito do leilão no WoW Forever (hoje é estimativa: 15% do vendedor, mínimo 1 prata)
 
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)

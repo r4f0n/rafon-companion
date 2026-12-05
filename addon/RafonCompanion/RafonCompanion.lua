@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.35.0"
+RC.VERSAO = "1.36.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -393,9 +393,11 @@ function RC.sondarApi()
     "GetNumFactions", "GetFactionInfo", "GetNumSkillLines", "GetSkillLineInfo", "GetProfessions", "GetItemStats",
     "GetContainerNumFreeSlots", "GetBindLocation", "GetPlayerFacing", "NumTaxiNodes", "TooltipDataProcessor",
     "issecretvalue", "canaccessvalue", "UnitHealthPercent", "UnitPowerPercent", "UnitHealthMissing",
+    -- 1.36: mapa da quest selecionada
+    "GetQuestUiMapID", "QuestMapFrame_ShowQuestDetails", "GetUnitSpeed",
   }
   local mods = {
-    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint", "GetQuestTagInfo" },
+    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint", "GetQuestTagInfo", "GetSelectedQuest" },
     -- 1.35: quest acompanhada (clique na lista de missões do jogo)
     C_SuperTrack = { "GetSuperTrackedQuestID", "SetSuperTrackedQuestID" },
     C_Spell = { "GetSpellName", "GetSpellInfo" },
@@ -403,7 +405,8 @@ function RC.sondarApi()
     C_Reputation = { "GetNumFactions", "GetFactionDataByIndex" },
     C_Container = { "GetContainerNumFreeSlots", "GetContainerItemID", "GetContainerItemInfo" },
     C_Item = { "GetItemInfo", "GetItemStats" },
-    C_Map = { "GetBestMapForUnit", "GetPlayerMapPosition", "GetWorldPosFromMapPos" },
+    C_Map = { "GetBestMapForUnit", "GetPlayerMapPosition", "GetWorldPosFromMapPos", "GetMapInfo", "GetMapChildrenInfo" },
+    C_EncounterJournal = { "GetDungeonEntrancesForMap" },
     C_SpecializationInfo = { "GetTalentInfo", "GetSpecialization" },
     C_ClassTalents = { "GetActiveConfigID" },
     C_Traits = { "GetConfigInfo", "GetTreeNodes", "GetNodeInfo", "GetEntryInfo", "GetDefinitionInfo", "GetTreeCurrencyInfo" },
@@ -520,6 +523,7 @@ local function diagnostico()
     tocJogo = toc,
     api = RC.sondarApi and RC.sondarApi() or nil,
     eventosIgnorados = RC.eventosIgnorados,
+    buscaQuest = RC.ultimaBuscaQuest, -- 1.36: como o addon achou o mapa da última quest escolhida
     temDados = RafonCompanionDados ~= nil,
     quando = time(),
   }

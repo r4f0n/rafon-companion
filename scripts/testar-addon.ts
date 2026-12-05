@@ -1243,6 +1243,104 @@ rodar(
 ok(json<boolean>('RafonCompanion.sondarApi()["C_SuperTrack"] ~= nil') === true, 'diagnóstico anota se o jogo tem C_SuperTrack');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.36.0 (quest selecionada no mapa: qual mapa e onde):');
+rodar(
+  `
+  _AGORA = (_AGORA or 1000) + 1000
+  _CMAP_ANTES = { GetMapInfo = C_Map.GetMapInfo, GetMapChildrenInfo = C_Map.GetMapChildrenInfo, GetWorldPosFromMapPos = C_Map.GetWorldPosFromMapPos }
+  _WMF_ANTES = { GetMapID = WorldMapFrame.GetMapID, SetMapID = WorldMapFrame.SetMapID }
+  _QOM_ANTES = C_QuestLog.GetQuestsOnMap
+  -- Mapas como o jogo informa: Mundo > continentes > zonas; a masmorra fica "dentro" de Vale Gris
+  _MAPAS = {
+    [947] = { mapID = 947, name = "Azeroth", mapType = 1, parentMapID = 0 },
+    [1414] = { mapID = 1414, name = "Kalimdor", mapType = 2, parentMapID = 947 },
+    [1415] = { mapID = 1415, name = "Reinos do Leste", mapType = 2, parentMapID = 947 },
+    [1432] = { mapID = 1432, name = "Loch Modan", mapType = 3, parentMapID = 1415 },
+    [1439] = { mapID = 1439, name = "Costa Negra", mapType = 3, parentMapID = 1414 },
+    [1440] = { mapID = 1440, name = "Vale Gris", mapType = 3, parentMapID = 1414 },
+    [221] = { mapID = 221, name = "Profundezas Negras", mapType = 4, parentMapID = 1440 },
+  }
+  C_Map.GetMapInfo = function(m) return _MAPAS[m] end
+  C_Map.GetMapChildrenInfo = function(m, tipo, todos)
+    local r = {}
+    for _, i in pairs(_MAPAS) do if i.mapID ~= m and (todos or i.parentMapID == m) then r[#r + 1] = i end end
+    return r
+  end
+  local function continente(m) local i = _MAPAS[m] while i and i.mapType ~= 2 do i = _MAPAS[i.parentMapID] end return i and i.mapID or 0 end
+  C_Map.GetWorldPosFromMapPos = function(m, v) local x, y = v:GetXY() return continente(m), CreateVector2D((1 - y) * 3000, (1 - x) * 2000) end
+  C_EncounterJournal = { GetDungeonEntrancesForMap = function(m) if m == 1440 then return { { name = "Profundezas Negras", position = CreateVector2D(0.14, 0.14) } } end return {} end }
+  _MAPA_ABERTO, _TROCOU_MAPA = 1432, nil
+  WorldMapFrame.GetMapID = function() return _MAPA_ABERTO end
+  WorldMapFrame.SetMapID = function(self, m) _MAPA_ABERTO, _TROCOU_MAPA = m, m end
+  _SELECIONADA = 416
+  C_QuestLog.GetSelectedQuest = function() return _SELECIONADA end
+  C_QuestLog.GetQuestsOnMap = function(m) if m == 1432 then return { { questID = 416, x = 0.36, y = 0.40 } } end return {} end
+  _QL_N, _QL_INFO, _DQ_ANTES = C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo, RafonCompanion.diarioDeQuests
+  RafonCompanion.diarioDeQuests = _DIARIO_SALVO
+  local LISTA = {
+    { title = "Loch Modan", isHeader = true },
+    { title = "Caça ao rato", questID = 416, level = 11, isHeader = false },
+    { title = "Profundezas Negras", isHeader = true },
+    { title = "Conhecimento nas Profundezas", questID = 971, level = 23, isHeader = false },
+  }
+  C_QuestLog.GetNumQuestLogEntries = function() return #LISTA end
+  C_QuestLog.GetInfo = function(i) return LISTA[i] end
+  RafonCompanion.esquecerMapas()
+  RafonCompanion.conferirQuestSelecionada() -- abriu o mapa: só anota a que já estava selecionada
+`,
+  'preparar 1.36',
+);
+ok(json<boolean>('RafonCompanion.alvoInfo().manual') === false, 'abrir o mapa com uma quest já selecionada não troca a seta sozinho');
+rodar(`_SELECIONADA = 971 RafonCompanion.conferirQuestSelecionada() RafonCompanion.atualizarSeta()`, 'selecionar masmorra');
+ok(json<number>('RafonCompanion.alvoInfo().id') === 971, 'selecionar a quest na lista do mapa do jogo troca a seta para ela');
+ok(
+  json<string>('RafonCompanion.mapaDaQuest(971).nome') === 'Vale Gris' && json<string>('RafonCompanion.mapaDaQuest(971).masmorra') === 'Profundezas Negras' && json<string>('RafonCompanion.ultimaBuscaQuest.origem') === 'nome',
+  'masmorra "Profundezas Negras" (cabeçalho da lista): acha o mapa de fora, Vale Gris',
+);
+ok(json<number>('RafonCompanion.alvoInfo().l.x') === 14 && json<string>('RafonCompanion.alvoInfo().l.n') === 'Entrada: Profundezas Negras', 'o lugar dentro do mapa é a entrada da masmorra que o jogo marca');
+ok(
+  semCor(json<string>('RafonCompanion.seta.texto._texto')) === 'Mapa: Vale Gris (Kalimdor)' && semCor(json<string>('RafonCompanion.seta.info._texto')) === 'Fica em outro continente',
+  'em outro continente: a seta diz primeiro em qual mapa fica ("Mapa: Vale Gris (Kalimdor)")',
+);
+ok(json<number>('_TROCOU_MAPA') === 1440, 'o mapa do jogo troca para o mapa da quest (Vale Gris)');
+ok(json<boolean>('RafonCompanion.pinoAlvoVisivel') === true, 'pino dourado no lugar da quest, no mapa');
+rodar(
+  `_POS.mapa = 1439 _AGORA = _AGORA + 5
+   GetUnitSpeed = function() return 3.5 end
+   issecretvalue = function(v) return v == 3.5 end -- velocidade "secreta": não pode comparar
+   RafonCompanion.atualizarSeta()`,
+  'mesmo continente',
+);
+ok(/\d+ jardas/.test(semCor(json<string>('RafonCompanion.seta.texto._texto'))), 'no mesmo continente: a seta aponta e mostra a distância');
+ok(semCor(json<string>('RafonCompanion.seta.info._texto')).startsWith('Mapa: Vale Gris'), 'e avisa que o lugar fica em outro mapa (Vale Gris)');
+ok(semCor(json<string>('RafonCompanion.seta.info._texto')).includes('~2 min andando'), 'velocidade "secreta" não dá erro: usa ~7 jardas/s');
+rodar(`C_EncounterJournal = nil RafonCompanion.esquecerMapas() RafonCompanion.atualizarSeta()`, 'sem entrada');
+ok(
+  json<boolean>('RafonCompanion.alvoInfo().l == nil') === true &&
+    semCor(json<string>('RafonCompanion.seta.texto._texto')) === 'Mapa: Vale Gris (Kalimdor)' &&
+    semCor(json<string>('RafonCompanion.seta.info._texto')).includes('não marcou a entrada'),
+  'sem a entrada informada: mostra o mapa e avisa que o jogo não marcou a entrada',
+);
+rodar(`GetQuestUiMapID = function(id) if id == 971 then return 1440 end end RafonCompanion.esquecerMapas() RafonCompanion.mapaDaQuest(971)`, 'jogo informa');
+ok(json<string>('RafonCompanion.ultimaBuscaQuest.origem') === 'jogo', 'quando o jogo informa o mapa da quest, usa o do jogo primeiro');
+rodar(`C_QuestLog.GetQuestsOnMap = function(m) if m == 1440 then return { { questID = 971, x = 0.5, y = 0.6 } } end return {} end`, 'objetivo no mapa da quest');
+ok(json<number>('RafonCompanion.posicaoDoObjetivo(971).m') === 1440 && json<number>('RafonCompanion.posicaoDoObjetivo(971).y') === 60, 'procura a área do objetivo no mapa da quest, não só no mapa onde você está');
+rodar(`_SELECIONADA = 416 WorldMapFrame.IsShown = function() return false end RafonCompanion.conferirQuestSelecionada()`, 'mapa fechado');
+ok(json<number>('RafonCompanion.alvoInfo().id') === 971, 'com o mapa fechado, a seleção não é seguida');
+rodar(
+  `WorldMapFrame.IsShown = function() return true end
+   RafonCompanion.seguirQuestDoJogo(0)
+   _POS.mapa = 1432 GetQuestUiMapID = nil GetUnitSpeed = nil issecretvalue = nil C_QuestLog.GetSelectedQuest = nil
+   C_Map.GetMapInfo, C_Map.GetMapChildrenInfo, C_Map.GetWorldPosFromMapPos = _CMAP_ANTES.GetMapInfo, _CMAP_ANTES.GetMapChildrenInfo, _CMAP_ANTES.GetWorldPosFromMapPos
+   WorldMapFrame.GetMapID, WorldMapFrame.SetMapID = _WMF_ANTES.GetMapID, _WMF_ANTES.SetMapID
+   C_QuestLog.GetQuestsOnMap = _QOM_ANTES
+   C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = _QL_N, _QL_INFO RafonCompanion.diarioDeQuests = _DQ_ANTES
+   RafonCompanion.esquecerMapas()`,
+  'limpa 1.36',
+);
+ok(json<boolean>('RafonCompanion.sondarApi()["C_QuestLog.GetSelectedQuest"] ~= nil and RafonCompanion.sondarApi()["GetQuestUiMapID"] ~= nil') === true, 'diagnóstico anota GetSelectedQuest e GetQuestUiMapID');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

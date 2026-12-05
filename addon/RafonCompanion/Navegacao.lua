@@ -53,24 +53,192 @@ end
 local alvoManual -- { id, tipo }
 
 --- Onde fica o objetivo de uma quest do diário, segundo o PRÓPRIO JOGO
---- (pontos de quest do mapa / próximo ponto do caminho). nil se o jogo não informar.
-function RC.posicaoDoObjetivo(id)
+--- (pontos de quest do mapa / próximo ponto do caminho / entrada da masmorra). nil se o jogo não informar.
+--- 1.36: procura também no mapa DA QUEST (não só no mapa onde você está).
+function RC.posicaoDoObjetivo(id, zona)
   if not (C_QuestLog and C_Map and C_Map.GetBestMapForUnit) then return nil end
   local mapa = C_Map.GetBestMapForUnit("player")
-  if mapa and C_QuestLog.GetQuestsOnMap then
-    for _, poi in ipairs(seguro("GetQuestsOnMap", C_QuestLog.GetQuestsOnMap, mapa) or {}) do
-      if poi.questID == id and poi.x and poi.y then
-        return { m = mapa, x = poi.x * 100, y = poi.y * 100, n = "objetivo", zn = (C_Map.GetMapInfo and C_Map.GetMapInfo(mapa) or {}).name }
+  local mq = RC.mapaDaQuest and RC.mapaDaQuest(id, zona)
+  local mapas = { mapa }
+  if mq and mq.m and mq.m ~= mapa then mapas[#mapas + 1] = mq.m end
+  if C_QuestLog.GetQuestsOnMap then
+    for _, m in ipairs(mapas) do
+      for _, poi in ipairs(seguro("GetQuestsOnMap", C_QuestLog.GetQuestsOnMap, m) or {}) do
+        if poi.questID == id and poi.x and poi.y then
+          return { m = m, x = poi.x * 100, y = poi.y * 100, n = "objetivo", zn = (RC.infoDoMapa(m) or {}).nome }
+        end
       end
     end
   end
   if C_QuestLog.GetNextWaypoint then
     local m, x, y = seguro("GetNextWaypoint", C_QuestLog.GetNextWaypoint, id)
     if m and x and y then
-      return { m = m, x = x * 100, y = y * 100, n = "próximo ponto", zn = (C_Map.GetMapInfo and (C_Map.GetMapInfo(m) or {}).name) or nil }
+      return { m = m, x = x * 100, y = y * 100, n = "próximo ponto", zn = (RC.infoDoMapa(m) or {}).nome }
+    end
+  end
+  if mq and mq.entrada then return mq.entrada end
+  return nil
+end
+
+-- ---------- 1.36: em qual MAPA fica a quest ----------
+-- Ordem: o jogo diz (GetQuestUiMapID) -> roteiro do app -> nome da zona da lista de missões
+-- procurado nos mapas do jogo. Masmorra: mostra o mapa da zona de fora e a entrada (se o jogo informar).
+local TIPO_MUNDO, TIPO_CONTINENTE, TIPO_ZONA, TIPO_MASMORRA = 1, 2, 3, 4
+if Enum and Enum.UIMapType then
+  TIPO_MUNDO = Enum.UIMapType.World or TIPO_MUNDO
+  TIPO_CONTINENTE = Enum.UIMapType.Continent or TIPO_CONTINENTE
+  TIPO_ZONA = Enum.UIMapType.Zone or TIPO_ZONA
+  TIPO_MASMORRA = Enum.UIMapType.Dungeon or TIPO_MASMORRA
+end
+local AZEROTH = 947 -- mapa do mundo inteiro (só é usado se o jogo confirmar que é o mapa "Mundo")
+
+local cacheInfoMapa = {}
+--- { id, nome, tipo, pai, continente } de um mapa do jogo (com cache)
+function RC.infoDoMapa(m)
+  if not (m and C_Map and C_Map.GetMapInfo) then return nil end
+  if cacheInfoMapa[m] ~= nil then return cacheInfoMapa[m] or nil end
+  local i = seguro("GetMapInfo", C_Map.GetMapInfo, m)
+  if type(i) ~= "table" or not i.name then
+    cacheInfoMapa[m] = false
+    return nil
+  end
+  local r = { id = m, nome = i.name, tipo = i.mapType, pai = i.parentMapID }
+  local p, n = i, 0
+  while p and n < 8 do
+    if p.mapType == TIPO_CONTINENTE then r.continente = p.name break end
+    if not p.parentMapID or p.parentMapID == 0 then break end
+    p = seguro("GetMapInfo", C_Map.GetMapInfo, p.parentMapID)
+    n = n + 1
+  end
+  cacheInfoMapa[m] = r
+  return r
+end
+
+--- "Vale Gris (Kalimdor)"; sem continente (ou igual ao nome) fica só o nome
+function RC.nomeComContinente(nome, continente)
+  if continente and continente ~= nome then return nome .. " (" .. continente .. ")" end
+  return nome
+end
+
+local function normalizar(s)
+  if type(s) ~= "string" then return nil end
+  return string.lower((s:gsub("^%s+", ""):gsub("%s+$", "")))
+end
+
+-- Índice nome -> mapa (montado uma vez, a partir do topo do mundo)
+local indiceMapas, zonasDoIndice
+local PRIORIDADE = { [TIPO_ZONA] = 1, [TIPO_MASMORRA] = 2, [TIPO_CONTINENTE] = 3 }
+local function montarIndice()
+  indiceMapas, zonasDoIndice = {}, {}
+  if not (C_Map and C_Map.GetMapChildrenInfo and C_Map.GetMapInfo and C_Map.GetBestMapForUnit) then return end
+  local raiz, n = C_Map.GetBestMapForUnit("player"), 0
+  while raiz and n < 10 do
+    local i = seguro("GetMapInfo", C_Map.GetMapInfo, raiz)
+    if not i or not i.parentMapID or i.parentMapID == 0 then break end
+    raiz, n = i.parentMapID, n + 1
+  end
+  local raizes = { raiz }
+  local ri = raiz and seguro("GetMapInfo", C_Map.GetMapInfo, raiz)
+  if not (ri and ri.mapType == TIPO_MUNDO) then
+    local az = seguro("GetMapInfo", C_Map.GetMapInfo, AZEROTH)
+    if az and az.mapType == TIPO_MUNDO then raizes[#raizes + 1] = AZEROTH end
+  end
+  for _, r in ipairs(raizes) do
+    for _, f in ipairs(seguro("GetMapChildrenInfo", C_Map.GetMapChildrenInfo, r, nil, true) or {}) do
+      local k = normalizar(f.name)
+      if k and f.mapID then
+        local atual = indiceMapas[k]
+        if not atual or (PRIORIDADE[f.mapType] or 9) < (PRIORIDADE[atual.mapType] or 9) then indiceMapas[k] = f end
+        if f.mapType == TIPO_ZONA then zonasDoIndice[#zonasDoIndice + 1] = f.mapID end
+      end
+    end
+  end
+end
+local function mapaPeloNome(nome)
+  if not indiceMapas or (next(indiceMapas) == nil) then montarIndice() end
+  return indiceMapas[normalizar(nome) or ""]
+end
+
+-- Entrada da masmorra (o jogo marca no mapa da zona de fora)
+local function entradaDaMasmorra(nome, pai)
+  if not (C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap) then return nil end
+  local alvo = normalizar(nome)
+  if not alvo then return nil end
+  local function procurar(m)
+    for _, e in ipairs(seguro("GetDungeonEntrancesForMap", C_EncounterJournal.GetDungeonEntrancesForMap, m) or {}) do
+      if normalizar(e.name) == alvo and e.position then
+        local x, y
+        if e.position.GetXY then x, y = e.position:GetXY() else x, y = e.position.x, e.position.y end
+        if x and y then return { m = m, x = x * 100, y = y * 100, n = "Entrada: " .. e.name, zn = (RC.infoDoMapa(m) or {}).nome } end
+      end
+    end
+  end
+  if pai and pai ~= 0 then
+    local e = procurar(pai)
+    if e then return e end
+  end
+  if not zonasDoIndice then montarIndice() end
+  for _, m in ipairs(zonasDoIndice or {}) do
+    if m ~= pai then
+      local e = procurar(m)
+      if e then return e end
     end
   end
   return nil
+end
+
+local cacheMapaQuest = {}
+function RC.esquecerMapas()
+  cacheMapaQuest, cacheInfoMapa, indiceMapas, zonasDoIndice = {}, {}, nil, nil
+end
+
+--- Mapa da quest: { m, nome, continente, origem = "jogo"|"roteiro"|"nome"|"entrada", masmorra?, entrada? } ou nil
+function RC.mapaDaQuest(id, zona)
+  if not id then return nil end
+  if cacheMapaQuest[id] ~= nil then return cacheMapaQuest[id] or nil end
+  if not zona then
+    for _, d in ipairs(RC.diarioDeQuests() or {}) do
+      if d.id == id then zona = d.zona break end
+    end
+  end
+  local r
+  local jogo = GetQuestUiMapID and seguro("GetQuestUiMapID", GetQuestUiMapID, id)
+  if type(jogo) == "number" and jogo > 0 then r = { m = jogo, origem = "jogo" } end
+  if not r then
+    local q = RC.questDoRoteiro(id)
+    local l = q and ((q.rc and q.rc.m and q.rc) or (q.da and q.da.m and q.da))
+    if l then r = { m = l.m, origem = "roteiro" } end
+  end
+  if not r and zona then
+    local f = mapaPeloNome(zona)
+    if f then r = { m = f.mapID, origem = "nome" } end
+  end
+  if r then
+    local i = RC.infoDoMapa(r.m)
+    if i and i.tipo == TIPO_MASMORRA then
+      r.masmorra = i.nome
+      r.entrada = entradaDaMasmorra(i.nome, i.pai)
+      if r.entrada then r.m = r.entrada.m elseif i.pai and i.pai ~= 0 then r.m = i.pai end
+    end
+  elseif zona then
+    -- masmorra sem mapa próprio: procura a entrada pelo nome nas zonas do jogo
+    local e = entradaDaMasmorra(zona, nil)
+    if e then r = { m = e.m, origem = "entrada", masmorra = zona, entrada = e } end
+  end
+  if r then
+    local i = RC.infoDoMapa(r.m)
+    r.nome = (i and i.nome) or zona
+    r.continente = i and i.continente
+  end
+  cacheMapaQuest[id] = r or false
+  RC.ultimaBuscaQuest = {
+    id = id, zona = zona, origem = r and r.origem, mapa = r and r.m, nome = r and r.nome,
+    continente = r and r.continente, masmorra = r and r.masmorra, entrada = r and r.entrada ~= nil,
+  }
+  return r
+end
+for _, ev in ipairs({ "ZONE_CHANGED_NEW_AREA", "QUEST_ACCEPTED" }) do
+  RC.ouvir(ev, function() cacheMapaQuest = {} end)
 end
 
 local function localDoAlvo(id, tipo)
@@ -103,12 +271,15 @@ function RC.alvoInfo()
   if not q and a.fora then
     -- 1.35: quest do diário que não está no roteiro do app: só o que o PRÓPRIO JOGO informa
     return {
-      id = a.id, tipo = a.tipo, q = { n = a.titulo or "Quest" }, l = RC.posicaoDoObjetivo(a.id), manual = true,
-      fora = true, zona = a.zona, etiqueta = a.etiqueta, doJogo = a.doJogo,
+      id = a.id, tipo = a.tipo, q = { n = a.titulo or "Quest" }, l = RC.posicaoDoObjetivo(a.id, a.zona), manual = true,
+      fora = true, zona = a.zona, etiqueta = a.etiqueta, doJogo = a.doJogo, mapa = RC.mapaDaQuest(a.id, a.zona),
     }
   end
   if not q then return nil end
-  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total, doJogo = a.doJogo }
+  return {
+    id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total, doJogo = a.doJogo,
+    mapa = a.doJogo and RC.mapaDaQuest(a.id, a.zona) or nil,
+  }
 end
 
 function RC.alvoAtual()
@@ -200,6 +371,49 @@ RC.ouvir("SUPER_TRACKING_CHANGED", function()
 end)
 RC.ouvir("PLAYER_ENTERING_WORLD", function() entrouEm = agoraNav() end)
 
+-- ---------- 1.36: quest SELECIONADA no "Mapa e Registro de Missões" ----------
+-- Clicar numa quest da lista do mapa: a seta vai para ela e o mapa troca para o mapa da quest,
+-- com um pino dourado no lugar. O addon só LÊ qual quest está selecionada e mostra o mapa.
+local selecionadaAntes -- nil = mapa fechado; ao abrir, só anota a que já estava selecionada
+
+--- Troca o mapa-múndi aberto para o mapa da quest (só a tela do mapa; não mexe em nada do jogo)
+function RC.mostrarQuestNoMapa(id)
+  if not (WorldMapFrame and WorldMapFrame.SetMapID and WorldMapFrame:IsShown()) then return false end
+  local info = RC.alvoInfo()
+  if not info or info.id ~= id then return false end
+  local m = (info.l and info.l.m) or (info.mapa and info.mapa.m)
+  if not m then return false end
+  local atual = WorldMapFrame.GetMapID and WorldMapFrame:GetMapID()
+  if atual ~= m then seguro("trocar mapa", WorldMapFrame.SetMapID, WorldMapFrame, m) end
+  seguro("mapa", RC.atualizarMapaMundi)
+  return true
+end
+
+local function aoSelecionarQuest(id)
+  if type(id) ~= "number" or id <= 0 then return end
+  selecionadaAntes = id
+  if RC.seguirQuestDoJogo(id) then RC.mostrarQuestNoMapa(id) end
+end
+
+function RC.conferirQuestSelecionada()
+  if not (WorldMapFrame and WorldMapFrame:IsShown()) then selecionadaAntes = nil return end
+  if not (C_QuestLog and C_QuestLog.GetSelectedQuest) then return end
+  local id = seguro("GetSelectedQuest", C_QuestLog.GetSelectedQuest)
+  if type(id) ~= "number" or id <= 0 then id = 0 end
+  if selecionadaAntes == nil then selecionadaAntes = id return end
+  if id ~= 0 and id ~= selecionadaAntes then aoSelecionarQuest(id) end
+end
+
+RC.ouvir("PLAYER_LOGIN", function()
+  if C_Timer and C_Timer.NewTicker then
+    C_Timer.NewTicker(0.25, function() seguro("quest selecionada", RC.conferirQuestSelecionada) end)
+  end
+  -- Clique direto na quest da lista (pega até clicar de novo na mesma)
+  if hooksecurefunc and QuestMapFrame_ShowQuestDetails then
+    hooksecurefunc("QuestMapFrame_ShowQuestDetails", function(id) seguro("quest clicada no mapa", aoSelecionarQuest, id) end)
+  end
+end)
+
 RC.ouvir("QUEST_TURNED_IN", function() alvoManual = nil end)
 RC.ouvir("QUEST_ACCEPTED", function() alvoManual = nil aceitouEm = agoraNav() end)
 
@@ -288,7 +502,7 @@ local function criarSeta()
     elseif info.l then
       GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1)
     end
-    GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel ou da lista de missões do jogo para trocar o alvo.", 0.66, 0.69, 0.78, true)
+    GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel ou da lista de missões do mapa do jogo para trocar o alvo.", 0.66, 0.69, 0.78, true)
     GameTooltip:Show()
   end)
   seta:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -307,8 +521,12 @@ end
 local extrasEm, extrasTexto, chegouAlvo, brilhoAte = -10, "", nil, 0
 local function agoraSeta() return (GetTime and GetTime()) or 0 end
 local function tempoAndando(dist)
-  local v = (GetUnitSpeed and select(1, GetUnitSpeed("player"))) or 0
-  if type(v) ~= "number" or v < 1 then v = 7 end -- correndo a pé: ~7 jardas por segundo
+  -- 1.36: neste cliente a velocidade pode vir como "valor secreto" (não dá para comparar): usa a média a pé
+  local v = 7 -- correndo a pé: ~7 jardas por segundo
+  if GetUnitSpeed then
+    local ok, vel = pcall(GetUnitSpeed, "player")
+    if ok and type(vel) == "number" and not (issecretvalue and issecretvalue(vel)) and vel >= 1 then v = vel end
+  end
   local seg = dist / v
   if seg < 60 then return "~" .. math.max(5, math.floor(seg / 5 + 0.5) * 5) .. " s andando" end
   return "~" .. math.floor(seg / 60 + 0.5) .. " min andando"
@@ -336,14 +554,20 @@ function RC.atualizarSeta()
   if not info then seta:Hide() return end
   setaIcone:SetTexture(info.icone or ICONE_SETA[info.tipo] or ICONE_SETA.da)
   setaBrilho:SetShown(agoraSeta() < brilhoAte)
-  if not info.l and info.fora then
-    -- 1.35: quest fora do roteiro e o jogo não informa o lugar (ex.: masmorra em outro continente)
+  if not info.l and (info.fora or info.mapa) then
+    -- 1.35/1.36: o jogo não informa o lugar exato. Mostra pelo menos EM QUAL MAPA fica.
     setaTex:Hide()
-    local onde = info.zona or "outra região"
-    if info.etiqueta then onde = onde .. " (" .. string.lower(info.etiqueta) .. ")" end
     setaNome:SetText(info.q.n)
-    setaTexto:SetText(RC.CINZA .. "Fica em: " .. onde .. "|r")
-    setaInfo:SetText(RC.CINZA .. "O jogo não informa o caminho|r")
+    if info.mapa and info.mapa.nome then
+      setaTexto:SetText(RC.CINZA .. "Mapa: " .. RC.nomeComContinente(info.mapa.nome, info.mapa.continente) .. "|r")
+      local nota = info.mapa.masmorra and ("Masmorra " .. info.mapa.masmorra .. ": o jogo não marcou a entrada") or "O jogo não marcou o lugar exato"
+      setaInfo:SetText(RC.CINZA .. nota .. "|r")
+    else
+      local onde = info.zona or "outra região"
+      if info.etiqueta then onde = onde .. " (" .. string.lower(info.etiqueta) .. ")" end
+      setaTexto:SetText(RC.CINZA .. "Fica em: " .. onde .. "|r")
+      setaInfo:SetText(RC.CINZA .. "O jogo não informa o caminho|r")
+    end
     seta:Show()
     return
   end
@@ -367,15 +591,30 @@ function RC.atualizarSeta()
   else
     setaNome:SetText(prefixo .. (info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
   end
+  local mapaAlvo = RC.infoDoMapa(info.l.m)
   if motivo == "outro continente" then
+    -- 1.36: 1ª etapa: chegar no mapa certo
     setaTex:Hide()
-    setaTexto:SetText(RC.CINZA .. "Em " .. (info.l.zn or "outra região") .. "|r")
+    local zona = info.l.zn or (mapaAlvo and mapaAlvo.nome)
+    if zona then
+      setaTexto:SetText(RC.CINZA .. "Mapa: " .. RC.nomeComContinente(zona, mapaAlvo and mapaAlvo.continente) .. "|r")
+      setaInfo:SetText(RC.CINZA .. "Fica em outro continente|r")
+    else
+      setaTexto:SetText(RC.CINZA .. "Em outra região|r")
+      setaInfo:SetText("")
+    end
     seta:Show()
     return
   end
   if not dist then seta:Hide() return end
   if agoraSeta() - extrasEm >= 0.5 then
     extrasTexto = RC.extrasDaSeta(info, dist)
+    -- 1.36: alvo em outro mapa do mesmo continente: avisa qual é (a seta já aponta para lá)
+    local meu = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    local zona = info.l.zn or (mapaAlvo and mapaAlvo.nome)
+    if meu and info.l.m ~= meu and zona and not (RC.infoDoMapa(meu) and RC.infoDoMapa(meu).nome == zona) then
+      extrasTexto = "Mapa: " .. zona .. (extrasTexto ~= "" and ("  -  " .. extrasTexto) or "")
+    end
     extrasEm = agoraSeta()
   end
   setaInfo:SetText(RC.CINZA .. extrasTexto .. "|r")
@@ -564,11 +803,11 @@ local function mostrarPino(p, m)
 end
 
 -- A próxima parada pisca de leve (no mapa e no minimapa)
-local pinosMapa, pinosMini = {}, {}
+local pinosMapa, pinosMini, pinoAlvo = {}, {}, {}
 local pisca = CreateFrame("Frame")
 pisca:SetScript("OnUpdate", function()
   local a = 0.45 + 0.45 * math.abs(math.sin(((GetTime and GetTime()) or 0) * 3))
-  for _, lista in ipairs({ pinosMapa, pinosMini }) do
+  for _, lista in ipairs({ pinosMapa, pinosMini, pinoAlvo }) do
     for _, p in ipairs(lista) do
       if p.piscar and p:IsShown() then p.brilho:SetAlpha(a) end
     end
@@ -600,8 +839,35 @@ function RC.atualizarMapaMundi()
     end
   end
   RC.pinosMapaVisiveis = n
+  seguro("pino do alvo", RC.mostrarPinoAlvo, tela, mapa, w, h)
   seguro("linha da rota", RC.desenharLinhaRota, tela, mapa, w, h)
   seguro("quadro da rota", RC.atualizarQuadroRota)
+end
+
+-- 1.36: pino dourado (piscando) onde a seta aponta, quando você escolheu o alvo
+-- (quest selecionada no mapa do jogo, clique no painel ou na rota)
+function RC.mostrarPinoAlvo(tela, mapa, w, h)
+  local p = pinoAlvo[1]
+  if p then p:Hide() end
+  RC.pinoAlvoVisivel = false
+  local info = RC.alvoInfo()
+  if not (info and info.manual and info.l and info.l.m == mapa and info.l.x) then return end
+  if not p then
+    p = novoPino(tela, 22)
+    pinoAlvo[1] = p
+  end
+  local sub = info.l.n and info.l.n ~= "objetivo" and info.l.n or "Área do objetivo"
+  if info.tipo == "rc" then sub = "Entregar para " .. (info.l.n or "?") elseif info.tipo == "da" then sub = "Pegar com " .. (info.l.n or "?") end
+  mostrarPino(p, { tipo = "fazer", l = info.l, titulo = info.q.n, sub = sub, icone = info.icone or ICONE_SETA[info.tipo] or ICONE_SETA.da })
+  p.anel:Show()
+  p.brilho:Show()
+  p.piscar = true
+  p:SetSize(22, 22)
+  p:ClearAllPoints()
+  p:SetPoint("CENTER", tela, "TOPLEFT", w * info.l.x / 100, -h * info.l.y / 100)
+  p:SetFrameLevel((tela:GetFrameLevel() or 1) + 40)
+  p:Show()
+  RC.pinoAlvoVisivel = true
 end
 
 -- Linhas no mapa-múndi (só se o cliente tiver CreateLine):
