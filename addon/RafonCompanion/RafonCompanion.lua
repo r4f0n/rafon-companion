@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.34.0"
+RC.VERSAO = "1.35.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -113,10 +113,12 @@ function RC.diarioDeQuests()
   local diario = {}
   if GetNumQuestLogEntries and GetQuestLogTitle then
     local total = seguro("GetNumQuestLogEntries", GetNumQuestLogEntries) or 0
+    local zona
     for i = 1, total do
       local titulo, nivel, _, ehCabecalho, _, completa, _, id = GetQuestLogTitle(i)
+      if titulo and ehCabecalho then zona = titulo end
       if titulo and not ehCabecalho then
-        local q = { id = id or 0, titulo = titulo, nivel = nivel or 0, completa = (completa == 1 or completa == true), objetivos = {}, indice = i }
+        local q = { id = id or 0, titulo = titulo, nivel = nivel or 0, completa = (completa == 1 or completa == true), objetivos = {}, indice = i, zona = zona }
         local nObj = (GetNumQuestLeaderBoards and seguro("GetNumQuestLeaderBoards", GetNumQuestLeaderBoards, i)) or 0
         for j = 1, nObj do
           local texto, _, feito = GetQuestLogLeaderBoard(j, i)
@@ -130,14 +132,16 @@ function RC.diarioDeQuests()
   -- API moderna
   if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo) then return diario end
   local total = seguro("C_QuestLog.GetNumQuestLogEntries", C_QuestLog.GetNumQuestLogEntries) or 0
+  local zona
   for i = 1, total do
     local info = C_QuestLog.GetInfo(i)
+    if info and info.isHeader then zona = info.title end
     if info and not info.isHeader and not info.isHidden and (info.questID or 0) > 0 then
       local id = info.questID
       local completa = false
       if C_QuestLog.IsComplete then completa = C_QuestLog.IsComplete(id) and true or false end
       if not completa and C_QuestLog.ReadyForTurnIn then completa = C_QuestLog.ReadyForTurnIn(id) and true or false end
-      local q = { id = id, titulo = info.title or "?", nivel = info.level or 0, completa = completa, objetivos = {}, indice = i }
+      local q = { id = id, titulo = info.title or "?", nivel = info.level or 0, completa = completa, objetivos = {}, indice = i, zona = zona }
       local objs = C_QuestLog.GetQuestObjectives and C_QuestLog.GetQuestObjectives(id) or {}
       for _, o in ipairs(objs) do
         if o.text and o.text ~= "" then
@@ -391,7 +395,9 @@ function RC.sondarApi()
     "issecretvalue", "canaccessvalue", "UnitHealthPercent", "UnitPowerPercent", "UnitHealthMissing",
   }
   local mods = {
-    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint" },
+    C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint", "GetQuestTagInfo" },
+    -- 1.35: quest acompanhada (clique na lista de missões do jogo)
+    C_SuperTrack = { "GetSuperTrackedQuestID", "SetSuperTrackedQuestID" },
     C_Spell = { "GetSpellName", "GetSpellInfo" },
     C_SpellBook = { "GetNumSpellBookSkillLines", "GetSpellBookSkillLineInfo", "GetSpellBookItemInfo", "IsSpellKnown" },
     C_Reputation = { "GetNumFactions", "GetFactionDataByIndex" },

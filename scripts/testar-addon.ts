@@ -1191,6 +1191,58 @@ console.log('\n1.33.1 (sem símbolo que a fonte do jogo não tem):');
   ok(comSeta.length === 0, `nenhum texto do addon usa "→" (vira quadradinho no jogo) ${comSeta.join(', ')}`);
 }
 
+console.log('\n1.35.0 (clique na quest da lista do jogo):');
+rodar(
+  `
+  _AGORA = (_AGORA or 1000) + 1000
+  _ACOMPANHADA = 0
+  C_SuperTrack = { GetSuperTrackedQuestID = function() return _ACOMPANHADA end }
+  C_QuestLog.GetQuestTagInfo = function(id) if id == 971 then return { tagName = "Masmorra" } end end
+  C_QuestLog.GetQuestsOnMap = function(m) if m == 1432 then return { { questID = 416, x = 0.36, y = 0.40 } } end return {} end
+  -- Lista de missões moderna (como no cliente 1.60): Loch Modan > Caça ao rato; Profundezas Negras > Conhecimento nas Profundezas
+  _QL_N, _QL_INFO, _DQ_ANTES = C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo, RafonCompanion.diarioDeQuests
+  RafonCompanion.diarioDeQuests = _DIARIO_SALVO -- a função de verdade (outros testes trocaram por uma de mentira)
+  local LISTA = {
+    { title = "Loch Modan", isHeader = true },
+    { title = "Caça ao rato", questID = 416, level = 11, isHeader = false },
+    { title = "Profundezas Negras", isHeader = true },
+    { title = "Conhecimento nas Profundezas", questID = 971, level = 23, isHeader = false },
+  }
+  C_QuestLog.GetNumQuestLogEntries = function() return #LISTA end
+  C_QuestLog.GetInfo = function(i) return LISTA[i] end
+  _ACOMPANHADA = 971
+  _disparar("SUPER_TRACKING_CHANGED")
+  RafonCompanion.mostrarSeta(true)
+  RafonCompanion.atualizarSeta()
+`,
+  'acompanhar masmorra',
+);
+const semCor = (s: string | null | undefined) => (s ?? '').replace(/\|c\w{8}|\|r/g, '');
+ok(json<string>('RafonCompanion.seta.nome._texto') === 'Conhecimento nas Profundezas', 'clicar na quest da lista do jogo troca a seta para ela (mesmo fora do roteiro)');
+ok(
+  semCor(json<string>('RafonCompanion.seta.texto._texto')) === 'Fica em: Profundezas Negras (masmorra)' && semCor(json<string>('RafonCompanion.seta.info._texto')).includes('não informa o caminho'),
+  'sem lugar informado pelo jogo: mostra a zona da lista ("Profundezas Negras (masmorra)") e não aponta para outra quest',
+);
+ok(json<string>('(function() for _, q in ipairs(RafonCompanion.diarioDeQuests()) do if q.id == 416 then return q.zona end end end)()') === 'Loch Modan', 'diário guarda a zona (cabeçalho) de cada quest');
+rodar(`_ACOMPANHADA = 416 _disparar("SUPER_TRACKING_CHANGED") RafonCompanion.atualizarSeta()`, 'acompanhar 416');
+ok(json<number>('RafonCompanion.alvoInfo().id') === 416 && json<boolean>('RafonCompanion.alvoInfo().doJogo') === true && json<string>('RafonCompanion.alvoInfo().tipo') === 'objetivo', 'quest do roteiro clicada na lista: seta vai para o objetivo');
+ok(/\d+ jardas/.test(semCor(json<string>('RafonCompanion.seta.texto._texto'))), 'com a área marcada pelo jogo, a seta mostra a distância');
+rodar(`_ACOMPANHADA = 0 _disparar("SUPER_TRACKING_CHANGED")`, 'parar de acompanhar');
+ok(json<boolean>('RafonCompanion.alvoInfo().manual') === false, 'parar de acompanhar no jogo volta a seta para a rota automática');
+rodar(`_disparar("QUEST_ACCEPTED", 999) _ACOMPANHADA = 971 _disparar("SUPER_TRACKING_CHANGED")`, 'aceitou');
+ok(json<boolean>('RafonCompanion.alvoInfo().manual') === false, 'logo depois de aceitar uma quest, a troca automática do jogo não tira a rota');
+rodar(`_AGORA = _AGORA + 10 C_QuestLog.GetNextWaypoint = function(id) if id == 971 then return 1432, 0.10, 0.10 end end _disparar("SUPER_TRACKING_CHANGED") RafonCompanion.atualizarSeta()`, 'caminho do jogo');
+ok(json<number>('RafonCompanion.alvoInfo().l.x') === 10 && /\d+ jardas/.test(semCor(json<string>('RafonCompanion.seta.texto._texto'))), 'quando o jogo informa o próximo ponto do caminho, a seta aponta para ele');
+rodar(`_ACOMPANHADA = 4242 _disparar("SUPER_TRACKING_CHANGED")`, 'quest desconhecida');
+ok(json<number>('RafonCompanion.alvoInfo().id') === 971, 'quest que nem está no diário nem no roteiro: a seta não muda');
+rodar(
+  `_ACOMPANHADA = 0 _disparar("SUPER_TRACKING_CHANGED") C_QuestLog.GetNextWaypoint = nil C_SuperTrack = nil
+   C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = _QL_N, _QL_INFO RafonCompanion.diarioDeQuests = _DQ_ANTES`,
+  'limpa 1.35',
+);
+ok(json<boolean>('RafonCompanion.sondarApi()["C_SuperTrack"] ~= nil') === true, 'diagnóstico anota se o jogo tem C_SuperTrack');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

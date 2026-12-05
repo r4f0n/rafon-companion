@@ -66,7 +66,9 @@ function RC.posicaoDoObjetivo(id)
   end
   if C_QuestLog.GetNextWaypoint then
     local m, x, y = seguro("GetNextWaypoint", C_QuestLog.GetNextWaypoint, id)
-    if m and x and y then return { m = m, x = x * 100, y = y * 100, n = "próximo ponto" } end
+    if m and x and y then
+      return { m = m, x = x * 100, y = y * 100, n = "próximo ponto", zn = (C_Map.GetMapInfo and (C_Map.GetMapInfo(m) or {}).name) or nil }
+    end
   end
   return nil
 end
@@ -98,8 +100,15 @@ function RC.alvoInfo()
     return { id = "servico:" .. (s.t or "?") .. ":" .. (s.x or 0), tipo = "servico", q = { n = s.t or "Serviço" }, l = s, manual = true, icone = a.icone, servico = s }
   end
   local q = RC.questDoRoteiro(a.id)
+  if not q and a.fora then
+    -- 1.35: quest do diário que não está no roteiro do app: só o que o PRÓPRIO JOGO informa
+    return {
+      id = a.id, tipo = a.tipo, q = { n = a.titulo or "Quest" }, l = RC.posicaoDoObjetivo(a.id), manual = true,
+      fora = true, zona = a.zona, etiqueta = a.etiqueta, doJogo = a.doJogo,
+    }
+  end
   if not q then return nil end
-  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total }
+  return { id = a.id, tipo = a.tipo, q = q, l = localDoAlvo(a.id, a.tipo), manual = alvoManual ~= nil, parada = a.parada, total = a.total, doJogo = a.doJogo }
 end
 
 function RC.alvoAtual()
@@ -144,8 +153,55 @@ function RC.definirAlvoDireto(id, tipo)
   if RC.atualizarPainel then RC.atualizarPainel() end
   if RC.mostrarSeta then RC.mostrarSeta(true) end
 end
+-- ---------- 1.35: clique na quest da lista de missões do JOGO ----------
+-- O jogo marca a quest clicada como "acompanhada" (super-tracking) e avisa com SUPER_TRACKING_CHANGED.
+-- O addon só lê qual quest é e aponta a seta para ela. Não mexe na lista do jogo.
+local aceitouEm, entrouEm = -100, -100
+
+local function etiquetaDaQuest(id)
+  if not (C_QuestLog and C_QuestLog.GetQuestTagInfo) then return nil end
+  local info = seguro("GetQuestTagInfo", C_QuestLog.GetQuestTagInfo, id)
+  return type(info) == "table" and info.tagName or nil
+end
+
+--- Aponta a seta para a quest acompanhada no jogo (id 0/nil = o jogo parou de acompanhar: volta ao automático)
+function RC.seguirQuestDoJogo(id)
+  if not id or id == 0 then
+    if alvoManual and alvoManual.doJogo then
+      alvoManual = nil
+      if RC.atualizarPainel then RC.atualizarPainel() end
+      if RC.atualizarSeta then RC.atualizarSeta() end
+    end
+    return false
+  end
+  local d
+  for _, x in ipairs(RC.diarioDeQuests() or {}) do
+    if x.id == id then d = x break end
+  end
+  local noRoteiro = RC.questDoRoteiro(id) ~= nil
+  if not d and not noRoteiro then return false end
+  local tipo = d and (d.completa and "rc" or "objetivo") or "da"
+  alvoManual = {
+    id = id, tipo = tipo, doJogo = true, fora = not noRoteiro or nil,
+    titulo = d and d.titulo, zona = d and d.zona, etiqueta = etiquetaDaQuest(id),
+  }
+  if RC.atualizarPainel then RC.atualizarPainel() end
+  if RC.mostrarSeta then RC.mostrarSeta(true) end
+  return true
+end
+
+local function agoraNav() return (GetTime and GetTime()) or 0 end
+RC.ouvir("SUPER_TRACKING_CHANGED", function()
+  -- Ao entrar no jogo e logo depois de aceitar uma quest, o próprio jogo troca a quest acompanhada
+  -- sozinho: aí a rota automática continua valendo. Só segue o que veio de um clique seu.
+  if agoraNav() - entrouEm < 5 or agoraNav() - aceitouEm < 2 then return end
+  local id = C_SuperTrack and C_SuperTrack.GetSuperTrackedQuestID and seguro("GetSuperTrackedQuestID", C_SuperTrack.GetSuperTrackedQuestID)
+  RC.seguirQuestDoJogo(id)
+end)
+RC.ouvir("PLAYER_ENTERING_WORLD", function() entrouEm = agoraNav() end)
+
 RC.ouvir("QUEST_TURNED_IN", function() alvoManual = nil end)
-RC.ouvir("QUEST_ACCEPTED", function() alvoManual = nil end)
+RC.ouvir("QUEST_ACCEPTED", function() alvoManual = nil aceitouEm = agoraNav() end)
 
 -- ---------- Seta ----------
 local seta, setaTex, setaTexto, setaNome, setaInfo, setaIcone, setaPlaca, setaBrilho
@@ -232,7 +288,7 @@ local function criarSeta()
     elseif info.l then
       GameTooltip:AddLine((info.tipo == "rc" and "Entregar para " or "Pegar com ") .. (info.l.n or "?"), 1, 1, 1)
     end
-    GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel para trocar o alvo.", 0.66, 0.69, 0.78, true)
+    GameTooltip:AddLine("Arraste para mover. Clique numa quest do painel ou da lista de missões do jogo para trocar o alvo.", 0.66, 0.69, 0.78, true)
     GameTooltip:Show()
   end)
   seta:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -280,6 +336,17 @@ function RC.atualizarSeta()
   if not info then seta:Hide() return end
   setaIcone:SetTexture(info.icone or ICONE_SETA[info.tipo] or ICONE_SETA.da)
   setaBrilho:SetShown(agoraSeta() < brilhoAte)
+  if not info.l and info.fora then
+    -- 1.35: quest fora do roteiro e o jogo não informa o lugar (ex.: masmorra em outro continente)
+    setaTex:Hide()
+    local onde = info.zona or "outra região"
+    if info.etiqueta then onde = onde .. " (" .. string.lower(info.etiqueta) .. ")" end
+    setaNome:SetText(info.q.n)
+    setaTexto:SetText(RC.CINZA .. "Fica em: " .. onde .. "|r")
+    setaInfo:SetText(RC.CINZA .. "O jogo não informa o caminho|r")
+    seta:Show()
+    return
+  end
   if not info.l then
     -- Fazendo a quest: não temos coordenada do objetivo
     setaTex:Hide()
@@ -295,6 +362,8 @@ function RC.atualizarSeta()
     setaNome:SetText(info.q.n .. ": " .. (info.l.n or ""))
   elseif info.tipo == "objetivo" then
     setaNome:SetText(prefixo .. "Objetivo: " .. info.q.n)
+  elseif info.fora then
+    setaNome:SetText((info.tipo == "rc" and "Entregar: " or "Pegar: ") .. info.q.n)
   else
     setaNome:SetText(prefixo .. (info.tipo == "rc" and "Entregar: " or "Pegar: ") .. (info.l.n or info.q.n))
   end
