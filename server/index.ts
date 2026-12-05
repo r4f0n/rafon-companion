@@ -19,6 +19,7 @@ import {
 import * as nuvem from './nuvem';
 import { carregarDadosJogo, pastaRaiz } from './dados';
 import { iniciarObservador, instalarAddon, pastaWow, sincronizarComJogo, statusJogo } from './jogo';
+import { statusLeilao } from './auctionator';
 import { abrirPasta, acaoNoAddon, garantirAddOns, instalarZip, LIMITE_ZIP, mensagemDeErro, statusAddons } from './addons';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
 
@@ -206,6 +207,9 @@ app.post<{ Body: { nome?: unknown; acao?: unknown } }>('/api/addons/acao', async
   const mensagem = acaoNoAddon(precisaWow(), nome, acao);
   return { mensagem, status: await statusDosAddons() };
 });
+
+// Fase 2: preços do Auctionator x mochila (só leitura do Auctionator.lua)
+app.get('/api/leilao', async () => statusLeilao(pastaWow(estado), estado.personagens[estado.personagemAtivo]?.jogo?.bolsas?.itens));
 
 app.post<{ Body: { nome?: unknown; onde?: unknown } }>('/api/addons/abrir-pasta', async (req) => {
   const { nome, onde } = req.body ?? {};

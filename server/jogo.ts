@@ -147,7 +147,7 @@ interface FotoAddon {
   tempoJogado?: number;
   voos?: unknown;
   equipamento?: unknown;
-  bolsas?: { livres?: number; total?: number; missao?: unknown };
+  bolsas?: { livres?: number; total?: number; missao?: unknown; itens?: unknown };
   reputacoes?: unknown;
   sessoes?: unknown;
   mortesTotal?: number;
@@ -302,6 +302,21 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
           livres: Number(foto.bolsas.livres ?? 0),
           total: Number(foto.bolsas.total ?? 0),
           missao: comoLista<Record<string, unknown>>(foto.bolsas.missao).map((m) => ({ id: Number(m.id ?? 0), nome: String(m.nome ?? ''), qtd: Number(m.qtd ?? 0) })),
+          // Addon 1.34+: todos os itens (para comparar com o leilão)
+          ...(foto.bolsas.itens !== undefined
+            ? {
+                itens: comoLista<Record<string, unknown>>(foto.bolsas.itens)
+                  .map((m) => ({
+                    id: Number(m.id ?? 0),
+                    nome: String(m.nome ?? ''),
+                    qtd: Number(m.qtd ?? 0),
+                    venda: Number(m.venda ?? 0),
+                    qualidade: Number(m.qualidade ?? 0),
+                    ...(m.preso === true ? { preso: true } : {}),
+                  }))
+                  .filter((m) => m.id > 0 && m.qtd > 0),
+              }
+            : {}),
         }
       : undefined,
     reputacoes: comoLista<Record<string, unknown>>(foto.reputacoes).map((r) => ({

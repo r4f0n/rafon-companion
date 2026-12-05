@@ -461,7 +461,13 @@ export interface InfoJogo {
   magias: number[];
   /** Fase F: equipamento vestido */
   equipamento?: PecaEquipada[];
-  bolsas?: { livres: number; total: number; missao: { id: number; nome: string; qtd: number }[] };
+  bolsas?: {
+    livres: number;
+    total: number;
+    missao: { id: number; nome: string; qtd: number }[];
+    /** Addon 1.34+: todos os itens da mochila (somados por id), com preço de vendedor em cobre */
+    itens?: ItemMochila[];
+  };
   reputacoes?: { nome: string; nivel: number; valor: number; max: number }[];
   /** Últimas sessões de jogo (horários em ISO) */
   sessoes?: SessaoJogo[];
@@ -491,6 +497,55 @@ export interface StatusJogo {
   /** O que o addon anotou sobre si mesmo dentro do jogo */
   diagnostico: { versaoAddon: string; versaoJogo: string; tocJogo: number | null; eventosIgnorados: string[]; temDados: boolean } | null;
   erros: { onde: string; msg: string; quando: string }[];
+}
+
+// ---------- Mochila e leilão (Fase 2 da aba Addons) ----------
+export interface ItemMochila {
+  id: number;
+  nome: string;
+  qtd: number;
+  /** Preço de vendedor de 1 unidade, em cobre (0 = vendedor não compra) */
+  venda: number;
+  qualidade: number;
+  /** Preso ao personagem ou item de missão: não vai para o leilão */
+  preso?: boolean;
+}
+
+export interface AnaliseLeilao {
+  item: ItemMochila;
+  /** Menor preço visto no leilão, 1 unidade, em cobre */
+  leilaoUnidade: number;
+  /** Dia em que o Auctionator viu esse preço (ISO) */
+  leilaoVistoEm: string | null;
+  totalLeilao: number;
+  /** 5% do leilão */
+  taxa: number;
+  /** Estimativa: ⚠️ conta não confirmada no WoW Forever */
+  deposito: number;
+  /** leilão - taxa - depósito */
+  liquido: number;
+  totalVendedor: number;
+  dica: 'leiloar' | 'vendedor';
+  /** Quanto a melhor opção ganha a mais (cobre) */
+  diferenca: number;
+}
+
+export interface StatusLeilao {
+  situacao: 'sem-wow' | 'sem-arquivo' | 'sem-mochila' | 'erro' | 'ok';
+  mensagem: string | null;
+  arquivo: string | null;
+  reino: string | null;
+  /** Hora da última varredura (ISO) */
+  varreduraEm: string | null;
+  /** Mais de 3 dias desde a varredura */
+  velha: boolean;
+  /** Quantos itens o Auctionator conhece */
+  itensConhecidos: number;
+  /** A conta do depósito ainda não foi confirmada no WoW Forever */
+  depositoEstimado: boolean;
+  analises: AnaliseLeilao[];
+  /** Itens da mochila sem preço no leilão (e que poderiam ir) */
+  semPreco: number;
 }
 
 // ---------- Gerenciador de addons (aba Addons) ----------

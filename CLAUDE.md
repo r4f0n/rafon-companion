@@ -21,7 +21,7 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 | `npm run desktop` | Build + abre o app desktop (Electron) sem instalar |
 | `npm run build:desktop` | Gera o instalador em `release/Rafon-Companion-Instalador-<versão>.exe` |
 | `npm run icones` | Gera `build/icon.png` e `build/tray*.png` a partir de `public/icone.svg` |
-| `npm run check` | Tipos + lint + validação dos dados + testes do addon, da Linha do Tempo e do gerenciador de addons |
+| `npm run check` | Tipos + lint + validação dos dados + testes do addon, da Linha do Tempo, do gerenciador de addons e dos preços do leilão |
 | `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
 | `npm run conferir:wowhead [-- zona ...]` | Confirma nome, objetivo e NPCs em PT-BR de cada quest no Wowhead Classic |
 | `npm run achar -- "Nome da quest"` | Acha a quest no Wowhead (PT ou EN) e diz se já está no mapa |

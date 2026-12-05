@@ -196,6 +196,14 @@ const pf = json<Qualquer>('RafonCompanion.ultimaFoto');
 const toga = (pf.equipamento ?? []).find((e: Qualquer) => e.slot === 5);
 ok(toga?.nome === 'Toga Gasta' && toga.int === 2 && toga.local_ === 'Peito', 'anota o equipamento vestido com atributos');
 ok(pf.bolsas?.livres === 10 && pf.bolsas?.missao?.[0]?.nome === 'Orelha de Ratatúnel' && pf.bolsas.missao[0].qtd === 7, 'anota bolsas e itens de missão');
+{
+  // 1.34.0: todos os itens da mochila, com preço de vendedor (para o app comparar com o leilão)
+  const itens = (pf.bolsas?.itens ?? []) as Qualquer[];
+  const carne = itens.find((i) => i.id === 2672);
+  const orelha = itens.find((i) => i.id === 9999);
+  ok(itens.length === 3 && carne?.nome === 'Carne Fibrosa de Lobo' && carne.qtd === 1 && carne.venda === 0 && !carne.preso, '1.34.0: anota todos os itens da mochila');
+  ok(orelha?.preso === true && orelha.qtd === 7, '1.34.0: item de missão fica marcado como preso (não vai para o leilão)');
+}
 ok(pf.reputacoes?.length === 1 && pf.reputacoes[0].nome === 'Altaforja' && pf.reputacoes[0].valor === 1200, 'anota reputações');
 ok(pf.sessoes?.length === 1 && pf.sessoes[0].quests === 1 && pf.sessoes[0].mortes === 1 && pf.sessoes[0].xp >= 500, 'anota a sessão (XP, quests, mortes)');
 ok(pf.mortesTotal === 1, 'soma mortes no total');

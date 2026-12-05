@@ -10,6 +10,7 @@ import type {
   ResultadoInstalacaoAddon,
   ResultadoSincronia,
   StatusAddons,
+  StatusLeilao,
   StatusJogo,
   StatusNuvem,
   StatusQuest,
@@ -80,6 +81,7 @@ export const api = {
   instalarAddon: () => pedir<{ ok: boolean; destino: string; status: StatusJogo }>('/api/jogo/instalar-addon', { method: 'POST', body: '{}' }),
   // Gerenciador de addons (aba Addons)
   addons: () => pedir<StatusAddons>('/api/addons'),
+  leilao: () => pedir<StatusLeilao>('/api/leilao'),
   instalarAddonZip: enviarZip,
   acaoAddon: (nome: string, acao: AcaoAddon) =>
     pedir<{ mensagem: string; status: StatusAddons }>('/api/addons/acao', { method: 'POST', body: JSON.stringify({ nome, acao }) }),

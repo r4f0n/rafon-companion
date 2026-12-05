@@ -3,6 +3,7 @@ import { xpParaProximo } from '../../shared/xp';
 import { calcularConquistas } from '../logica/evolucao';
 import { formatarDinheiro, tempoAtras } from '../componentes/LigacaoJogo';
 import { ForaDoMapa } from '../componentes/ForaDoMapa';
+import { MochilaLeilao } from '../componentes/MochilaLeilao';
 import { questServe, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 
@@ -57,6 +58,7 @@ export function TelaPersonagem() {
         </section>
 
         {p.jogo && <DoJogo />}
+        <MochilaLeilao />
         {p.jogo?.sessoes && p.jogo.sessoes.length > 0 && <RelatorioSessoes />}
         <ForaDoMapa />
 

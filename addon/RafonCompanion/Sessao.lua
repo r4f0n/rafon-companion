@@ -94,26 +94,44 @@ local function quantidade(bolsa, slot)
   return 1
 end
 
+--- Item preso ao personagem (não dá para leiloar)? Só lê a informação do slot.
+local function itemPreso(bolsa, slot, tipoVinculo)
+  if C_Container and C_Container.GetContainerItemInfo then
+    local i = C_Container.GetContainerItemInfo(bolsa, slot)
+    if i and i.isBound ~= nil then return i.isBound == true end
+  end
+  return tipoVinculo == 1 -- vincula ao pegar
+end
+
 RC.extras.bolsas = function()
-  local r = { livres = RC.espacoLivre and RC.espacoLivre() or 0, total = 0, missao = {} }
+  local r = { livres = RC.espacoLivre and RC.espacoLivre() or 0, total = 0, missao = {}, itens = {} }
   if not RC.slotsDaBolsa then return r end
   local f = (C_Item and C_Item.GetItemInfo) or GetItemInfo
-  local porId = {}
+  local porId, todos = {}, {}
   for bolsa = 0, 4 do
     local n = RC.slotsDaBolsa(bolsa) or 0
     r.total = r.total + n
     for slot = 1, n do
       local id = RC.itemDaBolsa(bolsa, slot)
       if id and f then
-        local nome, _, _, _, _, _, _, _, _, _, _, classe = f(id)
+        local nome, _, qualidade, _, _, _, _, _, _, _, venda, classe, _, vinculo = f(id)
+        local qtd = quantidade(bolsa, slot)
         if classe == 12 and nome then
           porId[id] = porId[id] or { id = id, nome = nome, qtd = 0 }
-          porId[id].qtd = porId[id].qtd + quantidade(bolsa, slot)
+          porId[id].qtd = porId[id].qtd + qtd
         end
+        -- 1.34: todos os itens, com o preço de vendedor (para comparar com o leilão no app)
+        local preso = itemPreso(bolsa, slot, vinculo) or classe == 12
+        local chave = id .. (preso and ":p" or "")
+        if not todos[chave] then
+          todos[chave] = { id = id, nome = nome or "?", qtd = 0, venda = venda or 0, qualidade = qualidade or 0, preso = preso or nil }
+        end
+        todos[chave].qtd = todos[chave].qtd + qtd
       end
     end
   end
   for _, v in pairs(porId) do r.missao[#r.missao + 1] = v end
+  for _, v in pairs(todos) do r.itens[#r.itens + 1] = v end
   return r
 end
 
