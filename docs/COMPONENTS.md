@@ -13,6 +13,7 @@
 | `Avisos` | `src/componentes/Avisos.tsx` | Toasts (sucesso, erro, info). Use `useLoja.getState().avisar(tipo, texto)` | — |
 | `ModalMotivo` | `src/componentes/ModalMotivo.tsx` | Pede o motivo ao pular uma quest. Abre com `setPedirMotivo(questId)` | — |
 | `TelaPersonagem` | `src/telas/TelaPersonagem.tsx` | Cartões de resumo, progresso por zona, linha do tempo | — |
+| `TelaAddons` | `src/telas/TelaAddons.tsx` | Aba Addons: versão do jogo, aviso de WoW aberto, instalar .zip (com resultado), lista de ativos e desativados (amarelo = outra Interface ou sem .toc), Abrir pasta, Desativar, Reativar, Remover com confirmação, card de onde baixar o Auctionator. `LinhaAddon` fica no mesmo arquivo | — |
 | `TelaConfig` | `src/telas/TelaConfig.tsx` | Tamanho do texto, sons, informações dos dados | — |
 | `EmBreve` | `src/telas/EmBreve.tsx` | Tela temporária para as fases futuras | `{ nome, icone, fase }` |
 | `PainelCoach` | `src/componentes/PainelCoach.tsx` | Coluna "Rafon Coach" ao lado do mapa, com alertas, botão de recolher (lembrado no navegador) e pausa de 2h | — |
@@ -29,7 +30,7 @@
 | `Hud` | `src/hud/Hud.tsx` | Modo HUD (desktop). Mostra a barra de arrastar, o XP, o próximo passo com 🟡/✅ e o alerta principal. É aberto quando a URL tem `#hud` | — |
 
 | `NuvemDupla` | `src/componentes/NuvemDupla.tsx` | Config: liga o projeto Supabase, login, envio, criar/entrar em dupla por código e lista dos personagens da dupla | — |
-| `LigacaoJogo` | `src/componentes/LigacaoJogo.tsx` | Seção da Config: status da pasta, do addon e do arquivo; instalar ou atualizar o addon; sincronizar; ligar a sincronização automática; trocar a pasta | — |
+| `LigacaoJogo` | `src/componentes/LigacaoJogo.tsx` | Seção da Config: status da pasta, do addon e do arquivo; instalar ou atualizar o addon; sincronizar; ligar a sincronização automática; pasta do WoW com Procurar (app desktop) e Salvar | — |
 | `IndicadorJogo` | `src/componentes/LigacaoJogo.tsx` | Botão no topo com "🎮 há X min" e o dinheiro. Clique sincroniza (ou leva à Config se ainda não ligou) | — |
 
 ## Desktop e sincronia

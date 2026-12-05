@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { StatusJogo } from '../../shared/types';
 import { api } from '../api';
 import { useLoja, usePersonagem } from '../store';
+import { desktop } from '../desktop';
 
 export function tempoAtras(iso: string | null | undefined): string {
   if (!iso) return 'nunca';
@@ -48,6 +49,22 @@ export function LigacaoJogo() {
     await sincronizarJogo();
     atualizar();
     setOcupado(false);
+  };
+
+  const salvarPasta = async (valor: string) => {
+    await atualizarConfig({ pastaWow: valor.trim() || null });
+    // O servidor pode ter trocado para a _forever_ de dentro da pasta escolhida
+    const salva = useLoja.getState().estado?.config.pastaWow;
+    const base = valor.trim().replace(/[\\/]+$/, '').toLowerCase();
+    if (salva && base && salva.toLowerCase().startsWith(base)) setPasta(salva);
+    atualizar();
+  };
+
+  const procurar = async () => {
+    const escolhida = await desktop?.escolherPasta?.(pasta || status?.pastaWow || undefined);
+    if (!escolhida) return;
+    setPasta(escolhida);
+    await salvarPasta(escolhida);
   };
 
   const desatualizado = status?.addonInstalado && status.versaoAddonInstalada !== status.versaoAddonApp;
@@ -104,8 +121,31 @@ export function LigacaoJogo() {
         Sincronizar sozinho sempre que o jogo salvar (recomendado)
       </label>
 
+      <div className="mt-4">
+        <label htmlFor="pasta-wow" className="text-texto-suave">
+          Pasta do WoW <span className="text-xs">(a <strong className="text-texto">_forever_</strong> dentro de World of Warcraft, onde fica o Wow.exe)</span>
+        </label>
+        <div className="mt-1.5 flex gap-2">
+          <input
+            id="pasta-wow"
+            value={pasta}
+            onChange={(e) => setPasta(e.target.value)}
+            placeholder="C:\Program Files (x86)\World of Warcraft\_forever_"
+            className="min-w-0 flex-1 rounded-lg border border-noite-600 bg-noite-900 px-3 py-2 text-xs focus:border-ouro-400 focus:outline-none"
+          />
+          {desktop?.escolherPasta && (
+            <button onClick={() => void procurar()} className="rounded-lg border border-noite-600 px-3 py-2 text-xs hover:bg-noite-700">
+              📂 Procurar
+            </button>
+          )}
+          <button onClick={() => void salvarPasta(pasta)} className="rounded-lg border border-noite-600 px-3 py-2 text-xs hover:bg-noite-700">
+            Salvar pasta
+          </button>
+        </div>
+      </div>
+
       <details className="mt-3">
-        <summary className="cursor-pointer text-texto-suave">Como usar / trocar a pasta do WoW</summary>
+        <summary className="cursor-pointer text-texto-suave">Como usar</summary>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-texto-suave">
           <li>Clique em "Instalar addon no WoW" (com o jogo fechado ou aberto).</li>
           <li>
@@ -117,21 +157,6 @@ export function LigacaoJogo() {
             um resumo no chat.
           </li>
         </ol>
-        <div className="mt-3 flex gap-2">
-          <input
-            value={pasta}
-            onChange={(e) => setPasta(e.target.value)}
-            placeholder="C:\Program Files (x86)\World of Warcraft\_forever_"
-            aria-label="Pasta do WoW"
-            className="min-w-0 flex-1 rounded-lg border border-noite-600 bg-noite-900 px-3 py-2 text-xs focus:border-ouro-400 focus:outline-none"
-          />
-          <button
-            onClick={() => void atualizarConfig({ pastaWow: pasta.trim() || null }).then(atualizar)}
-            className="rounded-lg border border-noite-600 px-3 py-2 text-xs hover:bg-noite-700"
-          >
-            Salvar pasta
-          </button>
-        </div>
       </details>
     </section>
   );

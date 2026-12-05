@@ -18,6 +18,10 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `GET /api/jogo/status` | — | `StatusJogo`: pasta do WoW, addon instalado (e versão) e arquivo do addon com a data | Config |
 | `POST /api/jogo/sincronizar` | `{}` | `ResultadoSincronia` + `personagem` | Indicador 🎮 no topo, Config |
 | `POST /api/jogo/instalar-addon` | `{}` | `{ ok, destino, status }`. Copia o addon para `Interface\AddOns` | Config |
+| `GET /api/addons` | — | `StatusAddons`: pasta, versão do cliente (`cliente.interface`, `versao`, `fonte`, `familia`), WoW aberto, addons ativos e desativados (Title, Version, Interface de cada .toc, `diferente`, `semToc`, `protegido`) | Addons |
+| `POST /api/addons/instalar` | o `.zip` cru (`Content-Type: application/zip`, até 50 MB) | `{ resultados: ResultadoInstalacaoAddon[], status }`. Extrai numa pasta temporária, acha as pastas com `.toc` (corrige "Auctionator-main" → "Auctionator"), faz backup em `AddOns\_backup\<nome>_<data>` se já existir. Recusa zip com `..` ou caminho absoluto, zip sem `.toc` e o RafonCompanion | Addons |
+| `POST /api/addons/acao` | `{ nome, acao: 'desativar' \| 'reativar' \| 'remover' }` | `{ mensagem, status }`. Desativar move para `AddOns\_desativados`; remover move para `AddOns\_backup` (nunca apaga). Recusa o RafonCompanion e nomes com `..`, barra ou `_` no começo | Addons |
+| `POST /api/addons/abrir-pasta` | `{ nome?, onde?: 'ativos' \| 'desativados' \| 'backup' }` | `{ ok, pasta }`. Abre no Explorer (só pastas dentro de AddOns) | Addons |
 | `GET /api/jogo/fora-do-mapa` | — | `{ lista, pedido }`: quests do jogo fora do mapa + pedido pronto para o Claude | Personagem |
 | `POST /api/jogo/fora-do-mapa/nomes` | `{}` | busca até 40 nomes no Wowhead (internet só nesse clique) e devolve a lista | Personagem |
 | `GET /api/nuvem` | — | `StatusNuvem`: projeto ligado, logado, email, último envio, erro | Config (Nuvem e dupla) |

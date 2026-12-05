@@ -278,6 +278,17 @@ function registrarIpc() {
     mostrarJanela();
     return true;
   });
+  // Botão "Procurar" da pasta do WoW: só devolve o caminho escolhido; quem valida é o servidor
+  ipcMain.handle('desktop:escolher-pasta', async (e, inicial: unknown) => {
+    if (!deConfianca(e)) return null;
+    const opcoes: Electron.OpenDialogOptions = {
+      title: 'Escolha a pasta do WoW (a _forever_ dentro de World of Warcraft)',
+      properties: ['openDirectory'],
+      defaultPath: typeof inicial === 'string' && inicial ? inicial : undefined,
+    };
+    const r = janela ? await dialog.showOpenDialog(janela, opcoes) : await dialog.showOpenDialog(opcoes);
+    return r.canceled ? null : (r.filePaths[0] ?? null);
+  });
   ipcMain.handle('desktop:notificar', (e, dados: unknown) => {
     if (!deConfianca(e)) return null;
     const { titulo, corpo } = (dados ?? {}) as { titulo?: unknown; corpo?: unknown };

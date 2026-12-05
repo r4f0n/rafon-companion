@@ -18,7 +18,8 @@ import {
 } from './armazenamento';
 import * as nuvem from './nuvem';
 import { carregarDadosJogo, pastaRaiz } from './dados';
-import { iniciarObservador, instalarAddon, sincronizarComJogo, statusJogo } from './jogo';
+import { iniciarObservador, instalarAddon, pastaWow, sincronizarComJogo, statusJogo } from './jogo';
+import { abrirPasta, acaoNoAddon, garantirAddOns, instalarZip, LIMITE_ZIP, mensagemDeErro, statusAddons } from './addons';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
 
 const HOST = '127.0.0.1';
@@ -77,8 +78,18 @@ app.patch<{ Body: Partial<Config> }>('/api/config', async (req, reply) => {
   if (typeof b.sincronizarAuto === 'boolean') c.sincronizarAuto = b.sincronizarAuto;
   if (b.pastaWow !== undefined) {
     if (b.pastaWow === null || b.pastaWow === '') c.pastaWow = null;
-    else if (typeof b.pastaWow === 'string' && fs.existsSync(path.join(b.pastaWow, 'Wow.exe'))) c.pastaWow = b.pastaWow;
-    else return reply.code(400).send({ erro: 'Nessa pasta não tem o Wow.exe. Use a pasta _forever_ dentro de World of Warcraft.' });
+    else if (typeof b.pastaWow === 'string') {
+      // Escolheu a pasta "World of Warcraft"? Usa a _forever_ de dentro dela.
+      const escolhida = b.pastaWow.trim().replace(/[\\/]+$/, '');
+      const pasta = [escolhida, path.join(escolhida, '_forever_')].find((p) => fs.existsSync(path.join(p, 'Wow.exe')));
+      if (!pasta) return reply.code(400).send({ erro: 'Nessa pasta não tem o Wow.exe. Use a pasta _forever_ dentro de World of Warcraft.' });
+      try {
+        garantirAddOns(pasta); // cria Interface\AddOns se faltar
+      } catch (e) {
+        return reply.code(400).send({ erro: `Achei o jogo, mas não consegui criar a pasta Interface\\AddOns: ${mensagemDeErro(e)}` });
+      }
+      c.pastaWow = pasta;
+    } else return reply.code(400).send({ erro: 'Pasta inválida.' });
   }
   await salvarEstado();
   return c;
@@ -167,6 +178,38 @@ app.post('/api/jogo/fora-do-mapa/nomes', async () => {
 app.post('/api/jogo/instalar-addon', async () => {
   const destino = instalarAddon(estado, dados);
   return { ok: true, destino, status: statusJogo(estado) };
+});
+
+// ---------- Gerenciador de addons (aba Addons) ----------
+// Só mexe em <WoW>\Interface\AddOns quando o Rafa clica. Nunca apaga: tudo vai para AddOns\_backup.
+const precisaWow = () => {
+  const wow = pastaWow(estado);
+  if (!wow) throw Object.assign(new Error('Não achei a pasta do WoW. Escolha a pasta em Config > Ligação com o jogo.'), { statusCode: 400 });
+  return wow;
+};
+const statusDosAddons = () => statusAddons(pastaWow(estado), statusJogo(estado).diagnostico);
+
+app.addContentTypeParser(['application/zip', 'application/octet-stream'], { parseAs: 'buffer', bodyLimit: LIMITE_ZIP }, (_req, corpo, pronto) =>
+  pronto(null, corpo),
+);
+
+app.get('/api/addons', async () => statusDosAddons());
+
+app.post<{ Body: Buffer }>('/api/addons/instalar', { bodyLimit: LIMITE_ZIP }, async (req) => {
+  const resultados = instalarZip(precisaWow(), req.body);
+  return { resultados, status: await statusDosAddons() };
+});
+
+app.post<{ Body: { nome?: unknown; acao?: unknown } }>('/api/addons/acao', async (req, reply) => {
+  const { nome, acao } = req.body ?? {};
+  if (acao !== 'desativar' && acao !== 'reativar' && acao !== 'remover') return reply.code(400).send({ erro: 'Ação desconhecida.' });
+  const mensagem = acaoNoAddon(precisaWow(), nome, acao);
+  return { mensagem, status: await statusDosAddons() };
+});
+
+app.post<{ Body: { nome?: unknown; onde?: unknown } }>('/api/addons/abrir-pasta', async (req) => {
+  const { nome, onde } = req.body ?? {};
+  return { ok: true, pasta: abrirPasta(precisaWow(), nome, onde) };
 });
 
 app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number } }>(

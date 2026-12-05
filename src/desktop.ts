@@ -12,6 +12,8 @@ export interface DesktopApi {
   definirIniciarComWindows: (ligar: boolean) => Promise<boolean | null>;
   alternarHud: () => Promise<boolean | null>;
   abrirPrincipal: () => Promise<boolean | null>;
+  /** Janela do Windows para escolher pasta (null = cancelou). Só no app desktop. */
+  escolherPasta?: (inicial?: string) => Promise<string | null>;
   notificar: (titulo: string, corpo: string) => Promise<boolean | null>;
   aoPedirProximo: (cb: () => void) => () => void;
   aoRecarregar: (cb: () => void) => () => void;

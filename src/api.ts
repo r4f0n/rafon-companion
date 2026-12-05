@@ -1,4 +1,5 @@
 import type {
+  AcaoAddon,
   Config,
   DadosJogo,
   EstadoSalvo,
@@ -6,7 +7,9 @@ import type {
   NotaDiario,
   Personagem,
   PersonagemNuvem,
+  ResultadoInstalacaoAddon,
   ResultadoSincronia,
+  StatusAddons,
   StatusJogo,
   StatusNuvem,
   StatusQuest,
@@ -37,6 +40,20 @@ async function pedir<T>(url: string, opcoes?: RequestInit): Promise<T> {
   return corpo as T;
 }
 
+/** Manda o .zip do addon direto para o servidor local (sem JSON) */
+async function enviarZip(arquivo: File): Promise<{ resultados: ResultadoInstalacaoAddon[]; status: StatusAddons }> {
+  let resposta: Response;
+  try {
+    resposta = await fetch('/api/addons/instalar', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: arquivo });
+  } catch {
+    throw new Error('Não consegui falar com o servidor local. Ele está aberto?');
+  }
+  const corpo = await resposta.json().catch(() => ({}));
+  if (resposta.status === 413) throw new Error('O zip passa de 50 MB. Isso não parece um addon.');
+  if (!resposta.ok) throw new Error((corpo as { erro?: string }).erro ?? 'Não consegui instalar.');
+  return corpo as { resultados: ResultadoInstalacaoAddon[]; status: StatusAddons };
+}
+
 export const api = {
   dados: () => pedir<DadosJogo>('/api/dados'),
   estado: () => pedir<EstadoSalvo>('/api/estado'),
@@ -61,6 +78,13 @@ export const api = {
   statusJogo: () => pedir<StatusJogo>('/api/jogo/status'),
   sincronizarJogo: () => pedir<ResultadoSincronia & { personagem: Personagem }>('/api/jogo/sincronizar', { method: 'POST', body: '{}' }),
   instalarAddon: () => pedir<{ ok: boolean; destino: string; status: StatusJogo }>('/api/jogo/instalar-addon', { method: 'POST', body: '{}' }),
+  // Gerenciador de addons (aba Addons)
+  addons: () => pedir<StatusAddons>('/api/addons'),
+  instalarAddonZip: enviarZip,
+  acaoAddon: (nome: string, acao: AcaoAddon) =>
+    pedir<{ mensagem: string; status: StatusAddons }>('/api/addons/acao', { method: 'POST', body: JSON.stringify({ nome, acao }) }),
+  abrirPastaAddon: (nome?: string, onde?: 'ativos' | 'desativados' | 'backup') =>
+    pedir<{ ok: boolean }>('/api/addons/abrir-pasta', { method: 'POST', body: JSON.stringify({ nome, onde }) }),
   atualizarConfig: (dados: Partial<Config>) =>
     pedir<Config>('/api/config', { method: 'PATCH', body: JSON.stringify(dados) }),
   // Nuvem e dupla (Supabase)

@@ -493,6 +493,54 @@ export interface StatusJogo {
   erros: { onde: string; msg: string; quando: string }[];
 }
 
+// ---------- Gerenciador de addons (aba Addons) ----------
+export interface AddonNaPasta {
+  /** Nome da pasta dentro de Interface\AddOns (ou de _desativados) */
+  pasta: string;
+  /** Title do .toc (sem códigos de cor) */
+  titulo: string;
+  versao: string | null;
+  /** Todos os números "## Interface:" dos .toc da pasta */
+  interfaces: number[];
+  tocs: string[];
+  /** Nenhum .toc declara a mesma Interface do cliente (fica amarelo) */
+  diferente: boolean;
+  /** Pasta sem .toc com o mesmo nome: o jogo ignora */
+  semToc: boolean;
+  /** Gerenciado pelo app (RafonCompanion): sem desativar/remover aqui */
+  protegido: boolean;
+}
+
+export interface ClienteWow {
+  /** Ex.: 16001 */
+  interface: number | null;
+  /** Ex.: "1.60.1" */
+  versao: string | null;
+  /** De onde veio a informação */
+  fonte: 'addon' | 'toc' | 'exe' | null;
+  /** Ex.: "Classic (família 1.x)" */
+  familia: string | null;
+}
+
+export interface StatusAddons {
+  pastaWow: string | null;
+  pastaAddons: string | null;
+  cliente: ClienteWow;
+  jogoAberto: boolean;
+  ativos: AddonNaPasta[];
+  desativados: AddonNaPasta[];
+}
+
+export interface ResultadoInstalacaoAddon {
+  pasta: string;
+  acao: 'instalado' | 'atualizado' | 'erro';
+  mensagem: string;
+  /** Pasta do backup feito antes de substituir */
+  backup?: string;
+}
+
+export type AcaoAddon = 'desativar' | 'reativar' | 'remover';
+
 export interface EstadoCoach {
   /** Último nível em que passou no treinador */
   nivelTreinado: number;

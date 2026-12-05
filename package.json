@@ -1,6 +1,6 @@
 {
   "name": "rafon-companion",
-  "version": "0.6.9",
+  "version": "0.7.0",
   "private": true,
   "description": "Rafon Companion: guia de quests e coach local para World of Warcraft (conteúdo Classic)",
   "author": "Rafa",
@@ -25,10 +25,11 @@
     "addon:dados": "tsx scripts/gerar-dados-addon.ts",
     "addon:testar": "tsx scripts/testar-addon.ts",
     "linha:testar": "tsx scripts/testar-linha.ts",
+    "addons:testar": "tsx scripts/testar-addons.ts",
     "addon:instalar": "tsx scripts/instalar-addon.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
-    "check": "npm run typecheck && npm run lint && npm run validar:dados && npm run addon:testar && npm run linha:testar"
+    "check": "npm run typecheck && npm run lint && npm run validar:dados && npm run addon:testar && npm run linha:testar && npm run addons:testar"
   },
   "engines": {
     "node": ">=20"
@@ -104,6 +105,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "fastify": "^5.12.8",
     "fengari": "^0.1.5",
+    "fflate": "^0.8.3",
     "framer-motion": "^14.14.0",
     "globals": "^17.14.0",
     "react": "^19.3.1",

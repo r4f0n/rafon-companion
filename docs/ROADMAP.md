@@ -76,6 +76,10 @@
 - ✅ Ventobravo com as coordenadas do WoW Forever, que tem o mapa da cidade diferente do Classic (addon 1.32.4, app 0.6.7). No Forever só aparecem 2 caixas de correio de Ventobravo (perto do leilão e da estalagem)
 - ✅ Barras arrumadas: consumíveis em cima, nomes curtos sem encavalar, teclas Q/E/R mantidas; `/rafon visual` gera o layout "Rafon Pro" para importar no Modo de Edição (addon 1.33.0, app 0.6.8)
 
+## Aba Addons
+- ✅ Fase 1: gerenciador de addons (app 0.7.0): pasta do WoW com Procurar, versão do cliente, lista com Interface diferente em amarelo, instalar .zip com backup, desativar/reativar/remover sem apagar, aviso de WoW aberto, link do Auctionator (CurseForge, versão Forever)
+- ⬜ Fase 2: preços do Auctionator na mochila (só leitura do `Auctionator.lua`): leilão x vendedor, "Vale leiloar" / "Vende no vendedor", data da última varredura. Precisa do addon anotar todos os itens da mochila com o preço de vendedor. Confirmar o formato do arquivo e a conta do depósito antes
+
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)
 - Selo ao pegar ou abrir uma quest (vale a pena agora / deixe para depois / pode pular) com os motivos, e o mesmo selo nas paradas da Rota
 

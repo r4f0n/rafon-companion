@@ -43,7 +43,21 @@ server/jogo.ts  ← verifica a cada 5s (iniciarObservador) ───────
 - O WoW só grava o arquivo no `/reload`, no logout ou ao fechar o jogo.
 - `server/luaSavedVariables.ts` lê a tabela Lua **sem executar Lua**.
 - A pasta do WoW é detectada sozinha (`C:\Program Files (x86)\World of Warcraft\_forever_`) ou definida em `config.pastaWow`.
-- **A única escrita na pasta do jogo** é `instalarAddon()`, que copia `addon/RafonCompanion` para `Interface\AddOns`. Só roda quando o usuário clica no botão.
+- **A única escrita na pasta do jogo** é dentro de `Interface\AddOns`, sempre por clique do usuário: `instalarAddon()` (copia `addon/RafonCompanion`) e o gerenciador de addons (`server/addons.ts`, ver abaixo).
+
+## Gerenciador de addons (aba Addons, `server/addons.ts`)
+```
+Tela Addons ──zip──> POST /api/addons/instalar ──> pasta temporária ──> AddOns\<nome>
+                                                     (antes: AddOns\<nome> → AddOns\_backup\<nome>_<data>)
+Desativar: AddOns\<nome> → AddOns\_desativados\<nome>     Remover: → AddOns\_backup\<nome>_<data>
+```
+- **Nunca apaga** arquivo do usuário: substituir, remover e desativar só movem pastas. A única coisa apagada é a pasta temporária do próprio app.
+- Zip: `fflate` (puro JS). Recusa caminhos com `..`, absolutos ou de disco (zip slip), zip acima de 50 MB ou que descompacta acima de 300 MB.
+- Pasta do addon = nome do `.toc` sem o sufixo de versão (`_Vanilla`, `_Mainline`, `-Classic`...). `.toc` dentro de outro addon (bibliotecas) não vira addon separado.
+- Versão do cliente: o que o addon anotou (`diagnostico.tocJogo`/`versaoJogo`) > `## Interface` do RafonCompanion instalado > versão do `Wow.exe` (PowerShell `VersionInfo`, sem abrir o jogo).
+- "WoW aberto" = só a lista de programas do Windows (`tasklist`). Não toca no jogo.
+- O RafonCompanion aparece na lista, mas não pode ser removido/desativado/substituído por lá (é da seção "Ligação com o jogo").
+- O botão **Procurar** (só no app desktop) usa `dialog.showOpenDialog` pelo IPC `desktop:escolher-pasta`; quem valida a pasta é o servidor (`PATCH /api/config`), que aceita também a pasta "World of Warcraft" (usa a `_forever_` de dentro) e cria `Interface\AddOns` se faltar.
 - Com `magiasConhecidas`, o alerta do treinador compara magia por magia (spellId), sem depender do nível.
 - O cliente é o 1.60.1, e o `.toc` usa `## Interface: 16001` (dedução pelo padrão de versão). Se aparecer "desatualizado", marque "Carregar addons desatualizados".
 

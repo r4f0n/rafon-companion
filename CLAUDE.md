@@ -21,7 +21,7 @@ Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo
 | `npm run desktop` | Build + abre o app desktop (Electron) sem instalar |
 | `npm run build:desktop` | Gera o instalador em `release/Rafon-Companion-Instalador-<versão>.exe` |
 | `npm run icones` | Gera `build/icon.png` e `build/tray*.png` a partir de `public/icone.svg` |
-| `npm run check` | Tipos + lint + validação dos dados + testes do addon e da Linha do Tempo |
+| `npm run check` | Tipos + lint + validação dos dados + testes do addon, da Linha do Tempo e do gerenciador de addons |
 | `npm run validar:dados` | Confere os JSON de quests (erros param o build) |
 | `npm run conferir:wowhead [-- zona ...]` | Confirma nome, objetivo e NPCs em PT-BR de cada quest no Wowhead Classic |
 | `npm run achar -- "Nome da quest"` | Acha a quest no Wowhead (PT ou EN) e diz se já está no mapa |
@@ -35,7 +35,7 @@ shared/   tipos e regra de XP (usados pelo servidor e pelas telas)
 server/   servidor local (index.ts monta; cli.ts liga pelo navegador)
 electron/ app desktop: janela, bandeja, atalho, HUD, notificações (main.ts + preload.ts)
 addon/    addon do WoW "RafonCompanion" (Lua): só anota dados; o app lê o SavedVariables
-src/      telas React (mapa, personagem, config)
+src/      telas React (mapa, personagem, addons, config)
 data/     quests/*.json (uma zona por arquivo) e meta/ (zonas, cadeias, XP)
 scripts/  validar e conferir os dados
 docs/     documentação detalhada
@@ -48,7 +48,7 @@ supabase/ SQL da Nuvem e dupla (colar no SQL Editor, parte 1 → 2 → 3)
 - **Nunca interagir com o cliente do jogo.** Nada de ler memória, injetar código, automatizar ações ou usar bots.
   - O addon (aprovado pelo Rafa em 28/11/2026) só observa, com APIs oficiais.
   - O app só **lê** o SavedVariables.
-  - A única escrita na pasta do WoW é instalar ou atualizar o addon, quando o Rafa clica.
+  - A única escrita na pasta do WoW é dentro de `Interface\AddOns`, quando o Rafa clica: instalar ou atualizar o nosso addon e a aba **Addons** (instalar .zip, desativar, reativar, remover). Nunca apaga: substituir ou remover move a pasta para `AddOns\_backup`. A pasta WTF é só leitura.
   - Exceção aprovada: `/rafon barra` arruma a barra de ações quando o Rafa digita (fora de combate, com cópia e `desfazer`). Nada além disso mexe no jogo.
   - `/rafon visual` só **lê** o layout do Modo de Edição e mostra o texto de um layout novo; quem importa e aplica é o Rafa, no próprio jogo.
   - Mudou o addon? Suba `## Version` no `.toc` e `VERSAO` no `.lua`.
