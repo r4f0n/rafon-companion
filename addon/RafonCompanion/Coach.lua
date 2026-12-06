@@ -684,10 +684,10 @@ function RC.organizarBarra()
   return feitos, faltando
 end
 
---- Volta a barra como estava antes do último /rafon barra
-function RC.desfazerBarra()
+--- Volta a barra como estava antes do último /rafon barra (ou de outra cópia, ex.: "macrosCopia")
+function RC.desfazerBarra(chave)
   if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
-  local c = RafonCompanionDB.ui and RafonCompanionDB.ui.barraCopia
+  local c = RafonCompanionDB.ui and RafonCompanionDB.ui[chave or "barraCopia"]
   if not c then return nil, "Não há cópia guardada." end
   if ClearCursor then ClearCursor() end
   local n = 0

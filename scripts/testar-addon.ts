@@ -1341,6 +1341,61 @@ rodar(
 ok(json<boolean>('RafonCompanion.sondarApi()["C_QuestLog.GetSelectedQuest"] ~= nil and RafonCompanion.sondarApi()["GetQuestUiMapID"] ~= nil') === true, 'diagnóstico anota GetSelectedQuest e GetQuestUiMapID');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.37.0 (/rafon macros na barra 6):');
+rodar(
+  `
+  -- Macros como o jogo guarda: 120 da conta (1 a 120) e as do personagem (121 em diante)
+  _MACROS = { [121] = { nome = "Paz", corpo = "/wave minha" } }
+  MAX_CHARACTER_MACROS = 18
+  GetNumMacros = function() local n = 0 for i in pairs(_MACROS) do if i > 120 then n = n + 1 end end return 0, n end
+  GetMacroIndexByName = function(nome) for i, m in pairs(_MACROS) do if m.nome == nome then return i end end return 0 end
+  CreateMacro = function(nome, icone, corpo, doPersonagem)
+    assert(doPersonagem == true, "macro tem que ser do personagem")
+    assert(#nome <= 16 and #corpo <= 255, "nome ou texto grande demais")
+    local i = 121 while _MACROS[i] do i = i + 1 end
+    _MACROS[i] = { nome = nome, corpo = corpo, icone = icone }
+    return i
+  end
+  MultiBar5Button1 = { action = 145 }
+  _OUTRAS = {} for i = 1, 144 do local a = _BARRA[i] _OUTRAS[i] = a and (a[1] .. ":" .. tostring(a[2])) or "-" end
+  _BARRA[145] = { "spell", 585 }
+  _BARRA[150] = nil
+  InCombatLockdown = function() return true end
+  _SAIDA = {} SlashCmdList.RAFONCOMPANION("macros")
+  _EM_COMBATE = { saida = _SAIDA, n = GetNumMacros and select(2, GetNumMacros()) }
+  InCombatLockdown = function() return false end
+`,
+  'preparar 1.37',
+);
+ok(json<string[]>('_EM_COMBATE.saida').some((l) => l.includes('Saia do combate')) && json<number>('_EM_COMBATE.n') === 1, 'em combate não cria nem mexe em nada');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("macros")`, 'macros');
+const macroNoLugar = (n: number) => json<string | null>(`(function() local a = _BARRA[${n}] return a and a[1] == "macro" and _MACROS[a[2]] and _MACROS[a[2]].nome or nil end)()`);
+ok(macroNoLugar(145) === 'Seguir' && macroNoLugar(146) === 'Ajudar' && macroNoLugar(156) === 'Recarregar', 'as 12 macros vão para a barra 6 (145 a 156), em ordem');
+ok(json<number>('select(2, GetNumMacros())') === 12, 'cria só as 11 que faltam (Paz já existia)');
+ok(json<string>('_MACROS[121].corpo') === '/wave minha' && macroNoLugar(154) === 'Paz', 'macro que já existe com o mesmo nome não é trocada: só vai para a barra');
+ok(json<boolean>('(function() for _, m in pairs(_MACROS) do if m.nome == "CuraMouse" then return m.corpo:find("@mouseover", 1, true) ~= nil end end end)()') === true, 'CuraMouse cura quem está embaixo do mouse');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('12 macros na barra 6 (11 novas, 1 já existiam)')), 'avisa quantas criou e quantas já existiam');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("macros")`, 'de novo');
+ok(json<number>('select(2, GetNumMacros())') === 12, 'rodar de novo não duplica as macros');
+rodar(`SlashCmdList.RAFONCOMPANION("macros desfazer")`, 'desfazer');
+ok(json<string>('_BARRA[145][1]') === 'macro', 'desfazer volta à cópia da última vez (que já tinha as macros)');
+rodar(
+  `for i = 121, 140 do _MACROS[i] = nil end
+   _MACROS[121] = { nome = "Paz", corpo = "/wave minha" }
+   for i = 145, 156 do _BARRA[i] = nil end
+   _BARRA[145] = { "spell", 585 }
+   for i = 122, 136 do _MACROS[i] = { nome = "Velha" .. i, corpo = "" } end -- 16 do personagem: só cabem 2
+   _SAIDA = {} SlashCmdList.RAFONCOMPANION("macros")`,
+  'quase cheio',
+);
+ok(macroNoLugar(145) === 'Seguir' && macroNoLugar(146) === 'Ajudar' && json<boolean>('_BARRA[147] == nil') === true, 'sem espaço: cria só as que cabem e não inventa');
+ok(json<string[]>('_SAIDA').some((l) => l.includes('Sem espaço para') && l.includes('EscudoAmigo')), 'avisa quais ficaram sem espaço');
+rodar(`SlashCmdList.RAFONCOMPANION("macros desfazer")`, 'desfazer 2');
+ok(json<number>('_BARRA[145][2]') === 585 && json<boolean>('_BARRA[146] == nil') === true && json<boolean>('_BARRA[154] == nil') === true, '/rafon macros desfazer volta a barra 6 como estava');
+ok(json<boolean>('(function() for i = 1, 144 do local a = _BARRA[i] if (a and (a[1] .. ":" .. tostring(a[2])) or "-") ~= _OUTRAS[i] then return false end end return true end)()') === true, 'não mexe nas outras barras (1 a 144)');
+rodar(`CreateMacro, GetMacroIndexByName, GetNumMacros, MultiBar5Button1 = nil, nil, nil, nil`, 'limpa 1.37');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

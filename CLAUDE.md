@@ -49,7 +49,7 @@ supabase/ SQL da Nuvem e dupla (colar no SQL Editor, parte 1 → 2 → 3)
   - O addon (aprovado pelo Rafa em 28/11/2026) só observa, com APIs oficiais.
   - O app só **lê** o SavedVariables.
   - A única escrita na pasta do WoW é dentro de `Interface\AddOns`, quando o Rafa clica: instalar ou atualizar o nosso addon e a aba **Addons** (instalar .zip, desativar, reativar, remover). Nunca apaga: substituir ou remover move a pasta para `AddOns\_backup`. A pasta WTF é só leitura.
-  - Exceção aprovada: `/rafon barra` arruma a barra de ações quando o Rafa digita (fora de combate, com cópia e `desfazer`). Nada além disso mexe no jogo.
+  - Exceções aprovadas: `/rafon barra` arruma a barra de ações e `/rafon macros` (06/12/2026) cria 12 macros do personagem e põe na barra 6, sempre quando o Rafa digita (fora de combate, com cópia e `desfazer`). Nada além disso mexe no jogo.
   - `/rafon visual` só **lê** o layout do Modo de Edição e mostra o texto de um layout novo; quem importa e aplica é o Rafa, no próprio jogo.
   - Mudou o addon? Suba `## Version` no `.toc` e `VERSAO` no `.lua`.
 - **Nunca perder progresso.** Mudou o formato de `EstadoSalvo`? Suba `VERSAO_ESTADO` e crie a migração em `server/armazenamento.ts`.

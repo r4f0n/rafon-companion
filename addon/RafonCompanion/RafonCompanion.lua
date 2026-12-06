@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.36.0"
+RC.VERSAO = "1.37.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -395,6 +395,8 @@ function RC.sondarApi()
     "issecretvalue", "canaccessvalue", "UnitHealthPercent", "UnitPowerPercent", "UnitHealthMissing",
     -- 1.36: mapa da quest selecionada
     "GetQuestUiMapID", "QuestMapFrame_ShowQuestDetails", "GetUnitSpeed",
+    -- 1.37: /rafon macros
+    "CreateMacro", "GetMacroIndexByName", "GetNumMacros", "MultiBar5Button1",
   }
   local mods = {
     C_QuestLog = { "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete", "ReadyForTurnIn", "GetAllCompletedQuestIDs", "IsQuestFlaggedCompleted", "GetQuestsOnMap", "GetNextWaypoint", "GetQuestTagInfo", "GetSelectedQuest" },
