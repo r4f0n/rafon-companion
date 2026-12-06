@@ -15,8 +15,8 @@ export const PASTA_DESATIVADOS = '_desativados';
 export const LIMITE_ZIP = 50 * 1024 * 1024;
 const LIMITE_EXTRAIDO = 300 * 1024 * 1024;
 
-/** Sufixos de .toc por versão do jogo (ex.: Auctionator_Vanilla.toc) */
-const SUFIXO_SABOR = /[-_](Mainline|Classic|Vanilla|TBC|BCC|Wrath|WOTLKC|Cata|Mists|Standard)$/i;
+/** Sufixos de .toc por versão do jogo (ex.: Auctionator_Vanilla.toc, Questie_Forever.toc, Details_Camelot.toc) */
+const SUFIXO_SABOR = /[-_](Mainline|Classic|Vanilla|TBC|BCC|Wrath|WOTLKC|Cata|Mists|Standard|Forever|Camelot)$/i;
 
 const erro = (mensagem: string, statusCode = 400) => Object.assign(new Error(mensagem), { statusCode });
 
@@ -58,6 +58,10 @@ export function lerToc(texto: string): Record<string, string> {
 }
 
 export const nomeBaseDoToc = (arquivo: string) => path.basename(arquivo, path.extname(arquivo)).replace(SUFIXO_SABOR, '');
+const nomeDoToc = (arquivo: string) => path.basename(arquivo, path.extname(arquivo));
+/** O jogo carrega o .toc com o nome exato da pasta (QuestieDB_Forever/QuestieDB_Forever.toc) ou nome + sufixo de versão */
+const tocDaPasta = (arquivo: string, pasta: string) =>
+  [nomeDoToc(arquivo), nomeBaseDoToc(arquivo)].some((n) => n.toLowerCase() === pasta.toLowerCase());
 
 const numerosInterface = (v: string | undefined) =>
   (v ?? '')
@@ -74,19 +78,23 @@ export function lerAddon(pai: string, pasta: string, clienteInterface: number | 
     /* pasta sumiu ou sem permissão: mostra sem .toc */
   }
   // Só valem os .toc com o mesmo nome da pasta (o jogo ignora os outros)
-  const tocs = arquivos.filter((a) => a.toLowerCase().endsWith('.toc') && nomeBaseDoToc(a).toLowerCase() === pasta.toLowerCase());
-  const principal = tocs.find((t) => t.toLowerCase() === `${pasta.toLowerCase()}.toc`) ?? tocs[0];
-  let campos: Record<string, string> = {};
+  const tocs = arquivos.filter((a) => a.toLowerCase().endsWith('.toc') && tocDaPasta(a, pasta));
+  const lidos = new Map<string, Record<string, string>>();
   const interfaces = new Set<number>();
   for (const t of tocs) {
     try {
       const c = lerToc(fs.readFileSync(path.join(dir, t), 'utf8'));
-      if (t === principal) campos = c;
+      lidos.set(t, c);
       numerosInterface(c.Interface).forEach((n) => interfaces.add(n));
     } catch {
       /* .toc ilegível: segue com os outros */
     }
   }
+  // Principal = o .toc que o jogo carrega: o que serve para a versão do cliente (ex.: Questie_Forever.toc);
+  // senão o sem sufixo; senão o primeiro
+  const doCliente = clienteInterface !== null ? tocs.find((t) => numerosInterface(lidos.get(t)?.Interface).includes(clienteInterface)) : undefined;
+  const principal = doCliente ?? tocs.find((t) => t.toLowerCase() === `${pasta.toLowerCase()}.toc`) ?? tocs[0];
+  const campos: Record<string, string> = (principal && lidos.get(principal)) || {};
   const versao = campos.Version && !campos.Version.includes('@') ? limparTexto(campos.Version) : null;
   const lista = [...interfaces].sort((a, b) => a - b);
   return {
@@ -306,11 +314,15 @@ export function acharAddonsNoZip(caminhos: string[]): AddonNoZip[] {
     escolhidas.push(p);
   }
   return escolhidas.map((origem) => {
-    const bases = [...new Set(tocsPorPasta.get(origem)!.map(nomeBaseDoToc))];
+    const tocs = tocsPorPasta.get(origem)!;
+    const bases = [...new Set(tocs.map(nomeBaseDoToc))];
     const pastaZip = origem ? path.posix.basename(origem) : '';
-    // O nome da pasta tem que bater com o .toc (ex.: "Auctionator-main" vira "Auctionator")
-    const igual = bases.find((b) => b.toLowerCase() === pastaZip.toLowerCase());
-    return { nome: igual ?? bases.sort((a, b) => a.length - b.length)[0], origem };
+    // O nome da pasta tem que bater com o .toc (ex.: "Auctionator-main" vira "Auctionator").
+    // Pasta que já serve (QuestieDB_Forever com QuestieDB_Forever.toc) fica com o nome que tem.
+    if (pastaZip && tocs.some((t) => tocDaPasta(t, pastaZip))) return { nome: pastaZip, origem };
+    // Um .toc só: a pasta leva o nome exato dele (outros addons podem depender desse nome)
+    if (tocs.length === 1) return { nome: nomeDoToc(tocs[0]), origem };
+    return { nome: bases.sort((a, b) => a.length - b.length)[0], origem };
   });
 }
 
