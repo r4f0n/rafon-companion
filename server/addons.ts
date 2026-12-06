@@ -318,10 +318,10 @@ export function acharAddonsNoZip(caminhos: string[]): AddonNoZip[] {
     const bases = [...new Set(tocs.map(nomeBaseDoToc))];
     const pastaZip = origem ? path.posix.basename(origem) : '';
     // O nome da pasta tem que bater com o .toc (ex.: "Auctionator-main" vira "Auctionator").
-    // Pasta que já serve (QuestieDB_Forever com QuestieDB_Forever.toc) fica com o nome que tem.
+    // Pasta do zip que já serve fica com o nome dela: "QuestieDB" com QuestieDB_Forever.toc continua "QuestieDB"
+    // (o Questie procura o QuestieDB por esse nome).
     if (pastaZip && tocs.some((t) => tocDaPasta(t, pastaZip))) return { nome: pastaZip, origem };
-    // Um .toc só: a pasta leva o nome exato dele (outros addons podem depender desse nome)
-    if (tocs.length === 1) return { nome: nomeDoToc(tocs[0]), origem };
+    // Senão: nome do .toc sem o sufixo de versão
     return { nome: bases.sort((a, b) => a.length - b.length)[0], origem };
   });
 }

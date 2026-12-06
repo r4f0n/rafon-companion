@@ -80,17 +80,18 @@ async function main() {
       'Details/Details.toc': '## Interface: 120105\n## Title: Details! Damage Meter\n',
       'Details/Details_Camelot.toc': '## Interface: 16001\n## Title: Details! Damage Meter\n',
       'SoForever/SoForever-Forever.toc': '## Interface: 16001\n',
-      'QuestieDB_Forever/QuestieDB_Forever.toc': '## Interface: 16001\n## Title: QuestieDB v1.1.11\n',
+      'QuestieDB/QuestieDB_Forever.toc': '## Interface: 16001\n## Title: QuestieDB v1.1.11\n',
     }),
   );
-  ok(r.map((x) => x.pasta).sort().join(',') === 'Details,Questie,QuestieDB_Forever,SoForever', 'zip com .toc "_Forever", "_Camelot" e "-Forever" instala com o nome certo da pasta');
+  ok(r.map((x) => x.pasta).sort().join(',') === 'Details,Questie,QuestieDB,SoForever', 'zip com .toc "_Forever", "_Camelot" e "-Forever" instala com o nome certo da pasta');
   st = await statusAddons(wow, CLIENTE);
   const questie = st.ativos.find((a) => a.pasta === 'Questie');
   ok(questie?.titulo === 'Questie v12.18.0' && questie.interfaces.includes(16001) && !questie.diferente, 'Questie: usa o Questie_Forever.toc (não aparece "game client not supported")');
   const details = st.ativos.find((a) => a.pasta === 'Details');
   ok(details?.interfaces.includes(16001) && !details.diferente, 'Details: o Details_Camelot.toc conta como versão do Forever');
-  ok(st.ativos.find((a) => a.pasta === 'QuestieDB_Forever')?.titulo === 'QuestieDB v1.1.11', 'pasta "QuestieDB_Forever" mantém o nome e lê o .toc dela (o Questie depende desse nome)');
-  ok(acharAddonsNoZip(['QuestieDB_Forever-1.1.11/QuestieDB_Forever.toc'])[0]?.nome === 'QuestieDB_Forever', 'zip com pasta de nome diferente e um .toc só: a pasta leva o nome exato do .toc');
+  ok(st.ativos.find((a) => a.pasta === 'QuestieDB')?.titulo === 'QuestieDB v1.1.11', 'zip "QuestieDB/QuestieDB_Forever.toc" instala na pasta "QuestieDB" (o Questie procura esse nome)');
+  ok(acharAddonsNoZip(['QuestieDB-1.1.11/QuestieDB_Forever.toc'])[0]?.nome === 'QuestieDB', 'zip com pasta de nome diferente: a pasta leva o nome do .toc sem o "_Forever"');
+  ok(acharAddonsNoZip(['QuestieDB_Forever/QuestieDB_Forever.toc'])[0]?.nome === 'QuestieDB_Forever', 'pasta que já bate com o .toc exato fica como está');
 
   const v2 = zip({ 'Auctionator/Auctionator.toc': '## Interface: 16001\n## Version: 2.0\n', 'Auctionator/Source/Main.lua': '-- v2' });
   r = instalarZip(wow, v2);

@@ -53,7 +53,7 @@ Desativar: AddOns\<nome> → AddOns\_desativados\<nome>     Remover: → AddOns\
 ```
 - **Nunca apaga** arquivo do usuário: substituir, remover e desativar só movem pastas. A única coisa apagada é a pasta temporária do próprio app.
 - Zip: `fflate` (puro JS). Recusa caminhos com `..`, absolutos ou de disco (zip slip), zip acima de 50 MB ou que descompacta acima de 300 MB.
-- Pasta do addon = nome do `.toc` sem o sufixo de versão (`_Vanilla`, `_Mainline`, `-Classic`, `_Forever`, `_Camelot`...). Se a pasta do zip já bate com o `.toc` (ex.: `QuestieDB_Forever/QuestieDB_Forever.toc`) ou só tem um `.toc`, fica o nome exato, porque outros addons dependem dele. `.toc` dentro de outro addon (bibliotecas) não vira addon separado.
+- Pasta do addon = nome do `.toc` sem o sufixo de versão (`_Vanilla`, `_Mainline`, `-Classic`, `_Forever`, `_Camelot`...). Se a pasta do zip já serve para o jogo (nome igual ao do `.toc`, com ou sem o sufixo), fica com o nome dela: `QuestieDB/QuestieDB_Forever.toc` continua `QuestieDB`, porque o Questie procura o QuestieDB por esse nome. `.toc` dentro de outro addon (bibliotecas) não vira addon separado.
 - Título e versão vêm do `.toc` que o jogo carrega: o que tem a Interface do cliente (ex.: `Questie_Forever.toc`, `Details_Camelot.toc`); senão o sem sufixo.
 - Versão do cliente: o que o addon anotou (`diagnostico.tocJogo`/`versaoJogo`) > `## Interface` do RafonCompanion instalado > versão do `Wow.exe` (PowerShell `VersionInfo`, sem abrir o jogo).
 - "WoW aberto" = só a lista de programas do Windows (`tasklist`). Não toca no jogo.
