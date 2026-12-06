@@ -731,6 +731,8 @@ RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon barra (organizar), /rafon bar
 local COR_CAT = {
   cura = "|cff5fd07a", def = "|cff6aa6ff", buff = "|cfff2d04b",
   dano = "|cffff7a5c", ctrl = "|cffc58fd1", util = "|cffe9edf5",
+  fala = "|cff7fd8ff", -- 1.38.0: macros de conversa
+  fun = "|cffff8fd0", -- 1.38.0: macros engraçadas
 }
 -- 1.33.0: nomes com no máximo 7 letras, para não encavalarem com o botão do lado
 local ROTULOS = {
@@ -771,14 +773,24 @@ local function rotuloDoLugar(slot)
     if id == 6948 then return COR_CAT.util .. "Casa|r" end
     local r = ROTULO_CONSUMIVEL[tipoConsumivel(id) or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
+  elseif tipo == "macro" and id and GetMacroInfo then
+    -- 1.38.0: macros do /rafon macros ganham nome igual ao das magias
+    local r = RC.ROTULO_MACRO and RC.ROTULO_MACRO[(GetMacroInfo(id)) or ""]
+    if r then return COR_CAT[r[2]] .. r[1] .. "|r", true end
   end
   return ""
 end
 
+-- Barras com nome: { primeiro lugar, último lugar, nome do botão, nome sempre dentro (barra em pé) }
+local FAIXAS = {
+  { 1, 12, "ActionButton" }, { 49, 60, "MultiBarBottomRightButton" }, { 61, 72, "MultiBarBottomLeftButton" },
+  { 145, 156, "MultiBar5Button" }, { 157, 168, "MultiBar6Button" }, { 25, 36, "MultiBarRightButton", true }, { 37, 48, "MultiBarLeftButton", true },
+}
+
 local function botaoDoLugar(slot)
-  if slot >= 1 and slot <= 12 then return _G["ActionButton" .. slot] end
-  if slot >= 49 and slot <= 60 then return _G["MultiBarBottomRightButton" .. (slot - 48)] end
-  if slot >= 61 and slot <= 72 then return _G["MultiBarBottomLeftButton" .. (slot - 60)] end
+  for _, f in ipairs(FAIXAS) do
+    if slot >= f[1] and slot <= f[2] then return _G[f[3] .. (slot - f[1] + 1)], f[4] end
+  end
 end
 
 local function nomesLigados() return RC.opcao("nomes") end
@@ -791,9 +803,9 @@ function RC.atualizarNomesBarra()
   nomesPendentes = false
   local ligado = nomesLigados()
   local dentro, grande = RC.opcao("nomesDentro"), RC.opcao("nomesGrandes")
-  for _, faixa in ipairs({ { 1, 12 }, { 49, 60 }, { 61, 72 } }) do
+  for _, faixa in ipairs(FAIXAS) do
     for slot = faixa[1], faixa[2] do
-      local b = botaoDoLugar(slot)
+      local b, emPe = botaoDoLugar(slot)
       if b then
         local fs = rawget(b, "rafonNome") -- nosso texto (rawget: campo próprio do botão)
         if not fs and b.CreateFontString then
@@ -806,9 +818,18 @@ function RC.atualizarNomesBarra()
             fs:SetFontObject(grande and "GameFontHighlight" or "GameFontHighlightSmall")
           end
           fs:ClearAllPoints()
-          if dentro then fs:SetPoint("BOTTOM", b, "BOTTOM", 0, 2) else fs:SetPoint("BOTTOM", b, "TOP", 0, 1) end
-          fs:SetText(ligado and rotuloDoLugar(slot) or "")
+          -- barra em pé (4 e 5): nome sempre dentro, para não cobrir o botão de cima
+          if dentro or emPe then fs:SetPoint("BOTTOM", b, "BOTTOM", 0, 2) else fs:SetPoint("BOTTOM", b, "TOP", 0, 1) end
+          local texto, ehMacro = rotuloDoLugar(slot)
+          fs:SetText(ligado and texto or "")
           fs:SetShown(ligado)
+          -- 1.38.0: macro nossa com nome colorido esconde o nome cinza que o jogo escreve no botão
+          local nomeJogo = rawget(b, "Name")
+          if nomeJogo and nomeJogo.SetAlpha then
+            local esconder = ligado and ehMacro == true
+            if esconder then nomeJogo:SetAlpha(0) rawset(b, "rafonEscondeuNome", true)
+            elseif rawget(b, "rafonEscondeuNome") then nomeJogo:SetAlpha(1) rawset(b, "rafonEscondeuNome", nil) end
+          end
         end
       end
     end
