@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { xpParaProximo } from '../../shared/xp';
 import { calcularConquistas } from '../logica/evolucao';
 import { formatarDinheiro, tempoAtras } from '../componentes/LigacaoJogo';
+import { ContadorXp } from '../componentes/ContadorXp';
 import { ForaDoMapa } from '../componentes/ForaDoMapa';
 import { MochilaLeilao } from '../componentes/MochilaLeilao';
 import { questServe, statusDe } from '../logica/quests';
@@ -58,6 +59,7 @@ export function TelaPersonagem() {
         </section>
 
         {p.jogo && <DoJogo />}
+        <ContadorXp />
         <MochilaLeilao />
         {p.jogo?.sessoes && p.jogo.sessoes.length > 0 && <RelatorioSessoes />}
         <ForaDoMapa />
@@ -131,6 +133,7 @@ function RelatorioSessoes() {
                 <th>Tempo</th>
                 <th className="text-right">XP</th>
                 <th className="text-right">XP/h</th>
+                <th className="text-right" title="Do Contador de XP: só o tempo caçando, sem paradas">XP/h caçando</th>
                 <th className="text-right">Moedas</th>
                 <th className="text-right">Moedas/h</th>
                 <th className="text-right">Quests</th>
@@ -150,6 +153,7 @@ function RelatorioSessoes() {
                     <td>{min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}min` : `${min} min`}</td>
                     <td className="text-right text-[#c9a6ff]">{s.xp.toLocaleString('pt-BR')}</td>
                     <td className="text-right">{Math.round((s.xp / min) * 60).toLocaleString('pt-BR')}</td>
+                    <td className="text-right text-[#c9a6ff]">{s.xpHoraCaca ? s.xpHoraCaca.toLocaleString('pt-BR') : '—'}</td>
                     <td className={`text-right ${(s.ouro ?? 0) < 0 ? 'text-st-perigo' : 'text-ouro-300'}`}>{moedasSessao(s.ouro)}</td>
                     <td className="text-right">{s.ouro == null || min < 5 ? '—' : moedasSessao(Math.round((s.ouro / min) * 60))}</td>
                     <td className="text-right">{s.quests}</td>

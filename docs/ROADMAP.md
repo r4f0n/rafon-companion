@@ -86,6 +86,7 @@
 - ✅ Contador de XP no jogo (`/rafon xp`): média por bicho, ritmo, bichos e tempo para subir, descanso (addon 1.39.0, app 0.8.7)
 - ✅ Moedas no contador: sessão e por hora, saque por bicho e lixo na bolsa (addon 1.40.0, app 0.8.8)
 - ✅ Moedas e Moedas/h por sessão na tela Personagem; `/reload` não zera a sessão; contador com 40 bichos (addon 1.41.0, app 0.8.9)
+- ✅ Card "Contador de XP" e coluna "XP/h caçando" na tela Personagem (addon 1.42.0, app 0.8.10)
 - ⚠️ Pendente: confirmar no jogo a conta do depósito do leilão no WoW Forever (hoje é estimativa: 15% do vendedor, mínimo 1 prata)
 
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)

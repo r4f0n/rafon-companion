@@ -1518,6 +1518,44 @@ ok(json<boolean>('RafonCompanion.sessao.continuou') === false && json<number>('R
 rodar(`GetMoney = _GM_ANTES _AGORA = 1000`, 'limpa 1.41');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.42.0 (contador e XP/h caçando no app):');
+rodar(
+  `
+  _UXM_ANTES = UnitXPMax
+  UnitXPMax = function() return 31700 end _XP = 20000
+  RafonCompanionDB.ui.contador.bichos = { { t = time(), xp = 100, base = 100, moedas = 20 }, { t = time() + 30, xp = 100, base = 100 } }
+  RafonCompanion.registrar("teste 1.42")
+`,
+  'contador para o app',
+);
+{
+  const fotoC = json<Qualquer>('RafonCompanionDB.personagens[RafonCompanion.chave()]');
+  ok(fotoC.contador?.xpHora === 12000 && fotoC.contador?.xpBicho === 100 && fotoC.contador?.intervalo === 30 && fotoC.contador?.saqueBicho === 10, `addon anota o contador para o app ${JSON.stringify(fotoC.contador)}`);
+  const sess = fotoC.sessoes?.[fotoC.sessoes.length - 1];
+  ok(sess?.xpHoraCaca === 12000, `a sessão leva o XP/h caçando (${sess?.xpHoraCaca})`);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rafon-wow-'));
+  try {
+    fs.writeFileSync(path.join(tmp, 'Wow.exe'), '');
+    const sv = path.join(tmp, 'WTF', 'Account', '123#1', 'SavedVariables');
+    fs.mkdirSync(sv, { recursive: true });
+    fs.writeFileSync(path.join(sv, 'RafonCompanion.lua'), paraLua('RafonCompanionDB', json<Qualquer>('RafonCompanionDB')), 'utf8');
+    const estado = { versao: 2, config: { ...CONFIG_PADRAO, pastaWow: tmp }, personagemAtivo: 'rafon-bruxo', personagens: {} } as EstadoSalvo;
+    estado.personagens['rafon-bruxo'] = {
+      id: 'rafon-bruxo', nome: 'Rafon Bruxo', raca: 'Gnomo', classe: 'Sacerdote', faccao: 'Aliança', base: 'Altaforja', nivel: 10, xpAtual: 0,
+      quests: {}, historico: [], criadoEm: '', coach: coachInicial(), diario: [], tempoJogadoMin: 0,
+      linhaDoTempo: { fotos: {}, eventos: [], sessoes: [] },
+    };
+    sincronizarComJogo(estado, carregarDadosJogo());
+    const pj = estado.personagens['rafon-bruxo'].jogo;
+    ok(pj?.contador?.xpHora === 12000 && pj.contador.faltamBichos !== undefined && pj.contador.quando.endsWith('Z'), 'o contador chega no app (card Contador de XP)');
+    ok(pj?.sessoes?.some((x) => x.xpHoraCaca === 12000) === true, 'o XP/h caçando chega na tabela de sessões do app');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+rodar(`UnitXPMax = _UXM_ANTES RafonCompanionDB.ui.contador.bichos = {}`, 'limpa 1.42');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

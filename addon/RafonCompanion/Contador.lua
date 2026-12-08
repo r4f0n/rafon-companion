@@ -282,6 +282,21 @@ RC.ouvir("BAG_UPDATE", function() atualizarDaquiAPouco() end)
 RC.ouvir("PLAYER_LEVEL_UP", function() RC.depois(1, "contador", RC.atualizarContador) end)
 RC.ouvir("UPDATE_EXHAUSTION", function() seguro("contador", RC.atualizarContador) end)
 
+-- 1.42: a última leitura do contador vai para o app (card "Contador de XP" na tela Personagem)
+RC.extras = RC.extras or {}
+RC.extras.contador = function()
+  local r = RC.contasContador()
+  if r.bichos == 0 then return nil end
+  local function inteiro(v) return v and math.floor(v + 0.5) or nil end
+  local n, valor = 0, 0
+  if RC.lixoNaBolsa then n, valor = RC.lixoNaBolsa() end
+  return {
+    quando = relogio(), bichos = r.bichos, xpBicho = inteiro(r.xpBicho), intervalo = inteiro(r.intervalo),
+    xpHora = r.xpHora, falta = r.falta, faltamBichos = r.faltamBichos, tempo = inteiro(r.tempo),
+    bichosDescanso = r.bichosDescanso, saqueBicho = inteiro(r.saqueBicho), lixoItens = n, lixoValor = valor,
+  }
+end
+
 RC.aoMudarOpcao.contadorXp = function() RC.atualizarContador() end
 RC.comandos.xp = function(resto)
   resto = (resto or ""):lower()

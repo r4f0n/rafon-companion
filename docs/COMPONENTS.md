@@ -14,6 +14,7 @@
 | `ModalMotivo` | `src/componentes/ModalMotivo.tsx` | Pede o motivo ao pular uma quest. Abre com `setPedirMotivo(questId)` | — |
 | `TelaPersonagem` | `src/telas/TelaPersonagem.tsx` | Cartões de resumo, progresso por zona, linha do tempo, mochila e leilão | — |
 | `MochilaLeilao` | `src/componentes/MochilaLeilao.tsx` | Card "Mochila e leilão" (Personagem): última varredura do Auctionator (aviso se tiver mais de 3 dias), cada item com preço no leilão x vendedor e a dica "💰 Vale leiloar" / "🏪 Vende no vendedor", depósito com ⚠️ (estimado). Regra em `shared/leilao.ts` | — |
+| `ContadorXp` | `src/componentes/ContadorXp.tsx` | Card "🧮 Contador de XP" (Personagem): última leitura do `/rafon xp` do jogo (addon 1.42+): XP/h caçando, XP por bicho e ritmo, bichos e tempo para subir, saque por bicho, lixo na bolsa e descanso. Some quando não há leitura | — |
 | `TelaAddons` | `src/telas/TelaAddons.tsx` | Aba Addons: versão do jogo, aviso de WoW aberto, instalar .zip (com resultado), lista de ativos e desativados (amarelo = outra Interface ou sem .toc), Abrir pasta, Desativar, Reativar, Remover com confirmação, card de onde baixar o Auctionator. `LinhaAddon` fica no mesmo arquivo | — |
 | `TelaConfig` | `src/telas/TelaConfig.tsx` | Tamanho do texto, sons, informações dos dados | — |
 | `EmBreve` | `src/telas/EmBreve.tsx` | Tela temporária para as fases futuras | `{ nome, icone, fase }` |

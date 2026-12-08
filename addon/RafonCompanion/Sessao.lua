@@ -209,6 +209,8 @@ RC.extras.sessoes = function(anteriores)
   atual.nivelIni = sessao.nivelInicial
   atual.nivelFim = UnitLevel("player")
   atual.ouro = RC.ouroSessao and RC.ouroSessao() or nil
+  local cont = RC.contasContador and RC.contasContador()
+  if cont and cont.xpHora then atual.xpHoraCaca = cont.xpHora end -- 1.42: XP/h caçando (o do Contador de XP)
   atual.zona = GetRealZoneText and GetRealZoneText() or ""
   while #lista > 30 do table.remove(lista, 1) end
   return lista

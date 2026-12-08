@@ -3,7 +3,7 @@
 // A única escrita na pasta do WoW é instalar/atualizar o addon, quando o usuário pede.
 import fs from 'node:fs';
 import path from 'node:path';
-import type { DadosJogo, EstadoSalvo, InfoJogo, Personagem, ResultadoSincronia, StatusJogo } from '../shared/types';
+import type { ContadorJogo, DadosJogo, EstadoSalvo, InfoJogo, Personagem, ResultadoSincronia, StatusJogo } from '../shared/types';
 import { comoLista, lerSavedVariables } from './luaSavedVariables';
 import { pastaRaiz } from './dados';
 import { gerarLuaDadosAddon } from './dadosAddon';
@@ -153,6 +153,7 @@ interface FotoAddon {
   mortesTotal?: number;
   ficha?: unknown;
   eventos?: unknown;
+  contador?: unknown;
   atualizado?: number;
 }
 
@@ -335,10 +336,12 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
       nivelFim: Number(s.nivelFim ?? 0),
       zona: String(s.zona ?? ''),
       ...(typeof s.ouro === 'number' ? { ouro: s.ouro } : {}),
+      ...(typeof s.xpHoraCaca === 'number' ? { xpHoraCaca: s.xpHoraCaca } : {}),
     })),
     mortesTotal: Number(foto.mortesTotal ?? 0),
     xpMax: Number(foto.xpMax ?? 0) || undefined,
     ficha: lerFicha(foto.ficha),
+    contador: lerContador(foto.contador),
   };
   p.jogo = info;
 
@@ -354,6 +357,22 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
   const mensagem = partes.length ? `Sincronizado com o jogo: ${partes.join(', ')}.` : 'Sincronizado com o jogo. Tudo já estava em dia.';
   if (questsNovas || emAndamento || mudouNivel) p.historico.push({ quando: agora, tipo: 'quest', texto: mensagem });
   return { ok: true, mensagem, questsNovas, emAndamento, mudouNivel };
+}
+
+/** Contador de XP do addon 1.42+ (números opcionais ficam de fora quando o jogo ainda não tinha) */
+function lerContador(v: unknown): ContadorJogo | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const c = v as Record<string, unknown>;
+  const n = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : undefined);
+  if (!n(c.bichos)) return undefined;
+  const opcionais = { intervalo: n(c.intervalo), xpHora: n(c.xpHora), faltamBichos: n(c.faltamBichos), tempo: n(c.tempo), bichosDescanso: n(c.bichosDescanso), saqueBicho: n(c.saqueBicho), lixoItens: n(c.lixoItens), lixoValor: n(c.lixoValor) };
+  return {
+    quando: new Date((n(c.quando) ?? 0) * 1000).toISOString(),
+    bichos: n(c.bichos) ?? 0,
+    xpBicho: n(c.xpBicho) ?? 0,
+    falta: n(c.falta) ?? 0,
+    ...Object.fromEntries(Object.entries(opcionais).filter(([, x]) => x !== undefined)),
+  };
 }
 
 // ---------- Observador: sincroniza sozinho quando o jogo grava o arquivo ----------

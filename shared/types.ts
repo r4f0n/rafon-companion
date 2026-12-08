@@ -383,6 +383,28 @@ export interface SessaoJogo {
   zona: string;
   /** Addon 1.41+: moedas ganhas na sessão, em cobre (já descontando gastos). Sessões antigas não têm */
   ouro?: number;
+  /** Addon 1.42+: XP por hora caçando (o do Contador de XP, sem as paradas) no fim da sessão */
+  xpHoraCaca?: number;
+}
+
+/** Addon 1.42+: última leitura do Contador de XP (médias dos últimos 40 bichos) */
+export interface ContadorJogo {
+  /** Quando o addon leu (ISO) */
+  quando: string;
+  bichos: number;
+  xpBicho: number;
+  /** Segundos entre um bicho e o próximo (sem pausas) */
+  intervalo?: number;
+  xpHora?: number;
+  falta: number;
+  faltamBichos?: number;
+  /** Segundos para subir de nível no ritmo atual */
+  tempo?: number;
+  bichosDescanso?: number;
+  /** Moedas por bicho, em cobre */
+  saqueBicho?: number;
+  lixoItens?: number;
+  lixoValor?: number;
 }
 
 /** Foto de um dia: o último estado lido naquele dia (hora do PC). null = não havia como saber */
@@ -478,6 +500,8 @@ export interface InfoJogo {
   xpMax?: number;
   /** Atributos da ficha (addon 1.24+) */
   ficha?: FichaJogo;
+  /** Contador de XP (addon 1.42+) */
+  contador?: ContadorJogo;
 }
 
 export interface ResultadoSincronia {
