@@ -84,6 +84,7 @@
 - ✅ `/rafon macros`: 12 macros (seguir, ajudar, cura no amigo, caveira, avisos no grupo, paz, valeu, recarregar) na barra 6, com desfazer (addon 1.37.0)
 - ✅ `/rafon macros` com ícones e nomes coloridos e 48 macros: barra 6 dia a dia, 4 conversa, 5 utilidades, 7 engraçadas (addon 1.38.0)
 - ✅ Contador de XP no jogo (`/rafon xp`): média por bicho, ritmo, bichos e tempo para subir, descanso (addon 1.39.0, app 0.8.7)
+- ✅ Moedas no contador: sessão e por hora, saque por bicho e lixo na bolsa (addon 1.40.0, app 0.8.8)
 - ⚠️ Pendente: confirmar no jogo a conta do depósito do leilão no WoW Forever (hoje é estimativa: 15% do vendedor, mínimo 1 prata)
 
 ## "Vale a pena?" ✅ (addon 1.31.0, app 0.6.1)

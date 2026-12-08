@@ -1462,6 +1462,33 @@ ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 0 && limpa(json<stri
 rodar(`UnitXPMax, time, GetXPExhaustion, UnitAffectingCombat = _XPMAX_ANTES, _TIME_ANTES, _EXA_ANTES, _UAC_ANTES _AGORA = 1000`, 'limpa contador');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.40.0 (contador: moedas da sessão, saque por bicho e lixo na bolsa):');
+rodar(
+  `
+  _GM_ANTES, _LIXO_ANTES = GetMoney, RafonCompanion.lixoNaBolsa
+  _DINHEIRO = 15432
+  GetMoney = function() return _DINHEIRO end
+  RafonCompanion.lixoNaBolsa = function() return 3, 245 end
+  _AGORA = 5000
+  _disparar("PLAYER_MONEY")
+  RafonCompanionDB.ui.contador.bichos = { { t = time(), xp = 100, base = 100 }, { t = time() + 30, xp = 100, base = 100 } }
+  _disparar("LOOT_OPENED") _DINHEIRO = _DINHEIRO + 50 _disparar("PLAYER_MONEY") _disparar("LOOT_CLOSED")
+  _disparar("MERCHANT_SHOW") _DINHEIRO = _DINHEIRO + 1000 _disparar("PLAYER_MONEY") _disparar("MERCHANT_CLOSED")
+  _AGORA = 5100 _disparar("LOOT_OPENED") _disparar("LOOT_CLOSED") _AGORA = 5101 _DINHEIRO = _DINHEIRO + 30 _disparar("PLAYER_MONEY")
+  _AGORA = 5200 _disparar("QUEST_TURNED_IN", 998, 0, 500) _DINHEIRO = _DINHEIRO + 500 _disparar("PLAYER_MONEY")
+  _rodarTimers()
+`,
+  'moedas',
+);
+ok(json<number>('RafonCompanion.contasContador().saqueBicho') === 40, `saque por bicho só com o que caiu dos bichos: vendedor e quest ficam de fora (${json<number>('RafonCompanion.contasContador().saqueBicho')})`);
+const textoMoedas = limpa(json<string>('RafonContadorXp.texto._texto'));
+ok(textoMoedas.includes('Moedas: +15p 80c na sessão') && textoMoedas.includes('/h'), `moedas da sessão e por hora: ${JSON.stringify(textoMoedas)}`);
+ok(textoMoedas.includes('Saque: 40c por bicho') && textoMoedas.includes('Lixo na bolsa: 3 itens - vale 2p 45c'), 'saque por bicho e lixo na bolsa no quadro');
+rodar(`RafonCompanionDB.ui.contador.bichos = {} RafonCompanion.atualizarContador()`, 'sem bichos');
+ok(limpa(json<string>('RafonContadorXp.texto._texto')).includes('Moedas: +15p 80c'), 'moedas aparecem mesmo antes de matar bichos');
+rodar(`GetMoney, RafonCompanion.lixoNaBolsa = _GM_ANTES, _LIXO_ANTES _AGORA = 1000`, 'limpa moedas');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
