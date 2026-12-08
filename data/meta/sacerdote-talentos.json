@@ -791,185 +791,188 @@
     },
     {
       "nivel": 27,
-      "talentoId": "acoite-mental-aprimorado",
-      "ponto": 1,
-      "motivo": "Cada pulso do Açoite Mental bate 20% mais forte que o anterior."
+      "talentoId": "disciplinas-gemeas",
+      "ponto": 3,
+      "motivo": "Completa o +5% de dano e cura nas magias instantâneas (Dor, Escudo, Renovar), que são as que você mais usa junto com a varinha."
     },
     {
       "nivel": 28,
-      "talentoId": "acoite-mental-aprimorado",
-      "ponto": 2
-    },
-    {
-      "nivel": 29,
-      "talentoId": "impacto-mental-aprimorado",
+      "talentoId": "disciplinas-gemeas",
       "ponto": 4
     },
     {
-      "nivel": 30,
-      "talentoId": "impacto-mental-aprimorado",
+      "nivel": 29,
+      "talentoId": "disciplinas-gemeas",
       "ponto": 5
     },
     {
+      "nivel": 30,
+      "talentoId": "forca-mental",
+      "ponto": 2,
+      "motivo": "+Intelecto = mais mana: você bebe menos entre os bichos. Com 10 pontos em Disciplina, abre a 3ª linha."
+    },
+    {
       "nivel": 31,
-      "talentoId": "trama-sombria",
+      "talentoId": "palavra-de-poder-aprimorada-escudo",
       "ponto": 1,
-      "motivo": "Seus feitiços de Sombra aumentam em 2% o dano de Sombra no alvo (acumula 5 vezes): mais dano em tudo."
+      "motivo": "Escudo absorve mais dano (no Classic, +15% com 3 pontos): sua principal defesa. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 32,
-      "talentoId": "trama-sombria",
+      "talentoId": "palavra-de-poder-aprimorada-escudo",
       "ponto": 2
     },
     {
       "nivel": 33,
-      "talentoId": "trama-sombria",
+      "talentoId": "palavra-de-poder-aprimorada-escudo",
       "ponto": 3
     },
     {
       "nivel": 34,
-      "talentoId": "abraco-vampirico",
-      "ponto": 1,
-      "motivo": "Cura você (e o grupo) com parte do dano de Sombra: menos parada para descansar. Libera a Forma de Sombra."
+      "talentoId": "forca-mental",
+      "ponto": 3,
+      "motivo": "Mais mana. Com 15 pontos em Disciplina, abre a 4ª linha."
     },
     {
       "nivel": 35,
-      "talentoId": "inspiracao-sombria",
-      "ponto": 1,
-      "motivo": "Impacto Mental e Açoite Mental aumentam seu Espírito em 15% por 10 s: mais mana."
+      "talentoId": "forca-mental",
+      "ponto": 4
     },
     {
       "nivel": 36,
-      "talentoId": "contagio-devorador",
+      "talentoId": "fogo-interior-aprimorado",
       "ponto": 1,
-      "motivo": "Peste Devoradora custa metade da mana e pula para 2 inimigos quando o alvo morre."
+      "motivo": "Fogo Interior dá mais armadura: você apanha menos dos bichos. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 37,
-      "talentoId": "contagio-devorador",
+      "talentoId": "fogo-interior-aprimorado",
       "ponto": 2
     },
     {
       "nivel": 38,
-      "talentoId": "silencio",
-      "ponto": 1,
-      "motivo": "Silencia quem lança feitiço (bom contra mobs que curam ou atacam de longe). ⚠️ Texto não lido no jogo."
+      "talentoId": "fogo-interior-aprimorado",
+      "ponto": 3
     },
     {
       "nivel": 39,
-      "talentoId": "concentracao-sombria",
+      "talentoId": "meditacao",
       "ponto": 1,
-      "motivo": "+5% de chance de acerto com feitiços de Sombra: menos \"Errou\"."
+      "motivo": "Parte da mana continua voltando durante a luta: menos paradas para beber. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 40,
-      "talentoId": "concentracao-sombria",
+      "talentoId": "meditacao",
       "ponto": 2
     },
     {
       "nivel": 41,
-      "talentoId": "trevas",
-      "ponto": 1,
-      "motivo": "Mais dano de Sombra em todos os seus feitiços. ⚠️ Texto não lido no jogo."
-    },
-    {
-      "nivel": 42,
-      "talentoId": "trevas",
-      "ponto": 2
-    },
-    {
-      "nivel": 43,
-      "talentoId": "trevas",
+      "talentoId": "meditacao",
       "ponto": 3
     },
     {
+      "nivel": 42,
+      "talentoId": "penitencia",
+      "ponto": 1,
+      "motivo": "Penitência: magia instantânea que dá dano no inimigo ou cura você/o amigo. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
+    },
+    {
+      "nivel": 43,
+      "talentoId": "forca-mental",
+      "ponto": 5,
+      "motivo": "Completa a Força Mental (+15% de Intelecto)."
+    },
+    {
       "nivel": 44,
-      "talentoId": "trevas",
-      "ponto": 4
+      "talentoId": "protecao-animica",
+      "ponto": 1,
+      "motivo": "Pré-requisito da Esperança Renovada. No Classic/WotLK deixa o Escudo mais barato e com recarga menor. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 45,
-      "talentoId": "trevas",
-      "ponto": 5
+      "talentoId": "agilidade-mental",
+      "ponto": 1,
+      "motivo": "Magias instantâneas gastam menos mana (Dor, Escudo, Renovar). ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 46,
-      "talentoId": "forma-de-sombra",
-      "ponto": 1,
-      "motivo": "Forma de Sombra: muito mais dano de Sombra e menos dano físico recebido. É o objetivo da build. ⚠️ Texto não lido no jogo."
+      "talentoId": "agilidade-mental",
+      "ponto": 2
     },
     {
       "nivel": 47,
-      "talentoId": "concentracao-sombria",
+      "talentoId": "agilidade-mental",
       "ponto": 3
     },
     {
       "nivel": 48,
-      "talentoId": "concentracao-sombria",
-      "ponto": 4
+      "talentoId": "egide-divina",
+      "ponto": 1,
+      "motivo": "Curas críticas deixam um escudo extra no alvo: mais defesa para você e o amigo. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 49,
-      "talentoId": "concentracao-sombria",
-      "ponto": 5
+      "talentoId": "egide-divina",
+      "ponto": 2
     },
     {
       "nivel": 50,
-      "talentoId": "morte-prematura",
-      "ponto": 1,
-      "motivo": "Depois da Forma de Sombra. ⚠️ Texto não lido no jogo."
+      "talentoId": "egide-divina",
+      "ponto": 3
     },
     {
       "nivel": 51,
-      "talentoId": "morte-prematura",
-      "ponto": 2
+      "talentoId": "infusao-de-poder",
+      "ponto": 1,
+      "motivo": "Infusão de Poder: por alguns segundos, magias mais rápidas e mais baratas. Guarde para luta difícil. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     },
     {
       "nivel": 52,
-      "talentoId": "inspiracao-sombria",
-      "ponto": 2
+      "talentoId": "esperanca-renovada",
+      "ponto": 1,
+      "motivo": "Mais chance de crítico nas curas (Cura Célere, Cura Inferior, Cura, Cura Maior e Penitência)."
     },
     {
       "nivel": 53,
-      "talentoId": "inspiracao-sombria",
-      "ponto": 3
+      "talentoId": "esperanca-renovada",
+      "ponto": 2
     },
     {
       "nivel": 54,
-      "talentoId": "inspiracao-sombria",
-      "ponto": 4
+      "talentoId": "esperanca-renovada",
+      "ponto": 3
     },
     {
       "nivel": 55,
-      "talentoId": "inspiracao-sombria",
-      "ponto": 5
+      "talentoId": "esperanca-renovada",
+      "ponto": 4
     },
     {
       "nivel": 56,
-      "talentoId": "alcance-sombrio",
-      "ponto": 1,
-      "motivo": "Mais alcance para os feitiços de Sombra. ⚠️ Texto não lido no jogo."
+      "talentoId": "esperanca-renovada",
+      "ponto": 5
     },
     {
       "nivel": 57,
-      "talentoId": "alcance-sombrio",
-      "ponto": 2
+      "talentoId": "determinacao-silenciosa",
+      "ponto": 1,
+      "motivo": "Menos ameaça (os bichos largam você e vão no amigo) e menos tempo atordoado ou com medo."
     },
     {
       "nivel": 58,
-      "talentoId": "apagao",
-      "ponto": 1,
-      "motivo": "Seus feitiços de Sombra têm 10% de chance de atordoar o alvo por 3 s."
-    },
-    {
-      "nivel": 59,
-      "talentoId": "apagao",
+      "talentoId": "determinacao-silenciosa",
       "ponto": 2
     },
     {
-      "nivel": 60,
-      "talentoId": "apagao",
+      "nivel": 59,
+      "talentoId": "determinacao-silenciosa",
       "ponto": 3
+    },
+    {
+      "nivel": 60,
+      "talentoId": "martirio",
+      "ponto": 1,
+      "motivo": "Último ponto: no Classic/TBC, depois de levar um crítico, suas magias não atrasam quando você apanha. ⚠️ O jogo não mostrou o texto deste talento no Forever: o motivo vem do Classic. Passe o mouse antes de gastar."
     }
   ],
   "buildCura": {
@@ -997,10 +1000,9 @@
   ],
   "verificado": false,
   "naoVerificado": [
-    "A ordem da build de Sombra é SUGESTÃO do Claude: o WoW Forever não tem guia oficial de Sacerdote no Wowhead (conferido em 02/12/2026). Montada com os talentos reais do jogo e a regra de 5 pontos por linha.",
+    "A ordem da build é SUGESTÃO do Claude: o WoW Forever não tem guia oficial de Sacerdote no Wowhead (conferido em 02/12/2026). Até o nível 26 são os pontos que o Rafa já gastou (Disciplina e Sombra); do 27 ao 60, a pedido dele (08/12/2026), tudo vai para Disciplina, focando varinha, defesa e cura, sem reset. Montada com os talentos reais do jogo, a regra de 5 pontos por linha e os pré-requisitos (Escudo Aprimorado → Proteção Anímica → Esperança Renovada; Penitência → Infusão de Poder).",
     "Os níveis 10 a 15 são os pontos que o Rafa já tinha gasto em Disciplina (Especialização em Varinha 2/2, Disciplinas Gêmeas 2/5, Poder na Luz 1/5, Força Mental 1/5); a ordem exata entre eles não importa.",
     "O jogo não mostrou o texto destes talentos na leitura (descrição vazia): Agilidade Mental, Fogo Interior Aprimorado, Precisão Sagrada, Concentração Interior, Exaurir Mana Aprimorado, Penitência, Infusão de Poder, Palavra de Poder Aprimorada: Escudo, Proteção Anímica, Égide Divina, Martírio, Meditação, Nova Sagrada, Alcance Sagrado, Litania da Luz, Renovar Aprimorado, Proteção contra Feitiços, Recuperação Abençoada, Espírito da Redenção, Prece da Recomposição, Especialização Sagrada, Fúria Divina, Luz Calcinante, Cura Espiritual, Inspiração, Impacto Mental Aprimorado, Silêncio, Morte Prematura, Forma de Sombra, Transfusão de Espírito, Palavra Sombria Aprimorada: Dor, Açoite Mental, Trevas, Alcance Sombrio. Os motivos deles na build vêm do que o talento faz no Classic e estão marcados com ⚠️.",
-    "Contágio Devorador depende de você ter a magia Peste Devoradora: confirme no treinador.",
     "Regra de queda do preço do reset (5 ouros por mês, mínimo 15) vem só de posts de fórum; confirme no treinador."
   ]
 }

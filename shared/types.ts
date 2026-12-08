@@ -211,7 +211,7 @@ export interface DadosTalentos {
   /** Nível em que ganha o 1º ponto */
   nivelPrimeiroPonto: number;
   talentos: Talento[];
-  /** Build solo de Magia Sombria, ponto a ponto */
+  /** Build solo (Varinha + Defesa desde 08/12/2026), ponto a ponto */
   buildSolo: PassoBuild[];
   /** Resumo da build de cura para grupo/guild */
   buildCura: { titulo: string; passos: string[] };

@@ -121,7 +121,7 @@ export function TelaCoach() {
           </div>
         </Secao>
 
-        <Secao id="talentos" icone="🌳" titulo="Talentos: Magia Sombria (solo)">
+        <Secao id="talentos" icone="🌳" titulo="Talentos: Varinha + Defesa (solo)">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span>
               Pontos ganhos: <strong className="text-ouro-300">{pontos}</strong>

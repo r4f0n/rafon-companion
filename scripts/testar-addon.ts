@@ -954,13 +954,13 @@ rodar(
   `
   _NOS = {
     [105850] = { 2, 2, 1620, 2130 }, [105849] = { 2, 5, 2220, 2130 }, [110853] = { 1, 5, 1020, 2130 }, [105837] = { 1, 5, 2220, 2730 },
-    [105846] = { 1, 3, 2220, 3330 }, [105833] = { 0, 5, 10280, 2130 },
+    [110852] = { 1, 3, 2220, 3330 }, [105833] = { 0, 5, 10280, 2130 },
   }
   C_Traits.GetTreeNodes = function() local r = {} for id in pairs(_NOS) do r[#r + 1] = id end table.sort(r) return r end
   C_Traits.GetNodeInfo = function(cfg, n) local x = _NOS[n] return { posX = x[3], posY = x[4], activeRank = x[1], maxRanks = x[2], entryIDs = { n } } end
   C_Traits.GetEntryInfo = function(cfg, e) return { definitionID = e } end
   C_Traits.GetDefinitionInfo = function(d) return { spellID = d } end
-  C_Spell.GetSpellName = function(id) return ({ [105850] = "Especialização em Varinha", [105849] = "Disciplinas Gêmeas", [110853] = "Poder na Luz", [105837] = "Força Mental", [105846] = "Palavra de Poder Aprimorada: Escudo", [105833] = "Transfusão de Espírito" })[id] end
+  C_Spell.GetSpellName = function(id) return ({ [105850] = "Especialização em Varinha", [105849] = "Disciplinas Gêmeas", [110853] = "Poder na Luz", [105837] = "Força Mental", [110852] = "Precisão Sagrada", [105833] = "Transfusão de Espírito" })[id] end
   local janela = CreateFrame("Frame", "TalentFrame")
   local botao = CreateFrame("Button", nil, janela)
   botao.nodeID = 105833
@@ -974,7 +974,7 @@ ok(passoT?.t === 'Transfusão de Espírito' && passoT.p === 1 && passoT.no === 1
 const guiaT = limpa(json<string>('RafonGuiaTalentos.texto._texto'));
 ok(json<boolean>('RafonGuiaTalentos._shown') === true && guiaT.includes('Ponha o ponto aqui:') && guiaT.includes('Transfusão de Espírito  1/5') && guiaT.includes('Magia Sombria, linha 1'), 'quadro do lado da janela de Talentos com o próximo ponto');
 ok(guiaT.includes('DEPOIS') && guiaT.includes('Palavra Sombria Aprimorada: Dor'), 'quadro mostra os próximos pontos');
-ok(guiaT.includes('Fora da build: Palavra de Poder Aprimorada: Escudo (1)'), 'avisa ponto fora da build');
+ok(guiaT.includes('Fora da build: Precisão Sagrada (1)'), 'avisa ponto fora da build');
 ok(json<boolean>('RafonBrilhoTalento._shown') === true && json<boolean>('RafonCompanion.guiaAchouBotao') === true, 'brilho dourado no ícone do talento certo');
 ok(json<Qualquer>('RafonCompanion.proximoTalento()')?.t === 'Transfusão de Espírito', 'aviso de ponto livre usa a build nova');
 rodar(`TalentFrame:Hide() RafonCompanion.atualizarGuiaTalentos()`, 'fecha janela');

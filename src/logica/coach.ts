@@ -176,7 +176,7 @@ export function calcularAlertas(dados: DadosJogo, p: Personagem): Alerta[] {
       prioridade: 'urgente',
       icone: '🌳',
       titulo: `${sobrando} ${sobrando === 1 ? 'ponto de talento sobrando' : 'pontos de talento sobrando'}`,
-      texto: lista ? `Build Sombra: ${lista}.` : 'Abra os talentos (tecla N) e gaste o ponto.',
+      texto: lista ? `Build Varinha + Defesa: ${lista}.` : 'Abra os talentos (tecla N) e gaste o ponto.',
       acoes: [
         { rotulo: '✔️ Gastei', corpo: { talentosGastos: pontos }, aviso: 'Talentos em dia! 🌳' },
         { rotulo: 'Ver build', ir: 'coach', ancora: 'talentos' },
@@ -286,6 +286,6 @@ export function checklistGrupo(dados: DadosJogo): { id: string; texto: string }[
     { id: 'guild:barra', texto: 'Montar a barra de cura: Cura, Renovar, Escudo, Dissipar Magia, Fortitude e Ressurreição.' },
     { id: 'guild:agua', texto: 'Levar bastante água (mana) e algumas poções de cura e mana.' },
     { id: 'guild:fortitude', texto: 'Dar Fortitude em todo mundo do grupo antes de começar.' },
-    { id: 'guild:sombra', texto: 'Guardar a build de Sombra anotada no Diário para voltar a subir solo depois.' },
+    { id: 'guild:sombra', texto: 'Guardar a build Varinha + Defesa anotada no Diário para voltar a subir solo depois.' },
   ];
 }
