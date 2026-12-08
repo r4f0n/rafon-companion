@@ -108,7 +108,7 @@ Desativar: AddOns\<nome> → AddOns\_desativados\<nome>     Remover: → AddOns\
 ### Linha do Tempo (desde a versão 3 do arquivo)
 Cada personagem tem `linhaDoTempo` em `progresso.json`:
 - **`fotos[AAAA-MM-DD]`**: o último estado lido naquele dia (nível, XP, XP máx., ouro, quests do mapa, magias, talentos, equipamento, reputações, ficha). Dia = horário do PC. A foto mais nova do dia substitui a anterior.
-- **`sessoes`**: todas as sessões já lidas. O addon só guarda as 30 últimas, o app guarda todas (chave = início).
+- **`sessoes`**: todas as sessões já lidas. O addon só guarda as 30 últimas, o app guarda todas (chave = início). Desde o addon 1.41 cada sessão traz `ouro` (moedas ganhas, em cobre); a tela Personagem mostra Moedas e Moedas/h ("—" nas sessões antigas). O `/reload` não abre sessão nova.
 - **`eventos`**: acontecimentos com horário vindos do addon 1.24+ (nível, quest, peça, morte, zona nova), com uma `chave` única (`tipo|horário|ref`). Ler o mesmo arquivo de novo não duplica.
 - Quem grava: `sincronizarComJogo` (a cada leitura do jogo). A migração v2 → v3 cria a foto de agora. Ao abrir, `importarCopiasAntigas` aproveita `backups/progresso-*.json` como fotos dos dias passados (uma vez só; as cópias não são mexidas).
 - O cartão de cada dia sai da diferença entre a foto do dia e a anterior, mais os acontecimentos e as sessões que terminaram nele.

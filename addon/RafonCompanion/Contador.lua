@@ -6,7 +6,7 @@ local _, RC = ...
 if not RC then return end
 local seguro = RC.seguro
 
-local MAX_BICHOS = 20   -- a média usa os últimos 20 bichos
+local MAX_BICHOS = 40   -- a média usa os últimos 40 bichos (~25 min de caçada)
 local PAUSA = 120       -- intervalo maior que 2 min é pausa (beber, cidade): não entra no ritmo
 local JANELA_QUEST = 2  -- XP que chega até 2 s perto de uma quest entregue é da quest
 local JANELA_COMBATE = 3 -- XP que chega até 3 s depois do combate é de bicho

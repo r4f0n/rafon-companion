@@ -235,6 +235,7 @@ console.log('\nDo jogo ao app (ponta a ponta):');
     ok(pj.jogo?.equipamento?.some((e) => e.nome === 'Toga Gasta' && e.local === 'Peito') === true, 'equipamento chega no app');
     ok(pj.jogo?.bolsas?.missao[0]?.qtd === 7 && pj.jogo?.reputacoes?.[0]?.nome === 'Altaforja', 'bolsas e reputações chegam no app');
     ok((pj.jogo?.sessoes?.length ?? 0) === 1 && pj.jogo?.mortesTotal === 1, 'sessões e mortes chegam no app');
+    ok(typeof pj.jogo?.sessoes?.[0]?.ouro === 'number', '1.41.0: moedas da sessão chegam no app');
     const fotosLinha = Object.values(pj.linhaDoTempo.fotos);
     ok(fotosLinha.length === 1 && fotosLinha[0].origem === 'jogo' && fotosLinha[0].nivel === 11 && fotosLinha[0].xpMax === 8700 && pj.linhaDoTempo.sessoes.length === 1, 'Linha do Tempo: foto do dia e sessão guardadas');
     const st = statusJogo(estado);
@@ -1455,8 +1456,8 @@ rodar(`SlashCmdList.RAFONCOMPANION("xp")`, 'liga');
 ok(json<boolean>('RafonContadorXp._shown') === true, '/rafon xp mostra de novo');
 rodar(`RafonContadorXp._scripts.OnDragStop(RafonContadorXp)`, 'arrastar');
 ok(json<string>('RafonCompanionDB.ui.contador.pos.ponto') === 'CENTER', 'guarda o lugar depois de arrastar');
-rodar(`for i = 1, 25 do _bicho(30, 61, 0) end`, 'muitos bichos');
-ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 20 && json<number>('RafonCompanion.contasContador().xpBicho') === 61, 'guarda só os últimos 20 bichos');
+rodar(`for i = 1, 45 do _bicho(30, 61, 0) end`, 'muitos bichos');
+ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 40 && json<number>('RafonCompanion.contasContador().xpBicho') === 61, 'guarda só os últimos 40 bichos');
 rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("xp zerar")`, 'zerar');
 ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 0 && limpa(json<string>('RafonContadorXp.texto._texto')).includes('Mate 2 bichos'), '/rafon xp zerar recomeça a média');
 rodar(`UnitXPMax, time, GetXPExhaustion, UnitAffectingCombat = _XPMAX_ANTES, _TIME_ANTES, _EXA_ANTES, _UAC_ANTES _AGORA = 1000`, 'limpa contador');
@@ -1487,6 +1488,34 @@ ok(textoMoedas.includes('Saque: 40c por bicho') && textoMoedas.includes('Lixo na
 rodar(`RafonCompanionDB.ui.contador.bichos = {} RafonCompanion.atualizarContador()`, 'sem bichos');
 ok(limpa(json<string>('RafonContadorXp.texto._texto')).includes('Moedas: +15p 80c'), 'moedas aparecem mesmo antes de matar bichos');
 rodar(`GetMoney, RafonCompanion.lixoNaBolsa = _GM_ANTES, _LIXO_ANTES _AGORA = 1000`, 'limpa moedas');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
+console.log('\n1.41.0 (sessão continua no /reload; moedas da sessão para o app):');
+rodar(
+  `
+  _GM_ANTES = GetMoney
+  _DINHEIRO = 20000 GetMoney = function() return _DINHEIRO end
+  _AGORA = 2000
+  _SESSAO_ANTES = { inicio = RafonCompanion.sessao.comecouEm, xp = RafonCompanion.sessao.xp, mortes = RafonCompanion.sessao.mortes, ouroIni = RafonCompanion.sessao.ouroInicial }
+  _DINHEIRO = _SESSAO_ANTES.ouroIni + 5000
+  _disparar("PLAYER_LOGOUT")
+  _AGORA = 10 -- o relógio do jogo pode recomeçar
+  _disparar("PLAYER_LOGIN") _rodarTimers()
+  RafonCompanion.registrar("teste 1.41")
+`,
+  'reload',
+);
+ok(json<boolean>('RafonCompanion.sessao.continuou') === true, 'depois do /reload a sessão continua');
+ok(json<boolean>('RafonCompanion.sessao.comecouEm == _SESSAO_ANTES.inicio and RafonCompanion.sessao.xp == _SESSAO_ANTES.xp and RafonCompanion.sessao.mortes == _SESSAO_ANTES.mortes') === true, 'mantém o começo, o XP e as mortes da sessão');
+ok(json<number>('RafonCompanion.ouroSessao()') === 5000, 'moedas da sessão não zeram no /reload');
+ok(json<number>('RafonCompanion.duracaoSessao()') >= 1000, `o tempo da sessão continua contando (${json<number>('RafonCompanion.duracaoSessao()')} s)`);
+const sessoesSalvas = json<{ inicio: number; ouro?: number }[]>('RafonCompanionDB.personagens[RafonCompanion.chave()].sessoes');
+const ultimaSalva = sessoesSalvas?.[sessoesSalvas.length - 1];
+ok(ultimaSalva?.ouro === 5000, `a sessão anotada para o app leva as moedas (${ultimaSalva?.ouro})`);
+ok(sessoesSalvas.filter((x) => x.inicio === ultimaSalva?.inicio).length === 1, 'o /reload não cria sessão repetida');
+rodar(`_disparar("PLAYER_LOGOUT") RafonCompanionDB.ui.sessaoViva.saida = time() - 600 _disparar("PLAYER_LOGIN") _rodarTimers()`, 'entrou bem depois');
+ok(json<boolean>('RafonCompanion.sessao.continuou') === false && json<number>('RafonCompanion.ouroSessao()') === 0, 'entrar no jogo depois de 10 min começa sessão nova');
+rodar(`GetMoney = _GM_ANTES _AGORA = 1000`, 'limpa 1.41');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
 // ---- (testes das fases seguintes entram aqui) ----

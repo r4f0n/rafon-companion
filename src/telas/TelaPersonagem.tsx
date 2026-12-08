@@ -104,6 +104,13 @@ export function TelaPersonagem() {
 
 const NIVEL_REPUTACAO = ['', 'Odiado', 'Hostil', 'Inimigo', 'Neutro', 'Amigável', 'Honrado', 'Reverenciado', 'Exaltado'];
 
+/** Moedas ganhas (ou gastas) numa sessão; "—" nas sessões de antes do addon 1.41 */
+function moedasSessao(cobre: number | undefined): string {
+  if (cobre == null) return '—';
+  if (cobre === 0) return '0';
+  return `${cobre > 0 ? '+' : '−'}${formatarDinheiro(Math.abs(cobre))}`;
+}
+
 function RelatorioSessoes() {
   const p = usePersonagem()!;
   const sessoes = [...(p.jogo?.sessoes ?? [])].reverse().slice(0, 10);
@@ -124,6 +131,8 @@ function RelatorioSessoes() {
                 <th>Tempo</th>
                 <th className="text-right">XP</th>
                 <th className="text-right">XP/h</th>
+                <th className="text-right">Moedas</th>
+                <th className="text-right">Moedas/h</th>
                 <th className="text-right">Quests</th>
                 <th className="text-right">Mortes</th>
                 <th className="text-right">Nível</th>
@@ -141,6 +150,8 @@ function RelatorioSessoes() {
                     <td>{min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}min` : `${min} min`}</td>
                     <td className="text-right text-[#c9a6ff]">{s.xp.toLocaleString('pt-BR')}</td>
                     <td className="text-right">{Math.round((s.xp / min) * 60).toLocaleString('pt-BR')}</td>
+                    <td className={`text-right ${(s.ouro ?? 0) < 0 ? 'text-st-perigo' : 'text-ouro-300'}`}>{moedasSessao(s.ouro)}</td>
+                    <td className="text-right">{s.ouro == null || min < 5 ? '—' : moedasSessao(Math.round((s.ouro / min) * 60))}</td>
                     <td className="text-right">{s.quests}</td>
                     <td className={`text-right ${s.mortes ? 'text-st-perigo' : ''}`}>{s.mortes}</td>
                     <td className="text-right">{s.nivelIni === s.nivelFim ? s.nivelFim : `${s.nivelIni} → ${s.nivelFim}`}</td>

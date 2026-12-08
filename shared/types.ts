@@ -381,6 +381,8 @@ export interface SessaoJogo {
   nivelIni: number;
   nivelFim: number;
   zona: string;
+  /** Addon 1.41+: moedas ganhas na sessão, em cobre (já descontando gastos). Sessões antigas não têm */
+  ouro?: number;
 }
 
 /** Foto de um dia: o último estado lido naquele dia (hora do PC). null = não havia como saber */

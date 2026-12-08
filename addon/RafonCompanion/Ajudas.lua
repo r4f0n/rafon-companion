@@ -426,12 +426,10 @@ RC.ouvir("PLAYER_LEVEL_UP", function(_, nivel)
 end)
 
 -- ---------- 10 + 11. Resumo da sessão e ouro por hora ----------
-local ouroInicial
 RC.ouvir("PLAYER_LOGIN", function()
-  ouroInicial = GetMoney and GetMoney() or 0
   local ui = RafonCompanionDB.ui
   local s = ui and ui.ultimaSessao
-  if s and RC.opcao("sessao") then
+  if s and RC.opcao("sessao") and not (RC.sessao and RC.sessao.continuou) then -- depois de /reload a sessão continua: sem resumo
     RC.depois(8, "resumo sessão", function()
       RC.avisar("ultimaSessao", RC.textoSessao(s, "Última sessão"), "Interface\\Icons\\INV_Misc_PocketWatch_01", 1e9)
     end)
@@ -439,6 +437,7 @@ RC.ouvir("PLAYER_LOGIN", function()
 end)
 
 function RC.ouroSessao()
+  local ouroInicial = RC.sessao and RC.sessao.ouroInicial
   if not (ouroInicial and GetMoney) then return 0 end
   return GetMoney() - ouroInicial
 end

@@ -334,6 +334,7 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
       nivelIni: Number(s.nivelIni ?? 0),
       nivelFim: Number(s.nivelFim ?? 0),
       zona: String(s.zona ?? ''),
+      ...(typeof s.ouro === 'number' ? { ouro: s.ouro } : {}),
     })),
     mortesTotal: Number(foto.mortesTotal ?? 0),
     xpMax: Number(foto.xpMax ?? 0) || undefined,

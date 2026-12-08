@@ -22,11 +22,43 @@ function RC.duracaoSessao()
   return math.floor(agora() - sessao.inicio)
 end
 
+-- 1.41: o /reload não zera mais a sessão. Na saída (que também acontece no /reload) a sessão
+-- fica guardada; se o jogo voltar em até 2 min, ela continua de onde parou.
+local VOLTA_RAPIDA = 120
+
 RC.ouvir("PLAYER_LOGIN", function()
-  sessao.inicio = agora()
-  sessao.comecouEm = time()
   ultimoXp, ultimoMax, ultimoNivel = UnitXP("player"), UnitXPMax("player"), UnitLevel("player")
-  sessao.nivelInicial = ultimoNivel
+  local ui = RafonCompanionDB.ui or {}
+  local viva = ui.sessaoViva
+  ui.sessaoViva = nil
+  if type(viva) == "table" and viva.comecouEm and (time() - (viva.saida or 0)) <= VOLTA_RAPIDA then
+    sessao.continuou = true
+    sessao.inicio = agora() - (viva.dur or 0)
+    sessao.comecouEm = viva.comecouEm
+    sessao.xp, sessao.quests, sessao.mortes = viva.xp or 0, viva.quests or 0, viva.mortes or 0
+    sessao.questsIds = viva.questsIds or {}
+    sessao.nivelInicial = viva.nivelInicial or ultimoNivel
+    sessao.ouroInicial = viva.ouroInicial
+    sessao.mortesBase = viva.mortesBase
+  else
+    sessao.continuou = false
+    sessao.xp, sessao.quests, sessao.mortes, sessao.questsIds = 0, 0, 0, {}
+    sessao.ouroInicial, sessao.mortesBase = nil, nil
+    sessao.inicio = agora()
+    sessao.comecouEm = time()
+    sessao.nivelInicial = ultimoNivel
+  end
+  if sessao.ouroInicial == nil then sessao.ouroInicial = GetMoney and GetMoney() or 0 end
+end)
+
+RC.ouvir("PLAYER_LOGOUT", function()
+  if not sessao.comecouEm then return end
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.sessaoViva = {
+    comecouEm = sessao.comecouEm, saida = time(), dur = RC.duracaoSessao(),
+    xp = sessao.xp, quests = sessao.quests, mortes = sessao.mortes, questsIds = sessao.questsIds,
+    nivelInicial = sessao.nivelInicial, ouroInicial = sessao.ouroInicial, mortesBase = sessao.mortesBase,
+  }
 end)
 
 RC.ouvir("PLAYER_XP_UPDATE", function()
@@ -176,6 +208,7 @@ RC.extras.sessoes = function(anteriores)
   atual.mortes = sessao.mortes
   atual.nivelIni = sessao.nivelInicial
   atual.nivelFim = UnitLevel("player")
+  atual.ouro = RC.ouroSessao and RC.ouroSessao() or nil
   atual.zona = GetRealZoneText and GetRealZoneText() or ""
   while #lista > 30 do table.remove(lista, 1) end
   return lista
