@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.38.0"
+RC.VERSAO = "1.39.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -617,6 +617,7 @@ RC.OPCOES = {
   { chave = "servComercio", rotulo = "Mapa: comércio", padrao = true },
   { chave = "servTreino", rotulo = "Mapa: treinadores", padrao = true },
   { chave = "servViagem", rotulo = "Mapa: viagem e outros", padrao = true },
+  { chave = "contadorXp", rotulo = "Contador de XP", padrao = true },
 }
 RC.aoMudarOpcao = {} -- chave -> função chamada quando a caixinha muda
 

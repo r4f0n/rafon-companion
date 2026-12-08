@@ -1413,6 +1413,55 @@ ok(json<boolean>('(function() for i, v in pairs(_OUTRAS) do local a = _BARRA[i] 
 rodar(`CreateMacro, GetMacroIndexByName, GetNumMacros, GetMacroInfo, EditMacro, GetFileIDFromPath = nil, nil, nil, nil, nil, nil C_Spell.GetSpellTexture = _TEXTURA_ANTES`, 'limpa macros');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.39.0 (contador de XP: média por bicho, ritmo e quanto falta):');
+rodar(
+  `
+  _XPMAX_ANTES, _TIME_ANTES, _EXA_ANTES, _UAC_ANTES = UnitXPMax, time, GetXPExhaustion, UnitAffectingCombat
+  _XPMAX, _DESCANSO, _COMBATE = 31700, 5000, false
+  UnitXPMax = function() return _XPMAX end
+  GetXPExhaustion = function() return _DESCANSO end
+  UnitAffectingCombat = function() return _COMBATE end
+  time = function() return 40000 + _AGORA end
+  _AGORA = 5000 _XP = 17913
+  _disparar("PLAYER_XP_UPDATE", "player") _rodarTimers()
+  RafonCompanionDB.ui.contador.bichos = {}
+  function _bicho(segundos, xp, bonus)
+    _AGORA = _AGORA + segundos _COMBATE = true _XP = _XP + xp _DESCANSO = _DESCANSO - bonus
+    _disparar("PLAYER_XP_UPDATE", "player") _rodarTimers() _COMBATE = false
+  end
+  for i = 1, 5 do _bicho(30, 109, 55) end
+  _bicho(300, 109, 55) -- voltou de uma pausa de 5 min
+  _AGORA = _AGORA + 10 _XP = _XP + 800 _disparar("PLAYER_XP_UPDATE", "player") _disparar("QUEST_TURNED_IN", 999, 800, 0) _rodarTimers()
+  _AGORA = _AGORA + 10 _XP = _XP + 150 _disparar("PLAYER_XP_UPDATE", "player") _rodarTimers() -- descobriu um lugar
+  _AGORA = _AGORA + 8 _disparar("PLAYER_REGEN_ENABLED")
+  _AGORA = _AGORA + 2 _XP = _XP + 109 _DESCANSO = _DESCANSO - 55 _disparar("PLAYER_XP_UPDATE", "player") _rodarTimers() -- XP logo depois do combate
+`,
+  'caçada',
+);
+const contas = json<Record<string, number>>('RafonCompanion.contasContador()');
+ok(contas.bichos === 7, `conta só os bichos: quest e descoberta ficam de fora (${contas.bichos})`);
+ok(contas.xpBicho === 109 && contas.base === 54, `média por bicho 109, sendo 54 sem o descanso (${contas.xpBicho}/${contas.base})`);
+ok(contas.intervalo === 30, `ritmo de 1 bicho a cada 30 s, sem contar a pausa de 5 min (${contas.intervalo})`);
+const falta = 31700 - json<number>('_XP');
+const desc = json<number>('_DESCANSO');
+const esperado = desc >= falta / 2 ? Math.ceil(falta / 108) : Math.ceil(desc / 54 + (falta - 2 * desc) / 54);
+ok(contas.falta === falta && contas.faltamBichos === esperado, `faltam ${falta} XP: ~${esperado} bichos contando o descanso (${contas.faltamBichos})`);
+ok(contas.tempo === esperado * 30 && contas.xpHora === 13080, `tempo para subir e XP/h da caçada (${contas.tempo}, ${contas.xpHora})`);
+const textoContador = limpa(json<string>('RafonContadorXp.texto._texto'));
+ok(textoContador.includes('Por bicho: 109 XP') && textoContador.includes('1 a cada 30 s - 2,0 por min') && textoContador.includes('13.080 XP/h') && textoContador.includes('com XP dobrado'), `quadro mostra as médias: ${JSON.stringify(textoContador)}`);
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("xp")`, 'desliga');
+ok(json<boolean>('RafonContadorXp._shown') === false && json<string[]>('_SAIDA').some((l) => l.includes('desligado')), '/rafon xp esconde o quadro');
+rodar(`SlashCmdList.RAFONCOMPANION("xp")`, 'liga');
+ok(json<boolean>('RafonContadorXp._shown') === true, '/rafon xp mostra de novo');
+rodar(`RafonContadorXp._scripts.OnDragStop(RafonContadorXp)`, 'arrastar');
+ok(json<string>('RafonCompanionDB.ui.contador.pos.ponto') === 'CENTER', 'guarda o lugar depois de arrastar');
+rodar(`for i = 1, 25 do _bicho(30, 61, 0) end`, 'muitos bichos');
+ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 20 && json<number>('RafonCompanion.contasContador().xpBicho') === 61, 'guarda só os últimos 20 bichos');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("xp zerar")`, 'zerar');
+ok(json<number>('#RafonCompanionDB.ui.contador.bichos') === 0 && limpa(json<string>('RafonContadorXp.texto._texto')).includes('Mate 2 bichos'), '/rafon xp zerar recomeça a média');
+rodar(`UnitXPMax, time, GetXPExhaustion, UnitAffectingCombat = _XPMAX_ANTES, _TIME_ANTES, _EXA_ANTES, _UAC_ANTES _AGORA = 1000`, 'limpa contador');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {
