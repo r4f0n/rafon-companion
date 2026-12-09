@@ -1580,6 +1580,49 @@ rodar(
 rodar(`UnitXPMax = _UXM_ANTES RafonCompanionDB.ui.contador.bichos = {}`, 'limpa 1.42');
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.44.1 (todo botão da barra com nome):');
+ok(json<string>('RafonCompanion.nomeCurto("Toque de Fraqueza")') === 'Toque', 'nome curto pula o "de" e pega a 1ª palavra');
+ok(json<string>('RafonCompanion.nomeCurto("Palavra de Poder: Fortitude")') === 'Fortitu', 'nome curto usa o que vem depois do ":" e corta em 7 letras');
+ok(json<string>('RafonCompanion.nomeCurto("Proteção contra Sombra")') === 'Proteçã', 'corta em 7 letras sem quebrar o acento');
+ok(json<string>('RafonCompanion.nomeCurto(nil)') === '', 'sem nome fica vazio');
+rodar(
+  `
+  _GSN_ANTES, _GAT_ANTES, _ICL_ANTES = C_Spell.GetSpellName, GetActionText, InCombatLockdown
+  InCombatLockdown = function() return false end
+  local nomes = { [17] = "Palavra de Poder: Escudo", [7128] = "Toque de Fraqueza", [6346] = "Proteção contra Medo" }
+  C_Spell.GetSpellName = function(id) return nomes[id] end
+  for i = 1, 12 do
+    local b = CreateFrame("CheckButton", "MultiBar7Button" .. i)
+    local nomeJogo = b:CreateFontString()
+    nomeJogo.SetAlpha = function(self, a) self._alpha = a end
+    rawset(b, "Name", nomeJogo)
+  end
+  _TEXTO_ACAO = {}
+  GetActionText = function(slot) return _TEXTO_ACAO[slot] end
+  -- cliente novo: macro com #showtooltip devolve o id da MAGIA (17), não o da macro
+  _BARRA[169] = { "macro", 17 } _TEXTO_ACAO[169] = "EscudoAmigo"
+  _BARRA[170] = { "spell", 7128 }
+  _BARRA[171] = { "spell", 6346 }
+  _BARRA[172] = { "macro", 5 } _TEXTO_ACAO[172] = "help"
+  RafonCompanion.definirOpcao("nomes", true)
+  RafonCompanion.atualizarNomesBarra()
+`,
+  'barra 8',
+);
+const nomeB8 = (b: string) => limpa(json<string>(`(rawget(_G["${b}"], "rafonNome") and rawget(_G["${b}"], "rafonNome")._texto) or ""`));
+ok(nomeB8('MultiBar7Button1') === 'Esc>Am', 'macro com magia ganha o nome certo mesmo quando o jogo devolve o id da magia');
+ok(nomeB8('MultiBar7Button2') === 'Toque', 'magia fora da lista ganha nome curto do próprio nome');
+ok(nomeB8('MultiBar7Button3') === 'SemMedo', 'Proteção contra Medo tem nome próprio');
+ok(nomeB8('MultiBar7Button4') === 'help' && json<number>('rawget(MultiBar7Button4, "Name")._alpha') === 0, 'macro sua também ganha nome colorido (e o cinza do jogo some)');
+ok(nomeB8('MultiBar7Button5') === '', 'barra 8 entra nos nomes; lugar vazio continua sem nome');
+rodar(
+  `for i = 169, 172 do _BARRA[i] = nil end
+  C_Spell.GetSpellName, GetActionText, InCombatLockdown = _GSN_ANTES, _GAT_ANTES, _ICL_ANTES
+  RafonCompanion.atualizarNomesBarra()`,
+  'limpa 1.44.1',
+);
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

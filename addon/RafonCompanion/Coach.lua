@@ -758,7 +758,51 @@ local ROTULOS = {
   ["Clarão Desconcertante"] = { "Tonto", "ctrl" },
   ["Grito Psíquico"] = { "Medo", "ctrl" },
   ["Ressurreição"] = { "Reviver", "util" },
+  -- 1.44.1: magias do treinador do nível 20 a 28 (nomes do print do treinador)
+  ["Proteção contra Medo"] = { "SemMedo", "buff" },
+  ["Exaurir Mana"] = { "-Mana", "dano" },
+  ["Visão da Mente"] = { "Visão", "util" },
+  ["Peste Devoradora"] = { "Peste", "dano" },
 }
+
+-- 1.44.1: o que não tem nome próprio na lista ganha um nome curto tirado do nome do jogo
+-- ("Toque de Fraqueza" -> "Toque"), para nenhum botão ficar sem nome.
+local PALAVRAS_FRACAS = { de = true, da = true, ["do"] = true, das = true, dos = true, contra = true, e = true, a = true, o = true, of = true, the = true }
+function RC.nomeCurto(nome)
+  if type(nome) ~= "string" or nome == "" then return "" end
+  nome = nome:gsub("^[^:]*:%s*", "") -- "Palavra de Poder: Fortitude" -> "Fortitude"
+  local palavra
+  for p in nome:gmatch("[^%s%(%)%[%]%-,]+") do
+    if not PALAVRAS_FRACAS[p:lower()] then palavra = p break end
+  end
+  palavra = palavra or nome
+  -- corta em 7 letras sem quebrar letra com acento (UTF-8)
+  local r, n = "", 0
+  for letra in palavra:gmatch("[\1-\127\194-\244][\128-\191]*") do
+    n = n + 1
+    if n > 7 then break end
+    r = r .. letra
+  end
+  return r
+end
+
+local function nomeDoItem(id)
+  if C_Item and C_Item.GetItemNameByID then
+    local n = C_Item.GetItemNameByID(id)
+    if n then return n end
+  end
+  if GetItemInfo then return (GetItemInfo(id)) end
+end
+
+--- Nome da macro que está no lugar. 1.44.1: no cliente novo, macro com magia (#showtooltip)
+--- devolve o id da MAGIA no GetActionInfo, então primeiro lê o nome pelo GetActionText.
+local function nomeDaMacro(slot, id)
+  if GetActionText then
+    local t = GetActionText(slot)
+    if type(t) == "string" and t ~= "" then return t end
+  end
+  if id and GetMacroInfo then return (GetMacroInfo(id)) end
+end
 local ROTULO_CONSUMIVEL = {
   comida = { "Comer", "util" }, agua = { "Beber", "util" },
   vida = { "Vida", "cura" }, mana = { "Mana", "def" }, bandagem = { "Bandag", "cura" },
@@ -766,25 +810,34 @@ local ROTULO_CONSUMIVEL = {
 
 local function rotuloDoLugar(slot)
   local tipo, id = GetActionInfo(slot)
+  local generico
   if tipo == "spell" and id then
-    local r = ROTULOS[nomeDaMagia(id) or ""]
+    local nome = nomeDaMagia(id)
+    local r = ROTULOS[nome or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
+    generico = RC.nomeCurto(nome)
   elseif tipo == "item" and id then
     if id == 6948 then return COR_CAT.util .. "Casa|r" end
     local r = ROTULO_CONSUMIVEL[tipoConsumivel(id) or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
-  elseif tipo == "macro" and id and GetMacroInfo then
+    generico = RC.nomeCurto(nomeDoItem(id))
+  elseif tipo == "macro" then
     -- 1.38.0: macros do /rafon macros ganham nome igual ao das magias
-    local r = RC.ROTULO_MACRO and RC.ROTULO_MACRO[(GetMacroInfo(id)) or ""]
+    local nome = nomeDaMacro(slot, id)
+    local r = RC.ROTULO_MACRO and RC.ROTULO_MACRO[nome or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r", true end
+    -- macro sua: nome curto colorido no lugar do nome cinza do jogo
+    local curto = RC.nomeCurto(nome)
+    if curto ~= "" then return COR_CAT.util .. curto .. "|r", true end
   end
+  if generico and generico ~= "" then return COR_CAT.util .. generico .. "|r" end
   return ""
 end
 
 -- Barras com nome: { primeiro lugar, último lugar, nome do botão, nome sempre dentro (barra em pé) }
 local FAIXAS = {
   { 1, 12, "ActionButton" }, { 49, 60, "MultiBarBottomRightButton" }, { 61, 72, "MultiBarBottomLeftButton" },
-  { 145, 156, "MultiBar5Button" }, { 157, 168, "MultiBar6Button" }, { 25, 36, "MultiBarRightButton", true }, { 37, 48, "MultiBarLeftButton", true },
+  { 145, 156, "MultiBar5Button" }, { 157, 168, "MultiBar6Button" }, { 169, 180, "MultiBar7Button" }, { 25, 36, "MultiBarRightButton", true }, { 37, 48, "MultiBarLeftButton", true },
 }
 
 local function botaoDoLugar(slot)
