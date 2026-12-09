@@ -4,5 +4,95 @@
     "zona": "costa-negra",
     "nomePt": "O prospector distraído (fóssil misterioso)",
     "principal": false
+  },
+  {
+    "id": "costa-negra-avulsas",
+    "zona": "costa-negra",
+    "nomePt": "Missões avulsas",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-caixazorra-827",
+    "zona": "costa-negra",
+    "nomePt": "Caixazorra 827",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-o-butim-de-teldrassil",
+    "zona": "costa-negra",
+    "nomePt": "O butim de Teldrassil",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-bashal-aran",
+    "zona": "costa-negra",
+    "nomePt": "Bashal'Aran",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-deschanfradores",
+    "zona": "costa-negra",
+    "nomePt": "Deschanfradores",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-deixa-a-agua-me-levar",
+    "zona": "costa-negra",
+    "nomePt": "Deixa a água me levar",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-uma-grande-ameaca",
+    "zona": "costa-negra",
+    "nomePt": "Uma grande ameaça?",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-terras-pestilentas",
+    "zona": "costa-negra",
+    "nomePt": "Terras pestilentas",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-o-cristal-vermelho",
+    "zona": "costa-negra",
+    "nomePt": "O cristal vermelho",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-trovejius-tecevento",
+    "zona": "costa-negra",
+    "nomePt": "Trovejius Tecevento",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-cogumelos-da-caverna",
+    "zona": "costa-negra",
+    "nomePt": "Cogumelos da caverna",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-a-torre-de-althalaxx",
+    "zona": "costa-negra",
+    "nomePt": "A Torre de Althalaxx",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-uma-mao-para-giramastro",
+    "zona": "costa-negra",
+    "nomePt": "Uma mão para Giramastro",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-a-corrupcao-estrangeira",
+    "zona": "costa-negra",
+    "nomePt": "A corrupção estrangeira",
+    "principal": false
+  },
+  {
+    "id": "costa-negra-forever",
+    "zona": "costa-negra",
+    "nomePt": "Missões do WoW Forever",
+    "principal": false
   }
 ]

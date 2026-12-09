@@ -111,5 +111,11 @@
     "zona": "altaforja",
     "nomePt": "Bruxo: demônios (missões de classe)",
     "principal": false
+  },
+  {
+    "id": "altaforja-forever",
+    "zona": "altaforja",
+    "nomePt": "Missões do WoW Forever",
+    "principal": false
   }
 ]

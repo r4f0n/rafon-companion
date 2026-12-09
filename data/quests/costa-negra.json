@@ -122,5 +122,4421 @@
       "texto dos passos (resumido da descrição)"
     ],
     "objetivoOficial": "Proteja o Prospector Trilheiro enquanto ele procura o fóssil misterioso, depois fale novamente com a Arqueóloga Hollee em Auberdine. Requirements: - Escolte o Prospector Trilheiro"
+  },
+  {
+    "id": "q960",
+    "wowheadId": 960,
+    "nomePt": "A meditação de Onu",
+    "nomeEn": "Onu is meditating",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "A meditação de Onu",
+    "oQueFazer": "Pegue e entregue com Onu (43,76). A meditação de Onu",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=960",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/960",
+      "https://www.wowhead.com/classic/quest=960",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": ""
+  },
+  {
+    "id": "q961",
+    "wowheadId": 961,
+    "nomePt": "A meditação de Onu",
+    "nomeEn": "Onu is meditating",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "A meditação de Onu",
+    "oQueFazer": "Pegue e entregue com Onu (43,76). A meditação de Onu",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=961",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/961",
+      "https://www.wowhead.com/classic/quest=961",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": ""
+  },
+  {
+    "id": "q983",
+    "wowheadId": 983,
+    "nomePt": "Caixazorra 827",
+    "nomeEn": "Buzzbox 827",
+    "nivel": 10,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-caixazorra-827",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Xafetim Manigiro",
+      "nomeEn": "Wizbang Cranktoggle",
+      "zona": "Costa Negra",
+      "coords": [
+        37,
+        44
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Caixazorra 827",
+      "nomeEn": "Buzzbox 827",
+      "zona": "Costa Negra",
+      "coords": [
+        36.7,
+        46.3
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1001"
+    ],
+    "xp": null,
+    "objetivo": "Colete 6 Patas de Rastejante e coloque-as na Caixazorra 827.",
+    "oQueFazer": "Pegue com Xafetim Manigiro (37,44). Colete 6 Patas de Rastejante e coloque-as na Caixazorra 827. Entregue no objeto Caixazorra 827 (37,46).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=983",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/983",
+      "https://www.wowhead.com/classic/quest=983",
+      "https://www.wowhead.com/classic/pt/npc=3666",
+      "https://www.wowhead.com/classic/pt/object=17182"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete 6 Patas de Rastejante e coloque-as na Caixazorra 827. Requirements: - Pata de Rastejante x 6"
+  },
+  {
+    "id": "q6341",
+    "wowheadId": 6341,
+    "nomePt": "O butim de Teldrassil",
+    "nomeEn": "The Bounty of Teldrassil",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-butim-de-teldrassil",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": "elfo noturno",
+    "quemDa": {
+      "nome": "Nessa Cantonegro",
+      "nomeEn": "Nessa Shadowsong",
+      "zona": "Teldrassil",
+      "coords": [
+        56.2,
+        92.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Vesprystus",
+      "nomeEn": "Vesprystus",
+      "zona": "Teldrassil",
+      "coords": [
+        58.4,
+        94
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q6342"
+    ],
+    "xp": null,
+    "objetivo": "Leve a Coleção de Nessa para Vesprystus.",
+    "oQueFazer": "Pegue com Nessa Cantonegro, Teldrassil (56,92). Leve a Coleção de Nessa para Vesprystus. Entregue para Vesprystus, Teldrassil (58,94).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6341",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6341",
+      "https://www.wowhead.com/classic/quest=6341",
+      "https://www.wowhead.com/classic/pt/npc=10118",
+      "https://www.wowhead.com/classic/pt/npc=3838"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Coleção de Nessa para Vesprystus."
+  },
+  {
+    "id": "q6342",
+    "wowheadId": 6342,
+    "nomePt": "Voo para Auberdine",
+    "nomeEn": "Flight to Auberdine",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-butim-de-teldrassil",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": "elfo noturno",
+    "quemDa": {
+      "nome": "Vesprystus",
+      "nomeEn": "Vesprystus",
+      "zona": "Teldrassil",
+      "coords": [
+        58.4,
+        94
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Laird",
+      "nomeEn": "Laird",
+      "zona": "Costa Negra",
+      "coords": [
+        36.8,
+        44.2
+      ]
+    },
+    "preRequisitos": [
+      "q6341"
+    ],
+    "proximas": [
+      "q6343"
+    ],
+    "xp": null,
+    "objetivo": "Viaje de hipogrifo para Auberdine com o mestre de hipogrifos Vesprystus, depois leve a Coleção de Nessa para Laird.",
+    "oQueFazer": "Pegue com Vesprystus, Teldrassil (58,94). Viaje de hipogrifo para Auberdine com o mestre de hipogrifos Vesprystus, depois leve a Coleção de Nessa para Laird. Entregue para Laird (37,44).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6342",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6342",
+      "https://www.wowhead.com/classic/quest=6342",
+      "https://www.wowhead.com/classic/pt/npc=3838",
+      "https://www.wowhead.com/classic/pt/npc=4200"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Viaje de hipogrifo para Auberdine com o mestre de hipogrifos Vesprystus, depois leve a Coleção de Nessa para Laird."
+  },
+  {
+    "id": "q6343",
+    "wowheadId": 6343,
+    "nomePt": "Resposta para Nessa",
+    "nomeEn": "Return to Nessa",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-butim-de-teldrassil",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": "elfo noturno",
+    "quemDa": {
+      "nome": "Laird",
+      "nomeEn": "Laird",
+      "zona": "Costa Negra",
+      "coords": [
+        36.8,
+        44.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Nessa Cantonegro",
+      "nomeEn": "Nessa Shadowsong",
+      "zona": "Teldrassil",
+      "coords": [
+        56.2,
+        92.4
+      ]
+    },
+    "preRequisitos": [
+      "q6342"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Resposta de Laird para Nessa Cantonegro.",
+    "oQueFazer": "Pegue com Laird (37,44). Leve a Resposta de Laird para Nessa Cantonegro. Entregue para Nessa Cantonegro, Teldrassil (56,92).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=6343",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/6343",
+      "https://www.wowhead.com/classic/quest=6343",
+      "https://www.wowhead.com/classic/pt/npc=4200",
+      "https://www.wowhead.com/classic/pt/npc=10118"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Resposta de Laird para Nessa Cantonegro."
+  },
+  {
+    "id": "q98025",
+    "wowheadId": 98025,
+    "nomePt": "PROCURA-SE: Jai'vhanel",
+    "nomeEn": "WANTED: Jai'vhanel",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-forever",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Costa Negra",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinela Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "local": "Auberdine",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre e mate a coruja conhecida como Jai'vhanel e pegue uma das penas dela. A coruja preta foi vista pela última vez ao norte das ruínas de Ameth'Aran, perto da base da montanha. Relate a morte de Jai'vhanel à Sentinela Glynda Nal'Shea em Auberdine.",
+    "oQueFazer": "Encontre e mate a coruja conhecida como Jai'vhanel e pegue uma das penas dela. A coruja preta foi vista pela última vez ao norte das ruínas de Ameth'Aran, perto da base da montanha. Relate a morte de Jai'vhanel à Sentinela Glynda Nal'Shea em Auberdine. Entregue para Sentinela Glynda Nal'Shea, Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98025",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98025"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Encontre e mate a coruja conhecida como Jai'vhanel e pegue uma das penas dela. A coruja preta foi vista pela última vez ao norte das ruínas de Ameth'Aran, perto da base da montanha. Relate a morte de Jai'vhanel à Sentinela Glynda Nal'Shea em Auberdine. Requirements: - Pena de Jai'vhanel"
+  },
+  {
+    "id": "q952",
+    "wowheadId": 952,
+    "nomePt": "Bosque dos Ancientes",
+    "nomeEn": "Grove of the Ancients",
+    "nivel": 11,
+    "nivelMin": 6,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Arquidruida Fandral Guenelmo",
+      "nomeEn": "Arch Druid Fandral Staghelm",
+      "zona": "Darnassus",
+      "coords": [
+        34.4,
+        8.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregue a mensagem de Fandral para Onu no Bosque dos Ancientes, que fica na Costa Negra, ao sul de Auberdine.",
+    "oQueFazer": "Pegue com Arquidruida Fandral Guenelmo, Darnassus (34,8). Entregue a mensagem de Fandral para Onu no Bosque dos Ancientes, que fica na Costa Negra, ao sul de Auberdine. Entregue para Onu (43,76).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=952",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/952",
+      "https://www.wowhead.com/classic/quest=952",
+      "https://www.wowhead.com/classic/pt/npc=3516",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue a mensagem de Fandral para Onu no Bosque dos Ancientes, que fica na Costa Negra, ao sul de Auberdine."
+  },
+  {
+    "id": "q953",
+    "wowheadId": 953,
+    "nomePt": "A queda de Ameth'Aran",
+    "nomeEn": "The Fall of Ameth'Aran",
+    "nivel": 12,
+    "nivelMin": 9,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Tysha Lamiluna",
+      "nomeEn": "Sentinel Tysha Moonblade",
+      "zona": "Costa Negra",
+      "coords": [
+        40.2,
+        59.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Tysha Lamiluna",
+      "nomeEn": "Sentinel Tysha Moonblade",
+      "zona": "Costa Negra",
+      "coords": [
+        40.2,
+        59.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Estude as tabuletas que contam sobre Ameth'Aran e sua queda, depois fale novamente com a Sentinela Tysha Lamiluna na Costa Negra.",
+    "oQueFazer": "Pegue e entregue com Sentinela Tysha Lamiluna (40,60). Estude as tabuletas que contam sobre Ameth'Aran e sua queda, depois fale novamente com a Sentinela Tysha Lamiluna na Costa Negra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=953",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/953",
+      "https://www.wowhead.com/classic/quest=953",
+      "https://www.wowhead.com/classic/pt/npc=3639"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Estude as tabuletas que contam sobre Ameth'Aran e sua queda, depois fale novamente com a Sentinela Tysha Lamiluna na Costa Negra. Requirements: - Ler a Fundação de Ameth'Aran - Broquel Circular - Ler a Queda de Ameth'Aran - Broquel de Metal"
+  },
+  {
+    "id": "q954",
+    "wowheadId": 954,
+    "nomePt": "Bashal'Aran",
+    "nomeEn": "Bashal'Aran",
+    "nivel": 12,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-bashal-aran",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q955"
+    ],
+    "xp": null,
+    "objetivo": "Encontre a fonte da estranha aura azul nas ruínas de Bashal'Aran.",
+    "oQueFazer": "Pegue com Trovejius Tecevento (37,40). Encontre a fonte da estranha aura azul nas ruínas de Bashal'Aran. Entregue para Astérion (44,36).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=954",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/954",
+      "https://www.wowhead.com/classic/quest=954",
+      "https://www.wowhead.com/classic/pt/npc=3649",
+      "https://www.wowhead.com/classic/pt/npc=3650"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre a fonte da estranha aura azul nas ruínas de Bashal'Aran."
+  },
+  {
+    "id": "q955",
+    "wowheadId": 955,
+    "nomePt": "Bashal'Aran",
+    "nomeEn": "Bashal'Aran",
+    "nivel": 12,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-bashal-aran",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "preRequisitos": [
+      "q954"
+    ],
+    "proximas": [
+      "q956"
+    ],
+    "xp": null,
+    "objetivo": "Consiga 8 Brinco de Capeta para Astérion em Bashal'Aran.",
+    "oQueFazer": "Pegue e entregue com Astérion (44,36). Consiga 8 Brinco de Capeta para Astérion em Bashal'Aran.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=955",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/955",
+      "https://www.wowhead.com/classic/quest=955",
+      "https://www.wowhead.com/classic/pt/npc=3650"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Consiga 8 Brinco de Capeta para Astérion em Bashal'Aran. Requirements: - Brinco de Capeta x 8"
+  },
+  {
+    "id": "q958",
+    "wowheadId": 958,
+    "nomePt": "Ferramentas dos Altaneiros",
+    "nomeEn": "Tools of the Highborne",
+    "nivel": 12,
+    "nivelMin": 9,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Resgate 7 Relíquias dos Altaneiros para Trovejius Tecevento, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Trovejius Tecevento (37,40). Resgate 7 Relíquias dos Altaneiros para Trovejius Tecevento, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=958",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/958",
+      "https://www.wowhead.com/classic/quest=958",
+      "https://www.wowhead.com/classic/pt/npc=3649"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Resgate 7 Relíquias dos Altaneiros para Trovejius Tecevento, em Auberdine. Requirements: - Relíquia dos Altaneiros x 7"
+  },
+  {
+    "id": "q1001",
+    "wowheadId": 1001,
+    "nomePt": "Caixazorra 411",
+    "nomeEn": "Buzzbox 411",
+    "nivel": 12,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-caixazorra-827",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Caixazorra 827",
+      "nomeEn": "Buzzbox 827",
+      "zona": "Costa Negra",
+      "coords": [
+        36.7,
+        46.3
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Caixazorra 411",
+      "nomeEn": "Buzzbox 411",
+      "zona": "Costa Negra",
+      "coords": [
+        42,
+        28.7
+      ]
+    },
+    "preRequisitos": [
+      "q983"
+    ],
+    "proximas": [
+      "q1002"
+    ],
+    "xp": null,
+    "objetivo": "Recolha 3 Olhos de Mangual dos Manguais da Costa Negra no fundo do mar, perto da Caixazorra 411.",
+    "oQueFazer": "Comece no objeto Caixazorra 827 (37,46). Recolha 3 Olhos de Mangual dos Manguais da Costa Negra no fundo do mar, perto da Caixazorra 411. Entregue no objeto Caixazorra 411 (42,29).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1001",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1001",
+      "https://www.wowhead.com/classic/quest=1001",
+      "https://www.wowhead.com/classic/pt/object=17182",
+      "https://www.wowhead.com/classic/pt/object=17183"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recolha 3 Olhos de Mangual dos Manguais da Costa Negra no fundo do mar, perto da Caixazorra 411. Requirements: - Olho de Mangual x 3"
+  },
+  {
+    "id": "q1579",
+    "wowheadId": 1579,
+    "nomePt": "Deschanfradores",
+    "nomeEn": "Gaffer Jacks",
+    "nivel": 12,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-deschanfradores",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Xafetim Manigiro",
+      "nomeEn": "Wizbang Cranktoggle",
+      "zona": "Costa Negra",
+      "coords": [
+        37,
+        44
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Xafetim Manigiro",
+      "nomeEn": "Wizbang Cranktoggle",
+      "zona": "Costa Negra",
+      "coords": [
+        37,
+        44
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1580"
+    ],
+    "xp": null,
+    "objetivo": "Entregue 8 Deschanfradores para Xafetim Manigiro em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Xafetim Manigiro (37,44). Entregue 8 Deschanfradores para Xafetim Manigiro em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1579",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1579",
+      "https://www.wowhead.com/classic/quest=1579",
+      "https://www.wowhead.com/classic/pt/npc=3666"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue 8 Deschanfradores para Xafetim Manigiro em Auberdine. Requirements: - Deschanfrador x 8"
+  },
+  {
+    "id": "q1580",
+    "wowheadId": 1580,
+    "nomePt": "Eletromolas",
+    "nomeEn": "Electropellers",
+    "nivel": 12,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-deschanfradores",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Xafetim Manigiro",
+      "nomeEn": "Wizbang Cranktoggle",
+      "zona": "Costa Negra",
+      "coords": [
+        37,
+        44
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Xafetim Manigiro",
+      "nomeEn": "Wizbang Cranktoggle",
+      "zona": "Costa Negra",
+      "coords": [
+        37,
+        44
+      ]
+    },
+    "preRequisitos": [
+      "q1579"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregue 12 Eletromolas para o Xafetim Manigiro em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Xafetim Manigiro (37,44). Entregue 12 Eletromolas para o Xafetim Manigiro em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1580",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1580",
+      "https://www.wowhead.com/classic/quest=1580",
+      "https://www.wowhead.com/classic/pt/npc=3666"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue 12 Eletromolas para o Xafetim Manigiro em Auberdine. Requirements: - Eletromola x 12"
+  },
+  {
+    "id": "q2178",
+    "wowheadId": 2178,
+    "nomePt": "Moa a quem moer",
+    "nomeEn": "Easy Strider Living",
+    "nivel": 12,
+    "nivelMin": 9,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Alanndária Noturcanto",
+      "nomeEn": "Alanndarian Nightsong",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        40.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Alanndária Noturcanto",
+      "nomeEn": "Alanndarian Nightsong",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        40.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve 5 porções de Carne de Moa para Alanndária Noturcanto, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Alanndária Noturcanto (38,41). Leve 5 porções de Carne de Moa para Alanndária Noturcanto, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2178",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2178",
+      "https://www.wowhead.com/classic/quest=2178",
+      "https://www.wowhead.com/classic/pt/npc=3702"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 5 porções de Carne de Moa para Alanndária Noturcanto, em Auberdine. Requirements: - Carne de Moa x 5"
+  },
+  {
+    "id": "q956",
+    "wowheadId": 956,
+    "nomePt": "Bashal'Aran",
+    "nomeEn": "Bashal'Aran",
+    "nivel": 13,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-bashal-aran",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "preRequisitos": [
+      "q955"
+    ],
+    "proximas": [
+      "q957"
+    ],
+    "xp": null,
+    "objetivo": "Obtenha o Selo Antigo de Pedra-da-lua e leve-o para Astérion em Bashal'Aran.",
+    "oQueFazer": "Pegue e entregue com Astérion (44,36). Obtenha o Selo Antigo de Pedra-da-lua e leve-o para Astérion em Bashal'Aran.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=956",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/956",
+      "https://www.wowhead.com/classic/quest=956",
+      "https://www.wowhead.com/classic/pt/npc=3650"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Obtenha o Selo Antigo de Pedra-da-lua e leve-o para Astérion em Bashal'Aran. Requirements: - Selo Antigo de Pedra-da-lua"
+  },
+  {
+    "id": "q957",
+    "wowheadId": 957,
+    "nomePt": "Bashal'Aran",
+    "nomeEn": "Bashal'Aran",
+    "nivel": 13,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-bashal-aran",
+    "ordem": 4,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Astérion",
+      "nomeEn": "Asterion",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        36.2
+      ]
+    },
+    "preRequisitos": [
+      "q956"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Destrua o Selo Antigo de Pedra-da-lua na chama ancestral em Ameth'Aran, depois fale novamente com Astérion em Bashal'Aran.",
+    "oQueFazer": "Pegue e entregue com Astérion (44,36). Destrua o Selo Antigo de Pedra-da-lua na chama ancestral em Ameth'Aran, depois fale novamente com Astérion em Bashal'Aran.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=957",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/957",
+      "https://www.wowhead.com/classic/quest=957",
+      "https://www.wowhead.com/classic/pt/npc=3650"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Destrua o Selo Antigo de Pedra-da-lua na chama ancestral em Ameth'Aran, depois fale novamente com Astérion em Bashal'Aran. Requirements: - Destruir o selo na chama antiga - Palmilhas de Couro de Dragão do Tenente-cavaleiro"
+  },
+  {
+    "id": "q3524",
+    "wowheadId": 3524,
+    "nomePt": "Deixa a água me levar",
+    "nomeEn": "Washed Ashore",
+    "nivel": 13,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-deixa-a-agua-me-levar",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q4681"
+    ],
+    "xp": null,
+    "objetivo": "Obtenha Ossos de Criaturas Marinhas da criatura marinha encalhada logo ao sul Auberdine e leve para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Gwennyth Bly'Leggonde (37,45). Obtenha Ossos de Criaturas Marinhas da criatura marinha encalhada logo ao sul Auberdine e leve para Gwennyth Bly'Leggonde em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3524",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3524",
+      "https://www.wowhead.com/classic/quest=3524",
+      "https://www.wowhead.com/classic/pt/npc=10219"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Obtenha Ossos de Criaturas Marinhas da criatura marinha encalhada logo ao sul Auberdine e leve para Gwennyth Bly'Leggonde em Auberdine. Requirements: - Ossos de Criaturas Marinhas"
+  },
+  {
+    "id": "q4722",
+    "wowheadId": 4722,
+    "nomePt": "Tartaruga Marinha Encalhada",
+    "nomeEn": "Beached Sea Turtle",
+    "nivel": 13,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 7,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tartaruga Marinha Encalhada",
+      "nomeEn": "Beached Sea Turtle",
+      "zona": "Costa Negra",
+      "coords": [
+        37.1,
+        62.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Tartaruga Marinha Encalhada (37,62). Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4722",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4722",
+      "https://www.wowhead.com/classic/quest=4722",
+      "https://www.wowhead.com/classic/pt/object=176190",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=176198"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4723",
+    "wowheadId": 4723,
+    "nomePt": "Criatura Marinha Encalhada",
+    "nomeEn": "Beached Sea Creature",
+    "nivel": 13,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 8,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Criatura Marinha Encalhada",
+      "nomeEn": "Beached Sea Creature",
+      "zona": "Costa Negra",
+      "coords": [
+        41.9,
+        31.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Criatura Marinha Encalhada (42,31). Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4723",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4723",
+      "https://www.wowhead.com/classic/quest=4723",
+      "https://www.wowhead.com/classic/pt/object=175233",
+      "https://www.wowhead.com/classic/pt/npc=10219"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q730",
+    "wowheadId": 730,
+    "nomePt": "Problemas na Costa Negra?",
+    "nomeEn": "Trouble In Darkshore?",
+    "nivel": 14,
+    "nivelMin": 14,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-prospector",
+    "ordem": 0,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Arqueólogo-chefe Suiçagris",
+      "nomeEn": "Chief Archaeologist Greywhisker",
+      "zona": "Darnassus",
+      "coords": [
+        31.4,
+        83.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arqueóloga Hollee",
+      "nomeEn": "Archaeologist Hollee",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        41.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q729"
+    ],
+    "xp": null,
+    "objetivo": "Vá até Auberdine e procure sinais da equipe de escavação enânica.",
+    "oQueFazer": "Pegue com Arqueólogo-chefe Suiçagris, Darnassus (31,83). Vá até Auberdine e procure sinais da equipe de escavação enânica. Entregue para Arqueóloga Hollee (37,42).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=730",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/730",
+      "https://www.wowhead.com/classic/quest=730",
+      "https://www.wowhead.com/classic/pt/npc=2912",
+      "https://www.wowhead.com/classic/pt/npc=2913"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Vá até Auberdine e procure sinais da equipe de escavação enânica."
+  },
+  {
+    "id": "q984",
+    "wowheadId": 984,
+    "nomePt": "Uma grande ameaça?",
+    "nomeEn": "How Big a Threat?",
+    "nivel": 14,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-uma-grande-ameaca",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q985"
+    ],
+    "xp": null,
+    "objetivo": "Encontre um acampamento de pelursos corrompidos na Costa Negra e fale novamente com Terenthis em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Terenthis (39,43). Encontre um acampamento de pelursos corrompidos na Costa Negra e fale novamente com Terenthis em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=984",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/984",
+      "https://www.wowhead.com/classic/quest=984",
+      "https://www.wowhead.com/classic/pt/npc=3693"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre um acampamento de pelursos corrompidos na Costa Negra e fale novamente com Terenthis em Auberdine. Requirements: - Cilada de Beren - Encontre um acampamento de pelursos corrompidos"
+  },
+  {
+    "id": "q985",
+    "wowheadId": 985,
+    "nomePt": "Uma grande ameaça",
+    "nomeEn": "How Big a Threat?",
+    "nivel": 14,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-uma-grande-ameaca",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "preRequisitos": [
+      "q984"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Mate 8 Desbravadores Bosquenero e 5 Vozes-do-vento, depois fale novamente com Terenthis, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Terenthis (39,43). Mate 8 Desbravadores Bosquenero e 5 Vozes-do-vento, depois fale novamente com Terenthis, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=985",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/985",
+      "https://www.wowhead.com/classic/quest=985",
+      "https://www.wowhead.com/classic/pt/npc=3693"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate 8 Desbravadores Bosquenero e 5 Vozes-do-vento, depois fale novamente com Terenthis, em Auberdine. Requirements: - Desbravador Bosquenero x 8 - Voz-do-vento Bosquenero x 5"
+  },
+  {
+    "id": "q1002",
+    "wowheadId": 1002,
+    "nomePt": "Caixazorra 323",
+    "nomeEn": "Buzzbox 323",
+    "nivel": 14,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-caixazorra-827",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Caixazorra 411",
+      "nomeEn": "Buzzbox 411",
+      "zona": "Costa Negra",
+      "coords": [
+        42,
+        28.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Caixazorra 323",
+      "nomeEn": "Buzzbox 323",
+      "zona": "Costa Negra",
+      "coords": [
+        51.3,
+        24.6
+      ]
+    },
+    "preRequisitos": [
+      "q1001"
+    ],
+    "proximas": [
+      "q1003"
+    ],
+    "xp": null,
+    "objetivo": "Recolha 6 Presas de Espreitaluna e deposite-as na Caixazorra 323.",
+    "oQueFazer": "Comece no objeto Caixazorra 411 (42,29). Recolha 6 Presas de Espreitaluna e deposite-as na Caixazorra 323. Entregue no objeto Caixazorra 323 (51,25).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1002",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1002",
+      "https://www.wowhead.com/classic/quest=1002",
+      "https://www.wowhead.com/classic/pt/object=17183",
+      "https://www.wowhead.com/classic/pt/object=17184"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recolha 6 Presas de Espreitaluna e deposite-as na Caixazorra 323. Requirements: - Presa de Espreitaluna x 6"
+  },
+  {
+    "id": "q1141",
+    "wowheadId": 1141,
+    "nomePt": "Vara de canoeiro, prefere pescar",
+    "nomeEn": "The Family and the Fishing Pole",
+    "nivel": 14,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 9,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gubber Blump",
+      "nomeEn": "Gubber Blump",
+      "zona": "Costa Negra",
+      "coords": [
+        36,
+        44.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gubber Blump",
+      "nomeEn": "Gubber Blump",
+      "zona": "Costa Negra",
+      "coords": [
+        36,
+        44.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Pesque 6 Garoupas da Costa Negra para Gubber Blump em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Gubber Blump (36,45). Pesque 6 Garoupas da Costa Negra para Gubber Blump em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1141",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1141",
+      "https://www.wowhead.com/classic/quest=1141",
+      "https://www.wowhead.com/classic/pt/npc=10216"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Pesque 6 Garoupas da Costa Negra para Gubber Blump em Auberdine. Requirements: - Garoupa da Costa Negra x 6"
+  },
+  {
+    "id": "q2118",
+    "wowheadId": 2118,
+    "nomePt": "Terras pestilentas",
+    "nomeEn": "Plagued Lands",
+    "nivel": 14,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-terras-pestilentas",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q2138"
+    ],
+    "xp": null,
+    "objetivo": "Capture um ursocardo raivoso e traga de volta para Tharnariun. Se não conseguir capturar um ursocardo raivoso e perder a armadilha, fale novamente com Tharnariun Tratárvore e solicite outra.",
+    "oQueFazer": "Pegue e entregue com Tharnariun Tratárvore (39,43). Capture um ursocardo raivoso e traga de volta para Tharnariun. Se não conseguir capturar um ursocardo raivoso e perder a armadilha, fale novamente com Tharnariun Tratárvore e solicite outra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2118",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2118",
+      "https://www.wowhead.com/classic/quest=2118",
+      "https://www.wowhead.com/classic/pt/npc=3701"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Capture um ursocardo raivoso e traga de volta para Tharnariun. Se não conseguir capturar um ursocardo raivoso e perder a armadilha, fale novamente com Tharnariun Tratárvore e solicite outra. Requirements: - Ursocardo Raivoso Capturado"
+  },
+  {
+    "id": "q4681",
+    "wowheadId": 4681,
+    "nomePt": "Deixa a água me levar",
+    "nomeEn": "Washed Ashore",
+    "nivel": 14,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-deixa-a-agua-me-levar",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [
+      "q3524"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recupere a Carcaça de Tartaruga Marinha da Tartaruga Marinha Descarnada nas águas a oeste de Auberdine, e então fale com Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Gwennyth Bly'Leggonde (37,45). Recupere a Carcaça de Tartaruga Marinha da Tartaruga Marinha Descarnada nas águas a oeste de Auberdine, e então fale com Gwennyth Bly'Leggonde em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4681",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4681",
+      "https://www.wowhead.com/classic/quest=4681",
+      "https://www.wowhead.com/classic/pt/npc=10219"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recupere a Carcaça de Tartaruga Marinha da Tartaruga Marinha Descarnada nas águas a oeste de Auberdine, e então fale com Gwennyth Bly'Leggonde em Auberdine. Requirements: - Carcaça de Tartaruga Marinha"
+  },
+  {
+    "id": "q4728",
+    "wowheadId": 4728,
+    "nomePt": "Criatura Marinha Encalhada",
+    "nomeEn": "Beached Sea Creature",
+    "nivel": 14,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 10,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Criatura Marinha Encalhada",
+      "nomeEn": "Beached Sea Creature",
+      "zona": "Costa Negra",
+      "coords": [
+        36.1,
+        70.9
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Criatura Marinha Encalhada (36,71). Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4728",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4728",
+      "https://www.wowhead.com/classic/quest=4728",
+      "https://www.wowhead.com/classic/pt/object=175226",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=175233"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4811",
+    "wowheadId": 4811,
+    "nomePt": "O cristal vermelho",
+    "nomeEn": "The Red Crystal",
+    "nivel": 14,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-cristal-vermelho",
+    "ordem": 1,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinel Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinel Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q4812"
+    ],
+    "xp": null,
+    "objetivo": "Viaje para o leste de Auberdine e procure por um grande cristal vermelho na montanha leste da Costa Negra. Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Sentinela Glynda Nal'Shea (38,43). Viaje para o leste de Auberdine e procure por um grande cristal vermelho na montanha leste da Costa Negra. Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4811",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4811",
+      "https://www.wowhead.com/classic/quest=4811",
+      "https://www.wowhead.com/classic/pt/npc=2930"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Viaje para o leste de Auberdine e procure por um grande cristal vermelho na montanha leste da Costa Negra. Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine. Requirements: - - Encontre o grande cristal vermelho na montanha leste da Costa Negra"
+  },
+  {
+    "id": "q4812",
+    "wowheadId": 4812,
+    "nomePt": "Como cascatas",
+    "nomeEn": "As Water Cascades",
+    "nivel": 14,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-cristal-vermelho",
+    "ordem": 2,
+    "tipo": "usar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinel Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Cristal Vermelho Misterioso",
+      "nomeEn": "Mysterious Red Crystal",
+      "zona": "Costa Negra",
+      "coords": [
+        47.3,
+        48.7
+      ]
+    },
+    "preRequisitos": [
+      "q4811"
+    ],
+    "proximas": [
+      "q4813"
+    ],
+    "xp": null,
+    "objetivo": "Encha o Tubo de Água Vazio no poço lunar de Auberdine, e depois investigue o cristal vermelho na encosta da montanha leste da Costa Negra.",
+    "oQueFazer": "Pegue com Sentinela Glynda Nal'Shea (38,43). Encha o Tubo de Água Vazio no poço lunar de Auberdine, e depois investigue o cristal vermelho na encosta da montanha leste da Costa Negra. Entregue no objeto Cristal Vermelho Misterioso (47,49).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4812",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4812",
+      "https://www.wowhead.com/classic/quest=4812",
+      "https://www.wowhead.com/classic/pt/npc=2930",
+      "https://www.wowhead.com/classic/pt/object=175524"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encha o Tubo de Água Vazio no poço lunar de Auberdine, e depois investigue o cristal vermelho na encosta da montanha leste da Costa Negra. Requirements: - Tubo de Água do Poço Lunar"
+  },
+  {
+    "id": "q4813",
+    "wowheadId": 4813,
+    "nomePt": "Fragmentos incrustados",
+    "nomeEn": "The Fragments Within",
+    "nivel": 14,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-o-cristal-vermelho",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Cristal Vermelho Misterioso",
+      "nomeEn": "Mysterious Red Crystal",
+      "zona": "Costa Negra",
+      "coords": [
+        47.3,
+        48.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinel Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        43.4
+      ]
+    },
+    "preRequisitos": [
+      "q4812"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine.",
+    "oQueFazer": "Comece no objeto Cristal Vermelho Misterioso (47,49). Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine. Entregue para Sentinela Glynda Nal'Shea (38,43).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4813",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4813",
+      "https://www.wowhead.com/classic/quest=4813",
+      "https://www.wowhead.com/classic/pt/object=175524",
+      "https://www.wowhead.com/classic/pt/npc=2930"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Relate o que você descobriu à Sentinela Glynda Nal'Shea, em Auberdine."
+  },
+  {
+    "id": "q4725",
+    "wowheadId": 4725,
+    "nomePt": "Tartaruga marinha encalhada",
+    "nomeEn": "Beached Sea Turtle",
+    "nivel": 15,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 11,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tartaruga Marinha Encalhada",
+      "nomeEn": "Beached Sea Turtle",
+      "zona": "Costa Negra",
+      "coords": [
+        44.2,
+        20.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Tartaruga Marinha Encalhada (44,21). Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4725",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4725",
+      "https://www.wowhead.com/classic/quest=4725",
+      "https://www.wowhead.com/classic/pt/object=176197",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=176198"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4727",
+    "wowheadId": 4727,
+    "nomePt": "Tartaruga Marinha Encalhada",
+    "nomeEn": "Beached Sea Turtle",
+    "nivel": 15,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 12,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tartaruga Marinha Encalhada",
+      "nomeEn": "Beached Sea Turtle",
+      "zona": "Costa Negra",
+      "coords": [
+        53.1,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Tartaruga Marinha Encalhada (53,18). Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4727",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4727",
+      "https://www.wowhead.com/classic/quest=4727",
+      "https://www.wowhead.com/classic/pt/object=176196",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=176198"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4761",
+    "wowheadId": 4761,
+    "nomePt": "Trovejius Tecevento",
+    "nomeEn": "Thundris Windweaver",
+    "nivel": 15,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-trovejius-tecevento",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q4762"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Trovejius Tecevento em Auberdine.",
+    "oQueFazer": "Pegue com Terenthis (39,43). Fale com Trovejius Tecevento em Auberdine. Entregue para Trovejius Tecevento (37,40).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4761",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4761",
+      "https://www.wowhead.com/classic/quest=4761",
+      "https://www.wowhead.com/classic/pt/npc=3693",
+      "https://www.wowhead.com/classic/pt/npc=3649"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Trovejius Tecevento em Auberdine."
+  },
+  {
+    "id": "q4762",
+    "wowheadId": 4762,
+    "nomePt": "Rio Fontescarpa",
+    "nomeEn": "The Cliffspring River",
+    "nivel": 15,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-trovejius-tecevento",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "preRequisitos": [
+      "q4761"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Vá para o norte de Auberdine até a primeira queda d'água ao longo do Rio Fontescarpa e consiga uma amostra do charco. Leve a Amostra do Rio Fontescarpa para Trovejius Tecevento em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Trovejius Tecevento (37,40). Vá para o norte de Auberdine até a primeira queda d'água ao longo do Rio Fontescarpa e consiga uma amostra do charco. Leve a Amostra do Rio Fontescarpa para Trovejius Tecevento em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4762",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4762",
+      "https://www.wowhead.com/classic/quest=4762",
+      "https://www.wowhead.com/classic/pt/npc=3649"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Vá para o norte de Auberdine até a primeira queda d'água ao longo do Rio Fontescarpa e consiga uma amostra do charco. Leve a Amostra do Rio Fontescarpa para Trovejius Tecevento em Auberdine. Requirements: - Amostra do Rio Fontescarpa"
+  },
+  {
+    "id": "q5713",
+    "wowheadId": 5713,
+    "nomePt": "Tiro e queda",
+    "nomeEn": "One Shot. One Kill.",
+    "nivel": 15,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 13,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Aynasha",
+      "nomeEn": "Sentinel Aynasha",
+      "zona": "Costa Negra",
+      "coords": [
+        45.8,
+        90.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Onaeya",
+      "nomeEn": "Sentinel Onaeya",
+      "zona": "Vale Gris",
+      "coords": [
+        26.4,
+        36.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Proteja a Sentinela Aynasha. Em seguida, fale com Onaeya no Entreposto de Maestra, que fica no Vale Gris.",
+    "oQueFazer": "Pegue com Sentinela Aynasha (46,90). Proteja a Sentinela Aynasha. Em seguida, fale com Onaeya no Entreposto de Maestra, que fica no Vale Gris. Entregue para Sentinela Onaeya, Vale Gris (26,36).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=5713",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/5713",
+      "https://www.wowhead.com/classic/quest=5713",
+      "https://www.wowhead.com/classic/pt/npc=11711",
+      "https://www.wowhead.com/classic/pt/npc=11806"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Proteja a Sentinela Aynasha. Em seguida, fale com Onaeya no Entreposto de Maestra, que fica no Vale Gris. Requirements: - Proteja Aynasha"
+  },
+  {
+    "id": "q963",
+    "wowheadId": 963,
+    "nomePt": "Amor eterno",
+    "nomeEn": "For Love Eternal",
+    "nivel": 16,
+    "nivelMin": 11,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 14,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Cerellean Garralva",
+      "nomeEn": "Cerellean Whiteclaw",
+      "zona": "Costa Negra",
+      "coords": [
+        35.8,
+        43.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Cerellean Garralva",
+      "nomeEn": "Cerellean Whiteclaw",
+      "zona": "Costa Negra",
+      "coords": [
+        35.8,
+        43.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Liberte o espírito de Anaya Correalba e leve seu pingente para Cerellean Garralva em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Cerellean Garralva (36,44). Liberte o espírito de Anaya Correalba e leve seu pingente para Cerellean Garralva em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=963",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/963",
+      "https://www.wowhead.com/classic/quest=963",
+      "https://www.wowhead.com/classic/pt/npc=3644"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Liberte o espírito de Anaya Correalba e leve seu pingente para Cerellean Garralva em Auberdine. Requirements: - Pingente de Anaya"
+  },
+  {
+    "id": "q1003",
+    "wowheadId": 1003,
+    "nomePt": "Caixazorra 525",
+    "nomeEn": "Buzzbox 525",
+    "nivel": 16,
+    "nivelMin": 7,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-caixazorra-827",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Caixazorra 323",
+      "nomeEn": "Buzzbox 323",
+      "zona": "Costa Negra",
+      "coords": [
+        51.3,
+        24.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Caixazorra 525",
+      "nomeEn": "Buzzbox 525",
+      "zona": "Costa Negra",
+      "coords": [
+        41.4,
+        80.6
+      ]
+    },
+    "preRequisitos": [
+      "q1002"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recolha 4 Escalpos Grisalhos dos Ursocardos Grisalhos ao sul de Auberdine e deposite-os na Caixazorra 525.",
+    "oQueFazer": "Comece no objeto Caixazorra 323 (51,25). Recolha 4 Escalpos Grisalhos dos Ursocardos Grisalhos ao sul de Auberdine e deposite-os na Caixazorra 525. Entregue no objeto Caixazorra 525 (41,81).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1003",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1003",
+      "https://www.wowhead.com/classic/quest=1003",
+      "https://www.wowhead.com/classic/pt/object=17184",
+      "https://www.wowhead.com/classic/pt/object=17185"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recolha 4 Escalpos Grisalhos dos Ursocardos Grisalhos ao sul de Auberdine e deposite-os na Caixazorra 525. Requirements: - Escalpo Grisalho x 4"
+  },
+  {
+    "id": "q2138",
+    "wowheadId": 2138,
+    "nomePt": "Purificação dos infectados",
+    "nomeEn": "Cleansing of the Infected",
+    "nivel": 16,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-terras-pestilentas",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "preRequisitos": [
+      "q2118"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Purifique a floresta matando 20 Ursocardos Raivosos e fale novamente com Tharnariun Tratárvore na Costa Negra.",
+    "oQueFazer": "Pegue e entregue com Tharnariun Tratárvore (39,43). Purifique a floresta matando 20 Ursocardos Raivosos e fale novamente com Tharnariun Tratárvore na Costa Negra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2138",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2138",
+      "https://www.wowhead.com/classic/quest=2138",
+      "https://www.wowhead.com/classic/pt/npc=3701"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Purifique a floresta matando 20 Ursocardos Raivosos e fale novamente com Tharnariun Tratárvore na Costa Negra. Requirements: - Ursocardo Raivoso x 20"
+  },
+  {
+    "id": "q4730",
+    "wowheadId": 4730,
+    "nomePt": "Criatura Marinha Encalhada",
+    "nomeEn": "Beached Sea Creature",
+    "nivel": 16,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 15,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Criatura Marinha Encalhada",
+      "nomeEn": "Beached Sea Creature",
+      "zona": "Costa Negra",
+      "coords": [
+        32.7,
+        80.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Criatura Marinha Encalhada (33,81). Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4730",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4730",
+      "https://www.wowhead.com/classic/quest=4730",
+      "https://www.wowhead.com/classic/pt/object=175227",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=175233"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q947",
+    "wowheadId": 947,
+    "nomePt": "Cogumelos da caverna",
+    "nomeEn": "Cave Mushrooms",
+    "nivel": 17,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-cogumelos-da-caverna",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barithras Sombraluna",
+      "nomeEn": "Barithras Moonshade",
+      "zona": "Costa Negra",
+      "coords": [
+        37.2,
+        43.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Barithras Sombraluna",
+      "nomeEn": "Barithras Moonshade",
+      "zona": "Costa Negra",
+      "coords": [
+        37.2,
+        43.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q948"
+    ],
+    "xp": null,
+    "objetivo": "Leve 5 Galhos de Piolho e 1 Cogumelo-cicuta para Barithras Sombraluna, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Barithras Sombraluna (37,44). Leve 5 Galhos de Piolho e 1 Cogumelo-cicuta para Barithras Sombraluna, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=947",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/947",
+      "https://www.wowhead.com/classic/quest=947",
+      "https://www.wowhead.com/classic/pt/npc=3583"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 5 Galhos de Piolho e 1 Cogumelo-cicuta para Barithras Sombraluna, em Auberdine. Requirements: - Galho de Piolho x 5 - Cogumelo-cicuta"
+  },
+  {
+    "id": "q948",
+    "wowheadId": 948,
+    "nomePt": "Onu",
+    "nomeEn": "Onu",
+    "nivel": 17,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-cogumelos-da-caverna",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barithras Sombraluna",
+      "nomeEn": "Barithras Moonshade",
+      "zona": "Costa Negra",
+      "coords": [
+        37.2,
+        43.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [
+      "q947"
+    ],
+    "proximas": [
+      "q944"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Onu no Bosque dos Ancientes.",
+    "oQueFazer": "Pegue com Barithras Sombraluna (37,44). Fale com Onu no Bosque dos Ancientes. Entregue para Onu (43,76).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=948",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/948",
+      "https://www.wowhead.com/classic/quest=948",
+      "https://www.wowhead.com/classic/pt/npc=3583",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Onu no Bosque dos Ancientes."
+  },
+  {
+    "id": "q944",
+    "wowheadId": 944,
+    "nomePt": "Glaive do Mestre",
+    "nomeEn": "The Master's Glaive",
+    "nivel": 17,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-cogumelos-da-caverna",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Bacia de Vidência",
+      "nomeEn": "Scrying Bowl",
+      "zona": "Costa Negra",
+      "coords": [
+        38.4,
+        85.4
+      ]
+    },
+    "preRequisitos": [
+      "q948"
+    ],
+    "proximas": [
+      "q949"
+    ],
+    "xp": null,
+    "objetivo": "Reúna informações, depois use o Frasco de Vidência para criar uma Bacia de Vidência. Use a bacia para falar com Onu.",
+    "oQueFazer": "Pegue com Onu (43,76). Reúna informações, depois use o Frasco de Vidência para criar uma Bacia de Vidência. Use a bacia para falar com Onu. Entregue no objeto Bacia de Vidência (38,85).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=944",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/944",
+      "https://www.wowhead.com/classic/quest=944",
+      "https://www.wowhead.com/classic/pt/npc=3616",
+      "https://www.wowhead.com/classic/pt/object=10076"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Reúna informações, depois use o Frasco de Vidência para criar uma Bacia de Vidência. Use a bacia para falar com Onu. Requirements: - Lago da Ferradura - Entre na Glaive do Mestre"
+  },
+  {
+    "id": "q949",
+    "wowheadId": 949,
+    "nomePt": "O Acampamento do Crepúsculo",
+    "nomeEn": "The Twilight Camp",
+    "nivel": 17,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-cogumelos-da-caverna",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Bacia de Vidência",
+      "nomeEn": "Scrying Bowl",
+      "zona": "Costa Negra",
+      "coords": [
+        38.4,
+        85.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tomo do Crepúsculo",
+      "nomeEn": "Twilight Tome",
+      "zona": "Costa Negra",
+      "coords": [
+        38.6,
+        86.1
+      ]
+    },
+    "preRequisitos": [
+      "q944"
+    ],
+    "proximas": [
+      "q950"
+    ],
+    "xp": null,
+    "objetivo": "Encontre uma pista no acampamento do Martelo do Crepúsculo, que fica na Glaive do Mestre.",
+    "oQueFazer": "Comece no objeto Bacia de Vidência (38,85). Encontre uma pista no acampamento do Martelo do Crepúsculo, que fica na Glaive do Mestre. Entregue no objeto Tomo do Crepúsculo (39,86).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=949",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/949",
+      "https://www.wowhead.com/classic/quest=949",
+      "https://www.wowhead.com/classic/pt/object=10076",
+      "https://www.wowhead.com/classic/pt/object=12666"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre uma pista no acampamento do Martelo do Crepúsculo, que fica na Glaive do Mestre."
+  },
+  {
+    "id": "q950",
+    "wowheadId": 950,
+    "nomePt": "A volta a Onu",
+    "nomeEn": "Return to Onu",
+    "nivel": 17,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-cogumelos-da-caverna",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tomo do Crepúsculo",
+      "nomeEn": "Twilight Tome",
+      "zona": "Costa Negra",
+      "coords": [
+        38.6,
+        86.1
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [
+      "q949"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve para Onu os Rabiscos Malucos.",
+    "oQueFazer": "Comece no objeto Tomo do Crepúsculo (39,86). Leve para Onu os Rabiscos Malucos. Entregue para Onu (43,76).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=950",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/950",
+      "https://www.wowhead.com/classic/quest=950",
+      "https://www.wowhead.com/classic/pt/object=12666",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve para Onu os Rabiscos Malucos."
+  },
+  {
+    "id": "q982",
+    "wowheadId": 982,
+    "nomePt": "Nas profundezas do mar",
+    "nomeEn": "Deep Ocean, Vast Sea",
+    "nivel": 17,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 16,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gorbold Manácero",
+      "nomeEn": "Gorbold Steelhand",
+      "zona": "Costa Negra",
+      "coords": [
+        38,
+        41.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gorbold Manácero",
+      "nomeEn": "Gorbold Steelhand",
+      "zona": "Costa Negra",
+      "coords": [
+        38,
+        41.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recupere o Baú do Aurora de Prata e o Baú do Véu das Brumas para Gorbold Manácero em Auberdine. Os dois itens podem ser encontrados nos destroços dos navios, a norte da vila.",
+    "oQueFazer": "Pegue e entregue com Gorbold Manácero (38,41). Recupere o Baú do Aurora de Prata e o Baú do Véu das Brumas para Gorbold Manácero em Auberdine. Os dois itens podem ser encontrados nos destroços dos navios, a norte da vila.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=982",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/982",
+      "https://www.wowhead.com/classic/quest=982",
+      "https://www.wowhead.com/classic/pt/npc=6301"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recupere o Baú do Aurora de Prata e o Baú do Véu das Brumas para Gorbold Manácero em Auberdine. Os dois itens podem ser encontrados nos destroços dos navios, a norte da vila. Requirements: - Baú do Aurora de Prata - Baú do Véu das Brumas"
+  },
+  {
+    "id": "q1138",
+    "wowheadId": 1138,
+    "nomePt": "Frutos do mar",
+    "nomeEn": "Fruit of the Sea",
+    "nivel": 17,
+    "nivelMin": 15,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 17,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gubber Blump",
+      "nomeEn": "Gubber Blump",
+      "zona": "Costa Negra",
+      "coords": [
+        36,
+        44.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gubber Blump",
+      "nomeEn": "Gubber Blump",
+      "zona": "Costa Negra",
+      "coords": [
+        36,
+        44.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recolha 6 Pedaços Delicados de Caranguejo para Gubber Blump em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Gubber Blump (36,45). Recolha 6 Pedaços Delicados de Caranguejo para Gubber Blump em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1138",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1138",
+      "https://www.wowhead.com/classic/quest=1138",
+      "https://www.wowhead.com/classic/pt/npc=10216"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Recolha 6 Pedaços Delicados de Caranguejo para Gubber Blump em Auberdine. Requirements: - Pedaços Delicados de Caranguejo x 6"
+  },
+  {
+    "id": "q945",
+    "wowheadId": 945,
+    "nomePt": "A fuga de Therylune",
+    "nomeEn": "Therylune's Escape",
+    "nivel": 18,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 18,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Therylune",
+      "nomeEn": "Therylune",
+      "zona": "Costa Negra",
+      "coords": [
+        38.6,
+        87.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Therysil",
+      "nomeEn": "Therysil",
+      "zona": "Vale Gris",
+      "coords": [
+        22.6,
+        51.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Ajude Therylune a escapar e, depois, conte a Therysil, no Altar de Aessina, que a irmã dela está a salvo.",
+    "oQueFazer": "Pegue com Therylune (39,87). Ajude Therylune a escapar e, depois, conte a Therysil, no Altar de Aessina, que a irmã dela está a salvo. Entregue para Therysil, Vale Gris (23,52).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=945",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/945",
+      "https://www.wowhead.com/classic/quest=945",
+      "https://www.wowhead.com/classic/pt/npc=3584",
+      "https://www.wowhead.com/classic/pt/npc=3585"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Ajude Therylune a escapar e, depois, conte a Therysil, no Altar de Aessina, que a irmã dela está a salvo. Requirements: - Escolte Therylune para longe da Glaive do Mestre."
+  },
+  {
+    "id": "q965",
+    "wowheadId": 965,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 18,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Elissa Brisastral",
+      "nomeEn": "Sentinel Elissa Starbreeze",
+      "zona": "Costa Negra",
+      "coords": [
+        39,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q966"
+    ],
+    "xp": null,
+    "objetivo": "Encontre Balthule Umbrataque perto da Torre de Althalaxx, que fica na Costa Negra.",
+    "oQueFazer": "Pegue com Sentinela Elissa Brisastral (39,43). Encontre Balthule Umbrataque perto da Torre de Althalaxx, que fica na Costa Negra. Entregue para Balthule Umbrataque (55,25).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=965",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/965",
+      "https://www.wowhead.com/classic/quest=965",
+      "https://www.wowhead.com/classic/pt/npc=3657",
+      "https://www.wowhead.com/classic/pt/npc=3661"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre Balthule Umbrataque perto da Torre de Althalaxx, que fica na Costa Negra."
+  },
+  {
+    "id": "q966",
+    "wowheadId": 966,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 18,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "preRequisitos": [
+      "q965"
+    ],
+    "proximas": [
+      "q967"
+    ],
+    "xp": null,
+    "objetivo": "Colete 4 Pergaminhos Gastos para Balthule Umbrataque, perto da Torre de Althalaxx.",
+    "oQueFazer": "Pegue e entregue com Balthule Umbrataque (55,25). Colete 4 Pergaminhos Gastos para Balthule Umbrataque, perto da Torre de Althalaxx.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=966",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/966",
+      "https://www.wowhead.com/classic/quest=966",
+      "https://www.wowhead.com/classic/pt/npc=3661"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete 4 Pergaminhos Gastos para Balthule Umbrataque, perto da Torre de Althalaxx. Requirements: - Pergaminho Gasto x 4"
+  },
+  {
+    "id": "q967",
+    "wowheadId": 967,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 18,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "preRequisitos": [
+      "q966"
+    ],
+    "proximas": [
+      "q970"
+    ],
+    "xp": null,
+    "objetivo": "Entregue a carta de Balthule a Dinis, o Purificador, na Floresta do Vale Gris.",
+    "oQueFazer": "Pegue com Balthule Umbrataque (55,25). Entregue a carta de Balthule a Dinis, o Purificador, na Floresta do Vale Gris. Entregue para Dinis, o Purificador, Vale Gris (26,39).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=967",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/967",
+      "https://www.wowhead.com/classic/quest=967",
+      "https://www.wowhead.com/classic/pt/npc=3661",
+      "https://www.wowhead.com/classic/pt/npc=3663"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue a carta de Balthule a Dinis, o Purificador, na Floresta do Vale Gris."
+  },
+  {
+    "id": "q2139",
+    "wowheadId": 2139,
+    "nomePt": "Esperança de Tharnariun",
+    "nomeEn": "Tharnariun's Hope",
+    "nivel": 18,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 19,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tharnariun Tratárvore",
+      "nomeEn": "Tharnariun Treetender",
+      "zona": "Costa Negra",
+      "coords": [
+        38.8,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre e mate a Matriarca do Covil.",
+    "oQueFazer": "Pegue e entregue com Tharnariun Tratárvore (39,43). Encontre e mate a Matriarca do Covil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2139",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2139",
+      "https://www.wowhead.com/classic/quest=2139",
+      "https://www.wowhead.com/classic/pt/npc=3701"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre e mate a Matriarca do Covil. Requirements: - Matriarca do Covil"
+  },
+  {
+    "id": "q4740",
+    "wowheadId": 4740,
+    "nomePt": "PROCURA-SE: Lodofundo!",
+    "nomeEn": "WANTED: Murkdeep!",
+    "nivel": 18,
+    "nivelMin": 15,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 20,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "PROCURA-SE: Lodofundo!",
+      "nomeEn": "WANTED: Murkdeep!",
+      "zona": "Costa Negra",
+      "coords": [
+        37.2,
+        44.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Sentinela Glynda Nal'Shea",
+      "nomeEn": "Sentinel Glynda Nal'Shea",
+      "zona": "Costa Negra",
+      "coords": [
+        37.6,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre e mate o murloc conhecido como Lodofundo. Acredita-se que a criatura esteja defendendo as tendas dos murlocs ao sul de Auberdine, ao longo da costa. Relate a morte de Lodofundo à Sentinela Glynda Nal'Shea em Auberdine.",
+    "oQueFazer": "Comece no objeto PROCURA-SE: Lodofundo! (37,44). Encontre e mate o murloc conhecido como Lodofundo. Acredita-se que a criatura esteja defendendo as tendas dos murlocs ao sul de Auberdine, ao longo da costa. Relate a morte de Lodofundo à Sentinela Glynda Nal'Shea em Auberdine. Entregue para Sentinela Glynda Nal'Shea (38,43).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4740",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4740",
+      "https://www.wowhead.com/classic/quest=4740",
+      "https://www.wowhead.com/classic/pt/object=175320",
+      "https://www.wowhead.com/classic/pt/npc=2930"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre e mate o murloc conhecido como Lodofundo. Acredita-se que a criatura esteja defendendo as tendas dos murlocs ao sul de Auberdine, ao longo da costa. Relate a morte de Lodofundo à Sentinela Glynda Nal'Shea em Auberdine. Requirements: - Lodofundo"
+  },
+  {
+    "id": "q4763",
+    "wowheadId": 4763,
+    "nomePt": "Os Bosquenero corrompidos",
+    "nomeEn": "The Blackwood Corrupted",
+    "nivel": 18,
+    "nivelMin": 15,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 21,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Thundris Windweaver",
+      "zona": "Costa Negra",
+      "coords": [
+        37.4,
+        40.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encha a Bacia de Limpeza Vazia no Poço Lunar de Auberdine. Obtenha uma amostra de fruta, noz e grão dos acampamentos dos pelursos Bosquenero ao norte. Misture tudo na bacia e coloque junto à fogueira próxima ao Rio Fontescarpa, no acampamento norte. E assim atraia o sátiro corruptor. Pegue o Talismã de Corrupção e o leve para Trovejius Tecevento em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Trovejius Tecevento (37,40). Encha a Bacia de Limpeza Vazia no Poço Lunar de Auberdine. Obtenha uma amostra de fruta, noz e grão dos acampamentos dos pelursos Bosquenero ao norte. Misture tudo na bacia e coloque junto à fogueira próxima ao Rio Fontescarpa, no acampamento norte. E assim atraia o sátiro corruptor. Pegue o Talismã de Corrupção e o leve para Trovejius Tecevento em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4763",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4763",
+      "https://www.wowhead.com/classic/quest=4763",
+      "https://www.wowhead.com/classic/pt/npc=3649"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encha a Bacia de Limpeza Vazia no Poço Lunar de Auberdine. Obtenha uma amostra de fruta, noz e grão dos acampamentos dos pelursos Bosquenero ao norte. Misture tudo na bacia e coloque junto à fogueira próxima ao Rio Fontescarpa, no acampamento norte. E assim atraia o sátiro corruptor. Pegue o Talismã de Corrupção e o leve para Trovejius Tecevento em Auberdine. Requirements: - Talismã de Corrupção - Amostra de Fruta Bosquenero - Amostra de Grão Bosquenero - Amostra de Castanha Bosquenero"
+  },
+  {
+    "id": "q990",
+    "wowheadId": 990,
+    "nomePt": "Viagem ao Vale Gris",
+    "nomeEn": "Trek to Ashenvale",
+    "nivel": 19,
+    "nivelMin": 15,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 22,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sentinela Selarin",
+      "nomeEn": "Sentinel Selarin",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Raene Correlobos",
+      "nomeEn": "Raene Wolfrunner",
+      "zona": "Vale Gris",
+      "coords": [
+        36.4,
+        49.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre Raene Correlobos, no Vale Gris.",
+    "oQueFazer": "Pegue com Sentinela Selarin (39,43). Encontre Raene Correlobos, no Vale Gris. Entregue para Raene Correlobos, Vale Gris (36,50).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=990",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/990",
+      "https://www.wowhead.com/classic/quest=990",
+      "https://www.wowhead.com/classic/pt/npc=3694",
+      "https://www.wowhead.com/classic/pt/npc=3691"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre Raene Correlobos, no Vale Gris."
+  },
+  {
+    "id": "q4731",
+    "wowheadId": 4731,
+    "nomePt": "Tartaruga Marinha Encalhada",
+    "nomeEn": "Beached Sea Turtle",
+    "nivel": 19,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 23,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tartaruga Marinha Encalhada",
+      "nomeEn": "Beached Sea Turtle",
+      "zona": "Costa Negra",
+      "coords": [
+        31.7,
+        83.7
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Tartaruga Marinha Encalhada (32,84). Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4731",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4731",
+      "https://www.wowhead.com/classic/quest=4731",
+      "https://www.wowhead.com/classic/pt/object=176198",
+      "https://www.wowhead.com/classic/pt/npc=10219"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Caixa com Marcações Estranhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4732",
+    "wowheadId": 4732,
+    "nomePt": "Tartaruga Marinha Encalhada",
+    "nomeEn": "Beached Sea Turtle",
+    "nivel": 19,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 24,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tartaruga Marinha Encalhada",
+      "nomeEn": "Beached Sea Turtle",
+      "zona": "Costa Negra",
+      "coords": [
+        31.3,
+        85.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Tartaruga Marinha Encalhada (31,86). Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4732",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4732",
+      "https://www.wowhead.com/classic/quest=4732",
+      "https://www.wowhead.com/classic/pt/object=176191",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=176198"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Carcaça de Tartaruga Marinha para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q4733",
+    "wowheadId": 4733,
+    "nomePt": "Criatura Marinha Encalhada",
+    "nomeEn": "Beached Sea Creature",
+    "nivel": 19,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 25,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Criatura Marinha Encalhada",
+      "nomeEn": "Beached Sea Creature",
+      "zona": "Costa Negra",
+      "coords": [
+        31.3,
+        87.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gwennyth Bly'Leggonde",
+      "nomeEn": "Gwennyth Bly'Leggonde",
+      "zona": "Costa Negra",
+      "coords": [
+        36.6,
+        45.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine.",
+    "oQueFazer": "Comece no objeto Criatura Marinha Encalhada (31,87). Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine. Entregue para Gwennyth Bly'Leggonde (37,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=4733",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/4733",
+      "https://www.wowhead.com/classic/quest=4733",
+      "https://www.wowhead.com/classic/pt/object=175230",
+      "https://www.wowhead.com/classic/pt/npc=10219",
+      "https://www.wowhead.com/classic/pt/object=175233"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve os Ossos de Criaturas Marinhas para Gwennyth Bly'Leggonde em Auberdine."
+  },
+  {
+    "id": "q951",
+    "wowheadId": 951,
+    "nomePt": "Relíquias de Mathistra",
+    "nomeEn": "Mathystra Relics",
+    "nivel": 20,
+    "nivelMin": 12,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 26,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Onu",
+      "nomeEn": "Onu",
+      "zona": "Costa Negra",
+      "coords": [
+        43.4,
+        76.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve 6 Relíquias de Mathistra para Onu no Bosque dos Ancientes.",
+    "oQueFazer": "Pegue e entregue com Onu (43,76). Leve 6 Relíquias de Mathistra para Onu no Bosque dos Ancientes.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=951",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/951",
+      "https://www.wowhead.com/classic/quest=951",
+      "https://www.wowhead.com/classic/pt/npc=3616"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 6 Relíquias de Mathistra para Onu no Bosque dos Ancientes. Requirements: - Relíquia de Mathistra x 6"
+  },
+  {
+    "id": "q986",
+    "wowheadId": 986,
+    "nomePt": "Um mestre perdido",
+    "nomeEn": "A Lost Master",
+    "nivel": 20,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 27,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre 5 Pelagens de Espreitaluna Finas e leve-as para Terenthis, em Auberdine.",
+    "oQueFazer": "Pegue e entregue com Terenthis (39,43). Encontre 5 Pelagens de Espreitaluna Finas e leve-as para Terenthis, em Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=986",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/986",
+      "https://www.wowhead.com/classic/quest=986",
+      "https://www.wowhead.com/classic/pt/npc=3693"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre 5 Pelagens de Espreitaluna Finas e leve-as para Terenthis, em Auberdine. Requirements: - Pelagem de Espreitaluna Fina x 5"
+  },
+  {
+    "id": "q993",
+    "wowheadId": 993,
+    "nomePt": "Um mestre perdido",
+    "nomeEn": "A Lost Master",
+    "nivel": 20,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 28,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Volcor",
+      "nomeEn": "Volcor",
+      "zona": "Costa Negra",
+      "coords": [
+        41.8,
+        81.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre Volcor na Costa Negra e entregue a ele o Manto Encantado de Espreitaluna.",
+    "oQueFazer": "Pegue com Terenthis (39,43). Encontre Volcor na Costa Negra e entregue a ele o Manto Encantado de Espreitaluna. Entregue para Volcor (42,82).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=993",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/993",
+      "https://www.wowhead.com/classic/quest=993",
+      "https://www.wowhead.com/classic/pt/npc=3693",
+      "https://www.wowhead.com/classic/pt/npc=3692"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre Volcor na Costa Negra e entregue a ele o Manto Encantado de Espreitaluna."
+  },
+  {
+    "id": "q995",
+    "wowheadId": 995,
+    "nomePt": "Fuga furtiva",
+    "nomeEn": "Escape Through Stealth",
+    "nivel": 20,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 29,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Volcor",
+      "nomeEn": "Volcor",
+      "zona": "Costa Negra",
+      "coords": [
+        41.8,
+        81.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Fuja da caverna do Pelurso e encontre Terenthis em Auberdine.",
+    "oQueFazer": "Pegue com Volcor (42,82). Fuja da caverna do Pelurso e encontre Terenthis em Auberdine. Entregue para Terenthis (39,43).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=995",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/995",
+      "https://www.wowhead.com/classic/quest=995",
+      "https://www.wowhead.com/classic/pt/npc=3692",
+      "https://www.wowhead.com/classic/pt/npc=3693"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fuja da caverna do Pelurso e encontre Terenthis em Auberdine. Requirements: - Ajude Volcor a escapar da caverna"
+  },
+  {
+    "id": "q2098",
+    "wowheadId": 2098,
+    "nomePt": "Uma mão para Giramastro",
+    "nomeEn": "Gyromast's Retrieval",
+    "nivel": 20,
+    "nivelMin": 14,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-uma-mao-para-giramastro",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gelkak Giramastro",
+      "nomeEn": "Gelkak Gyromast",
+      "zona": "Costa Negra",
+      "coords": [
+        56.6,
+        13.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gelkak Giramastro",
+      "nomeEn": "Gelkak Gyromast",
+      "zona": "Costa Negra",
+      "coords": [
+        56.6,
+        13.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q2078"
+    ],
+    "xp": null,
+    "objetivo": "Encontre e devolva as três partes da Chave de Gelkak para Gelkak Giramastro.",
+    "oQueFazer": "Pegue e entregue com Gelkak Giramastro (57,13). Encontre e devolva as três partes da Chave de Gelkak para Gelkak Giramastro.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2098",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2098",
+      "https://www.wowhead.com/classic/quest=2098",
+      "https://www.wowhead.com/classic/pt/npc=6667"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre e devolva as três partes da Chave de Gelkak para Gelkak Giramastro. Requirements: - Parte de Cima da Chave de Gelkak - Parte do Meio da Chave de Gelkak - Parte de Baixo da Chave de Gelkak"
+  },
+  {
+    "id": "q2078",
+    "wowheadId": 2078,
+    "nomePt": "A revanche de Giramastro",
+    "nomeEn": "Gyromast's Revenge",
+    "nivel": 20,
+    "nivelMin": 14,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-uma-mao-para-giramastro",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gelkak Giramastro",
+      "nomeEn": "Gelkak Gyromast",
+      "zona": "Costa Negra",
+      "coords": [
+        56.6,
+        13.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gelkak Giramastro",
+      "nomeEn": "Gelkak Gyromast",
+      "zona": "Costa Negra",
+      "coords": [
+        56.6,
+        13.4
+      ]
+    },
+    "preRequisitos": [
+      "q2098"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre o Imediato de Gelkak e o Mangual-eliminator Pro Giramastro 4100, e leve-o de volta a Gelkak.",
+    "oQueFazer": "Pegue e entregue com Gelkak Giramastro (57,13). Encontre o Imediato de Gelkak e o Mangual-eliminator Pro Giramastro 4100, e leve-o de volta a Gelkak.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=2078",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/2078",
+      "https://www.wowhead.com/classic/quest=2078",
+      "https://www.wowhead.com/classic/pt/npc=6667"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 20 Encontre o Imediato de Gelkak e o Mangual-eliminator Pro Giramastro 4100, e leve-o de volta a Gelkak. Requirements: - Imediato de Gelkak"
+  },
+  {
+    "id": "q5321",
+    "wowheadId": 5321,
+    "nomePt": "A adormecida despertou",
+    "nomeEn": "The Sleeper Has Awakened",
+    "nivel": 20,
+    "nivelMin": 17,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 30,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Kerlonian Perenumbra",
+      "nomeEn": "Kerlonian Evershade",
+      "zona": "Costa Negra",
+      "coords": [
+        40.8,
+        88.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Liladris Luneflúvia",
+      "nomeEn": "Liladris Moonriver",
+      "zona": "Vale Gris",
+      "coords": [
+        27.2,
+        35.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Escolte Kerlonian Perenumbra até Liladris Luneflúvia no Entreposto de Maestra, situado no Vale Gris.",
+    "oQueFazer": "Pegue com Kerlonian Perenumbra (41,88). Escolte Kerlonian Perenumbra até Liladris Luneflúvia no Entreposto de Maestra, situado no Vale Gris. Entregue para Liladris Luneflúvia, Vale Gris (27,36).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=5321",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/5321",
+      "https://www.wowhead.com/classic/quest=5321",
+      "https://www.wowhead.com/classic/pt/npc=11218",
+      "https://www.wowhead.com/classic/pt/npc=11219"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Escolte Kerlonian Perenumbra até Liladris Luneflúvia no Entreposto de Maestra, situado no Vale Gris. Requirements: - Corneta do Despertar - Escolte Kerlonian Perenumbra até o Entreposto de Maestra"
+  },
+  {
+    "id": "q970",
+    "wowheadId": 970,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 21,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 4,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "preRequisitos": [
+      "q967"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete uma Gema Anímica Faiscante e fale novamente com Dinis, o Purificador, no Entreposto de Maestra.",
+    "oQueFazer": "Pegue e entregue com Dinis, o Purificador, Vale Gris (26,39). Colete uma Gema Anímica Faiscante e fale novamente com Dinis, o Purificador, no Entreposto de Maestra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=970",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/970",
+      "https://www.wowhead.com/classic/quest=970",
+      "https://www.wowhead.com/classic/pt/npc=3663"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete uma Gema Anímica Faiscante e fale novamente com Dinis, o Purificador, no Entreposto de Maestra. Requirements: - Gema Anímica Faiscante"
+  },
+  {
+    "id": "q994",
+    "wowheadId": 994,
+    "nomePt": "Fuga difícil",
+    "nomeEn": "Escape Through Force",
+    "nivel": 22,
+    "nivelMin": 10,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-avulsas",
+    "ordem": 31,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Volcor",
+      "nomeEn": "Volcor",
+      "zona": "Costa Negra",
+      "coords": [
+        41.8,
+        81.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Terenthis",
+      "nomeEn": "Terenthis",
+      "zona": "Costa Negra",
+      "coords": [
+        39.2,
+        43.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Proteja Volcor até vocês alcançarem a estrada, então fale com Terenthis em Auberdine.",
+    "oQueFazer": "Pegue com Volcor (42,82). Proteja Volcor até vocês alcançarem a estrada, então fale com Terenthis em Auberdine. Entregue para Terenthis (39,43).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=994",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/994",
+      "https://www.wowhead.com/classic/quest=994",
+      "https://www.wowhead.com/classic/pt/npc=3692",
+      "https://www.wowhead.com/classic/pt/npc=3693"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Proteja Volcor até vocês alcançarem a estrada, então fale com Terenthis em Auberdine. Requirements: - Ajude Volcor na estrada"
+  },
+  {
+    "id": "q973",
+    "wowheadId": 973,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 24,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1140"
+    ],
+    "xp": null,
+    "objetivo": "Leve o Tomo de Ilkrud Magthrull para Dinis, o Purificador, no Entreposto de Maestra.",
+    "oQueFazer": "Pegue e entregue com Dinis, o Purificador, Vale Gris (26,39). Leve o Tomo de Ilkrud Magthrull para Dinis, o Purificador, no Entreposto de Maestra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=973",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/973",
+      "https://www.wowhead.com/classic/quest=973",
+      "https://www.wowhead.com/classic/pt/npc=3663"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve o Tomo de Ilkrud Magthrull para Dinis, o Purificador, no Entreposto de Maestra. Requirements: - Tomo de Ilkrud Magthrull"
+  },
+  {
+    "id": "q3765",
+    "wowheadId": 3765,
+    "nomePt": "A corrupção estrangeira",
+    "nomeEn": "The Corruption Abroad",
+    "nivel": 24,
+    "nivelMin": 18,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-corrupcao-estrangeira",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Argos Umbrurmúrio",
+      "nomeEn": "Argos Nightwhisper",
+      "zona": "Ventobravo",
+      "coords": [
+        36.2,
+        67.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gershala Umbrurmúrio",
+      "nomeEn": "Gershala Nightwhisper",
+      "zona": "Costa Negra",
+      "coords": [
+        38.4,
+        43
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1275"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Gershala Umbrurmúrio em Auberdine.",
+    "oQueFazer": "Pegue com Argos Umbrurmúrio, Ventobravo (36,68). Fale com Gershala Umbrurmúrio em Auberdine. Entregue para Gershala Umbrurmúrio (38,43).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3765",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3765",
+      "https://www.wowhead.com/classic/quest=3765",
+      "https://www.wowhead.com/forever/pt/npc=4984",
+      "https://www.wowhead.com/classic/pt/npc=8997",
+      "https://www.wowhead.com/classic/pt/npc=4984"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Gershala Umbrurmúrio em Auberdine."
+  },
+  {
+    "id": "q1275",
+    "wowheadId": 1275,
+    "nomePt": "Pesquisar a corrupção",
+    "nomeEn": "Researching the Corruption",
+    "nivel": 24,
+    "nivelMin": 18,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-corrupcao-estrangeira",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Gershala Umbrurmúrio",
+      "nomeEn": "Gershala Nightwhisper",
+      "zona": "Costa Negra",
+      "coords": [
+        38.4,
+        43
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gershala Umbrurmúrio",
+      "nomeEn": "Gershala Nightwhisper",
+      "zona": "Costa Negra",
+      "coords": [
+        38.4,
+        43
+      ]
+    },
+    "preRequisitos": [
+      "q3765"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Gershala Umbrurmúrio em Auberdine quer 8 Troncos Encefálicos Corrompidos.",
+    "oQueFazer": "Pegue e entregue com Gershala Umbrurmúrio (38,43). Gershala Umbrurmúrio em Auberdine quer 8 Troncos Encefálicos Corrompidos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1275",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1275",
+      "https://www.wowhead.com/classic/quest=1275",
+      "https://www.wowhead.com/classic/pt/npc=8997"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 24 Gershala Umbrurmúrio em Auberdine quer 8 Troncos Encefálicos Corrompidos. Requirements: - Tronco Encefálico Corrompido x 8"
+  },
+  {
+    "id": "q1140",
+    "wowheadId": 1140,
+    "nomePt": "A torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 28,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "preRequisitos": [
+      "q973"
+    ],
+    "proximas": [
+      "q1167"
+    ],
+    "xp": null,
+    "objetivo": "Liberte a alma dos Altaneiros na Trilha da Noite e em Satyrnaar, depois fale novamente com Dinis, o Purificador, no Entreposto de Maestra.",
+    "oQueFazer": "Pegue e entregue com Dinis, o Purificador, Vale Gris (26,39). Liberte a alma dos Altaneiros na Trilha da Noite e em Satyrnaar, depois fale novamente com Dinis, o Purificador, no Entreposto de Maestra.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1140",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1140",
+      "https://www.wowhead.com/classic/quest=1140",
+      "https://www.wowhead.com/classic/pt/npc=3663"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Liberte a alma dos Altaneiros na Trilha da Noite e em Satyrnaar, depois fale novamente com Dinis, o Purificador, no Entreposto de Maestra. Requirements: - Libertar a alma de Altaneiro na Trilha da Noite - Fatiador Zulian - Libertar a alma de Altaneiro em Satyrnaar - 63 Green Frost Bindings"
+  },
+  {
+    "id": "q1167",
+    "wowheadId": 1167,
+    "nomePt": "A torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 28,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 7,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "preRequisitos": [
+      "q1140"
+    ],
+    "proximas": [
+      "q1143"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Balthule Umbrataque perto da Torre de Althalaxx.",
+    "oQueFazer": "Pegue com Dinis, o Purificador, Vale Gris (26,39). Fale com Balthule Umbrataque perto da Torre de Althalaxx. Entregue para Balthule Umbrataque (55,25).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1167",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1167",
+      "https://www.wowhead.com/classic/quest=1167",
+      "https://www.wowhead.com/classic/pt/npc=3663",
+      "https://www.wowhead.com/classic/pt/npc=3661"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Balthule Umbrataque perto da Torre de Althalaxx."
+  },
+  {
+    "id": "q98209",
+    "wowheadId": 98209,
+    "nomePt": "Flor dos céus",
+    "nomeEn": "Bloom of the Heavens",
+    "nivel": 29,
+    "nivelMin": 29,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-forever",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Sylessa Murmussombra",
+      "nomeEn": "Sylessa Murmussombra",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Trovejius Tecevento",
+      "nomeEn": "Trovejius Tecevento",
+      "zona": "Costa Negra",
+      "local": "Auberdine",
+      "coords": null
+    },
+    "preRequisitos": [
+      "q98208"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Nord'el a Trovejius Tecevento em Auberdine, na Costa Negra. Sylessa mencionou que um barco no Porto de Menethil pode levar você até lá.",
+    "oQueFazer": "Pegue com Sylessa Murmussombra, Porto de Menethil. Leve a Nord'el a Trovejius Tecevento em Auberdine, na Costa Negra. Sylessa mencionou que um barco no Porto de Menethil pode levar você até lá. Entregue para Trovejius Tecevento, Auberdine.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98209",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98209"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Leve a Nord'el a Trovejius Tecevento em Auberdine, na Costa Negra. Sylessa mencionou que um barco no Porto de Menethil pode levar você até lá."
+  },
+  {
+    "id": "q1143",
+    "wowheadId": 1143,
+    "nomePt": "A torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 31,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 8,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "preRequisitos": [
+      "q1167"
+    ],
+    "proximas": [
+      "q981"
+    ],
+    "xp": null,
+    "objetivo": "Mate Athrikus Narassin e leve a cabeça dele para Balthule Umbrataque perto da Torre de Althalaxx.",
+    "oQueFazer": "Pegue e entregue com Balthule Umbrataque (55,25). Mate Athrikus Narassin e leve a cabeça dele para Balthule Umbrataque perto da Torre de Althalaxx.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1143",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1143",
+      "https://www.wowhead.com/classic/quest=1143",
+      "https://www.wowhead.com/classic/pt/npc=3661"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate Athrikus Narassin e leve a cabeça dele para Balthule Umbrataque perto da Torre de Althalaxx. Requirements: - Cabeça do Athrikus Narassin"
+  },
+  {
+    "id": "q981",
+    "wowheadId": 981,
+    "nomePt": "A Torre de Althalaxx",
+    "nomeEn": "The Tower of Althalaxx",
+    "nivel": 31,
+    "nivelMin": 13,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-a-torre-de-althalaxx",
+    "ordem": 9,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Balthule Umbrataque",
+      "nomeEn": "Balthule Shadowstrike",
+      "zona": "Costa Negra",
+      "coords": [
+        55,
+        24.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Dinis, o Purificador",
+      "nomeEn": "Delgren the Purifier",
+      "zona": "Vale Gris",
+      "coords": [
+        26.2,
+        38.6
+      ]
+    },
+    "preRequisitos": [
+      "q1143"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Fale com Dinis, o Purificador, no Entreposto de Maestra.",
+    "oQueFazer": "Pegue com Balthule Umbrataque (55,25). Fale com Dinis, o Purificador, no Entreposto de Maestra. Entregue para Dinis, o Purificador, Vale Gris (26,39).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=981",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/981",
+      "https://www.wowhead.com/classic/quest=981",
+      "https://www.wowhead.com/classic/pt/npc=3661",
+      "https://www.wowhead.com/classic/pt/npc=3663"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Dinis, o Purificador, no Entreposto de Maestra."
   }
 ]

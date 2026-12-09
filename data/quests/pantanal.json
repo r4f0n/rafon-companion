@@ -76,5 +76,3679 @@
       "posição do fóssil (comentários do Wowhead, perto de 38,52)"
     ],
     "objetivoOficial": "Arqueólogo Pançacheia, no Porto de Menethil, quer que você traga a Pedra de Relu e o Fóssil do Pançacheia para ele. Requirements: - Pedra de Relu - Fóssil do Pançacheia"
+  },
+  {
+    "id": "q1132",
+    "wowheadId": 1132,
+    "nomePt": "Fiora Longorelhas",
+    "nomeEn": "Fiora Longears",
+    "nivel": 20,
+    "nivelMin": 18,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Iago Pedrarrubra",
+      "nomeEn": "Red Jack Flint",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Fiora Longorelhas",
+      "nomeEn": "Fiora Longears",
+      "zona": "Pântano Vadeoso",
+      "coords": [
+        66.4,
+        45.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Fale com Fiora Longorelhas em Theramore.",
+    "oQueFazer": "Pegue com Iago Pedrarrubra (10,58). Fale com Fiora Longorelhas em Theramore. Entregue para Fiora Longorelhas, Pântano Vadeoso (66,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1132",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1132",
+      "https://www.wowhead.com/classic/quest=1132",
+      "https://www.wowhead.com/classic/pt/npc=4455",
+      "https://www.wowhead.com/classic/pt/npc=4456"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Fiora Longorelhas em Theramore."
+  },
+  {
+    "id": "q98072",
+    "wowheadId": 98072,
+    "nomePt": "Croquinhos do céu",
+    "nomeEn": "Crocs of the Sky",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Iago Halberque",
+      "nomeEn": "Iago Halberque",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 8 Escamas Carmesins Imaculadas e leve-as para Iago Halberque, no Porto de Menethil.",
+    "oQueFazer": "Colete 8 Escamas Carmesins Imaculadas e leve-as para Iago Halberque, no Porto de Menethil. Entregue para Iago Halberque, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98072",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98072"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Colete 8 Escamas Carmesins Imaculadas e leve-as para Iago Halberque, no Porto de Menethil. Requirements: - Escama Carmesim Imaculada x 8"
+  },
+  {
+    "id": "q98197",
+    "wowheadId": 98197,
+    "nomePt": "Espólios da guerra",
+    "nomeEn": "Spoils of War",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Valstag Ferroqueixo",
+      "nomeEn": "Valstag Ferroqueixo",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recupere 6 Madeiras Serradas de Khaz Modan e 30 Ferros de Khaz Modan no Porto de Menethil para Valstag Ferroqueixo.",
+    "oQueFazer": "Recupere 6 Madeiras Serradas de Khaz Modan e 30 Ferros de Khaz Modan no Porto de Menethil para Valstag Ferroqueixo. Entregue para Valstag Ferroqueixo, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98197",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98197"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Recupere 6 Madeiras Serradas de Khaz Modan e 30 Ferros de Khaz Modan no Porto de Menethil para Valstag Ferroqueixo. Requirements: - Madeira Serrada de Khaz Modan x 6 - Ferro de Khaz Modan x 30"
+  },
+  {
+    "id": "q98208",
+    "wowheadId": 98208,
+    "nomePt": "Flor dos céus",
+    "nomeEn": "Bloom of the Heavens",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Sylessa Murmussombra",
+      "nomeEn": "Sylessa Murmussombra",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q98209"
+    ],
+    "xp": null,
+    "objetivo": "Recupere a Nord'el para Sylessa Murmussombra no Porto de Menethil.",
+    "oQueFazer": "Recupere a Nord'el para Sylessa Murmussombra no Porto de Menethil. Entregue para Sylessa Murmussombra, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98208",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98208"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Recupere a Nord'el para Sylessa Murmussombra no Porto de Menethil. Requirements: - Nord'el"
+  },
+  {
+    "id": "q98221",
+    "wowheadId": 98221,
+    "nomePt": "Das cinzas",
+    "nomeEn": "From the Ashes",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 4,
+    "tipo": "usar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Capitão Punhoforte",
+      "zona": "Pantanal",
+      "local": "Bastilha Menethil",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "O Capitão Punhoforte, na Bastilha Menethil, quer que você destrua os 4 conjuntos de Planos de Ataque no Acampamento Presirada.",
+    "oQueFazer": "Pegue com Capitão Punhoforte, Bastilha Menethil. O Capitão Punhoforte, na Bastilha Menethil, quer que você destrua os 4 conjuntos de Planos de Ataque no Acampamento Presirada.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98221",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98221"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem recebe",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "O Capitão Punhoforte, na Bastilha Menethil, quer que você destrua os 4 conjuntos de Planos de Ataque no Acampamento Presirada. Requirements: - Plano de Ataque: Porto de Menethil destruído - Plano de Ataque: Thelsamar destruída - Plano de Ataque: Costa Sul destruída - Plano de Ataque: Altaforja destruída"
+  },
+  {
+    "id": "q98223",
+    "wowheadId": 98223,
+    "nomePt": "Velhos hábitos",
+    "nomeEn": "Old Habits",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Capitão Punhoforte",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o Grimório Esfarrapado ao Capitão Punhoforte no Porto de Menethil.",
+    "oQueFazer": "Leve o Grimório Esfarrapado ao Capitão Punhoforte no Porto de Menethil. Entregue para Capitão Punhoforte, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98223",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98223"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Leve o Grimório Esfarrapado ao Capitão Punhoforte no Porto de Menethil."
+  },
+  {
+    "id": "q98240",
+    "wowheadId": 98240,
+    "nomePt": "Entrega do caixote carmesim",
+    "nomeEn": "Crimson Crate Delivery",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Alvinho Penagentil",
+      "nomeEn": "Howin Kindfeather",
+      "zona": "Pantanal",
+      "local": "perto da estrada a leste do Porto de Menethil",
+      "coords": [
+        49.4,
+        42
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o Caixote Carmesim a Alvinho Penagentil, perto da estrada a leste do Porto de Menethil.",
+    "oQueFazer": "Leve o Caixote Carmesim a Alvinho Penagentil, perto da estrada a leste do Porto de Menethil. Entregue para Alvinho Penagentil, perto da estrada a leste do Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98240",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98240",
+      "https://www.wowhead.com/forever/pt/npc=270637"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Leve o Caixote Carmesim a Alvinho Penagentil, perto da estrada a leste do Porto de Menethil."
+  },
+  {
+    "id": "q98282",
+    "wowheadId": 98282,
+    "nomePt": "Perigos alquímicos",
+    "nomeEn": "Alchemical Hazards",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 7,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Tina Pastofino",
+      "nomeEn": "Tina Pastofino",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete uma Glândula Intacta de Espreitador na Rocha de Thelgen para Tina Pastofino, no Porto de Menethil.",
+    "oQueFazer": "Colete uma Glândula Intacta de Espreitador na Rocha de Thelgen para Tina Pastofino, no Porto de Menethil. Entregue para Tina Pastofino, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98282",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98282"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Colete uma Glândula Intacta de Espreitador na Rocha de Thelgen para Tina Pastofino, no Porto de Menethil. Requirements: - Glândula Intacta de Espreitador"
+  },
+  {
+    "id": "q463",
+    "wowheadId": 463,
+    "nomePt": "O Verdião",
+    "nomeEn": "The Greenwarden",
+    "nivel": 21,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-verdiao",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q276"
+    ],
+    "xp": null,
+    "objetivo": "Encontre o Verdião.",
+    "oQueFazer": "Pegue com Primeiro Oficial Simonez (11,59). Encontre o Verdião. Entregue para Rethiel, o Verdião (56,40).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=463",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/463",
+      "https://www.wowhead.com/classic/quest=463",
+      "https://www.wowhead.com/classic/pt/npc=1239",
+      "https://www.wowhead.com/classic/pt/npc=1244"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre o Verdião."
+  },
+  {
+    "id": "q276",
+    "wowheadId": 276,
+    "nomePt": "Patas pisoteantes",
+    "nomeEn": "Tramping Paws",
+    "nivel": 21,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-verdiao",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "preRequisitos": [
+      "q463"
+    ],
+    "proximas": [
+      "q277"
+    ],
+    "xp": null,
+    "objetivo": "Mate 15 Gnolls Pelemusgo e 10 Mestiços Pelemusgo, depois fale novamente com Rethiel, o Verdião no Pantanal.",
+    "oQueFazer": "Pegue e entregue com Rethiel, o Verdião (56,40). Mate 15 Gnolls Pelemusgo e 10 Mestiços Pelemusgo, depois fale novamente com Rethiel, o Verdião no Pantanal.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=276",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/276",
+      "https://www.wowhead.com/classic/quest=276",
+      "https://www.wowhead.com/classic/pt/npc=1244"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate 15 Gnolls Pelemusgo e 10 Mestiços Pelemusgo, depois fale novamente com Rethiel, o Verdião no Pantanal. Requirements: - Gnoll Pelemusgo x 15 - Mestiço Pelemusgo x 10"
+  },
+  {
+    "id": "q468",
+    "wowheadId": 468,
+    "nomePt": "Apresente-se ao Montanhista Rochapeixe",
+    "nomeEn": "Report to Mountaineer Rockgar",
+    "nivel": 21,
+    "nivelMin": 19,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-montanhista-ro",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Kadrell",
+      "nomeEn": "Mountaineer Kadrell",
+      "zona": "Loch Modan",
+      "coords": [
+        32.8,
+        49.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Rochapeixe",
+      "nomeEn": "Mountaineer Rockgar",
+      "zona": "Loch Modan",
+      "coords": [
+        25.4,
+        10.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q455"
+    ],
+    "xp": null,
+    "objetivo": "Fale com o Montanhista Rochapeixe.",
+    "oQueFazer": "Pegue com Montanhista Kadrell, Loch Modan (33,50). Fale com o Montanhista Rochapeixe. Entregue para Montanhista Rochapeixe, Loch Modan (25,10).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=468",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/468",
+      "https://www.wowhead.com/classic/quest=468",
+      "https://www.wowhead.com/classic/pt/npc=1340",
+      "https://www.wowhead.com/classic/pt/npc=1342"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com o Montanhista Rochapeixe."
+  },
+  {
+    "id": "q455",
+    "wowheadId": 455,
+    "nomePt": "Sufoco em Algaz",
+    "nomeEn": "The Algaz Gauntlet",
+    "nivel": 21,
+    "nivelMin": 19,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-montanhista-ro",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Rochapeixe",
+      "nomeEn": "Mountaineer Rockgar",
+      "zona": "Loch Modan",
+      "coords": [
+        25.4,
+        10.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Valstag Ferroqueixo",
+      "nomeEn": "Valstag Ironjaw",
+      "zona": "Pantanal",
+      "coords": [
+        10,
+        56.8
+      ]
+    },
+    "preRequisitos": [
+      "q468"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Atravesse Dun Algaz. Mate 8 Batedores Presa do Dragão e 6 Brutos Presa do Dragão. Apresente-se a Valstag Ferroqueixo no Porto de Menethil.",
+    "oQueFazer": "Pegue com Montanhista Rochapeixe, Loch Modan (25,10). Atravesse Dun Algaz. Mate 8 Batedores Presa do Dragão e 6 Brutos Presa do Dragão. Apresente-se a Valstag Ferroqueixo no Porto de Menethil. Entregue para Valstag Ferroqueixo (10,57).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=455",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/455",
+      "https://www.wowhead.com/classic/quest=455",
+      "https://www.wowhead.com/classic/pt/npc=1342",
+      "https://www.wowhead.com/classic/pt/npc=2086"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Atravesse Dun Algaz. Mate 8 Batedores Presa do Dragão e 6 Brutos Presa do Dragão. Apresente-se a Valstag Ferroqueixo no Porto de Menethil. Requirements: - Batedor Presa do Dragão x 8 - Bruto Presa do Dragão x 6 - - Travessa de Dun Algaz"
+  },
+  {
+    "id": "q469",
+    "wowheadId": 469,
+    "nomePt": "Entrega diária",
+    "nomeEn": "Daily Delivery",
+    "nivel": 21,
+    "nivelMin": 18,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Einar Pegapétrea",
+      "nomeEn": "Einar Stonegrip",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        39.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Iago Halberque",
+      "nomeEn": "James Halloran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        55.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregue o Pacote de Peles de Crocolisco a Iago Halberque, o curtumeiro, no Porto de Menethil.",
+    "oQueFazer": "Pegue com Einar Pegapétrea (50,39). Entregue o Pacote de Peles de Crocolisco a Iago Halberque, o curtumeiro, no Porto de Menethil. Entregue para Iago Halberque (8,56).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=469",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/469",
+      "https://www.wowhead.com/classic/quest=469",
+      "https://www.wowhead.com/classic/pt/npc=2093",
+      "https://www.wowhead.com/classic/pt/npc=2094"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue o Pacote de Peles de Crocolisco a Iago Halberque, o curtumeiro, no Porto de Menethil."
+  },
+  {
+    "id": "q279",
+    "wowheadId": 279,
+    "nomePt": "Garras das profundezas",
+    "nomeEn": "Claws from the Deep",
+    "nivel": 22,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-garras-das-profundezas",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Carlos Borba",
+      "nomeEn": "Karl Boran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        58.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Carlos Borba",
+      "nomeEn": "Karl Boran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        58.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q281"
+    ],
+    "xp": null,
+    "objetivo": "Mate 12 Murlocs Guelrazul. Mate o Comilão e pegue a cabeça dele. Leve a Cabeça de Comilão para Carlos Borba no Porto de Menethil.",
+    "oQueFazer": "Pegue e entregue com Carlos Borba (8,58). Mate 12 Murlocs Guelrazul. Mate o Comilão e pegue a cabeça dele. Leve a Cabeça de Comilão para Carlos Borba no Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=279",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/279",
+      "https://www.wowhead.com/classic/quest=279",
+      "https://www.wowhead.com/classic/pt/npc=1242"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate 12 Murlocs Guelrazul. Mate o Comilão e pegue a cabeça dele. Leve a Cabeça de Comilão para Carlos Borba no Porto de Menethil. Requirements: - Murloc Guelrazul x 12 - Cabeça de Comilão"
+  },
+  {
+    "id": "q484",
+    "wowheadId": 484,
+    "nomePt": "Crocolisco jovem é que dá pele boa",
+    "nomeEn": "Young Crocolisk Skins",
+    "nivel": 22,
+    "nivelMin": 18,
+    "zona": "pantanal",
+    "cadeia": "pantanal-crocolisco-jovem-e-que-da-pele",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Iago Halberque",
+      "nomeEn": "James Halloran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        55.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Iago Halberque",
+      "nomeEn": "James Halloran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        55.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q471"
+    ],
+    "xp": null,
+    "objetivo": "Obtenha 4 Peles de Crocolisco Jovem para Iago Halberque, no Porto de Menethil.",
+    "oQueFazer": "Pegue e entregue com Iago Halberque (8,56). Obtenha 4 Peles de Crocolisco Jovem para Iago Halberque, no Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=484",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/484",
+      "https://www.wowhead.com/classic/quest=484",
+      "https://www.wowhead.com/classic/pt/npc=2094"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Obtenha 4 Peles de Crocolisco Jovem para Iago Halberque, no Porto de Menethil. Requirements: - Pele de Crocolisco Jovem x 4"
+  },
+  {
+    "id": "q277",
+    "wowheadId": 277,
+    "nomePt": "Tabu do fogo",
+    "nomeEn": "Fire Taboo",
+    "nivel": 23,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-verdiao",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "preRequisitos": [
+      "q276"
+    ],
+    "proximas": [
+      "q275"
+    ],
+    "xp": null,
+    "objetivo": "Leve 9 Pederneiras Grotescas para Rethiel, o Verdião.",
+    "oQueFazer": "Pegue e entregue com Rethiel, o Verdião (56,40). Leve 9 Pederneiras Grotescas para Rethiel, o Verdião.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=277",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/277",
+      "https://www.wowhead.com/classic/quest=277",
+      "https://www.wowhead.com/classic/pt/npc=1244"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 9 Pederneiras Grotescas para Rethiel, o Verdião. Requirements: - Pederneira Grotesca x 9"
+  },
+  {
+    "id": "q294",
+    "wowheadId": 294,
+    "nomePt": "A revanche de Ormer",
+    "nomeEn": "Ormer's Revenge",
+    "nivel": 24,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-revanche-de-ormer",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q295"
+    ],
+    "xp": null,
+    "objetivo": "Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate 10 Guinchadores Mosqueados e 10 Raptores Mosqueados.",
+    "oQueFazer": "Pegue e entregue com Ormer Trançaferro (38,51). Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate 10 Guinchadores Mosqueados e 10 Raptores Mosqueados.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=294",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/294",
+      "https://www.wowhead.com/classic/quest=294",
+      "https://www.wowhead.com/classic/pt/npc=1078"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate 10 Guinchadores Mosqueados e 10 Raptores Mosqueados. Requirements: - Raptor Mosqueado x 10 - Guinchador Mosqueado x 10"
+  },
+  {
+    "id": "q305",
+    "wowheadId": 305,
+    "nomePt": "Em busca da equipe de escavação",
+    "nomeEn": "In Search of The Excavation Team",
+    "nivel": 24,
+    "nivelMin": 21,
+    "zona": "pantanal",
+    "cadeia": "pantanal-em-busca-da-equipe-de-escavaca",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tarrel Tecepedra",
+      "nomeEn": "Tarrel Rockweaver",
+      "zona": "Pantanal",
+      "coords": [
+        11.4,
+        52.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Marina Tecepedra",
+      "nomeEn": "Merrin Rockweaver",
+      "zona": "Pantanal",
+      "coords": [
+        38.8,
+        52.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q306"
+    ],
+    "xp": null,
+    "objetivo": "Tarrel Tecepedra quer que você viaje até o Sítio de Escavação e contate Marina Tecepedra.",
+    "oQueFazer": "Pegue com Tarrel Tecepedra (11,52). Tarrel Tecepedra quer que você viaje até o Sítio de Escavação e contate Marina Tecepedra. Entregue para Marina Tecepedra (39,52).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=305",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/305",
+      "https://www.wowhead.com/classic/quest=305",
+      "https://www.wowhead.com/classic/pt/npc=2096",
+      "https://www.wowhead.com/classic/pt/npc=1076"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Tarrel Tecepedra quer que você viaje até o Sítio de Escavação e contate Marina Tecepedra."
+  },
+  {
+    "id": "q306",
+    "wowheadId": 306,
+    "nomePt": "Em busca da equipe de escavação",
+    "nomeEn": "In Search of The Excavation Team",
+    "nivel": 24,
+    "nivelMin": 21,
+    "zona": "pantanal",
+    "cadeia": "pantanal-em-busca-da-equipe-de-escavaca",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Marina Tecepedra",
+      "nomeEn": "Merrin Rockweaver",
+      "zona": "Pantanal",
+      "coords": [
+        38.8,
+        52.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tarrel Tecepedra",
+      "nomeEn": "Tarrel Rockweaver",
+      "zona": "Pantanal",
+      "coords": [
+        11.4,
+        52.2
+      ]
+    },
+    "preRequisitos": [
+      "q305"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o bilhete de Marina para Tarrel Tecepedra.",
+    "oQueFazer": "Pegue com Marina Tecepedra (39,52). Leve o bilhete de Marina para Tarrel Tecepedra. Entregue para Tarrel Tecepedra (11,52).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=306",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/306",
+      "https://www.wowhead.com/classic/quest=306",
+      "https://www.wowhead.com/classic/pt/npc=1076",
+      "https://www.wowhead.com/classic/pt/npc=2096"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve o bilhete de Marina para Tarrel Tecepedra."
+  },
+  {
+    "id": "q470",
+    "wowheadId": 470,
+    "nomePt": "Escavando a Gosma",
+    "nomeEn": "Digging Through the Ooze",
+    "nivel": 24,
+    "nivelMin": 19,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Cida",
+      "nomeEn": "Sida",
+      "zona": "Pantanal",
+      "coords": [
+        11.8,
+        58
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Cida",
+      "nomeEn": "Sida",
+      "zona": "Pantanal",
+      "coords": [
+        11.8,
+        58
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "A bolsa de Cida está em uma das gosmas na Tumba dos Barbaférreos. Recupere a bolsa e leve de volta para ela no Porto de Menethil.",
+    "oQueFazer": "Pegue e entregue com Cida (12,58). A bolsa de Cida está em uma das gosmas na Tumba dos Barbaférreos. Recupere a bolsa e leve de volta para ela no Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=470",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/470",
+      "https://www.wowhead.com/classic/quest=470",
+      "https://www.wowhead.com/classic/pt/npc=2111"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "A bolsa de Cida está em uma das gosmas na Tumba dos Barbaférreos. Recupere a bolsa e leve de volta para ela no Porto de Menethil. Requirements: - Bolsa da Cida"
+  },
+  {
+    "id": "q281",
+    "wowheadId": 281,
+    "nomePt": "O que é nosso de direito",
+    "nomeEn": "Reclaiming Goods",
+    "nivel": 25,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-garras-das-profundezas",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Carlos Borba",
+      "nomeEn": "Karl Boran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        58.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Caixote Danificado",
+      "nomeEn": "Damaged Crate",
+      "zona": "Pantanal",
+      "coords": [
+        13.4,
+        41.4
+      ]
+    },
+    "preRequisitos": [
+      "q279"
+    ],
+    "proximas": [
+      "q284"
+    ],
+    "xp": null,
+    "objetivo": "Vasculhe os caixotes e barris nos acampamentos dos murlocs na costa.",
+    "oQueFazer": "Pegue com Carlos Borba (8,58). Vasculhe os caixotes e barris nos acampamentos dos murlocs na costa. Entregue no objeto Caixote Danificado (13,41).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=281",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/281",
+      "https://www.wowhead.com/classic/quest=281",
+      "https://www.wowhead.com/classic/pt/npc=1242",
+      "https://www.wowhead.com/classic/pt/object=261",
+      "https://www.wowhead.com/classic/pt/object=174728"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Vasculhe os caixotes e barris nos acampamentos dos murlocs na costa."
+  },
+  {
+    "id": "q284",
+    "wowheadId": 284,
+    "nomePt": "A busca continua",
+    "nomeEn": "The Search Continues",
+    "nivel": 25,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-garras-das-profundezas",
+    "ordem": 3,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Caixote Danificado",
+      "nomeEn": "Damaged Crate",
+      "zona": "Pantanal",
+      "coords": [
+        13.4,
+        41.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Barril Lacrado",
+      "nomeEn": "Sealed Barrel",
+      "zona": "Pantanal",
+      "coords": [
+        13.6,
+        38.1
+      ]
+    },
+    "preRequisitos": [
+      "q281"
+    ],
+    "proximas": [
+      "q285"
+    ],
+    "xp": null,
+    "objetivo": "Procure a Estatueta de Menethil.",
+    "oQueFazer": "Comece no objeto Caixote Danificado (13,41). Procure a Estatueta de Menethil. Entregue no objeto Barril Lacrado (14,38).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=284",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/284",
+      "https://www.wowhead.com/classic/quest=284",
+      "https://www.wowhead.com/classic/pt/object=261",
+      "https://www.wowhead.com/classic/pt/object=142151",
+      "https://www.wowhead.com/classic/pt/object=174728",
+      "https://www.wowhead.com/classic/pt/object=422911"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Procure a Estatueta de Menethil."
+  },
+  {
+    "id": "q285",
+    "wowheadId": 285,
+    "nomePt": "Vasculhe mais cabanas",
+    "nomeEn": "Search More Hovels",
+    "nivel": 25,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-garras-das-profundezas",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barril Lacrado",
+      "nomeEn": "Sealed Barrel",
+      "zona": "Pantanal",
+      "coords": [
+        13.6,
+        38.1
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Barril Semienterrado",
+      "nomeEn": "Half-buried Barrel",
+      "zona": "Pantanal",
+      "coords": [
+        13.9,
+        34.9
+      ]
+    },
+    "preRequisitos": [
+      "q284"
+    ],
+    "proximas": [
+      "q286"
+    ],
+    "xp": null,
+    "objetivo": "Continue vasculhando as cabanas dos Murlocs em busca da Estatueta de Menethil.",
+    "oQueFazer": "Comece no objeto Barril Lacrado (14,38). Continue vasculhando as cabanas dos Murlocs em busca da Estatueta de Menethil. Entregue no objeto Barril Semienterrado (14,35).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=285",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/285",
+      "https://www.wowhead.com/classic/quest=285",
+      "https://www.wowhead.com/classic/pt/object=142151",
+      "https://www.wowhead.com/classic/pt/object=259",
+      "https://www.wowhead.com/classic/pt/object=422911"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Continue vasculhando as cabanas dos Murlocs em busca da Estatueta de Menethil."
+  },
+  {
+    "id": "q286",
+    "wowheadId": 286,
+    "nomePt": "Devolva a estatueta",
+    "nomeEn": "Return the Statuette",
+    "nivel": 25,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-garras-das-profundezas",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Barril Semienterrado",
+      "nomeEn": "Half-buried Barrel",
+      "zona": "Pantanal",
+      "coords": [
+        13.9,
+        34.9
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Carlos Borba",
+      "nomeEn": "Karl Boran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        58.4
+      ]
+    },
+    "preRequisitos": [
+      "q285"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregue a Estatueta de Menethil para Carlos Borba.",
+    "oQueFazer": "Comece no objeto Barril Semienterrado (14,35). Entregue a Estatueta de Menethil para Carlos Borba. Entregue para Carlos Borba (8,58).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=286",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/286",
+      "https://www.wowhead.com/classic/quest=286",
+      "https://www.wowhead.com/classic/pt/object=259",
+      "https://www.wowhead.com/classic/pt/npc=1242"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Entregue a Estatueta de Menethil para Carlos Borba."
+  },
+  {
+    "id": "q472",
+    "wowheadId": 472,
+    "nomePt": "Queda de Dun Modr",
+    "nomeEn": "Fall of Dun Modr",
+    "nivel": 25,
+    "nivelMin": 25,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 4,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Lépore Barnabé",
+      "nomeEn": "Harlo Barnaby",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        55.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trançalonga, o Austero",
+      "nomeEn": "Longbraid the Grim",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Procure Trançalonga perto da cidade de Dun Modr.",
+    "oQueFazer": "Pegue com Lépore Barnabé (11,56). Procure Trançalonga perto da cidade de Dun Modr. Entregue para Trançalonga, o Austero (50,18).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=472",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/472",
+      "https://www.wowhead.com/classic/quest=472",
+      "https://www.wowhead.com/classic/pt/npc=2097",
+      "https://www.wowhead.com/classic/pt/npc=1071"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Procure Trançalonga perto da cidade de Dun Modr."
+  },
+  {
+    "id": "q275",
+    "wowheadId": 275,
+    "nomePt": "Pústulas na terra",
+    "nomeEn": "Blisters on The Land",
+    "nivel": 26,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-verdiao",
+    "ordem": 4,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rethiel, o Verdião",
+      "nomeEn": "Rethiel the Greenwarden",
+      "zona": "Pantanal",
+      "coords": [
+        56.2,
+        40.4
+      ]
+    },
+    "preRequisitos": [
+      "q277"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Mate 12 Rastejantes do Pântano, depois fale novamente com Rethiel, o Verdião no Pantanal.",
+    "oQueFazer": "Pegue e entregue com Rethiel, o Verdião (56,40). Mate 12 Rastejantes do Pântano, depois fale novamente com Rethiel, o Verdião no Pantanal.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=275",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/275",
+      "https://www.wowhead.com/classic/quest=275",
+      "https://www.wowhead.com/classic/pt/npc=1244"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate 12 Rastejantes do Pântano, depois fale novamente com Rethiel, o Verdião no Pantanal. Requirements: - Rastejante do Pântano x 12"
+  },
+  {
+    "id": "q471",
+    "wowheadId": 471,
+    "nomePt": "Deveres de aprendiz",
+    "nomeEn": "Apprentice's Duties",
+    "nivel": 26,
+    "nivelMin": 18,
+    "zona": "pantanal",
+    "cadeia": "pantanal-crocolisco-jovem-e-que-da-pele",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Iago Halberque",
+      "nomeEn": "James Halloran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        55.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Iago Halberque",
+      "nomeEn": "James Halloran",
+      "zona": "Pantanal",
+      "coords": [
+        8.4,
+        55.8
+      ]
+    },
+    "preRequisitos": [
+      "q484"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 6 Peles de Crocolisco Gigante e leve-as para Iago Halberque no Porto de Menethil.",
+    "oQueFazer": "Pegue e entregue com Iago Halberque (8,56). Colete 6 Peles de Crocolisco Gigante e leve-as para Iago Halberque no Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=471",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/471",
+      "https://www.wowhead.com/classic/quest=471",
+      "https://www.wowhead.com/classic/pt/npc=2094"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete 6 Peles de Crocolisco Gigante e leve-as para Iago Halberque no Porto de Menethil. Requirements: - Pele de Crocolisco Gigante x 6"
+  },
+  {
+    "id": "q288",
+    "wowheadId": 288,
+    "nomePt": "A terceira frota",
+    "nomeEn": "The Third Fleet",
+    "nivel": 27,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-terceira-frota",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q289"
+    ],
+    "xp": null,
+    "objetivo": "Compre uma Jarra de Hidromel para o Primeiro Oficial Simonez.",
+    "oQueFazer": "Pegue e entregue com Primeiro Oficial Simonez (11,59). Compre uma Jarra de Hidromel para o Primeiro Oficial Simonez.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=288",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/288",
+      "https://www.wowhead.com/classic/quest=288",
+      "https://www.wowhead.com/classic/pt/npc=1239"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Compre uma Jarra de Hidromel para o Primeiro Oficial Simonez. Requirements: - Jarra de Hidromel Enânico"
+  },
+  {
+    "id": "q295",
+    "wowheadId": 295,
+    "nomePt": "A revanche de Ormer",
+    "nomeEn": "Ormer's Revenge",
+    "nivel": 27,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-revanche-de-ormer",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "preRequisitos": [
+      "q294"
+    ],
+    "proximas": [
+      "q296"
+    ],
+    "xp": null,
+    "objetivo": "Ormer Trançaferro quer que você mate 10 Garrafoices Mosqueados e 10 Rasgaqueixos Mosqueados, depois fale novamente com ele no Sítio de Escavação Whelgar.",
+    "oQueFazer": "Pegue e entregue com Ormer Trançaferro (38,51). Ormer Trançaferro quer que você mate 10 Garrafoices Mosqueados e 10 Rasgaqueixos Mosqueados, depois fale novamente com ele no Sítio de Escavação Whelgar.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=295",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/295",
+      "https://www.wowhead.com/classic/quest=295",
+      "https://www.wowhead.com/classic/pt/npc=1078"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Ormer Trançaferro quer que você mate 10 Garrafoices Mosqueados e 10 Rasgaqueixos Mosqueados, depois fale novamente com ele no Sítio de Escavação Whelgar. Requirements: - Garrafoice Mosqueado x 10 - Rasgaqueixo Mosqueado x 10"
+  },
+  {
+    "id": "q378",
+    "wowheadId": 378,
+    "nomePt": "Fúria profunda",
+    "nomeEn": "The Fury Runs Deep",
+    "nivel": 27,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rocio Garmason",
+      "nomeEn": "Motley Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.6,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rocio Garmason",
+      "nomeEn": "Motley Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.6,
+        18.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Rocio Garmason quer que você leve a cabeça de Kam Fundafúria para ele em Dun Modr.",
+    "oQueFazer": "Pegue e entregue com Rocio Garmason (50,18). Rocio Garmason quer que você leve a cabeça de Kam Fundafúria para ele em Dun Modr.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=378",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/378",
+      "https://www.wowhead.com/classic/quest=378",
+      "https://www.wowhead.com/classic/pt/npc=1074"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 27 Rocio Garmason quer que você leve a cabeça de Kam Fundafúria para ele em Dun Modr. Requirements: - Cabeça de Fundafúria"
+  },
+  {
+    "id": "q299",
+    "wowheadId": 299,
+    "nomePt": "Desvendando o passado",
+    "nomeEn": "Uncovering the Past",
+    "nivel": 28,
+    "nivelMin": 25,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Prospector Whelgar",
+      "nomeEn": "Prospector Whelgar",
+      "zona": "Pantanal",
+      "coords": [
+        38.8,
+        52.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Prospector Whelgar",
+      "nomeEn": "Prospector Whelgar",
+      "zona": "Pantanal",
+      "coords": [
+        38.8,
+        52.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "O Prospector Whelgar quer que você revire o sítio de escavação em busca dos 4 fragmentos perdidos da tabuleta: Ados, Modr, Golm e Neru.",
+    "oQueFazer": "Pegue e entregue com Prospector Whelgar (39,52). O Prospector Whelgar quer que você revire o sítio de escavação em busca dos 4 fragmentos perdidos da tabuleta: Ados, Modr, Golm e Neru.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=299",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/299",
+      "https://www.wowhead.com/classic/quest=299",
+      "https://www.wowhead.com/classic/pt/npc=1077"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "O Prospector Whelgar quer que você revire o sítio de escavação em busca dos 4 fragmentos perdidos da tabuleta: Ados, Modr, Golm e Neru. Requirements: - Fragmento de Ados - Fragmento de Modr - Fragmento de Golm - Fragmento Neru"
+  },
+  {
+    "id": "q473",
+    "wowheadId": 473,
+    "nomePt": "Apresente-se ao Capitão Punhoforte",
+    "nomeEn": "Report to Captain Stoutfist",
+    "nivel": 28,
+    "nivelMin": 23,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-capitao-punhof",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Valstag Ferroqueixo",
+      "nomeEn": "Valstag Ironjaw",
+      "zona": "Pantanal",
+      "coords": [
+        10,
+        56.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Captain Stoutfist",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q464"
+    ],
+    "xp": null,
+    "objetivo": "Fale com o Capitão Punhoforte.",
+    "oQueFazer": "Pegue com Valstag Ferroqueixo (10,57). Fale com o Capitão Punhoforte. Entregue para Capitão Punhoforte (10,57).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=473",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/473",
+      "https://www.wowhead.com/classic/quest=473",
+      "https://www.wowhead.com/classic/pt/npc=2086",
+      "https://www.wowhead.com/classic/pt/npc=2104"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com o Capitão Punhoforte."
+  },
+  {
+    "id": "q464",
+    "wowheadId": 464,
+    "nomePt": "Estandartes de guerra",
+    "nomeEn": "War Banners",
+    "nivel": 28,
+    "nivelMin": 23,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-capitao-punhof",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Captain Stoutfist",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Captain Stoutfist",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.4
+      ]
+    },
+    "preRequisitos": [
+      "q473"
+    ],
+    "proximas": [
+      "q465"
+    ],
+    "xp": null,
+    "objetivo": "Leve 8 Estandartes de Guerra Presa do Dragão para o Capitão Punhoforte.",
+    "oQueFazer": "Pegue e entregue com Capitão Punhoforte (10,57). Leve 8 Estandartes de Guerra Presa do Dragão para o Capitão Punhoforte.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=464",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/464",
+      "https://www.wowhead.com/classic/quest=464",
+      "https://www.wowhead.com/classic/pt/npc=2104"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 8 Estandartes de Guerra Presa do Dragão para o Capitão Punhoforte. Requirements: - Estandarte de Guerra Presa do Dragão x 8"
+  },
+  {
+    "id": "q98815",
+    "wowheadId": 98815,
+    "nomePt": "Os couros do planalto",
+    "nomeEn": "Highland Hides",
+    "nivel": 28,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 8,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Iago Halberque",
+      "nomeEn": "Iago Halberque",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve 4 Couros de Raptor do Matagal para Iago Halberque, o curtumeiro, no Porto de Menethil.",
+    "oQueFazer": "Leve 4 Couros de Raptor do Matagal para Iago Halberque, o curtumeiro, no Porto de Menethil. Entregue para Iago Halberque, Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98815",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98815"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Leve 4 Couros de Raptor do Matagal para Iago Halberque, o curtumeiro, no Porto de Menethil. Requirements: - Pelego de Raptor x 4"
+  },
+  {
+    "id": "q270",
+    "wowheadId": 270,
+    "nomePt": "A esquadra naufragada",
+    "nomeEn": "The Doomed Fleet",
+    "nivel": 29,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-esquadra-naufragada",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Bispo Palhares",
+      "nomeEn": "Bishop Farthing",
+      "zona": "Ventobravo",
+      "coords": [
+        50,
+        46
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q321"
+    ],
+    "xp": null,
+    "objetivo": "Vá até o Porto de Menethil, no Pantanal, e fale com Glorin Testaço.",
+    "oQueFazer": "Pegue com Bispo Palhares, Ventobravo (50,46). Vá até o Porto de Menethil, no Pantanal, e fale com Glorin Testaço. Entregue para Glorin Testaço (11,60).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=270",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/270",
+      "https://www.wowhead.com/classic/quest=270",
+      "https://www.wowhead.com/forever/pt/npc=1212",
+      "https://www.wowhead.com/classic/pt/npc=1217",
+      "https://www.wowhead.com/classic/pt/npc=1212"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Vá até o Porto de Menethil, no Pantanal, e fale com Glorin Testaço."
+  },
+  {
+    "id": "q289",
+    "wowheadId": 289,
+    "nomePt": "A tripulação amaldiçoada",
+    "nomeEn": "The Cursed Crew",
+    "nivel": 29,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-terceira-frota",
+    "ordem": 2,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "preRequisitos": [
+      "q288"
+    ],
+    "proximas": [
+      "q290"
+    ],
+    "xp": null,
+    "objetivo": "Mate 13 Marinheiros Amaldiçoados, 5 Fuzileiros Amaldiçoados e o Primeiro Oficial Expedito. Leve a Caixa de Rapé do Expedito para o Primeiro Oficial Simonez no Porto de Menethil.",
+    "oQueFazer": "Pegue e entregue com Primeiro Oficial Simonez (11,59). Mate 13 Marinheiros Amaldiçoados, 5 Fuzileiros Amaldiçoados e o Primeiro Oficial Expedito. Leve a Caixa de Rapé do Expedito para o Primeiro Oficial Simonez no Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=289",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/289",
+      "https://www.wowhead.com/classic/quest=289",
+      "https://www.wowhead.com/classic/pt/npc=1239"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Mate 13 Marinheiros Amaldiçoados, 5 Fuzileiros Amaldiçoados e o Primeiro Oficial Expedito. Leve a Caixa de Rapé do Expedito para o Primeiro Oficial Simonez no Porto de Menethil. Requirements: - Marinheiro Amaldiçoado x 13 - Fuzileiro Amaldiçoado x 5 - Caixa de Rapé do Expedito"
+  },
+  {
+    "id": "q296",
+    "wowheadId": 296,
+    "nomePt": "A revanche de Ormer",
+    "nomeEn": "Ormer's Revenge",
+    "nivel": 29,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-revanche-de-ormer",
+    "ordem": 3,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Ormer Trançaferro",
+      "nomeEn": "Ormer Ironbraid",
+      "zona": "Pantanal",
+      "coords": [
+        38,
+        51.2
+      ]
+    },
+    "preRequisitos": [
+      "q295"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate o Sarilodonte e leve uma de suas garras até ele depois que tiver cumprido a tarefa.",
+    "oQueFazer": "Pegue e entregue com Ormer Trançaferro (38,51). Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate o Sarilodonte e leve uma de suas garras até ele depois que tiver cumprido a tarefa.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=296",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/296",
+      "https://www.wowhead.com/classic/quest=296",
+      "https://www.wowhead.com/classic/pt/npc=1078"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Ormer Trançaferro, no Sítio de Escavação Whelgar, quer que você mate o Sarilodonte e leve uma de suas garras até ele depois que tiver cumprido a tarefa. Requirements: - Garra do Sarilodonte"
+  },
+  {
+    "id": "q321",
+    "wowheadId": 321,
+    "nomePt": "Ferro da Forja de Luz",
+    "nomeEn": "Lightforge Iron",
+    "nivel": 29,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-esquadra-naufragada",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Baú Encharcado",
+      "nomeEn": "Waterlogged Chest",
+      "zona": "Pantanal",
+      "coords": [
+        12.1,
+        64.1
+      ]
+    },
+    "preRequisitos": [
+      "q270"
+    ],
+    "proximas": [
+      "q324"
+    ],
+    "xp": null,
+    "objetivo": "Vasculhe os destroços do Águia-pesqueira no Pantanal.",
+    "oQueFazer": "Pegue com Glorin Testaço (11,60). Vasculhe os destroços do Águia-pesqueira no Pantanal. Entregue no objeto Baú Encharcado (12,64).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=321",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/321",
+      "https://www.wowhead.com/classic/quest=321",
+      "https://www.wowhead.com/classic/pt/npc=1217",
+      "https://www.wowhead.com/classic/pt/object=2734"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Vasculhe os destroços do Águia-pesqueira no Pantanal."
+  },
+  {
+    "id": "q324",
+    "wowheadId": 324,
+    "nomePt": "Os lingotes perdidos",
+    "nomeEn": "The Lost Ingots",
+    "nivel": 29,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-esquadra-naufragada",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Baú Encharcado",
+      "nomeEn": "Waterlogged Chest",
+      "zona": "Pantanal",
+      "coords": [
+        12.1,
+        64.1
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal.",
+    "oQueFazer": "Comece no objeto Baú Encharcado (12,64). Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal. Entregue para Glorin Testaço (11,60).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=324",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/324",
+      "https://www.wowhead.com/classic/quest=324",
+      "https://www.wowhead.com/classic/pt/object=2734",
+      "https://www.wowhead.com/classic/pt/npc=1217"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal. Requirements: - Lingote da Forja de Luz x 5"
+  },
+  {
+    "id": "q322",
+    "wowheadId": 322,
+    "nomePt": "Braço abençoado",
+    "nomeEn": "Blessed Arm",
+    "nivel": 29,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-esquadra-naufragada",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Grimand Elmore",
+      "nomeEn": "Grimand Elmore",
+      "zona": "Ventobravo",
+      "coords": [
+        59.6,
+        34
+      ]
+    },
+    "preRequisitos": [
+      "q324"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o Caixote de Lingotes de Forja de Luz para Grimand Elmore em Ventobravo.",
+    "oQueFazer": "Pegue com Glorin Testaço (11,60). Leve o Caixote de Lingotes de Forja de Luz para Grimand Elmore em Ventobravo. Entregue para Grimand Elmore, Ventobravo (60,34).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=322",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/322",
+      "https://www.wowhead.com/classic/quest=322",
+      "https://www.wowhead.com/classic/pt/npc=1217",
+      "https://www.wowhead.com/forever/pt/npc=1416",
+      "https://www.wowhead.com/classic/pt/npc=1416"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve o Caixote de Lingotes de Forja de Luz para Grimand Elmore em Ventobravo."
+  },
+  {
+    "id": "q526",
+    "wowheadId": 526,
+    "nomePt": "Lingotes da forja de luz",
+    "nomeEn": "Lightforge Ingots",
+    "nivel": 29,
+    "nivelMin": 20,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-esquadra-naufragada",
+    "ordem": 5,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal.",
+    "oQueFazer": "Pegue e entregue com Glorin Testaço (11,60). Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=526",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/526",
+      "https://www.wowhead.com/classic/quest=526",
+      "https://www.wowhead.com/classic/pt/npc=1217"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Colete 5 Lingotes da Forja de Luz e fale novamente com Glorin Testaço no Pantanal. Requirements: - Lingote da Forja de Luz x 5"
+  },
+  {
+    "id": "q98245",
+    "wowheadId": 98245,
+    "nomePt": "Costura Rasgaqueixo",
+    "nomeEn": "Razormaw Needling",
+    "nivel": 29,
+    "nivelMin": 21,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 9,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Alvinho Penagentil",
+      "nomeEn": "Howin Kindfeather",
+      "zona": "Pantanal",
+      "local": "perto da estrada a leste do Porto de Menethil",
+      "coords": [
+        49.4,
+        42
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Alvinho Penagentil",
+      "nomeEn": "Howin Kindfeather",
+      "zona": "Pantanal",
+      "local": "perto da estrada a leste do Porto de Menethil",
+      "coords": [
+        49.4,
+        42
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 10 Incisivos de Rasgaqueixo para Alvinho Penagentil.",
+    "oQueFazer": "Pegue com Alvinho Penagentil, perto da estrada a leste do Porto de Menethil. Colete 10 Incisivos de Rasgaqueixo para Alvinho Penagentil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98245",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98245",
+      "https://www.wowhead.com/forever/pt/npc=270637"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Colete 10 Incisivos de Rasgaqueixo para Alvinho Penagentil. Requirements: - Incisivo de Rasgaqueixo x 10"
+  },
+  {
+    "id": "q98246",
+    "wowheadId": 98246,
+    "nomePt": "Tempos de penúria",
+    "nomeEn": "Trying Times",
+    "nivel": 29,
+    "nivelMin": 29,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 10,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Alvinho Penagentil",
+      "nomeEn": "Howin Kindfeather",
+      "zona": "Pantanal",
+      "local": "perto da estrada a leste do Porto de Menethil",
+      "coords": [
+        49.4,
+        42
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 12 Ovos de Rasgaqueixo Perfeitos para Alvinho Penagentil.",
+    "oQueFazer": "Colete 12 Ovos de Rasgaqueixo Perfeitos para Alvinho Penagentil. Entregue para Alvinho Penagentil, perto da estrada a leste do Porto de Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98246",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98246",
+      "https://www.wowhead.com/forever/pt/npc=270637"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Colete 12 Ovos de Rasgaqueixo Perfeitos para Alvinho Penagentil. Requirements: - Ovo de Rasgaqueixo Perfeito x 12"
+  },
+  {
+    "id": "q290",
+    "wowheadId": 290,
+    "nomePt": "O fim da maldição",
+    "nomeEn": "Lifting the Curse",
+    "nivel": 30,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-terceira-frota",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Primeiro Oficial Simonez",
+      "nomeEn": "First Mate Fitzsimmons",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        59.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Cofre Trancado do Intrépido",
+      "nomeEn": "Intrepid's Locked Strongbox",
+      "zona": "Pantanal",
+      "coords": [
+        14.3,
+        24
+      ]
+    },
+    "preRequisitos": [
+      "q289"
+    ],
+    "proximas": [
+      "q292"
+    ],
+    "xp": null,
+    "objetivo": "Obtenha a Chave do Cofre do Intrépido do Capitão Halyndor. Use a chave para abrir o Cofre Trancado do Intrépido.",
+    "oQueFazer": "Pegue com Primeiro Oficial Simonez (11,59). Obtenha a Chave do Cofre do Intrépido do Capitão Halyndor. Use a chave para abrir o Cofre Trancado do Intrépido. Entregue no objeto Cofre Trancado do Intrépido (14,24).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=290",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/290",
+      "https://www.wowhead.com/classic/quest=290",
+      "https://www.wowhead.com/classic/pt/npc=1239",
+      "https://www.wowhead.com/classic/pt/object=112948"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Obtenha a Chave do Cofre do Intrépido do Capitão Halyndor. Use a chave para abrir o Cofre Trancado do Intrépido. Requirements: - Chave do Cofre do Intrépido"
+  },
+  {
+    "id": "q292",
+    "wowheadId": 292,
+    "nomePt": "Olho de Paleth",
+    "nomeEn": "The Eye of Paleth",
+    "nivel": 30,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-terceira-frota",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Cofre Trancado do Intrépido",
+      "nomeEn": "Intrepid's Locked Strongbox",
+      "zona": "Pantanal",
+      "coords": [
+        14.3,
+        24
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "preRequisitos": [
+      "q290"
+    ],
+    "proximas": [
+      "q293"
+    ],
+    "xp": null,
+    "objetivo": "Leve o Olho Maldito de Paleth para Glorin Testaço.",
+    "oQueFazer": "Comece no objeto Cofre Trancado do Intrépido (14,24). Leve o Olho Maldito de Paleth para Glorin Testaço. Entregue para Glorin Testaço (11,60).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=292",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/292",
+      "https://www.wowhead.com/classic/quest=292",
+      "https://www.wowhead.com/classic/pt/object=112948",
+      "https://www.wowhead.com/classic/pt/npc=1217"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve o Olho Maldito de Paleth para Glorin Testaço."
+  },
+  {
+    "id": "q293",
+    "wowheadId": 293,
+    "nomePt": "A purificação do olho",
+    "nomeEn": "Cleansing the Eye",
+    "nivel": 30,
+    "nivelMin": 22,
+    "zona": "pantanal",
+    "cadeia": "pantanal-a-terceira-frota",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Glorin Testaço",
+      "nomeEn": "Glorin Steelbrow",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arcebispo Benedictus",
+      "nomeEn": "Archbishop Benedictus",
+      "zona": "Ventobravo",
+      "coords": [
+        50.2,
+        45.4
+      ]
+    },
+    "preRequisitos": [
+      "q292"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o Olho Maldito de Paleth para o Arcebispo Benedictus. Benedictus se encontra na Catedral da Luz, na cidade de Ventobravo.",
+    "oQueFazer": "Pegue com Glorin Testaço (11,60). Leve o Olho Maldito de Paleth para o Arcebispo Benedictus. Benedictus se encontra na Catedral da Luz, na cidade de Ventobravo. Entregue para Arcebispo Benedictus, Ventobravo (50,45).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=293",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/293",
+      "https://www.wowhead.com/classic/quest=293",
+      "https://www.wowhead.com/classic/pt/npc=1217",
+      "https://www.wowhead.com/forever/pt/npc=1284",
+      "https://www.wowhead.com/classic/pt/npc=1284"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve o Olho Maldito de Paleth para o Arcebispo Benedictus. Benedictus se encontra na Catedral da Luz, na cidade de Ventobravo."
+  },
+  {
+    "id": "q303",
+    "wowheadId": 303,
+    "nomePt": "A guerra dos Ferro Negro",
+    "nomeEn": "The Dark Iron War",
+    "nivel": 30,
+    "nivelMin": 25,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 7,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rocio Garmason",
+      "nomeEn": "Motley Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.6,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rocio Garmason",
+      "nomeEn": "Motley Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.6,
+        18.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Rocio Garmason, de Dun Modr, quer que você mate 15 Anões Ferro Negro, 5 Escavadores Ferro Negro, 5 Sabotadores Ferro Negro e 5 Demolidores Ferro Negro.",
+    "oQueFazer": "Pegue e entregue com Rocio Garmason (50,18). Rocio Garmason, de Dun Modr, quer que você mate 15 Anões Ferro Negro, 5 Escavadores Ferro Negro, 5 Sabotadores Ferro Negro e 5 Demolidores Ferro Negro.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=303",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/303",
+      "https://www.wowhead.com/classic/quest=303",
+      "https://www.wowhead.com/classic/pt/npc=1074"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 30 Rocio Garmason, de Dun Modr, quer que você mate 15 Anões Ferro Negro, 5 Escavadores Ferro Negro, 5 Sabotadores Ferro Negro e 5 Demolidores Ferro Negro. Requirements: - Anão Ferro Negro x 15 - Escavador Ferro Negro x 5 - Sabotador Ferro Negro x 5 - Demolidor Ferro Negro x 5"
+  },
+  {
+    "id": "q647",
+    "wowheadId": 647,
+    "nomePt": "Pinga de Mackreel",
+    "nomeEn": "MacKreel's Moonshine",
+    "nivel": 30,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 8,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Ruço MacKreel",
+      "nomeEn": "Foggy MacKreel",
+      "zona": "Planalto Arathi",
+      "coords": [
+        43.2,
+        92.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Mestre-cervejeiro Podrágua",
+      "nomeEn": "Brewmeister Bilger",
+      "zona": "Contraforte de Eiradouro",
+      "coords": [
+        52,
+        58.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve a Pinga de Mackreel para o Mestre-cervejeiro Podrágua na Costa Sul.",
+    "oQueFazer": "Pegue com Ruço MacKreel, Planalto Arathi (43,92). Leve a Pinga de Mackreel para o Mestre-cervejeiro Podrágua na Costa Sul. Entregue para Mestre-cervejeiro Podrágua, Contraforte de Eiradouro (52,58).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=647",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/647",
+      "https://www.wowhead.com/classic/quest=647",
+      "https://www.wowhead.com/classic/pt/npc=2696",
+      "https://www.wowhead.com/classic/pt/npc=2705"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve a Pinga de Mackreel para o Mestre-cervejeiro Podrágua na Costa Sul."
+  },
+  {
+    "id": "q465",
+    "wowheadId": 465,
+    "nomePt": "A artimanha de Nek'rosh",
+    "nomeEn": "Nek'rosh's Gambit",
+    "nivel": 31,
+    "nivelMin": 23,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-capitao-punhof",
+    "ordem": 3,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Captain Stoutfist",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Catapulta da Presa do Dragão",
+      "nomeEn": "Dragonmaw Catapult",
+      "zona": "Pantanal",
+      "coords": [
+        47.4,
+        46.9
+      ]
+    },
+    "preRequisitos": [
+      "q464"
+    ],
+    "proximas": [
+      "q474"
+    ],
+    "xp": null,
+    "objetivo": "Destrua as Catapultas da Presa do Dragão.",
+    "oQueFazer": "Pegue com Capitão Punhoforte (10,57). Destrua as Catapultas da Presa do Dragão. Entregue no objeto Catapulta da Presa do Dragão (47,47).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=465",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/465",
+      "https://www.wowhead.com/classic/quest=465",
+      "https://www.wowhead.com/classic/pt/npc=2104",
+      "https://www.wowhead.com/classic/pt/object=1609"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Destrua as Catapultas da Presa do Dragão."
+  },
+  {
+    "id": "q631",
+    "wowheadId": 631,
+    "nomePt": "Ponte Thandol",
+    "nomeEn": "The Thandol Span",
+    "nivel": 31,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-ponte-thandol",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rhag Garmason",
+      "nomeEn": "Rhag Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Cadáver de Ebenezer Ferratranca",
+      "nomeEn": "Ebenezer Rustlocke's Corpse",
+      "zona": "Planalto Arathi",
+      "coords": [
+        45.6,
+        93
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q632"
+    ],
+    "xp": null,
+    "objetivo": "Rhag Garmason quer que você encontre o velho Ferratranca.",
+    "oQueFazer": "Pegue com Rhag Garmason (50,18). Rhag Garmason quer que você encontre o velho Ferratranca. Entregue no objeto Cadáver de Ebenezer Ferratranca, Planalto Arathi (46,93).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=631",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/631",
+      "https://www.wowhead.com/classic/quest=631",
+      "https://www.wowhead.com/classic/pt/npc=1075",
+      "https://www.wowhead.com/classic/pt/object=2652"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 31 Rhag Garmason quer que você encontre o velho Ferratranca."
+  },
+  {
+    "id": "q632",
+    "wowheadId": 632,
+    "nomePt": "Ponte Thandol",
+    "nomeEn": "The Thandol Span",
+    "nivel": 31,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-ponte-thandol",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Cadáver de Ebenezer Ferratranca",
+      "nomeEn": "Ebenezer Rustlocke's Corpse",
+      "zona": "Planalto Arathi",
+      "coords": [
+        45.6,
+        93
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rhag Garmason",
+      "nomeEn": "Rhag Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "preRequisitos": [
+      "q631"
+    ],
+    "proximas": [
+      "q633"
+    ],
+    "xp": null,
+    "objetivo": "Apresente-se novamente a Rhag Garmason e mostre a ele o pergaminho encontrado ao lado do cadáver de Ferratranca.",
+    "oQueFazer": "Comece no objeto Cadáver de Ebenezer Ferratranca, Planalto Arathi (46,93). Apresente-se novamente a Rhag Garmason e mostre a ele o pergaminho encontrado ao lado do cadáver de Ferratranca. Entregue para Rhag Garmason (50,18).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=632",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/632",
+      "https://www.wowhead.com/classic/quest=632",
+      "https://www.wowhead.com/classic/pt/object=2652",
+      "https://www.wowhead.com/classic/pt/npc=1075"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Apresente-se novamente a Rhag Garmason e mostre a ele o pergaminho encontrado ao lado do cadáver de Ferratranca."
+  },
+  {
+    "id": "q633",
+    "wowheadId": 633,
+    "nomePt": "Ponte Thandol",
+    "nomeEn": "The Thandol Span",
+    "nivel": 31,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-ponte-thandol",
+    "ordem": 3,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rhag Garmason",
+      "nomeEn": "Rhag Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Rhag Garmason",
+      "nomeEn": "Rhag Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "preRequisitos": [
+      "q632"
+    ],
+    "proximas": [
+      "q634"
+    ],
+    "xp": null,
+    "objetivo": "Destrua a Caixa de Explosivos.",
+    "oQueFazer": "Pegue e entregue com Rhag Garmason (50,18). Destrua a Caixa de Explosivos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=633",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/633",
+      "https://www.wowhead.com/classic/quest=633",
+      "https://www.wowhead.com/classic/pt/npc=1075"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Destrua a Caixa de Explosivos. Requirements: - Caixa de Explosivos destruída - Monster - Item, Tankard Dirty"
+  },
+  {
+    "id": "q634",
+    "wowheadId": 634,
+    "nomePt": "Súplica à Aliança",
+    "nomeEn": "Plea To The Alliance",
+    "nivel": 31,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-ponte-thandol",
+    "ordem": 4,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Rhag Garmason",
+      "nomeEn": "Rhag Garmason",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitã Nélia",
+      "nomeEn": "Captain Nials",
+      "zona": "Planalto Arathi",
+      "coords": [
+        45.8,
+        47.4
+      ]
+    },
+    "preRequisitos": [
+      "q633"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Procure a Capitã Nélia, em Ponta do Refúgio.",
+    "oQueFazer": "Pegue com Rhag Garmason (50,18). Procure a Capitã Nélia, em Ponta do Refúgio. Entregue para Capitã Nélia, Planalto Arathi (46,47).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=634",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/634",
+      "https://www.wowhead.com/classic/quest=634",
+      "https://www.wowhead.com/classic/pt/npc=1075",
+      "https://www.wowhead.com/classic/pt/npc=2700"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Procure a Capitã Nélia, em Ponta do Refúgio."
+  },
+  {
+    "id": "q88756",
+    "wowheadId": 88756,
+    "nomePt": "Fogo no paiol",
+    "nomeEn": "Bring Back a Bang",
+    "nivel": 31,
+    "nivelMin": 31,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 11,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Recupere 3 Explosivos Roubados dos acampamentos dos anões Ferro Negro.",
+    "oQueFazer": "Recupere 3 Explosivos Roubados dos acampamentos dos anões Ferro Negro.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=88756",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/88756"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "quem dá",
+      "quem recebe",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Recupere 3 Explosivos Roubados dos acampamentos dos anões Ferro Negro. Requirements: - Explosivos Roubados x 3"
+  },
+  {
+    "id": "q95647",
+    "wowheadId": 95647,
+    "nomePt": "No olho do matagal",
+    "nomeEn": "Lost in the Thicket Things",
+    "nivel": 31,
+    "nivelMin": 31,
+    "zona": "pantanal",
+    "cadeia": "pantanal-forever",
+    "ordem": 12,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Pantanal",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre Aldo Pastofino nos Sítios de Escavação.",
+    "oQueFazer": "Encontre Aldo Pastofino nos Sítios de Escavação.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=95647",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/95647"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "quem dá",
+      "quem recebe",
+      "coordenadas",
+      "nome em inglês dos NPCs",
+      "existe no Classic?"
+    ],
+    "objetivoOficial": "Encontre Aldo Pastofino nos Sítios de Escavação. Requirements: - Descobrir o que aconteceu com Aldo Pastofino"
+  },
+  {
+    "id": "q474",
+    "wowheadId": 474,
+    "nomePt": "Derrotar Nek'rosh",
+    "nomeEn": "Defeat Nek'rosh",
+    "nivel": 32,
+    "nivelMin": 23,
+    "zona": "pantanal",
+    "cadeia": "pantanal-apresente-se-ao-capitao-punhof",
+    "ordem": 4,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Catapulta da Presa do Dragão",
+      "nomeEn": "Dragonmaw Catapult",
+      "zona": "Pantanal",
+      "coords": [
+        47.4,
+        46.9
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Capitão Punhoforte",
+      "nomeEn": "Captain Stoutfist",
+      "zona": "Pantanal",
+      "coords": [
+        9.8,
+        57.4
+      ]
+    },
+    "preRequisitos": [
+      "q465"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Mate o Chefe Nek'rosh. Leve a Cabeça do Nek'rosh ao Capitão Punhoforte.",
+    "oQueFazer": "Comece no objeto Catapulta da Presa do Dragão (47,47). Mate o Chefe Nek'rosh. Leve a Cabeça do Nek'rosh ao Capitão Punhoforte. Entregue para Capitão Punhoforte (10,57).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=474",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/474",
+      "https://www.wowhead.com/classic/quest=474",
+      "https://www.wowhead.com/classic/pt/object=1609",
+      "https://www.wowhead.com/classic/pt/npc=2104"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 32 Mate o Chefe Nek'rosh. Leve a Cabeça do Nek'rosh ao Capitão Punhoforte. Requirements: - Cabeça do Nek'rosh"
+  },
+  {
+    "id": "q1248",
+    "wowheadId": 1248,
+    "nomePt": "O diplomata desaparecido",
+    "nomeEn": "The Missing Diplomat",
+    "nivel": 33,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-diplomata-desaparecido",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Elling Trias",
+      "nomeEn": "Elling Trias",
+      "zona": "Ventobravo",
+      "coords": [
+        66.2,
+        74.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Mikhail",
+      "nomeEn": "Mikhail",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1249"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Mikhail no Pantanal.",
+    "oQueFazer": "Pegue com Elling Trias, Ventobravo (66,74). Fale com Mikhail no Pantanal. Entregue para Mikhail (11,61).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1248",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1248",
+      "https://www.wowhead.com/classic/quest=1248",
+      "https://www.wowhead.com/forever/pt/npc=482",
+      "https://www.wowhead.com/classic/pt/npc=4963",
+      "https://www.wowhead.com/classic/pt/npc=482"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Mikhail no Pantanal."
+  },
+  {
+    "id": "q1249",
+    "wowheadId": 1249,
+    "nomePt": "O diplomata desaparecido",
+    "nomeEn": "The Missing Diplomat",
+    "nivel": 33,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-diplomata-desaparecido",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Mikhail",
+      "nomeEn": "Mikhail",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Mikhail",
+      "nomeEn": "Mikhail",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.6
+      ]
+    },
+    "preRequisitos": [
+      "q1248"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Impeça Tapoke Jahn de fugir e fale novamente com Mikhail em Menethil.",
+    "oQueFazer": "Pegue e entregue com Mikhail (11,61). Impeça Tapoke Jahn de fugir e fale novamente com Mikhail em Menethil.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1249",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1249",
+      "https://www.wowhead.com/classic/quest=1249",
+      "https://www.wowhead.com/classic/pt/npc=4963"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Impeça Tapoke Jahn de fugir e fale novamente com Mikhail em Menethil. Requirements: - Derrote Tapoke Jahn."
+  },
+  {
+    "id": "q1250",
+    "wowheadId": 1250,
+    "nomePt": "O diplomata desaparecido",
+    "nomeEn": "The Missing Diplomat",
+    "nivel": 33,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-diplomata-desaparecido",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Tapoke Jahn, o Fino",
+      "nomeEn": "Tapoke \"Slim\" Jahn",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Mikhail",
+      "nomeEn": "Mikhail",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1264"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Mikhail no Pantanal.",
+    "oQueFazer": "Pegue com Tapoke Jahn, o Fino (11,60). Fale com Mikhail no Pantanal. Entregue para Mikhail (11,61).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1250",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1250",
+      "https://www.wowhead.com/classic/quest=1250",
+      "https://www.wowhead.com/classic/pt/npc=4962",
+      "https://www.wowhead.com/classic/pt/npc=4963"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Mikhail no Pantanal."
+  },
+  {
+    "id": "q1264",
+    "wowheadId": 1264,
+    "nomePt": "O diplomata desaparecido",
+    "nomeEn": "The Missing Diplomat",
+    "nivel": 33,
+    "nivelMin": 28,
+    "zona": "pantanal",
+    "cadeia": "pantanal-o-diplomata-desaparecido",
+    "ordem": 4,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Mikhail",
+      "nomeEn": "Mikhail",
+      "zona": "Pantanal",
+      "coords": [
+        10.6,
+        60.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Comandante Samaul",
+      "nomeEn": "Commander Samaul",
+      "zona": "Pântano Vadeoso",
+      "coords": [
+        67.8,
+        48.4
+      ]
+    },
+    "preRequisitos": [
+      "q1250"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Encontre o Comandante Samaul no Pântano Vadeoso.",
+    "oQueFazer": "Pegue com Mikhail (11,61). Encontre o Comandante Samaul no Pântano Vadeoso. Entregue para Comandante Samaul, Pântano Vadeoso (68,48).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1264",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1264",
+      "https://www.wowhead.com/classic/quest=1264",
+      "https://www.wowhead.com/classic/pt/npc=4963",
+      "https://www.wowhead.com/classic/pt/npc=4964"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Encontre o Comandante Samaul no Pântano Vadeoso."
+  },
+  {
+    "id": "q304",
+    "wowheadId": 304,
+    "nomePt": "Uma tarefa cruel",
+    "nomeEn": "A Grim Task",
+    "nivel": 34,
+    "nivelMin": 26,
+    "zona": "pantanal",
+    "cadeia": "pantanal-avulsas",
+    "ordem": 9,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Trançalonga, o Austero",
+      "nomeEn": "Longbraid the Grim",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Trançalonga, o Austero",
+      "nomeEn": "Longbraid the Grim",
+      "zona": "Pantanal",
+      "coords": [
+        49.8,
+        18.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Mate Balgaras, o Asqueroso e leve a orelha dele para Trançalonga, o Austero, que está do lado de fora de Dun Modr.",
+    "oQueFazer": "Pegue e entregue com Trançalonga, o Austero (50,18). Mate Balgaras, o Asqueroso e leve a orelha dele para Trançalonga, o Austero, que está do lado de fora de Dun Modr.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=304",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/304",
+      "https://www.wowhead.com/classic/quest=304",
+      "https://www.wowhead.com/classic/pt/npc=1071"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Level 34 Mate Balgaras, o Asqueroso e leve a orelha dele para Trançalonga, o Austero, que está do lado de fora de Dun Modr. Requirements: - Orelha do Balgaras"
+  },
+  {
+    "id": "q1301",
+    "wowheadId": 1301,
+    "nomePt": "James Hyal",
+    "nomeEn": "James Hyal",
+    "nivel": 35,
+    "nivelMin": 30,
+    "zona": "pantanal",
+    "cadeia": "pantanal-james-hyal",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Carlo Rivera",
+      "nomeEn": "Connor Rivers",
+      "zona": "Ventobravo",
+      "coords": [
+        51,
+        95.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Vincent Hyal",
+      "nomeEn": "Vincent Hyal",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        60.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1302"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Vincent Hyal no Porto de Menethil.",
+    "oQueFazer": "Pegue com Carlo Rivera, Ventobravo (51,95). Fale com Vincent Hyal no Porto de Menethil. Entregue para Vincent Hyal (11,60).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1301",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1301",
+      "https://www.wowhead.com/classic/quest=1301",
+      "https://www.wowhead.com/forever/pt/npc=5081",
+      "https://www.wowhead.com/classic/pt/npc=5082",
+      "https://www.wowhead.com/classic/pt/npc=5081"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Vincent Hyal no Porto de Menethil."
+  },
+  {
+    "id": "q1302",
+    "wowheadId": 1302,
+    "nomePt": "James Hyal",
+    "nomeEn": "James Hyal",
+    "nivel": 35,
+    "nivelMin": 30,
+    "zona": "pantanal",
+    "cadeia": "pantanal-james-hyal",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Vincent Hyal",
+      "nomeEn": "Vincent Hyal",
+      "zona": "Pantanal",
+      "coords": [
+        10.8,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Tabelião Lendry",
+      "nomeEn": "Clerk Lendry",
+      "zona": "Pântano Vadeoso",
+      "coords": [
+        67.8,
+        48.2
+      ]
+    },
+    "preRequisitos": [
+      "q1301"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Fale com o Tabelião Lendry em Theramore.",
+    "oQueFazer": "Pegue com Vincent Hyal (11,60). Fale com o Tabelião Lendry em Theramore. Entregue para Tabelião Lendry, Pântano Vadeoso (68,48).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1302",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1302",
+      "https://www.wowhead.com/classic/quest=1302",
+      "https://www.wowhead.com/classic/pt/npc=5082",
+      "https://www.wowhead.com/classic/pt/npc=5083"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "recompensas",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com o Tabelião Lendry em Theramore."
   }
 ]

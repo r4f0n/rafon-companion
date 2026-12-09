@@ -43,7 +43,7 @@
 3. Rode `npm run conferir:wowhead -- <zona>` e depois `npm run validar:dados`.
 
 ## Como adicionar o próximo trecho (ex.: Pantanal)
-Zonas no mapa hoje: Vale Cristalgida, Dun Morogh, Altaforja, Loch Modan (Reinos do Leste), Costa Negra e Darnassus (Kalimdor) e Pantanal (Reinos do Leste). Só para o Bruxo: Floresta de Elwynn, Ventobravo e Sertões, com as missões de classe dos demônios (cadeias `<zona>-bruxo`: Diabrete, Emissário do Caos, Súcubo e Caçador Vil). Uma corrente que passa por várias zonas usa uma cadeia por zona (ex.: `costa-negra-prospector`, `darnassus-prospector`, `pantanal-prospector`), ligadas por `preRequisitos`/`proximas`.
+Zonas no mapa hoje: Vale Cristalgida, Dun Morogh, Altaforja, Loch Modan (Reinos do Leste), Costa Negra e Darnassus (Kalimdor) e Pantanal (Reinos do Leste). **Pantanal e Costa Negra estão completos** (todas as quests da Aliança do Wowhead Classic, menos as de outras classes, da Horda, de eventos e as do Season of Discovery), com as cadeias tiradas da série do Wowhead e as avulsas em `<zona>-avulsas`. Só para o Bruxo: Floresta de Elwynn, Ventobravo e Sertões, com as missões de classe dos demônios (cadeias `<zona>-bruxo`: Diabrete, Emissário do Caos, Súcubo e Caçador Vil). Uma corrente que passa por várias zonas usa uma cadeia por zona (ex.: `costa-negra-prospector`, `darnassus-prospector`, `pantanal-prospector`), ligadas por `preRequisitos`/`proximas`.
 
 1. Crie `data/quests/loch-modan.json` (lista de `Quest`) e `data/meta/cadeias-loch-modan.json`.
 2. A zona já existe em `mundo.json`. Para uma zona nova, adicione-a lá com `ordem`.
@@ -78,7 +78,9 @@ Esses dados são preenchidos pela sincronização com o addon:
 - o diário do jogo, com o progresso dos objetivos;
 - os talentos;
 - as magias conhecidas;
-- `concluidasForaDoMapa`: ids de quests concluídas no jogo que o mapa ainda não tem. Use essa lista para montar o próximo trecho do mapa, com `npm run achar` ou a API de tooltip do Wowhead. **Atenção:** o WoW Forever tem quests internas, com ids a partir de ~95000, que não têm página no Wowhead (são marcadores invisíveis). O app as marca como `semPagina` e as deixa fora do pedido. Não as coloque no mapa.
+- `concluidasForaDoMapa`: ids de quests concluídas no jogo que o mapa ainda não tem. Use essa lista para montar o próximo trecho do mapa, com `npm run achar` ou a API de tooltip do Wowhead. **Atenção:** o WoW Forever tem quests com ids altos (de ~86000 para cima) de dois tipos:
+  - **Missões próprias do servidor** (ex.: q98245 "Costura Rasgaqueixo", no Pantanal): têm página na seção **Forever** do Wowhead (`nether.wowhead.com/forever/pt/tooltip/quest/ID`). Desde 09/12/2026, a pedido do Rafa, entram no mapa na cadeia `<zona>-forever` ("Missões do WoW Forever"), com `verificado: false`. Quem dá e quem recebe só entram quando o texto oficial diz; o resto fica em `naoVerificado`. A página da quest e a lista da zona no Forever bloqueiam acesso automático, então a fonte é a API de tooltip.
+  - **Marcadores invisíveis** (sem página, ou variantes repetidas que o jogo marca sozinho, como "Vida ao ar livre", "Introdução ao Acampamento: Cozinha" de cidades da Horda e as várias "Clarão desconcertante"/"Plano de contingência"): ficam fora do mapa. O app marca os sem página como `semPagina`.
 
 São campos opcionais, então não precisaram de migração.
 

@@ -39,5 +39,11 @@
     "zona": "vale-cristalgida",
     "nomePt": "Bruxo: Diabrete (missão de classe)",
     "principal": false
+  },
+  {
+    "id": "vale-cristalgida-forever",
+    "zona": "vale-cristalgida",
+    "nomePt": "Missões do WoW Forever",
+    "principal": false
   }
 ]

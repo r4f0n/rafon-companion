@@ -1640,5 +1640,340 @@
       "nível (classicdb mostra nível 4 e exige nível 5)"
     ],
     "objetivoOficial": "Encontre o Montanhista Dolf e cure suas feridas usando Cura Inferior (Grau 2). Depois disso, conceda a ele Palavra de Poder: Fortitude e fale novamente com Maxan Begurno em Kharanos. Requirements: - Curar e fortificar o Montanhista Dolf"
+  },
+  {
+    "id": "q97277",
+    "wowheadId": 97277,
+    "nomePt": "Grund e Gozwin",
+    "nomeEn": "Grund and Gozwin",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Ache o acampamento de Grund e Gozwin nas colinas a noroeste. Recupere o Registro de Mecânico de Gozwin e mate o Leopardo da Neve Predador.",
+    "oQueFazer": "Ache o acampamento de Grund e Gozwin nas colinas a noroeste. Recupere o Registro de Mecânico de Gozwin e mate o Leopardo da Neve Predador.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=97277",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/97277"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "quem recebe",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Ache o acampamento de Grund e Gozwin nas colinas a noroeste. Recupere o Registro de Mecânico de Gozwin e mate o Leopardo da Neve Predador. Requirements: - Registro de Mecânico de Gozwin - Leopardo da Neve Predador"
+  },
+  {
+    "id": "q98321",
+    "wowheadId": 98321,
+    "nomePt": "Carregamento do Pederfogo",
+    "nomeEn": "Flintfire's Shipment",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Tognus Pederfogo",
+      "nomeEn": "Tognus Pederfogo",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 8 Carregamentos do Pederfogo no Covil Cinzento para Tognus Pederfogo em Kharanos.",
+    "oQueFazer": "Colete 8 Carregamentos do Pederfogo no Covil Cinzento para Tognus Pederfogo em Kharanos. Entregue para Tognus Pederfogo, Kharanos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98321",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98321"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Colete 8 Carregamentos do Pederfogo no Covil Cinzento para Tognus Pederfogo em Kharanos. Requirements: - Carregamento de Pederfogo x 8"
+  },
+  {
+    "id": "q98322",
+    "wowheadId": 98322,
+    "nomePt": "Protegendo a montanha",
+    "nomeEn": "Secure the Mountain",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Gretchen",
+      "nomeEn": "Montanhista Gretchen",
+      "zona": "Dun Morogh",
+      "local": "a oeste de Kharanos",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q98319"
+    ],
+    "xp": null,
+    "objetivo": "Fale com a Montanhista Gretchen a oeste de Kharanos.",
+    "oQueFazer": "Fale com a Montanhista Gretchen a oeste de Kharanos. Entregue para Montanhista Gretchen, a oeste de Kharanos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98322",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98322"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "ordem da corrente (tirada do texto das missões)",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Fale com a Montanhista Gretchen a oeste de Kharanos."
+  },
+  {
+    "id": "q98319",
+    "wowheadId": 98319,
+    "nomePt": "Protegendo a montanha",
+    "nomeEn": "Secure the Mountain",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 4,
+    "tipo": "explorar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Montanhista Gretchen",
+      "nomeEn": "Montanhista Gretchen",
+      "zona": "Dun Morogh",
+      "local": "a oeste de Kharanos",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Montanhista Cornélio",
+      "nomeEn": "Montanhista Cornélio",
+      "zona": "Dun Morogh",
+      "local": "Covil Cinzento",
+      "coords": null
+    },
+    "preRequisitos": [
+      "q98322"
+    ],
+    "proximas": [
+      "q98323"
+    ],
+    "xp": null,
+    "objetivo": "Encontre o Montanhista Cornélio no Covil Cinzento para a Montanhista Gretchen.",
+    "oQueFazer": "Pegue com Montanhista Gretchen, a oeste de Kharanos. Encontre o Montanhista Cornélio no Covil Cinzento para a Montanhista Gretchen. Entregue para Montanhista Cornélio, Covil Cinzento.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98319",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98319"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "coordenadas",
+      "ordem da corrente (tirada do texto das missões)",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Encontre o Montanhista Cornélio no Covil Cinzento para a Montanhista Gretchen."
+  },
+  {
+    "id": "q98323",
+    "wowheadId": 98323,
+    "nomePt": "Protegendo a montanha",
+    "nomeEn": "Secure the Mountain",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Senir Barbabranca",
+      "nomeEn": "Senir Barbabranca",
+      "zona": "Dun Morogh",
+      "local": "Kharanos",
+      "coords": null
+    },
+    "preRequisitos": [
+      "q98319"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Entregue o Relatório da Montanhista Gretchen para Senir Barbabranca em Kharanos.",
+    "oQueFazer": "Entregue o Relatório da Montanhista Gretchen para Senir Barbabranca em Kharanos. Entregue para Senir Barbabranca, Kharanos.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98323",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98323"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "ordem da corrente (tirada do texto das missões)",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Entregue o Relatório da Montanhista Gretchen para Senir Barbabranca em Kharanos."
+  },
+  {
+    "id": "q99158",
+    "wowheadId": 99158,
+    "nomePt": "Aurora nas montanhas",
+    "nomeEn": "Dawn in the Mountains",
+    "nivel": 5,
+    "nivelMin": 5,
+    "zona": "dun-morogh",
+    "cadeia": "dun-morogh-forever",
+    "ordem": 6,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Dun Morogh",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Padre Gavin",
+      "nomeEn": "Padre Gavin",
+      "zona": "Dun Morogh",
+      "local": "Refúgio Pinhal das Brumas",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve o Caixote de Velas até o Padre Gavin no Refúgio Pinhal das Brumas.",
+    "oQueFazer": "Leve o Caixote de Velas até o Padre Gavin no Refúgio Pinhal das Brumas. Entregue para Padre Gavin, Refúgio Pinhal das Brumas.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=99158",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/99158"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Leve o Caixote de Velas até o Padre Gavin no Refúgio Pinhal das Brumas."
   }
 ]

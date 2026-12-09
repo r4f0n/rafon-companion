@@ -353,5 +353,420 @@
     "id": 6294,
     "tipo": "npc",
     "nomePt": "Krom Braçoforte"
+  },
+  "Onu": {
+    "id": 3616,
+    "tipo": "npc",
+    "nomePt": "Onu"
+  },
+  "Wizbang Cranktoggle": {
+    "id": 3666,
+    "tipo": "npc",
+    "nomePt": "Xafetim Manigiro"
+  },
+  "Nessa Shadowsong": {
+    "id": 10118,
+    "tipo": "npc",
+    "nomePt": "Nessa Cantonegro"
+  },
+  "Vesprystus": {
+    "id": 3838,
+    "tipo": "npc",
+    "nomePt": "Vesprystus"
+  },
+  "Laird": {
+    "id": 4200,
+    "tipo": "npc",
+    "nomePt": "Laird"
+  },
+  "Arch Druid Fandral Staghelm": {
+    "id": 3516,
+    "tipo": "npc",
+    "nomePt": "Arquidruida Fandral Guenelmo"
+  },
+  "Sentinel Tysha Moonblade": {
+    "id": 3639,
+    "tipo": "npc",
+    "nomePt": "Sentinela Tysha Lamiluna"
+  },
+  "Thundris Windweaver": {
+    "id": 3649,
+    "tipo": "npc",
+    "nomePt": "Trovejius Tecevento"
+  },
+  "Asterion": {
+    "id": 3650,
+    "tipo": "npc",
+    "nomePt": "Astérion"
+  },
+  "Buzzbox 827": {
+    "id": 17182,
+    "tipo": "object",
+    "nomePt": "Caixazorra 827"
+  },
+  "Alanndarian Nightsong": {
+    "id": 3702,
+    "tipo": "npc",
+    "nomePt": "Alanndária Noturcanto"
+  },
+  "Gwennyth Bly'Leggonde": {
+    "id": 10219,
+    "tipo": "npc",
+    "nomePt": "Gwennyth Bly'Leggonde"
+  },
+  "Beached Sea Turtle": {
+    "id": 176198,
+    "tipo": "object",
+    "nomePt": "Tartaruga Marinha Encalhada"
+  },
+  "Beached Sea Creature": {
+    "id": 175233,
+    "tipo": "object",
+    "nomePt": "Criatura Marinha Encalhada"
+  },
+  "Terenthis": {
+    "id": 3693,
+    "tipo": "npc",
+    "nomePt": "Terenthis"
+  },
+  "Buzzbox 411": {
+    "id": 17183,
+    "tipo": "object",
+    "nomePt": "Caixazorra 411"
+  },
+  "Gubber Blump": {
+    "id": 10216,
+    "tipo": "npc",
+    "nomePt": "Gubber Blump"
+  },
+  "Tharnariun Treetender": {
+    "id": 3701,
+    "tipo": "npc",
+    "nomePt": "Tharnariun Tratárvore"
+  },
+  "Sentinel Glynda Nal'Shea": {
+    "id": 2930,
+    "tipo": "npc",
+    "nomePt": "Sentinela Glynda Nal'Shea"
+  },
+  "Mysterious Red Crystal": {
+    "id": 175524,
+    "tipo": "object",
+    "nomePt": "Cristal Vermelho Misterioso"
+  },
+  "Sentinel Aynasha": {
+    "id": 11711,
+    "tipo": "npc",
+    "nomePt": "Sentinela Aynasha"
+  },
+  "Sentinel Onaeya": {
+    "id": 11806,
+    "tipo": "npc",
+    "nomePt": "Sentinela Onaeya"
+  },
+  "Cerellean Whiteclaw": {
+    "id": 3644,
+    "tipo": "npc",
+    "nomePt": "Cerellean Garralva"
+  },
+  "Buzzbox 323": {
+    "id": 17184,
+    "tipo": "object",
+    "nomePt": "Caixazorra 323"
+  },
+  "Barithras Moonshade": {
+    "id": 3583,
+    "tipo": "npc",
+    "nomePt": "Barithras Sombraluna"
+  },
+  "Scrying Bowl": {
+    "id": 10076,
+    "tipo": "object",
+    "nomePt": "Bacia de Vidência"
+  },
+  "Twilight Tome": {
+    "id": 12666,
+    "tipo": "object",
+    "nomePt": "Tomo do Crepúsculo"
+  },
+  "Gorbold Steelhand": {
+    "id": 6301,
+    "tipo": "npc",
+    "nomePt": "Gorbold Manácero"
+  },
+  "Therylune": {
+    "id": 3584,
+    "tipo": "npc",
+    "nomePt": "Therylune"
+  },
+  "Therysil": {
+    "id": 3585,
+    "tipo": "npc",
+    "nomePt": "Therysil"
+  },
+  "Sentinel Elissa Starbreeze": {
+    "id": 3657,
+    "tipo": "npc",
+    "nomePt": "Sentinela Elissa Brisastral"
+  },
+  "Balthule Shadowstrike": {
+    "id": 3661,
+    "tipo": "npc",
+    "nomePt": "Balthule Umbrataque"
+  },
+  "Delgren the Purifier": {
+    "id": 3663,
+    "tipo": "npc",
+    "nomePt": "Dinis, o Purificador"
+  },
+  "WANTED: Murkdeep!": {
+    "id": 175320,
+    "tipo": "object",
+    "nomePt": "PROCURA-SE: Lodofundo!"
+  },
+  "Sentinel Selarin": {
+    "id": 3694,
+    "tipo": "npc",
+    "nomePt": "Sentinela Selarin"
+  },
+  "Raene Wolfrunner": {
+    "id": 3691,
+    "tipo": "npc",
+    "nomePt": "Raene Correlobos"
+  },
+  "Volcor": {
+    "id": 3692,
+    "tipo": "npc",
+    "nomePt": "Volcor"
+  },
+  "Gelkak Gyromast": {
+    "id": 6667,
+    "tipo": "npc",
+    "nomePt": "Gelkak Giramastro"
+  },
+  "Kerlonian Evershade": {
+    "id": 11218,
+    "tipo": "npc",
+    "nomePt": "Kerlonian Perenumbra"
+  },
+  "Liladris Moonriver": {
+    "id": 11219,
+    "tipo": "npc",
+    "nomePt": "Liladris Luneflúvia"
+  },
+  "Argos Nightwhisper": {
+    "id": 4984,
+    "tipo": "npc",
+    "nomePt": "Argos Umbrurmúrio"
+  },
+  "Gershala Nightwhisper": {
+    "id": 8997,
+    "tipo": "npc",
+    "nomePt": "Gershala Umbrurmúrio"
+  },
+  "Red Jack Flint": {
+    "id": 4455,
+    "tipo": "npc",
+    "nomePt": "Iago Pedrarrubra"
+  },
+  "Fiora Longears": {
+    "id": 4456,
+    "tipo": "npc",
+    "nomePt": "Fiora Longorelhas"
+  },
+  "First Mate Fitzsimmons": {
+    "id": 1239,
+    "tipo": "npc",
+    "nomePt": "Primeiro Oficial Simonez"
+  },
+  "Rethiel the Greenwarden": {
+    "id": 1244,
+    "tipo": "npc",
+    "nomePt": "Rethiel, o Verdião"
+  },
+  "Mountaineer Rockgar": {
+    "id": 1342,
+    "tipo": "npc",
+    "nomePt": "Montanhista Rochapeixe"
+  },
+  "Valstag Ironjaw": {
+    "id": 2086,
+    "tipo": "npc",
+    "nomePt": "Valstag Ferroqueixo"
+  },
+  "Einar Stonegrip": {
+    "id": 2093,
+    "tipo": "npc",
+    "nomePt": "Einar Pegapétrea"
+  },
+  "James Halloran": {
+    "id": 2094,
+    "tipo": "npc",
+    "nomePt": "Iago Halberque"
+  },
+  "Karl Boran": {
+    "id": 1242,
+    "tipo": "npc",
+    "nomePt": "Carlos Borba"
+  },
+  "Ormer Ironbraid": {
+    "id": 1078,
+    "tipo": "npc",
+    "nomePt": "Ormer Trançaferro"
+  },
+  "Tarrel Rockweaver": {
+    "id": 2096,
+    "tipo": "npc",
+    "nomePt": "Tarrel Tecepedra"
+  },
+  "Merrin Rockweaver": {
+    "id": 1076,
+    "tipo": "npc",
+    "nomePt": "Marina Tecepedra"
+  },
+  "Sida": {
+    "id": 2111,
+    "tipo": "npc",
+    "nomePt": "Cida"
+  },
+  "Damaged Crate": {
+    "id": 174728,
+    "tipo": "object",
+    "nomePt": "Caixote Danificado"
+  },
+  "Sealed Barrel": {
+    "id": 422911,
+    "tipo": "object",
+    "nomePt": "Barril Lacrado"
+  },
+  "Half-buried Barrel": {
+    "id": 259,
+    "tipo": "object",
+    "nomePt": "Barril Semienterrado"
+  },
+  "Harlo Barnaby": {
+    "id": 2097,
+    "tipo": "npc",
+    "nomePt": "Lépore Barnabé"
+  },
+  "Longbraid the Grim": {
+    "id": 1071,
+    "tipo": "npc",
+    "nomePt": "Trançalonga, o Austero"
+  },
+  "Motley Garmason": {
+    "id": 1074,
+    "tipo": "npc",
+    "nomePt": "Rocio Garmason"
+  },
+  "Prospector Whelgar": {
+    "id": 1077,
+    "tipo": "npc",
+    "nomePt": "Prospector Whelgar"
+  },
+  "Captain Stoutfist": {
+    "id": 2104,
+    "tipo": "npc",
+    "nomePt": "Capitão Punhoforte"
+  },
+  "Bishop Farthing": {
+    "id": 1212,
+    "tipo": "npc",
+    "nomePt": "Bispo Palhares"
+  },
+  "Glorin Steelbrow": {
+    "id": 1217,
+    "tipo": "npc",
+    "nomePt": "Glorin Testaço"
+  },
+  "Waterlogged Chest": {
+    "id": 2734,
+    "tipo": "object",
+    "nomePt": "Baú Encharcado"
+  },
+  "Grimand Elmore": {
+    "id": 1416,
+    "tipo": "npc",
+    "nomePt": "Grimand Elmore"
+  },
+  "Intrepid's Locked Strongbox": {
+    "id": 112948,
+    "tipo": "object",
+    "nomePt": "Cofre Trancado do Intrépido"
+  },
+  "Archbishop Benedictus": {
+    "id": 1284,
+    "tipo": "npc",
+    "nomePt": "Arcebispo Benedictus"
+  },
+  "Foggy MacKreel": {
+    "id": 2696,
+    "tipo": "npc",
+    "nomePt": "Ruço MacKreel"
+  },
+  "Brewmeister Bilger": {
+    "id": 2705,
+    "tipo": "npc",
+    "nomePt": "Mestre-cervejeiro Podrágua"
+  },
+  "Rhag Garmason": {
+    "id": 1075,
+    "tipo": "npc",
+    "nomePt": "Rhag Garmason"
+  },
+  "Ebenezer Rustlocke's Corpse": {
+    "id": 2652,
+    "tipo": "object",
+    "nomePt": "Cadáver de Ebenezer Ferratranca"
+  },
+  "Captain Nials": {
+    "id": 2700,
+    "tipo": "npc",
+    "nomePt": "Capitã Nélia"
+  },
+  "Dragonmaw Catapult": {
+    "id": 1609,
+    "tipo": "object",
+    "nomePt": "Catapulta da Presa do Dragão"
+  },
+  "Elling Trias": {
+    "id": 482,
+    "tipo": "npc",
+    "nomePt": "Elling Trias"
+  },
+  "Mikhail": {
+    "id": 4963,
+    "tipo": "npc",
+    "nomePt": "Mikhail"
+  },
+  "Tapoke \"Slim\" Jahn": {
+    "id": 4962,
+    "tipo": "npc",
+    "nomePt": "Tapoke Jahn, o Fino"
+  },
+  "Commander Samaul": {
+    "id": 4964,
+    "tipo": "npc",
+    "nomePt": "Comandante Samaul"
+  },
+  "Connor Rivers": {
+    "id": 5081,
+    "tipo": "npc",
+    "nomePt": "Carlo Rivera"
+  },
+  "Vincent Hyal": {
+    "id": 5082,
+    "tipo": "npc",
+    "nomePt": "Vincent Hyal"
+  },
+  "Clerk Lendry": {
+    "id": 5083,
+    "tipo": "npc",
+    "nomePt": "Tabelião Lendry"
+  },
+  "Buzzbox 525": {
+    "id": 17185,
+    "tipo": "object",
+    "nomePt": "Caixazorra 525"
   }
 }

@@ -310,5 +310,57 @@
       "texto dos passos (resumido do objetivo oficial)"
     ],
     "objetivoOficial": "Fale com Strahad Farsan nos Sertões."
+  },
+  {
+    "id": "q92489",
+    "wowheadId": 92489,
+    "nomePt": "Poder esmagador",
+    "nomeEn": "Power Overwhelming",
+    "nivel": 33,
+    "nivelMin": 33,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-forever",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "Grão-Feiticeiro Andromath",
+      "nomeEn": "Grão-Feiticeiro Andromath",
+      "zona": "Ventobravo",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Ventobravo",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Mate o Elemental de Mana em Dalaran a pedido do Grão-Feiticeiro Andromath em Ventobravo.",
+    "oQueFazer": "Pegue com Grão-Feiticeiro Andromath. Mate o Elemental de Mana em Dalaran a pedido do Grão-Feiticeiro Andromath em Ventobravo.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=92489",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/92489"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "quem recebe",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Mate o Elemental de Mana em Dalaran a pedido do Grão-Feiticeiro Andromath em Ventobravo. Requirements: - Enigma Arcânico"
   }
 ]

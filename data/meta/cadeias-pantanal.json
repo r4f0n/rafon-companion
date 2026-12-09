@@ -4,5 +4,89 @@
     "zona": "pantanal",
     "nomePt": "O prospector distraído (fóssil misterioso)",
     "principal": false
+  },
+  {
+    "id": "pantanal-avulsas",
+    "zona": "pantanal",
+    "nomePt": "Missões avulsas",
+    "principal": false
+  },
+  {
+    "id": "pantanal-o-verdiao",
+    "zona": "pantanal",
+    "nomePt": "O Verdião",
+    "principal": false
+  },
+  {
+    "id": "pantanal-apresente-se-ao-montanhista-ro",
+    "zona": "pantanal",
+    "nomePt": "Apresente-se ao Montanhista Rochapeixe",
+    "principal": false
+  },
+  {
+    "id": "pantanal-garras-das-profundezas",
+    "zona": "pantanal",
+    "nomePt": "Garras das profundezas",
+    "principal": false
+  },
+  {
+    "id": "pantanal-crocolisco-jovem-e-que-da-pele",
+    "zona": "pantanal",
+    "nomePt": "Crocolisco jovem é que dá pele boa",
+    "principal": false
+  },
+  {
+    "id": "pantanal-a-revanche-de-ormer",
+    "zona": "pantanal",
+    "nomePt": "A revanche de Ormer",
+    "principal": false
+  },
+  {
+    "id": "pantanal-em-busca-da-equipe-de-escavaca",
+    "zona": "pantanal",
+    "nomePt": "Em busca da equipe de escavação",
+    "principal": false
+  },
+  {
+    "id": "pantanal-a-terceira-frota",
+    "zona": "pantanal",
+    "nomePt": "A terceira frota",
+    "principal": false
+  },
+  {
+    "id": "pantanal-apresente-se-ao-capitao-punhof",
+    "zona": "pantanal",
+    "nomePt": "Apresente-se ao Capitão Punhoforte",
+    "principal": false
+  },
+  {
+    "id": "pantanal-a-esquadra-naufragada",
+    "zona": "pantanal",
+    "nomePt": "A esquadra naufragada",
+    "principal": false
+  },
+  {
+    "id": "pantanal-ponte-thandol",
+    "zona": "pantanal",
+    "nomePt": "Ponte Thandol",
+    "principal": false
+  },
+  {
+    "id": "pantanal-o-diplomata-desaparecido",
+    "zona": "pantanal",
+    "nomePt": "O diplomata desaparecido",
+    "principal": false
+  },
+  {
+    "id": "pantanal-james-hyal",
+    "zona": "pantanal",
+    "nomePt": "James Hyal",
+    "principal": false
+  },
+  {
+    "id": "pantanal-forever",
+    "zona": "pantanal",
+    "nomePt": "Missões do WoW Forever",
+    "principal": false
   }
 ]

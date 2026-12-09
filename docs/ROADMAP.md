@@ -64,6 +64,11 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Pantanal e Costa Negra completos ✅ (app 0.8.16)
+- 09/12/2026, a pedido do Rafa ("era pra aparecer todas as quests"): **Pantanal** foi de 1 para 64 quests e **Costa Negra** de 2 para 78. Entram todas as da Aliança do Wowhead Classic, menos as de outras classes, da Horda, de eventos, as do Season of Discovery e "Os Poderes de Baixo" (sem quem dá no Wowhead). Cadeias pela série do Wowhead; as soltas ficam em "Missões avulsas"
+- **Missões do WoW Forever** (que não existem no Classic e o jogo do Rafa já mostrou) entram com ⚠️ na cadeia "Missões do WoW Forever" de cada zona: 12 no Pantanal, 2 na Costa Negra, 6 em Dun Morogh, 1 no Vale Cristalgida, 1 em Altaforja e 1 em Ventobravo. Fonte: API de tooltip do Wowhead Forever (as páginas bloqueiam acesso automático)
+- ⚠️ Pendências: XP e recompensas dessas quests novas; quem dá/quem recebe e nível de várias do Forever; ficaram de fora "Faca na ferida" (q86758, zona desconhecida) e as missões de classe do Forever "Clarão desconcertante"/"Plano de contingência" (várias variantes, não dá para saber qual é a do gnomo)
+
 ## Tela Equipamento ✅ (app 0.8.15, addon 1.44.0)
 - 09/12/2026, a pedido do Rafa: botão **🧥 Equipamento** no menu. Boneco desenhado (gnomo de túnica na cor da classe; não é o modelo 3D do jogo) com as peças em volta como a janela "C", borda na cor da qualidade e ícone do Wowhead (baixado uma vez e guardado no PC; sem internet vira emoji)
 - Nota de 0 a 100 por peça e nota geral, a mesma régua do bonequinho do addon (o addon 1.44 manda a nota pronta). Análise: "Troque primeiro", lugares vazios, peça 10+ níveis abaixo, Força/Agilidade em quem usa magia, armadura que não é tecido e durabilidade gasta
@@ -75,7 +80,7 @@
 - 1.27: plano completo em cada parada (objetivo, onde entregar, XP), "vale pouco XP" separado, tempo estimado, linha no mapa-múndi e cartões
 - 1.28: seta maior (ajustável) que fica verde perto e avisa "Chegou!"; no mapa, medalhas numeradas, tracejado até você e quadro da rota; minimapa com a próxima parada piscando
 - ⚠️ O jogo não deixa addon desenhar no mundo 3D (bandeira em cima do NPC): as ajudas ficam na tela, no mapa e no minimapa
-- ⚠️ A rota só usa as quests do mapa do app. **O Pantanal só tem a corrente do prospector no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
+- ⚠️ A rota só usa as quests do mapa do app (o Pantanal e a Costa Negra estão completos desde o app 0.8.16)
 - ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
 
 ## Serviços das cidades no mapa ✅ (addon 1.32.0, app 0.6.3)

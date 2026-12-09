@@ -939,5 +939,59 @@
       "texto dos passos (resumido do objetivo oficial)"
     ],
     "objetivoOficial": "Leve 3 Patuás de Penas para Alamar Carranca em Sidermar."
+  },
+  {
+    "id": "q98574",
+    "wowheadId": 98574,
+    "nomePt": "Memorando Santificado",
+    "nomeEn": "Hallowed Memorandum",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-forever",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Vale Cristalgida",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Branstock Khalder",
+      "nomeEn": "Branstock Khalder",
+      "zona": "Vale Cristalgida",
+      "local": "Sidermar",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leia o Memorando Santificado e fale com Branstock Khalder em Sidermar.",
+    "oQueFazer": "Leia o Memorando Santificado e fale com Branstock Khalder em Sidermar. Entregue para Branstock Khalder, Sidermar.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=98574",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/98574"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Leia o Memorando Santificado e fale com Branstock Khalder em Sidermar."
   }
 ]

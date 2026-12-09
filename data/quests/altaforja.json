@@ -602,5 +602,58 @@
       "onde conseguir os Bastões de Canalização (coordenadas)"
     ],
     "objetivoOficial": "Leve o Tomo Reformado e 3 Bastões de Canalização para Strahad Farsan na Vila Catraca."
+  },
+  {
+    "id": "q95041",
+    "wowheadId": 95041,
+    "nomePt": "Acumuladores de dados",
+    "nomeEn": "Data Hoarders",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "altaforja",
+    "cadeia": "altaforja-forever",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "quemDa": {
+      "nome": "não confirmado",
+      "nomeEn": "unknown",
+      "zona": "Altaforja",
+      "coords": null
+    },
+    "quemRecebe": {
+      "nome": "Jemma Trocarrápida",
+      "nomeEn": "Jemma Trocarrápida",
+      "zona": "Altaforja",
+      "coords": null
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Colete 7 cartões de Dados Arquivísticos de Gnomeregan nos entornos de Gnomeregan e entregue-os a Jemma Trocarrápida em Altaforja.",
+    "oQueFazer": "Colete 7 cartões de Dados Arquivísticos de Gnomeregan nos entornos de Gnomeregan e entregue-os a Jemma Trocarrápida em Altaforja. Entregue para Jemma Trocarrápida.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Missão própria do servidor WoW Forever: não existe no Classic, por isso vários detalhes estão sem confirmar.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/forever/pt/quest=95041",
+      "https://nether.wowhead.com/forever/pt/tooltip/quest/95041"
+    ],
+    "verificado": false,
+    "naoVerificado": [
+      "quest própria do WoW Forever (não existe no Classic)",
+      "XP",
+      "recompensas",
+      "nível",
+      "quem dá",
+      "coordenadas",
+      "nome em inglês dos NPCs"
+    ],
+    "objetivoOficial": "Colete 7 cartões de Dados Arquivísticos de Gnomeregan nos entornos de Gnomeregan e entregue-os a Jemma Trocarrápida em Altaforja. Requirements: - Dados Arquivísticos de Gnomeregan x 7"
   }
 ]

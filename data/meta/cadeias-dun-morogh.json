@@ -51,5 +51,11 @@
     "zona": "dun-morogh",
     "nomePt": "Sacerdote (quest de classe)",
     "principal": false
+  },
+  {
+    "id": "dun-morogh-forever",
+    "zona": "dun-morogh",
+    "nomePt": "Missões do WoW Forever",
+    "principal": false
   }
 ]
