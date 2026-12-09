@@ -193,13 +193,19 @@ const RACAS: Record<string, { nome: string; base: string }> = {
 /**
  * App que nunca foi ligado ao jogo (ex.: recém-instalado no PC do amigo) começa com o "Rafon Bruxo" padrão.
  * Na 1ª sincronização com outro personagem, o app passa a ser dele: nome, raça, classe, facção e cidade.
- * Quem já sincronizou antes (o Rafa) nunca é trocado.
+ * Quem já sincronizou com o próprio personagem (o Rafa) nunca é trocado.
  */
 export function adotarPersonagemDoJogo(p: Personagem, foto: FotoAddon, agora: string): boolean {
-  if (p.jogo || !foto.nome) return false;
+  if (!foto.nome) return false;
   // Mesmo personagem (o jogo diz "Rafon" e o app "Rafon Bruxo"): não troca, igual ao escolherFoto
-  const doJogo = normalizar(foto.nome);
-  if (normalizar(p.nome) === doJogo || normalizar(p.nome).startsWith(doJogo)) return false;
+  const mesmo = (nomeJogo: string) => {
+    const n = normalizar(nomeJogo);
+    return !!n && (normalizar(p.nome) === n || normalizar(p.nome).startsWith(n));
+  };
+  // Já sincronizou com o personagem dele (o app do Rafa): nunca troca.
+  // Já sincronizou com outro personagem sem trocar o nome (app 0.8.12 do amigo): troca agora.
+  if (p.jogo && (!p.jogo.nomeNoJogo || mesmo(p.jogo.nomeNoJogo))) return false;
+  if (mesmo(foto.nome)) return false;
   const antes = p.nome;
   p.nome = foto.nome;
   const classe = CLASSES[String(foto.classe ?? '').toUpperCase()];

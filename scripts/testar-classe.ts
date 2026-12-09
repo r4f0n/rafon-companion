@@ -29,9 +29,15 @@ console.log('\nPersonagem do jogo (app recém-instalado):');
 }
 {
   const p = Object.values(estadoInicial().personagens)[0]!;
-  p.jogo = { nomeNoJogo: 'Rafon Bruxo' } as never; // já sincronizou antes (o app do Rafa)
+  p.jogo = { nomeNoJogo: 'Rafon' } as never; // já sincronizou antes com o próprio personagem (o app do Rafa)
   const trocou = adotarPersonagemDoJogo(p, { nome: 'Maanta', classe: 'WARLOCK', raca: 'Human' }, agora);
   ok(!trocou && p.nome === 'Rafon Bruxo' && p.classe === 'Sacerdote', 'app que já sincronizou nunca troca de personagem');
+}
+{
+  const p = Object.values(estadoInicial().personagens)[0]!;
+  p.jogo = { nomeNoJogo: 'Maanta' } as never; // app 0.8.12 do amigo: sincronizou com o Bruxo dele, mas o nome ficou "Rafon Bruxo"
+  const trocou = adotarPersonagemDoJogo(p, { nome: 'Maanta', classe: 'WARLOCK', raca: 'Human' }, agora);
+  ok(trocou && p.nome === 'Maanta' && p.classe === 'Bruxo', 'app que sincronizou com outro personagem sem trocar o nome: troca agora');
 }
 {
   const p = Object.values(estadoInicial().personagens)[0]!;
