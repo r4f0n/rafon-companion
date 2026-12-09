@@ -8,7 +8,7 @@ import {
   pontosDeTalento,
 } from '../logica/coach';
 import { ATRIBUTOS, avaliarItem, sugestoesEquipamento, TIPOS_ITEM } from '../logica/evolucao';
-import { formatarCoords } from '../logica/quests';
+import { ehSacerdote, formatarCoords } from '../logica/quests';
 import { ListaAlertas } from '../componentes/ListaAlertas';
 import { useLoja, usePersonagem } from '../store';
 
@@ -56,12 +56,16 @@ export function TelaCoach() {
   const pontos = pontosDeTalento(dados, p);
   const gastos = p.coach.talentosGastos;
   const build = coach.talentos.buildSolo;
+  // Treinador, talentos, equipamento e checklist de grupo ainda são só de Sacerdote
+  const sac = ehSacerdote(p);
+  const soSacerdote = new Set(['treinador', 'talentos', 'equipamento-quests', 'equipamento', 'grupo']);
+  const atalhos = ATALHOS.filter(([id]) => sac || !soSacerdote.has(id));
 
   return (
     <div className="h-full overflow-y-auto">
       <div className="sticky top-0 z-10 flex flex-wrap gap-2 border-b border-ouro-500/15 bg-noite-900/95 px-6 py-3 backdrop-blur">
         <h1 className="font-titulo mr-3 text-xl font-bold text-ouro-200">🦉 Rafon Coach</h1>
-        {ATALHOS.map(([id, nome]) => (
+        {atalhos.map(([id, nome]) => (
           <a key={id} href={`#${id}`} className="rounded-full border border-noite-600 px-3 py-1 text-xs text-texto-suave hover:border-ouro-400 hover:text-texto">
             {nome}
           </a>
@@ -73,6 +77,17 @@ export function TelaCoach() {
           <ListaAlertas alertas={alertas} />
         </Secao>
 
+        {!sac && (
+          <Secao id="classe" icone="🧙" titulo={`Coach de ${p.classe}`} largo>
+            <p className="text-sm text-texto-suave">
+              As partes do Coach que dependem da classe (magias do treinador, talentos e build, "esse item serve?" e checklist de grupo) ainda são só de Sacerdote. As de{' '}
+              <strong className="text-texto">{p.classe}</strong> chegam numa próxima versão. Por enquanto valem os alertas, a Pedra de Regresso, os pontos de voo, as
+              profissões e as dicas de ouro.
+            </p>
+          </Secao>
+        )}
+
+        {sac && (
         <Secao id="treinador" icone="📖" titulo="Treinador de Sacerdote">
           <div className="space-y-1 text-sm text-texto-suave">
             {coach.magias.treinadores.map((t) => (
@@ -120,7 +135,9 @@ export function TelaCoach() {
             {p.coach.nivelTreinado > 0 && <span className="text-xs text-texto-suave">Último treino: nível {p.coach.nivelTreinado}</span>}
           </div>
         </Secao>
+        )}
 
+        {sac && (
         <Secao id="talentos" icone="🌳" titulo="Talentos: Varinha + Defesa (solo)">
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span>
@@ -182,6 +199,7 @@ export function TelaCoach() {
             Fonte: árvore de talentos lida do seu jogo pelo addon (o WoW Forever tem talentos diferentes do Classic). A ordem é uma sugestão do app ⚠️: não existe guia oficial de Sacerdote para o Forever. No jogo, abra a janela de Talentos: o addon mostra o próximo ponto do lado e faz o ícone brilhar.
           </p>
         </Secao>
+        )}
 
         <Secao id="viagem" icone="🪨" titulo="Pedra de Regresso e pontos de voo">
           <label className="block text-sm">
@@ -222,9 +240,9 @@ export function TelaCoach() {
           </ul>
         </Secao>
 
-        <CoachEquipamento />
+        {sac && <CoachEquipamento />}
 
-        <AvaliadorEquipamento />
+        {sac && <AvaliadorEquipamento />}
 
         <Secao id="profissoes" icone="🔨" titulo="Profissões">
           <ul className="space-y-2 text-sm">
@@ -255,6 +273,7 @@ export function TelaCoach() {
           </ul>
         </Secao>
 
+        {sac && (
         <Secao id="grupo" icone="👥" titulo="Checklist para guild e grupo" largo>
           <div className="grid gap-5 md:grid-cols-2">
             <ul className="space-y-1.5 text-sm">
@@ -289,6 +308,7 @@ export function TelaCoach() {
             </div>
           </div>
         </Secao>
+        )}
       </div>
     </div>
   );

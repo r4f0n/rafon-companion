@@ -16,6 +16,7 @@ import { TelaAddons } from './telas/TelaAddons';
 import { PainelCoach } from './componentes/PainelCoach';
 import { useNotificacoesCoach, useProximoPassoDaBandeja, useSincronizacao } from './ganchos';
 import { desktop } from './desktop';
+import { NovaVersao } from './componentes/NovaVersao';
 
 const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'mapa', icone: '🗺️', nome: 'Mapa' },
@@ -94,10 +95,12 @@ export function App() {
             </button>
           );
         })}
+        {desktop && <div className="mt-auto" />}
+        {desktop && <NovaVersao />}
         {desktop && (
           <button
             onClick={() => void desktop?.alternarHud()}
-            className="mt-auto flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-xs text-texto-suave transition-colors hover:bg-noite-800 hover:text-texto lg:flex-row lg:gap-3 lg:px-3 lg:text-sm"
+            className="mt-2 flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-xs text-texto-suave transition-colors hover:bg-noite-800 hover:text-texto lg:flex-row lg:gap-3 lg:px-3 lg:text-sm"
             title="Janelinha sempre por cima do jogo (Ctrl+Alt+R mostra/esconde)"
             aria-label="Modo HUD"
           >

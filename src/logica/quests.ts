@@ -36,6 +36,13 @@ const racaDoPersonagem = (p: Personagem) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
 
+/** O Coach (magias, talentos, build, "serve para mim?") ainda só existe para Sacerdote */
+export const ehSacerdote = (p: Personagem) =>
+  p.classe
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '') === 'sacerdote';
+
 /** A quest serve para este personagem? (classe e raça) */
 export function questServe(q: Quest, p: Personagem): boolean {
   if (q.classe && q.classe !== p.classe.toLowerCase()) return false;
@@ -134,18 +141,20 @@ export function proximoPasso(dados: DadosJogo, p: Personagem): Quest | null {
  * Resumo do item de recompensa para o quadradinho:
  * prioriza o item bom para Sacerdote; senão mostra o primeiro ou "escolha 1 de N".
  */
-export function resumoRecompensa(q: Quest): { texto: string; bom: boolean; titulo: string } | null {
+export function resumoRecompensa(q: Quest, sacerdote = true): { texto: string; bom: boolean; titulo: string } | null {
   const itens = q.recompensas.itens;
   if (!itens.length) return null;
-  const titulo = itens.map((i) => `${i.bomParaSacerdote ? '✅' : '▫️'} ${i.nome} (${i.tipo})`).join('\n');
-  const bom = itens.find((i) => i.bomParaSacerdote);
+  // "Bom para Sacerdote" só vale para Sacerdote; em outra classe fica neutro
+  const ehBom = (i: (typeof itens)[number]) => sacerdote && i.bomParaSacerdote;
+  const titulo = itens.map((i) => `${ehBom(i) ? '✅' : '▫️'} ${i.nome} (${i.tipo})`).join('\n');
+  const bom = itens.find(ehBom);
   const resto = itens.length - 1;
   if (bom) {
     const sufixo = q.recompensas.escolha && resto > 0 ? ` · escolha entre ${itens.length}` : resto > 0 ? ` +${resto}` : '';
     return { texto: `${bom.nome} ✅${sufixo}`, bom: true, titulo };
   }
   if (q.recompensas.escolha && itens.length > 1) {
-    return { texto: `Escolha 1 de ${itens.length} (nenhum para Sacerdote)`, bom: false, titulo };
+    return { texto: sacerdote ? `Escolha 1 de ${itens.length} (nenhum para Sacerdote)` : `Escolha 1 de ${itens.length}`, bom: false, titulo };
   }
   return { texto: `${itens[0].nome}${resto > 0 ? ` +${resto}` : ''}`, bom: false, titulo };
 }

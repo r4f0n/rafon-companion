@@ -3,7 +3,7 @@ import { Handle, Position, type NodeProps, type Node } from '@xyflow/react';
 import { AnimatePresence } from 'framer-motion';
 import type { StatusQuest } from '../../shared/types';
 import { NODE_H, NODE_W, type DadosNoCadeia, type DadosNoQuest, type DadosNoRegiao, type DadosNoZona } from '../logica/layoutMapa';
-import { corDoNivel, dificuldade, ICONE_TIPO, infoDificuldade, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
+import { corDoNivel, dificuldade, ehSacerdote, ICONE_TIPO, infoDificuldade, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 import { CartaoQuest } from './CartaoQuest';
 
@@ -25,7 +25,7 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
   const nivel = p?.nivel ?? 1;
   // "Rota" = principal ou pré-requisito de uma principal (shared/rota.ts)
   const principal = passo !== null && !pulada;
-  const premio = resumoRecompensa(quest);
+  const premio = resumoRecompensa(quest, !p || ehSacerdote(p));
   const destaque = aberta || ehProximo;
   const dif = dificuldade(quest, nivel);
   const infoDif = infoDificuldade(dif);

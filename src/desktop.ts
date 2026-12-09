@@ -7,6 +7,14 @@ export interface InfoDesktop {
   atalho: string;
 }
 
+export interface InfoAtualizacao {
+  atual: string;
+  /** Versão nova no GitHub (ausente = já está na mais nova ou sem internet) */
+  nova?: string;
+  notas?: string;
+  erro?: string;
+}
+
 export interface DesktopApi {
   info: () => Promise<InfoDesktop | null>;
   definirIniciarComWindows: (ligar: boolean) => Promise<boolean | null>;
@@ -15,6 +23,10 @@ export interface DesktopApi {
   /** Janela do Windows para escolher pasta (null = cancelou). Só no app desktop. */
   escolherPasta?: (inicial?: string) => Promise<string | null>;
   notificar: (titulo: string, corpo: string) => Promise<boolean | null>;
+  /** Consulta o GitHub (opcional: versões antigas do app desktop não têm) */
+  verificarAtualizacao?: () => Promise<InfoAtualizacao | null>;
+  /** Baixa, confere e abre o instalador; o app fecha sozinho se der certo */
+  atualizar?: () => Promise<{ ok: boolean; erro?: string } | null>;
   aoPedirProximo: (cb: () => void) => () => void;
   aoRecarregar: (cb: () => void) => () => void;
 }

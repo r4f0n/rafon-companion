@@ -130,6 +130,10 @@ const ARQUIVO_DADOS = 'RafonCompanion_Dados.lua';
 interface FotoAddon {
   nome?: string;
   reino?: string;
+  /** Tokens do jogo em inglês: "PRIEST", "Gnome", "Alliance" */
+  classe?: string;
+  raca?: string;
+  faccao?: string;
   nivel?: number;
   xp?: number;
   /** 0 = anotação vazia (jogo saindo); é ignorada */
@@ -164,6 +168,57 @@ const normalizar = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]/g, '');
 
+const CLASSES: Record<string, string> = {
+  WARRIOR: 'Guerreiro',
+  PALADIN: 'Paladino',
+  HUNTER: 'Caçador',
+  ROGUE: 'Ladino',
+  PRIEST: 'Sacerdote',
+  SHAMAN: 'Xamã',
+  MAGE: 'Mago',
+  WARLOCK: 'Bruxo',
+  DRUID: 'Druida',
+};
+const RACAS: Record<string, { nome: string; base: string }> = {
+  Human: { nome: 'Humano', base: 'Ventobravo' },
+  Dwarf: { nome: 'Anão', base: 'Altaforja' },
+  Gnome: { nome: 'Gnomo', base: 'Altaforja' },
+  NightElf: { nome: 'Elfo Noturno', base: 'Darnassus' },
+  Orc: { nome: 'Orc', base: 'Orgrimmar' },
+  Troll: { nome: 'Troll', base: 'Orgrimmar' },
+  Tauren: { nome: 'Tauren', base: 'Penhasco do Trovão' },
+  Scourge: { nome: 'Morto-vivo', base: 'Cidade Baixa' },
+};
+
+/**
+ * App que nunca foi ligado ao jogo (ex.: recém-instalado no PC do amigo) começa com o "Rafon Bruxo" padrão.
+ * Na 1ª sincronização com outro personagem, o app passa a ser dele: nome, raça, classe, facção e cidade.
+ * Quem já sincronizou antes (o Rafa) nunca é trocado.
+ */
+export function adotarPersonagemDoJogo(p: Personagem, foto: FotoAddon, agora: string): boolean {
+  if (p.jogo || !foto.nome) return false;
+  // Mesmo personagem (o jogo diz "Rafon" e o app "Rafon Bruxo"): não troca, igual ao escolherFoto
+  const doJogo = normalizar(foto.nome);
+  if (normalizar(p.nome) === doJogo || normalizar(p.nome).startsWith(doJogo)) return false;
+  const antes = p.nome;
+  p.nome = foto.nome;
+  const classe = CLASSES[String(foto.classe ?? '').toUpperCase()];
+  if (classe) p.classe = classe;
+  const raca = RACAS[String(foto.raca ?? '')];
+  if (raca) {
+    p.raca = raca.nome;
+    p.base = raca.base;
+  }
+  if (foto.faccao === 'Alliance') p.faccao = 'Aliança';
+  else if (foto.faccao === 'Horde') p.faccao = 'Horda';
+  // Tira a quest que o perfil padrão marca como "em andamento" ao nascer (a sincronização refaz o resto)
+  for (const [id, q] of Object.entries(p.quests)) {
+    if (q.status === 'andamento' && q.atualizadoEm === p.criadoEm) delete p.quests[id];
+  }
+  p.historico.push({ quando: agora, tipo: 'nota', texto: `O app passou a acompanhar ${p.nome} (${p.raca} ${p.classe}), lido do jogo. Antes estava com o perfil padrão "${antes}".` });
+  return true;
+}
+
 function escolherFoto(fotos: FotoAddon[], p: Personagem): FotoAddon | null {
   if (!fotos.length) return null;
   const alvo = normalizar(p.nome);
@@ -193,6 +248,7 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
   if (!foto) return vazio('O arquivo do addon ainda não tem dados bons do personagem. Entre no jogo, espere uns segundos e digite /reload.');
 
   const agora = new Date().toISOString();
+  const adotou = adotarPersonagemDoJogo(p, foto, agora);
   const concluidas = new Set(comoLista<number>(foto.concluidas).map(Number));
   const diario = comoLista<Record<string, unknown>>(foto.diario).map((q) => ({
     id: Number(q.id ?? 0),
@@ -354,6 +410,7 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
   if (questsNovas) partes.push(`${questsNovas} quests concluídas`);
   if (emAndamento) partes.push(`${emAndamento} em andamento`);
   if (mudouNivel) partes.push(`nível ${p.nivel}`);
+  if (adotou) partes.unshift(`agora acompanhando ${p.nome} (${p.classe})`);
   const mensagem = partes.length ? `Sincronizado com o jogo: ${partes.join(', ')}.` : 'Sincronizado com o jogo. Tudo já estava em dia.';
   if (questsNovas || emAndamento || mudouNivel) p.historico.push({ quando: agora, tipo: 'quest', texto: mensagem });
   return { ok: true, mensagem, questsNovas, emAndamento, mudouNivel };

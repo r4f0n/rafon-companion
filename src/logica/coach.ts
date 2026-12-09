@@ -3,7 +3,7 @@
 import type { CorpoCoach } from '../api';
 import type { DadosJogo, MagiaSacerdote, PassoBuild, Personagem, Quest } from '../../shared/types';
 import type { Tela } from '../store';
-import { formatarCoords, proximoPasso, questCinza, questServe, statusDe } from './quests';
+import { ehSacerdote, formatarCoords, proximoPasso, questCinza, questServe, statusDe } from './quests';
 
 export type Prioridade = 'urgente' | 'importante' | 'dica';
 
@@ -86,7 +86,7 @@ const DICAS: { id: string; nivelMin: number; icone: string; titulo: string; text
 ];
 
 export function magiasPendentes(dados: DadosJogo, p: Personagem): MagiaSacerdote[] {
-  if (!dados.coach) return [];
+  if (!dados.coach || !ehSacerdote(p)) return [];
   const doTreinador = dados.coach.magias.magias.filter((m) => !m.naoTreinador && m.nivel <= p.nivel);
   // Com o addon: compara com as magias que o personagem realmente conhece
   const conhecidas = p.coach.magiasConhecidas;
@@ -103,6 +103,7 @@ export function pontosDeTalento(dados: DadosJogo, p: Personagem): number {
 }
 
 export function proximosPassosBuild(dados: DadosJogo, p: Personagem, quantos: number): PassoBuild[] {
+  if (!ehSacerdote(p)) return [];
   return (dados.coach?.talentos.buildSolo ?? []).slice(p.coach.talentosGastos, p.coach.talentosGastos + quantos);
 }
 
@@ -179,7 +180,7 @@ export function calcularAlertas(dados: DadosJogo, p: Personagem): Alerta[] {
       texto: lista ? `Build Varinha + Defesa: ${lista}.` : 'Abra os talentos (tecla N) e gaste o ponto.',
       acoes: [
         { rotulo: '✔️ Gastei', corpo: { talentosGastos: pontos }, aviso: 'Talentos em dia! 🌳' },
-        { rotulo: 'Ver build', ir: 'coach', ancora: 'talentos' },
+        ...(ehSacerdote(p) ? [{ rotulo: 'Ver build', ir: 'coach' as const, ancora: 'talentos' }] : []),
       ],
     });
   }
@@ -262,7 +263,9 @@ export function calcularAlertas(dados: DadosJogo, p: Personagem): Alerta[] {
   }
 
   // 🟢 Dicas (2 por vez)
-  for (const d of DICAS.filter((d) => p.nivel >= d.nivelMin && !c.feitos[d.id]).slice(0, 2)) {
+  const soSacerdote = new Set(['dica:combo-sombra', 'dica:tecido']);
+  const dicas = DICAS.filter((d) => ehSacerdote(p) || !soSacerdote.has(d.id));
+  for (const d of dicas.filter((d) => p.nivel >= d.nivelMin && !c.feitos[d.id]).slice(0, 2)) {
     alertas.push({
       id: d.id,
       prioridade: 'dica',

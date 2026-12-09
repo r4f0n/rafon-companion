@@ -41,6 +41,8 @@
 - ⚠️ Pendências:
   - sem assinatura digital, então aparece o aviso SmartScreen na 1ª vez;
   - o HUD não aparece com o WoW em tela cheia exclusiva.
+- ✅ 08/12/2026 (app 0.8.13): **app do amigo**. O repositório ficou público e o instalador vai nas Releases do GitHub. App novo vira o personagem do jogo (nome, raça, classe); em outra classe o Coach esconde o que é só de Sacerdote; cartão **🚀 Nova versão** no menu atualiza o app pelo GitHub (confere o SHA-256)
+- Próximo (Fase 2 do amigo): Coach de **Bruxo** (magias do treinador, quests de classe dos demônios, talentos e build, "botão certo" e macros), com dados do Wowhead e do jogo dele
 
 ## Ligação com o jogo (addon) ✅
 - O addon RafonCompanion 1.1.0 anota:

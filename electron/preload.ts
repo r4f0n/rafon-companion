@@ -16,6 +16,8 @@ contextBridge.exposeInMainWorld('rafonDesktop', {
   abrirPrincipal: () => ipcRenderer.invoke('desktop:abrir-principal'),
   escolherPasta: (inicial?: string) => ipcRenderer.invoke('desktop:escolher-pasta', typeof inicial === 'string' ? inicial : ''),
   notificar: (titulo: string, corpo: string) => ipcRenderer.invoke('desktop:notificar', { titulo: String(titulo), corpo: String(corpo) }),
+  verificarAtualizacao: () => ipcRenderer.invoke('desktop:verificar-atualizacao'),
+  atualizar: () => ipcRenderer.invoke('desktop:atualizar'),
   aoPedirProximo: (cb: () => void) => escutar('rafon:proximo', cb),
   aoRecarregar: (cb: () => void) => escutar('rafon:recarregar', cb),
 });

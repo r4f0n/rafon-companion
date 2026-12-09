@@ -22,6 +22,7 @@ import {
   type WebContents,
 } from 'electron';
 import { iniciarServidor, pararServidor, URL_APP } from '../server/index';
+import { baixarEInstalar, verificarAtualizacao } from './atualizacao';
 
 const ATALHO = 'CommandOrControl+Alt+R';
 const PASTA_ICONES = app.isPackaged ? path.join(process.resourcesPath, 'icones') : path.join(app.getAppPath(), 'build');
@@ -288,6 +289,27 @@ function registrarIpc() {
     };
     const r = janela ? await dialog.showOpenDialog(janela, opcoes) : await dialog.showOpenDialog(opcoes);
     return r.canceled ? null : (r.filePaths[0] ?? null);
+  });
+  // Atualização pelo GitHub: a tela só pergunta e pede; endereços e conferência ficam aqui
+  ipcMain.handle('desktop:verificar-atualizacao', (e) => {
+    if (!deConfianca(e)) return null;
+    return verificarAtualizacao(app.getVersion());
+  });
+  let atualizando = false;
+  ipcMain.handle('desktop:atualizar', async (e) => {
+    if (!deConfianca(e) || atualizando) return null;
+    atualizando = true;
+    const erro = await baixarEInstalar(app.getVersion());
+    if (erro) {
+      atualizando = false;
+      return { ok: false, erro };
+    }
+    // O instalador já está abrindo: sai de verdade (não vai para a bandeja)
+    setTimeout(() => {
+      saindo = true;
+      app.quit();
+    }, 1500);
+    return { ok: true };
   });
   ipcMain.handle('desktop:notificar', (e, dados: unknown) => {
     if (!deConfianca(e)) return null;

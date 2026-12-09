@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import type { LocalNpc, Quest, StatusQuest } from '../../shared/types';
-import { corDoNivel, dificuldade, formatarCoords, ICONE_TIPO, infoDificuldade, NOME_TIPO, STATUS_INFO, statusDe } from '../logica/quests';
+import { corDoNivel, dificuldade, ehSacerdote, formatarCoords, ICONE_TIPO, infoDificuldade, NOME_TIPO, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 import { NODE_H } from '../logica/layoutMapa';
 
@@ -41,7 +41,10 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
   const status = statusDe(p, quest.id);
   const nomeDe = (id: string) => dados?.quests.find((q) => q.id === id)?.nomePt;
   const motivo = p?.quests[quest.id]?.motivo;
-  const melhorItem = quest.recompensas.itens.findIndex((i) => i.bomParaSacerdote);
+  // "Bom para Sacerdote" e os motivos só valem para Sacerdote; em outra classe ficam neutros
+  const sac = !p || ehSacerdote(p);
+  const bomPara = (i: { bomParaSacerdote: boolean }) => sac && i.bomParaSacerdote;
+  const melhorItem = quest.recompensas.itens.findIndex(bomPara);
   const noJogo = p?.jogo?.diario.find((d) => d.id === (quest.wowheadId ?? Number(quest.id.slice(1))));
 
   const clicarStatus = (s: StatusQuest) => {
@@ -142,12 +145,12 @@ export function CartaoQuest({ quest, cor }: { quest: Quest; cor: string }) {
               <ul className="space-y-0.5">
                 {quest.recompensas.itens.map((item, i) => (
                   <li key={i} className="text-sm">
-                    {item.bomParaSacerdote ? '✅' : '▫️'} <span className={item.bomParaSacerdote ? 'font-semibold' : 'text-texto-suave'}>{item.nome}</span>
+                    {bomPara(item) ? '✅' : '▫️'} <span className={bomPara(item) ? 'font-semibold' : 'text-texto-suave'}>{item.nome}</span>
                     <span className="text-texto-suave"> · {item.tipo}</span>
                     {i === melhorItem && quest.recompensas.escolha && (
                       <span className="ml-1 rounded bg-st-concluida/20 px-1.5 text-[0.7rem] font-bold text-st-concluida">PEGUE ESTE</span>
                     )}
-                    {item.motivo && <div className="pl-6 text-xs text-texto-suave">{item.motivo}</div>}
+                    {sac && item.motivo && <div className="pl-6 text-xs text-texto-suave">{item.motivo}</div>}
                   </li>
                 ))}
               </ul>

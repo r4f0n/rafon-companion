@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Background, BackgroundVariant, MiniMap, Panel, ReactFlow, ReactFlowProvider, useReactFlow, type Node } from '@xyflow/react';
 import { montarMapa, NODE_W, type DadosNoQuest } from '../logica/layoutMapa';
-import { normalizar, proximoPasso, questServe, statusDe } from '../logica/quests';
+import { ehSacerdote, normalizar, proximoPasso, questServe, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem, type Filtros } from '../store';
 import { tiposDeNo } from './nos';
 
@@ -177,7 +177,7 @@ function Mapa() {
         </div>
 
         <div className="pointer-events-auto flex flex-wrap gap-2" role="group" aria-label="Filtros">
-          {FILTROS.map((f) => (
+          {FILTROS.filter((f) => ehSacerdote(p) || (f.chave !== 'equipamento' && f.chave !== 'sacerdote')).map((f) => (
             <button
               key={f.chave}
               onClick={() => alternarFiltro(f.chave)}

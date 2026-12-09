@@ -114,7 +114,7 @@ export const useLoja = create<Loja>((set, get) => ({
         comemorar(r.niveisGanhos > 0 ? 'grande' : 'pequena');
         if (sons) tocarSom(r.niveisGanhos > 0 ? 'nivel' : 'quest');
         if (r.niveisGanhos > 0) {
-          avisar('sucesso', `🎉 Subiu para o nível ${r.personagem.nivel}! Passe no treinador de Sacerdote para aprender magias novas.`);
+          avisar('sucesso', `🎉 Subiu para o nível ${r.personagem.nivel}! Passe no treinador de ${r.personagem.classe} para aprender magias novas.`);
         } else {
           avisar('sucesso', `✅ "${quest?.nomePt}" concluída${quest?.xp ? ` (+${quest.xp} XP)` : ''}.`);
         }
