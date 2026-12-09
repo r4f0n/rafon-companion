@@ -1,5 +1,8 @@
 {
-  "regioes": [{ "id": "reinos-do-leste", "nomePt": "Reinos do Leste", "nomeEn": "Eastern Kingdoms" }],
+  "regioes": [
+    { "id": "reinos-do-leste", "nomePt": "Reinos do Leste", "nomeEn": "Eastern Kingdoms" },
+    { "id": "kalimdor", "nomePt": "Kalimdor", "nomeEn": "Kalimdor" }
+  ],
   "zonas": [
     {
       "id": "vale-cristalgida",
@@ -36,6 +39,33 @@
       "niveis": [10, 20],
       "ordem": 4,
       "descricao": "Próxima zona depois de Dun Morogh, com a vila de Thelsamar."
+    },
+    {
+      "id": "costa-negra",
+      "nomePt": "Costa Negra",
+      "nomeEn": "Darkshore",
+      "regiao": "kalimdor",
+      "niveis": [10, 20],
+      "ordem": 5,
+      "descricao": "Litoral de Kalimdor com a vila de Auberdine, onde a Aliança chega de barco a partir do Porto de Menethil."
+    },
+    {
+      "id": "darnassus",
+      "nomePt": "Darnassus",
+      "nomeEn": "Darnassus",
+      "regiao": "kalimdor",
+      "niveis": [1, 60],
+      "ordem": 6,
+      "descricao": "Capital dos elfos noturnos, no alto de Teldrassil."
+    },
+    {
+      "id": "pantanal",
+      "nomePt": "Pantanal",
+      "nomeEn": "Wetlands",
+      "regiao": "reinos-do-leste",
+      "niveis": [20, 30],
+      "ordem": 7,
+      "descricao": "Pântano ao sul de Loch Modan, com o Porto de Menethil e o barco para Auberdine."
     }
   ],
   "cadeias": []

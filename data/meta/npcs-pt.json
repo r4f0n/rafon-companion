@@ -298,5 +298,25 @@
     "id": 1226,
     "tipo": "npc",
     "nomePt": "Maxan Begurno"
+  },
+  "Archaeologist Hollee": {
+    "id": 2913,
+    "tipo": "npc",
+    "nomePt": "Arqueóloga Hollee"
+  },
+  "Prospector Remtravel": {
+    "id": 2917,
+    "tipo": "npc",
+    "nomePt": "Prospector Trilheiro"
+  },
+  "Chief Archaeologist Greywhisker": {
+    "id": 2912,
+    "tipo": "npc",
+    "nomePt": "Arqueólogo-chefe Suiçagris"
+  },
+  "Archaeologist Flagongut": {
+    "id": 2911,
+    "tipo": "npc",
+    "nomePt": "Arqueólogo Pançacheia"
   }
 }

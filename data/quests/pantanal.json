@@ -1,0 +1,80 @@
+[
+  {
+    "nivelMin": 15,
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "xp": null,
+    "equipamentoUtil": false,
+    "verificado": true,
+    "id": "q943",
+    "wowheadId": 943,
+    "nomePt": "O prospector distraído",
+    "nomeEn": "The Absent Minded Prospector",
+    "nivel": 24,
+    "zona": "pantanal",
+    "cadeia": "pantanal-prospector",
+    "ordem": 1,
+    "tipo": "coletar",
+    "quemDa": {
+      "nome": "Arqueólogo Pançacheia",
+      "nomeEn": "Archaeologist Flagongut",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": [
+        10.8,
+        60.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arqueólogo Pançacheia",
+      "nomeEn": "Archaeologist Flagongut",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": [
+        10.8,
+        60.4
+      ]
+    },
+    "preRequisitos": [
+      "q942"
+    ],
+    "proximas": [],
+    "objetivo": "Traga a Pedra de Relu e o Fóssil do Pançacheia.",
+    "oQueFazer": "Pedra de Relu: cai dos raptores \"Mosqueado\" (o Raptor Mosqueado, nível 22+, é o que mais dá). Fóssil: no Sítio de Escavação do Whelgar, suba a trilha à esquerda da entrada até a caverna; o fóssil está no chão, ao lado do Prospector Whelgar. Entregue ao Arqueólogo Pançacheia, em Menethil (10,60).",
+    "dica": "A pedra é sorte (cerca de 1% no Wowhead, mas jogadores contam de 5 a 12 raptores com a missão). Junte com a missão \"In Search of The Excavation Team\", que leva ao mesmo lugar do fóssil.",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Lâmina Rara",
+          "nomeEn": "Relic Blade",
+          "tipo": "Adaga (Uma Mão)",
+          "bomParaSacerdote": false,
+          "motivo": "adaga com +3 Vigor; você usa cajado (e adaga precisa do Mestre de Armas). Boa para vender"
+        },
+        {
+          "nome": "Lasca-crânio",
+          "nomeEn": "Skullchipper",
+          "tipo": "Machado (Duas mãos)",
+          "bomParaSacerdote": false,
+          "motivo": "Sacerdote não usa machado"
+        }
+      ]
+    },
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=943",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/943",
+      "https://www.wowhead.com/classic/quest=943",
+      "https://www.wowhead.com/classic/pt/npc=2911",
+      "https://www.wowhead.com/classic/item=5233/stone-of-relu",
+      "https://www.wowhead.com/classic/item=5234/flagonguts-fossil"
+    ],
+    "naoVerificado": [
+      "XP",
+      "dinheiro da recompensa",
+      "posição do fóssil (comentários do Wowhead, perto de 38,52)"
+    ],
+    "objetivoOficial": "Arqueólogo Pançacheia, no Porto de Menethil, quer que você traga a Pedra de Relu e o Fóssil do Pançacheia para ele. Requirements: - Pedra de Relu - Fóssil do Pançacheia"
+  }
+]

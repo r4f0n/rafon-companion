@@ -66,7 +66,7 @@
 - 1.27: plano completo em cada parada (objetivo, onde entregar, XP), "vale pouco XP" separado, tempo estimado, linha no mapa-múndi e cartões
 - 1.28: seta maior (ajustável) que fica verde perto e avisa "Chegou!"; no mapa, medalhas numeradas, tracejado até você e quadro da rota; minimapa com a próxima parada piscando
 - ⚠️ O jogo não deixa addon desenhar no mundo 3D (bandeira em cima do NPC): as ajudas ficam na tela, no mapa e no minimapa
-- ⚠️ A rota só usa as quests do mapa do app. **Pantanal ainda não está no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
+- ⚠️ A rota só usa as quests do mapa do app. **O Pantanal só tem a corrente do prospector no mapa**: quando Loch Modan acabar, a rota fica vazia até as quests de lá entrarem (prints do Rafa)
 - ⚠️ O objetivo de quest ainda não pega não tem local (o jogo só marca depois de pegar)
 
 ## Serviços das cidades no mapa ✅ (addon 1.32.0, app 0.6.3)
@@ -116,8 +116,9 @@
 - ✅ Vale Cristalgida, Dun Morogh e Altaforja (41 quests)
 - ✅ Loch Modan (32 quests, Classic). Inclui "Caça ao rato" e "Uma tarefa do Montanhista Lançatroz"
   - ⚠️ A ordem das 7 partes de "Uma ameaça sombria à espreita" foi deduzida das descrições
-- Próximo: Pantanal (Wetlands)
+- ✅ 08/12/2026 (print do Rafa): região **Kalimdor** e zonas **Costa Negra**, **Darnassus** e **Pantanal** criadas, com a corrente "O prospector distraído" (q729 → q731 → q741 → q942 → q943, app 0.8.12). XP das 5 partes ⚠️ a confirmar
+- Próximo: o resto do Pantanal e da Costa Negra (prints do Rafa)
 
 ## Pendências de dados
 - Coordenadas e detalhes que estão com ⚠️ dentro das quests
-- Próximo trecho: Pantanal
+- Próximo trecho: o resto do Pantanal e da Costa Negra

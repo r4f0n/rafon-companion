@@ -42,6 +42,8 @@
 3. Rode `npm run conferir:wowhead -- <zona>` e depois `npm run validar:dados`.
 
 ## Como adicionar o próximo trecho (ex.: Pantanal)
+Zonas no mapa hoje: Vale Cristalgida, Dun Morogh, Altaforja, Loch Modan (Reinos do Leste), Costa Negra e Darnassus (Kalimdor) e Pantanal (Reinos do Leste). Uma corrente que passa por várias zonas usa uma cadeia por zona (ex.: `costa-negra-prospector`, `darnassus-prospector`, `pantanal-prospector`), ligadas por `preRequisitos`/`proximas`.
+
 1. Crie `data/quests/loch-modan.json` (lista de `Quest`) e `data/meta/cadeias-loch-modan.json`.
 2. A zona já existe em `mundo.json`. Para uma zona nova, adicione-a lá com `ordem`.
 3. Rode `npm run conferir:wowhead` para confirmar os nomes PT-BR.

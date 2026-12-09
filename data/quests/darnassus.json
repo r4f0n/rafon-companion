@@ -1,0 +1,144 @@
+[
+  {
+    "nivelMin": 15,
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "xp": null,
+    "equipamentoUtil": false,
+    "verificado": true,
+    "id": "q741",
+    "wowheadId": 741,
+    "nomePt": "O prospector distraído",
+    "nomeEn": "The Absent Minded Prospector",
+    "nivel": 20,
+    "zona": "darnassus",
+    "cadeia": "darnassus-prospector",
+    "ordem": 1,
+    "tipo": "falar",
+    "quemDa": {
+      "nome": "Arqueóloga Hollee",
+      "nomeEn": "Archaeologist Hollee",
+      "zona": "Costa Negra",
+      "local": "Auberdine",
+      "coords": [
+        37.4,
+        41.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arqueólogo-chefe Suiçagris",
+      "nomeEn": "Chief Archaeologist Greywhisker",
+      "zona": "Darnassus",
+      "local": "Darnassus",
+      "coords": [
+        31.4,
+        84
+      ]
+    },
+    "preRequisitos": [
+      "q731"
+    ],
+    "proximas": [
+      "q942"
+    ],
+    "objetivo": "Leve o fóssil misterioso ao Arqueólogo-chefe Suiçagris em Darnassus.",
+    "oQueFazer": "Pegue com a Arqueóloga Hollee, em Auberdine. Pegue o barco para Teldrassil, suba até Darnassus e entregue ao Arqueólogo-chefe Suiçagris (31,84).",
+    "recompensas": {
+      "escolha": true,
+      "itens": [
+        {
+          "nome": "Luvas de Punho de Martelo",
+          "nomeEn": "Hammerfist Gloves",
+          "tipo": "Mãos - Couro",
+          "bomParaSacerdote": false,
+          "motivo": "couro: Sacerdote só usa tecido"
+        },
+        {
+          "nome": "Luvas Toque de Vento",
+          "nomeEn": "Windfelt Gloves",
+          "tipo": "Mãos - Couro",
+          "bomParaSacerdote": false,
+          "motivo": "couro: Sacerdote só usa tecido (escolha esta para vender)"
+        }
+      ]
+    },
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=741",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/741",
+      "https://www.wowhead.com/classic/quest=741",
+      "https://www.wowhead.com/classic/pt/npc=2913",
+      "https://www.wowhead.com/classic/pt/npc=2912",
+      "https://www.wowhead.com/classic/pt/item=5629",
+      "https://www.wowhead.com/classic/pt/item=5630"
+    ],
+    "naoVerificado": [
+      "XP",
+      "dinheiro da recompensa",
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Leve o fóssil misterioso ao Arqueólogo-chefe Suiçagris em Darnassus."
+  },
+  {
+    "nivelMin": 15,
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "xp": null,
+    "equipamentoUtil": false,
+    "verificado": true,
+    "id": "q942",
+    "wowheadId": 942,
+    "nomePt": "O prospector distraído",
+    "nomeEn": "The Absent Minded Prospector",
+    "nivel": 20,
+    "zona": "darnassus",
+    "cadeia": "darnassus-prospector",
+    "ordem": 2,
+    "tipo": "falar",
+    "quemDa": {
+      "nome": "Arqueólogo-chefe Suiçagris",
+      "nomeEn": "Chief Archaeologist Greywhisker",
+      "zona": "Darnassus",
+      "local": "Darnassus",
+      "coords": [
+        31.4,
+        84
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arqueólogo Pançacheia",
+      "nomeEn": "Archaeologist Flagongut",
+      "zona": "Pantanal",
+      "local": "Porto de Menethil",
+      "coords": [
+        10.8,
+        60.4
+      ]
+    },
+    "preRequisitos": [
+      "q741"
+    ],
+    "proximas": [
+      "q943"
+    ],
+    "objetivo": "Leve o fóssil misterioso ao Arqueólogo Pançacheia no Porto de Menethil.",
+    "oQueFazer": "Pegue com o Arqueólogo-chefe Suiçagris, em Darnassus. Volte a Auberdine, pegue o barco para o Porto de Menethil e entregue ao Arqueólogo Pançacheia (10,60).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=942",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/942",
+      "https://www.wowhead.com/classic/quest=942",
+      "https://www.wowhead.com/classic/pt/npc=2912",
+      "https://www.wowhead.com/classic/pt/npc=2911"
+    ],
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Leve o fóssil misterioso ao Arqueólogo Pançacheia no Porto de Menethil."
+  }
+]

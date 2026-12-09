@@ -1,0 +1,126 @@
+[
+  {
+    "nivelMin": 15,
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "xp": null,
+    "equipamentoUtil": false,
+    "verificado": true,
+    "id": "q729",
+    "wowheadId": 729,
+    "nomePt": "O prospector distraído",
+    "nomeEn": "The Absent Minded Prospector",
+    "nivel": 20,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-prospector",
+    "ordem": 1,
+    "tipo": "falar",
+    "quemDa": {
+      "nome": "Arqueóloga Hollee",
+      "nomeEn": "Archaeologist Hollee",
+      "zona": "Costa Negra",
+      "local": "Auberdine",
+      "coords": [
+        37.4,
+        41.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Prospector Trilheiro",
+      "nomeEn": "Prospector Remtravel",
+      "zona": "Costa Negra",
+      "local": "sul da Costa Negra",
+      "coords": [
+        35.8,
+        83.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q731"
+    ],
+    "objetivo": "Vá para o sul e veja como está o Prospector Trilheiro.",
+    "oQueFazer": "Pegue com a Arqueóloga Hollee, em Auberdine (37,41). Desça pela costa até o sul da Costa Negra e fale com o Prospector Trilheiro (35,83).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 1 de 5. A corrente termina no Pantanal (Porto de Menethil).",
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=729",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/729",
+      "https://www.wowhead.com/classic/quest=729",
+      "https://www.wowhead.com/classic/pt/npc=2913",
+      "https://www.wowhead.com/classic/pt/npc=2917"
+    ],
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Vá para o sul e veja como está o Prospector Trilheiro."
+  },
+  {
+    "nivelMin": 15,
+    "principal": false,
+    "classe": null,
+    "raca": null,
+    "xp": null,
+    "equipamentoUtil": false,
+    "verificado": true,
+    "id": "q731",
+    "wowheadId": 731,
+    "nomePt": "O prospector distraído",
+    "nomeEn": "The Absent Minded Prospector",
+    "nivel": 20,
+    "zona": "costa-negra",
+    "cadeia": "costa-negra-prospector",
+    "ordem": 2,
+    "tipo": "falar",
+    "quemDa": {
+      "nome": "Prospector Trilheiro",
+      "nomeEn": "Prospector Remtravel",
+      "zona": "Costa Negra",
+      "local": "sul da Costa Negra",
+      "coords": [
+        35.8,
+        83.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Arqueóloga Hollee",
+      "nomeEn": "Archaeologist Hollee",
+      "zona": "Costa Negra",
+      "local": "Auberdine",
+      "coords": [
+        37.4,
+        41.8
+      ]
+    },
+    "preRequisitos": [
+      "q729"
+    ],
+    "proximas": [
+      "q741"
+    ],
+    "objetivo": "Proteja o Prospector Trilheiro enquanto ele procura o fóssil misterioso, depois fale novamente com a Arqueóloga Hollee em Auberdine.",
+    "oQueFazer": "Escolta: siga o Prospector Trilheiro e mate o que atacar ele. Depois volte à Arqueóloga Hollee, em Auberdine (37,41).",
+    "cuidado": "É escolta: fique perto dele e cuide dele primeiro. Se ele morrer, a missão falha.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=731",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/731",
+      "https://www.wowhead.com/classic/quest=731",
+      "https://www.wowhead.com/classic/pt/npc=2917",
+      "https://www.wowhead.com/classic/pt/npc=2913"
+    ],
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido da descrição)"
+    ],
+    "objetivoOficial": "Proteja o Prospector Trilheiro enquanto ele procura o fóssil misterioso, depois fale novamente com a Arqueóloga Hollee em Auberdine. Requirements: - Escolte o Prospector Trilheiro"
+  }
+]
