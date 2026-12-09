@@ -1,0 +1,314 @@
+[
+  {
+    "id": "q1688",
+    "wowheadId": 1688,
+    "nomePt": "Surena Caledon",
+    "nomeEn": "Surena Caledon",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-bruxo",
+    "ordem": 1,
+    "tipo": "matar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1689"
+    ],
+    "xp": null,
+    "objetivo": "Recupere a Gargantilha de Surena e entregue-a a Gakin, o Neromante, em Ventobravo.",
+    "oQueFazer": "Pegue e entregue com Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85). Recupere a Gargantilha de Surena e entregue-a a Gakin, o Neromante, em Ventobravo.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 2 do Emissário do Caos. Surena Caledon fica na Floresta de Elwynn.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1688",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1688",
+      "https://www.wowhead.com/classic/quest=1688",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "onde está Surena Caledon (coordenadas)"
+    ],
+    "objetivoOficial": "Recupere a Gargantilha de Surena e entregue-a a Gakin, o Neromante, em Ventobravo. Requirements: - Gargantilha de Surena"
+  },
+  {
+    "id": "q1689",
+    "wowheadId": 1689,
+    "nomePt": "A vinculação",
+    "nomeEn": "The Binding",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-bruxo",
+    "ordem": 2,
+    "tipo": "usar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [
+      "q1688"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Usando a Gargantilha de Pedra-sangrenta, evoque e sobrepuje um emissário do caos. Depois, devolva a Gargantilha de Pedra-sangrenta a Gakin, o Neromante, em Ventobravo.",
+    "oQueFazer": "Pegue e entregue com Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85). Usando a Gargantilha de Pedra-sangrenta, evoque e sobrepuje um emissário do caos. Depois, devolva a Gargantilha de Pedra-sangrenta a Gakin, o Neromante, em Ventobravo.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Recompensa: aprende Evocar Emissário do Caos (Voidwalker), o \"tanque\" do Bruxo.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1689",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1689",
+      "https://www.wowhead.com/classic/quest=1689",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/spell=697",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Usando a Gargantilha de Pedra-sangrenta, evoque e sobrepuje um emissário do caos. Depois, devolva a Gargantilha de Pedra-sangrenta a Gakin, o Neromante, em Ventobravo. Requirements: - Emissário do Caos Evocado"
+  },
+  {
+    "id": "q1716",
+    "wowheadId": 1716,
+    "nomePt": "Devoradora de almas",
+    "nomeEn": "Devourer of Souls",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-bruxo",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Takar, o Vidente",
+      "nomeEn": "Takar the Seer",
+      "zona": "Sertões",
+      "coords": [
+        49.2,
+        57
+      ]
+    },
+    "preRequisitos": [
+      "q1717"
+    ],
+    "proximas": [
+      "q1738"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Takar, o Vidente, nos Sertões.",
+    "oQueFazer": "Pegue com Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85). Fale com Takar, o Vidente, nos Sertões. Entregue para Takar, o Vidente, Sertões (49,57).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Viagem longa: Takar fica nos Sertões (Kalimdor).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1716",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1716",
+      "https://www.wowhead.com/classic/quest=1716",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/npc=6244",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "nível da quest (o Wowhead não mostra)"
+    ],
+    "objetivoOficial": "Fale com Takar, o Vidente, nos Sertões."
+  },
+  {
+    "id": "q1739",
+    "wowheadId": 1739,
+    "nomePt": "A vinculação",
+    "nomeEn": "The Binding",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-bruxo",
+    "ordem": 4,
+    "tipo": "usar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [
+      "q1738"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Usando o Cerne de Palocórdio, evoque e sobrepuje uma súcubo. Em seguida, devolva o Cerne de Palocórdio a Gakin, o Neromante, no Cordeiro Imolado.",
+    "oQueFazer": "Pegue e entregue com Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85). Usando o Cerne de Palocórdio, evoque e sobrepuje uma súcubo. Em seguida, devolva o Cerne de Palocórdio a Gakin, o Neromante, no Cordeiro Imolado.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Recompensa: aprende Evocar Súcubo.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1739",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1739",
+      "https://www.wowhead.com/classic/quest=1739",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/spell=712",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Usando o Cerne de Palocórdio, evoque e sobrepuje uma súcubo. Em seguida, devolva o Cerne de Palocórdio a Gakin, o Neromante, no Cordeiro Imolado. Requirements: - Súcubo Evocado"
+  },
+  {
+    "id": "q1798",
+    "wowheadId": 1798,
+    "nomePt": "Procurando Strahad",
+    "nomeEn": "Seeking Strahad",
+    "nivel": 30,
+    "nivelMin": 30,
+    "zona": "ventobravo",
+    "cadeia": "ventobravo-bruxo",
+    "ordem": 5,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Strahad Farsan",
+      "nomeEn": "Strahad Farsan",
+      "zona": "Sertões",
+      "local": "Vila Catraca",
+      "coords": [
+        62.6,
+        35.4
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1758"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Strahad Farsan nos Sertões.",
+    "oQueFazer": "Pegue com Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85). Fale com Strahad Farsan nos Sertões. Entregue para Strahad Farsan, Vila Catraca (62,35).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Começo do Caçador Vil (Felhunter), no nível 30. Corrente de 5 partes entre Sertões e Altaforja.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1798",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1798",
+      "https://www.wowhead.com/classic/quest=1798",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/npc=6251",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Strahad Farsan nos Sertões."
+  }
+]

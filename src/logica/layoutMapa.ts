@@ -67,7 +67,8 @@ export function questVisivel(q: Quest, p: Personagem, f: Filtros, rota: Map<stri
   if (f.meuNivel && (q.nivel < p.nivel - 4 || q.nivel > p.nivel + 3)) return false;
   if (f.importantes && !rota.has(q.id)) return false;
   if (f.equipamento && !q.equipamentoUtil) return false;
-  if (f.sacerdote && q.classe !== 'sacerdote') return false;
+  // "De Sacerdote" / "De Bruxo": só quests de classe (as de outra classe já saíram no questServe)
+  if (f.sacerdote && !q.classe) return false;
   if (!f.mostrarConcluidas) {
     const s = statusDe(p, q.id);
     if (s === 'concluida' || s === 'pulada') return false;
@@ -139,7 +140,8 @@ export function montarMapa(
   let larguraMax = 0;
 
   for (const regiao of dados.mundo.regioes) {
-    const zonas = dados.mundo.zonas.filter((z) => z.regiao === regiao.id);
+    // Zona sem nenhuma quest para este personagem (ex.: só missões de Bruxo, no Sacerdote) não aparece
+    const zonas = dados.mundo.zonas.filter((z) => z.regiao === regiao.id && dados.quests.some((q) => q.zona === z.id && questServe(q, p)));
     if (!zonas.length) continue;
     const yRegiao = y;
     nodes.push({

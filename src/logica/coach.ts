@@ -1,9 +1,9 @@
 // Rafon Coach: calcula os alertas a partir do nível, das quests e do estado do Coach.
 // Nada aqui inventa dado de jogo: magias, talentos, voos e estalagens vêm de data/meta.
 import type { CorpoCoach } from '../api';
-import type { DadosJogo, MagiaSacerdote, PassoBuild, Personagem, Quest } from '../../shared/types';
+import type { DadosJogo, DadosMagias, MagiaSacerdote, PassoBuild, Personagem, Quest } from '../../shared/types';
 import type { Tela } from '../store';
-import { ehSacerdote, formatarCoords, proximoPasso, questCinza, questServe, statusDe } from './quests';
+import { classeDe, ehSacerdote, formatarCoords, proximoPasso, questCinza, questServe, statusDe } from './quests';
 
 export type Prioridade = 'urgente' | 'importante' | 'dica';
 
@@ -85,9 +85,19 @@ const DICAS: { id: string; nivelMin: number; icone: string; titulo: string; text
   },
 ];
 
+/** Magias do treinador da classe do personagem (Sacerdote ou Bruxo), ou null se a classe ainda não tem */
+export function magiasDaClasse(dados: DadosJogo, p: Personagem): DadosMagias | null {
+  if (!dados.coach) return null;
+  const classe = classeDe(p);
+  if (classe === 'sacerdote') return dados.coach.magias;
+  if (classe === 'bruxo') return dados.coach.magiasBruxo;
+  return null;
+}
+
 export function magiasPendentes(dados: DadosJogo, p: Personagem): MagiaSacerdote[] {
-  if (!dados.coach || !ehSacerdote(p)) return [];
-  const doTreinador = dados.coach.magias.magias.filter((m) => !m.naoTreinador && m.nivel <= p.nivel);
+  const daClasse = magiasDaClasse(dados, p);
+  if (!daClasse) return [];
+  const doTreinador = daClasse.magias.filter((m) => !m.naoTreinador && m.nivel <= p.nivel);
   // Com o addon: compara com as magias que o personagem realmente conhece
   const conhecidas = p.coach.magiasConhecidas;
   if (conhecidas?.length) {
@@ -158,7 +168,7 @@ export function calcularAlertas(dados: DadosJogo, p: Personagem): Alerta[] {
         custo === 0 && semCusto
           ? 'Custo: ⚠️ confira no treinador (preços ainda não confirmados).'
           : `Custo: ${formatarCobre(custo)}${semCusto ? ' + algumas sem preço confirmado ⚠️' : ''}.`
-      } Treinadores em: ${[...new Set((coach?.magias.treinadores ?? []).map((t) => t.zona))].join(' ou ')}.`,
+      } Treinadores em: ${[...new Set((magiasDaClasse(dados, p)?.treinadores ?? []).map((t) => t.zona))].join(' ou ')}.`,
       acoes: [
         { rotulo: '✔️ Treinei', corpo: { nivelTreinado: p.nivel }, aviso: 'Treinador em dia! 📖' },
         { rotulo: 'Ver lista', ir: 'coach', ancora: 'treinador' },

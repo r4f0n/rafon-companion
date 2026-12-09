@@ -105,5 +105,11 @@
     "zona": "altaforja",
     "nomePt": "Procurando o Bingles",
     "principal": false
+  },
+  {
+    "id": "altaforja-bruxo",
+    "zona": "altaforja",
+    "nomePt": "Bruxo: demônios (missões de classe)",
+    "principal": false
   }
 ]

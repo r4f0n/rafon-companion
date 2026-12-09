@@ -3,8 +3,9 @@
 import { carregarDadosJogo } from '../server/dados';
 import { definirQuestAtualInicial, estadoInicial } from '../server/armazenamento';
 import { adotarPersonagemDoJogo } from '../server/jogo';
-import { calcularAlertas, magiasPendentes, proximosPassosBuild } from '../src/logica/coach';
+import { calcularAlertas, magiasDaClasse, magiasPendentes, proximosPassosBuild } from '../src/logica/coach';
 import { ehSacerdote, questServe, resumoRecompensa } from '../src/logica/quests';
+import { questVisivel } from '../src/logica/layoutMapa';
 import { lerLancamento, versaoMaior } from '../electron/atualizacao';
 
 const falhas: string[] = [];
@@ -54,15 +55,35 @@ console.log('\nCoach por classe:');
   bruxo.classe = 'Bruxo';
   ok(ehSacerdote(sac) && !ehSacerdote(bruxo), 'reconhece Sacerdote e outra classe');
   ok(magiasPendentes(dados, sac).length > 0, 'Sacerdote nível 20 tem magias no treinador');
-  ok(magiasPendentes(dados, bruxo).length === 0, 'Bruxo não recebe magias de Sacerdote');
+  const doBruxo = magiasPendentes(dados, bruxo);
+  const idsSac = new Set(dados.coach!.magias.magias.map((m) => m.spellId));
+  ok(doBruxo.length > 0 && doBruxo.every((m) => !idsSac.has(m.spellId)), 'Bruxo recebe as magias do treinador de Bruxo, nunca as de Sacerdote');
+  ok(doBruxo.some((m) => m.nomePt === 'Corrupção') && doBruxo.every((m) => m.nivel <= 20 && !m.naoTreinador), 'só magias de treinador até o nível dele');
+  ok(magiasDaClasse(dados, { ...bruxo, classe: 'Mago' }) === null, 'classe sem dados (Mago): sem Treinador no Coach');
   ok(proximosPassosBuild(dados, bruxo, 3).length === 0, 'Bruxo não recebe a build de Sacerdote');
   const alertas = calcularAlertas(dados, bruxo);
-  ok(!alertas.some((a) => a.id === 'treinador'), 'sem alerta de treinador de Sacerdote');
+  const treinador = alertas.find((a) => a.id === 'treinador');
+  ok(treinador && treinador.texto.includes('Ventobravo') && !treinador.texto.includes('Cura'), 'alerta de treinador com magias e cidades de Bruxo');
+  {
+    const conhece = structuredClone(bruxo);
+    conhece.coach.magiasConhecidas = doBruxo.map((m) => m.spellId!).filter(Boolean);
+    ok(magiasPendentes(dados, conhece).length === 0, 'com o livro de magias do jogo: nada pendente se já aprendeu tudo');
+  }
   ok(!alertas.some((a) => a.id === 'dica:tecido' || a.id === 'dica:combo-sombra'), 'sem dicas só de Sacerdote');
   const talento = alertas.find((a) => a.id === 'talento');
   ok(!talento || (!talento.texto.includes('Varinha + Defesa') && !talento.acoes.some((x) => x.ancora === 'talentos')), 'alerta de talento sem a build de Sacerdote');
   const deClasse = dados.quests.filter((q) => q.classe === 'sacerdote');
   ok(deClasse.length > 0 && deClasse.every((q) => questServe(q, sac) && !questServe(q, bruxo)), 'quests de Sacerdote somem para o Bruxo');
+  const deBruxo = dados.quests.filter((q) => q.classe === 'bruxo');
+  ok(deBruxo.length >= 15 && deBruxo.every((q) => !questServe(q, sac)), 'missões de Bruxo não aparecem no Sacerdote');
+  const gnomo = { ...bruxo, raca: 'Gnomo' };
+  const humano = { ...bruxo, raca: 'Humano' };
+  ok(questServe(dados.quests.find((q) => q.id === 'q1599')!, gnomo) && !questServe(dados.quests.find((q) => q.id === 'q1599')!, humano), 'Diabrete do gnomo só no gnomo');
+  ok(questServe(dados.quests.find((q) => q.id === 'q1598')!, humano) && !questServe(dados.quests.find((q) => q.id === 'q1598')!, gnomo), 'Diabrete do humano só no humano');
+  ok(['q1689', 'q1739', 'q1795'].every((id) => questServe(dados.quests.find((q) => q.id === id)!, gnomo)), 'Emissário, Súcubo e Caçador Vil para qualquer raça');
+  const filtroClasse = { meuNivel: false, importantes: false, equipamento: false, sacerdote: true, mostrarConcluidas: true };
+  const vistas = dados.quests.filter((q) => questVisivel(q, gnomo, filtroClasse, new Map()));
+  ok(vistas.length > 0 && vistas.every((q) => q.classe === 'bruxo'), 'filtro "Da minha classe" no Bruxo mostra só missões de Bruxo');
   const comItem = dados.quests.find((q) => q.recompensas.itens.some((i) => i.bomParaSacerdote));
   ok(comItem && resumoRecompensa(comItem, true)?.bom === true && resumoRecompensa(comItem, false)?.bom === false, 'recompensa "boa para Sacerdote" fica neutra em outra classe');
 }

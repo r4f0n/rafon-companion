@@ -3,6 +3,7 @@ import {
   calcularAlertas,
   checklistGrupo,
   formatarCobre,
+  magiasDaClasse,
   magiasPendentes,
   nomeTalento,
   pontosDeTalento,
@@ -52,14 +53,15 @@ export function TelaCoach() {
   }
 
   const pendentes = new Set(magiasPendentes(dados, p).map((m) => m.spellId ?? m.nomePt + m.grau));
-  const magiasVisiveis = coach.magias.magias.filter((m) => m.nivel <= p.nivel + 6).sort((a, b) => a.nivel - b.nivel);
+  const daClasse = magiasDaClasse(dados, p);
+  const magiasVisiveis = (daClasse?.magias ?? []).filter((m) => m.nivel <= p.nivel + 6).sort((a, b) => a.nivel - b.nivel);
   const pontos = pontosDeTalento(dados, p);
   const gastos = p.coach.talentosGastos;
   const build = coach.talentos.buildSolo;
-  // Treinador, talentos, equipamento e checklist de grupo ainda são só de Sacerdote
+  // Talentos, equipamento e checklist de grupo ainda são só de Sacerdote; o treinador já tem Sacerdote e Bruxo
   const sac = ehSacerdote(p);
-  const soSacerdote = new Set(['treinador', 'talentos', 'equipamento-quests', 'equipamento', 'grupo']);
-  const atalhos = ATALHOS.filter(([id]) => sac || !soSacerdote.has(id));
+  const soSacerdote = new Set(['talentos', 'equipamento-quests', 'equipamento', 'grupo']);
+  const atalhos = ATALHOS.filter(([id]) => (id === 'treinador' ? !!daClasse : sac || !soSacerdote.has(id)));
 
   return (
     <div className="h-full overflow-y-auto">
@@ -80,17 +82,26 @@ export function TelaCoach() {
         {!sac && (
           <Secao id="classe" icone="🧙" titulo={`Coach de ${p.classe}`} largo>
             <p className="text-sm text-texto-suave">
-              As partes do Coach que dependem da classe (magias do treinador, talentos e build, "esse item serve?" e checklist de grupo) ainda são só de Sacerdote. As de{' '}
-              <strong className="text-texto">{p.classe}</strong> chegam numa próxima versão. Por enquanto valem os alertas, a Pedra de Regresso, os pontos de voo, as
-              profissões e as dicas de ouro.
+              {daClasse ? (
+                <>
+                  O <strong className="text-texto">Treinador de {p.classe}</strong> e as missões de classe no mapa já estão aqui. Talentos e build, "esse item serve?" e
+                  checklist de grupo ainda são só de Sacerdote e chegam numa próxima versão.
+                </>
+              ) : (
+                <>
+                  As partes do Coach que dependem da classe (magias do treinador, talentos e build, "esse item serve?" e checklist de grupo) ainda são só de Sacerdote. As de{' '}
+                  <strong className="text-texto">{p.classe}</strong> chegam numa próxima versão.
+                </>
+              )}{' '}
+              Também valem os alertas, a Pedra de Regresso, os pontos de voo, as profissões e as dicas de ouro.
             </p>
           </Secao>
         )}
 
-        {sac && (
-        <Secao id="treinador" icone="📖" titulo="Treinador de Sacerdote">
+        {daClasse && (
+        <Secao id="treinador" icone="📖" titulo={`Treinador de ${p.classe}`}>
           <div className="space-y-1 text-sm text-texto-suave">
-            {coach.magias.treinadores.map((t) => (
+            {daClasse.treinadores.map((t) => (
               <div key={t.nome}>
                 🧙 <strong className="text-texto">{t.nome}</strong> · {t.zona}
                 {t.local ? ` · ${t.local}` : ''} · <span className="text-alianca-300">{formatarCoords(t.coords)}</span>
@@ -118,7 +129,7 @@ export function TelaCoach() {
                       {m.essencial && '⭐ '}
                       {m.nomePt}
                       {m.grau ? <span className="text-texto-suave"> ({m.grau})</span> : null}
-                      {m.naoTreinador && <span className="ml-1 text-xs text-texto-suave">· talento</span>}
+                      {m.naoTreinador && <span className="ml-1 text-xs text-texto-suave">· {m.comoAprende ?? 'talento'}</span>}
                       {!m.verificado && <span title="Não verificado"> ⚠️</span>}
                     </td>
                     <td className="text-right text-texto-suave">{m.custoCobre !== null ? formatarCobre(m.custoCobre) : (m.custo ?? '⚠️')}</td>

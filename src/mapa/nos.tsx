@@ -3,7 +3,7 @@ import { Handle, Position, type NodeProps, type Node } from '@xyflow/react';
 import { AnimatePresence } from 'framer-motion';
 import type { StatusQuest } from '../../shared/types';
 import { NODE_H, NODE_W, type DadosNoCadeia, type DadosNoQuest, type DadosNoRegiao, type DadosNoZona } from '../logica/layoutMapa';
-import { corDoNivel, dificuldade, ehSacerdote, ICONE_TIPO, infoDificuldade, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
+import { corDoNivel, dificuldade, ehSacerdote, ICONE_TIPO, infoDificuldade, NOME_CLASSE, NOME_TIPO, resumoRecompensa, STATUS_INFO, statusDe } from '../logica/quests';
 import { useLoja, usePersonagem } from '../store';
 import { CartaoQuest } from './CartaoQuest';
 
@@ -104,9 +104,9 @@ export const NoQuest = memo(function NoQuest({ data }: NodeProps<Node<DadosNoQue
               💰 {encurtarDinheiro(quest.recompensas.dinheiro)}
             </Chip>
           )}
-          {quest.classe === 'sacerdote' && (
-            <Chip cor="text-texto" titulo="Quest de Sacerdote">
-              ✨ Sacerdote
+          {quest.classe && (
+            <Chip cor="text-texto" titulo={`Quest de ${NOME_CLASSE[quest.classe] ?? quest.classe}`}>
+              ✨ {NOME_CLASSE[quest.classe] ?? quest.classe}
             </Chip>
           )}
           {!quest.verificado && (

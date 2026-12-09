@@ -1,0 +1,180 @@
+[
+  {
+    "id": "q3105",
+    "wowheadId": 3105,
+    "nomePt": "Carta maculada",
+    "nomeEn": "Tainted Letter",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "floresta-de-elwynn",
+    "cadeia": "floresta-de-elwynn-bruxo",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": "humano",
+    "quemDa": {
+      "nome": "Major Belmonte",
+      "nomeEn": "Marshal McBride",
+      "zona": "Floresta de Elwynn",
+      "coords": [
+        48.8,
+        41.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Drusilla La Salle",
+      "nomeEn": "Drusilla La Salle",
+      "zona": "Floresta de Elwynn",
+      "local": "perto da Abadia de Vila Norte",
+      "coords": [
+        49.8,
+        42.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leia a Carta Maculada e fale com Drusilla La Salle perto da Abadia de Vila Norte.",
+    "oQueFazer": "Pegue com Major Belmonte, Floresta de Elwynn (48,41). Leia a Carta Maculada e fale com Drusilla La Salle perto da Abadia de Vila Norte. Entregue para Drusilla La Salle, perto da Abadia de Vila Norte (49,42).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Primeira missão do Bruxo humano: a carta já vem na bolsa.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3105",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3105",
+      "https://www.wowhead.com/classic/quest=3105",
+      "https://www.wowhead.com/classic/pt/npc=197",
+      "https://www.wowhead.com/classic/pt/npc=459"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leia a Carta Maculada e fale com Drusilla La Salle perto da Abadia de Vila Norte."
+  },
+  {
+    "id": "q1598",
+    "wowheadId": 1598,
+    "nomePt": "Ladrão que rouba ladrão...",
+    "nomeEn": "The Stolen Tome",
+    "nivel": 4,
+    "nivelMin": 1,
+    "zona": "floresta-de-elwynn",
+    "cadeia": "floresta-de-elwynn-bruxo",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": "humano",
+    "quemDa": {
+      "nome": "Drusilla La Salle",
+      "nomeEn": "Drusilla La Salle",
+      "zona": "Floresta de Elwynn",
+      "local": "perto da Abadia de Vila Norte",
+      "coords": [
+        49.8,
+        42.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Drusilla La Salle",
+      "nomeEn": "Drusilla La Salle",
+      "zona": "Floresta de Elwynn",
+      "local": "perto da Abadia de Vila Norte",
+      "coords": [
+        49.8,
+        42.6
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Tome Poderes do Caos para Drusilla La Salle.",
+    "oQueFazer": "Pegue e entregue com Drusilla La Salle, perto da Abadia de Vila Norte (49,42). Tome Poderes do Caos para Drusilla La Salle.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Recompensa: aprende Evocar Diabrete (seu primeiro demônio).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1598",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1598",
+      "https://www.wowhead.com/classic/quest=1598",
+      "https://www.wowhead.com/classic/pt/npc=459",
+      "https://www.wowhead.com/classic/pt/spell=688"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Tome Poderes do Caos para Drusilla La Salle. Requirements: - Poderes do Caos"
+  },
+  {
+    "id": "q1685",
+    "wowheadId": 1685,
+    "nomePt": "Convocação de Gakin",
+    "nomeEn": "Gakin's Summons",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "floresta-de-elwynn",
+    "cadeia": "floresta-de-elwynn-bruxo",
+    "ordem": 3,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Rêmulo Marcos",
+      "nomeEn": "Remen Marcot",
+      "zona": "Floresta de Elwynn",
+      "coords": [
+        44.4,
+        66.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1688"
+    ],
+    "xp": null,
+    "objetivo": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo.",
+    "oQueFazer": "Pegue com Rêmulo Marcos, Floresta de Elwynn (44,66). Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo. Entregue para Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Começo do Emissário do Caos (Voidwalker). Se pegar O Cordeiro Imolado em Altaforja, não precisa desta.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1685",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1685",
+      "https://www.wowhead.com/classic/quest=1685",
+      "https://www.wowhead.com/classic/pt/npc=6121",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo."
+  }
+]

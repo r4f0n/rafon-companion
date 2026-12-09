@@ -108,7 +108,8 @@ export function montarDias(lt: LinhaDoTempo, dados: DadosJogo): DiaLinha[] {
   const dias = [...new Set([...fotos.map((f) => f.dia), ...sessoesPorDia.keys(), ...eventosPorDia.keys()])].sort();
 
   const nomeQuest = new Map(dados.quests.map((q) => [q.id, q.nomePt]));
-  const nomeMagia = new Map((dados.coach?.magias.magias ?? []).filter((m) => m.spellId).map((m) => [m.spellId!, m.nomePt]));
+  const todasMagias = [...(dados.coach?.magias.magias ?? []), ...(dados.coach?.magiasBruxo?.magias ?? [])];
+  const nomeMagia = new Map(todasMagias.filter((m) => m.spellId).map((m) => [m.spellId!, m.nomePt]));
   const zonasVistas = new Set<string>();
   let jaTeveAzul = false;
   let ultimaFoto: FotoDia | null = null;

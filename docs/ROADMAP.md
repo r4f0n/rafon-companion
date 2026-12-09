@@ -42,7 +42,8 @@
   - sem assinatura digital, então aparece o aviso SmartScreen na 1ª vez;
   - o HUD não aparece com o WoW em tela cheia exclusiva.
 - ✅ 08/12/2026 (app 0.8.13): **app do amigo**. O repositório ficou público e o instalador vai nas Releases do GitHub. App novo vira o personagem do jogo (nome, raça, classe); em outra classe o Coach esconde o que é só de Sacerdote; cartão **🚀 Nova versão** no menu atualiza o app pelo GitHub (confere o SHA-256)
-- Próximo (Fase 2 do amigo): Coach de **Bruxo** (magias do treinador, quests de classe dos demônios, talentos e build, "botão certo" e macros), com dados do Wowhead e do jogo dele
+- ✅ 09/12/2026 (app 0.8.14): **Fase 2 do amigo, etapa 1**. Treinador de Bruxo no Coach (152 magias do Wowhead Classic, alerta de magias novas) e as 17 missões de classe dos demônios no mapa (Diabrete do gnomo e do humano, Emissário do Caos, Súcubo e Caçador Vil), com as zonas Floresta de Elwynn, Ventobravo e Sertões só para o Bruxo
+- Próximo (Fase 2, etapas 2 e 3): talentos e build de Bruxo (árvore lida do jogo dele) e, no addon, "botão certo", `/rafon barra` e `/rafon macros` de Bruxo
 
 ## Ligação com o jogo (addon) ✅
 - O addon RafonCompanion 1.1.0 anota:

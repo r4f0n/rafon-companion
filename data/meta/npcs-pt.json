@@ -318,5 +318,40 @@
     "id": 2911,
     "tipo": "npc",
     "nomePt": "Arqueólogo Pançacheia"
+  },
+  "Marshal McBride": {
+    "id": 197,
+    "tipo": "npc",
+    "nomePt": "Major Belmonte"
+  },
+  "Drusilla La Salle": {
+    "id": 459,
+    "tipo": "npc",
+    "nomePt": "Drusilla La Salle"
+  },
+  "Remen Marcot": {
+    "id": 6121,
+    "tipo": "npc",
+    "nomePt": "Rêmulo Marcos"
+  },
+  "Gakin the Darkbinder": {
+    "id": 6122,
+    "tipo": "npc",
+    "nomePt": "Gakin, o Neromante"
+  },
+  "Takar the Seer": {
+    "id": 6244,
+    "tipo": "npc",
+    "nomePt": "Takar, o Vidente"
+  },
+  "Strahad Farsan": {
+    "id": 6251,
+    "tipo": "npc",
+    "nomePt": "Strahad Farsan"
+  },
+  "Krom Stoutarm": {
+    "id": 6294,
+    "tipo": "npc",
+    "nomePt": "Krom Braçoforte"
   }
 }

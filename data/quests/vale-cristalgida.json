@@ -821,5 +821,123 @@
       "se q287 exige esta quest como pré-requisito"
     ],
     "objetivoOficial": "Entregue o relatório de Grolin para Senir Barbabranca em Kharanos."
+  },
+  {
+    "id": "q3115",
+    "wowheadId": 3115,
+    "nomePt": "Memorando Maculado",
+    "nomeEn": "Tainted Memorandum",
+    "nivel": 1,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-bruxo",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": "gnomo",
+    "quemDa": {
+      "nome": "Sten Braçoforte",
+      "nomeEn": "Sten Stoutarm",
+      "zona": "Dun Morogh",
+      "local": "Vale Cristalgida",
+      "coords": [
+        29.8,
+        71.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Alamar Carranca",
+      "nomeEn": "Alamar Grimm",
+      "zona": "Dun Morogh",
+      "local": "Sidermar, Vale Cristalgida",
+      "coords": [
+        28.6,
+        66.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leia o Memorando Maculado e fale com Alamar Carranca em Sidermar, no alto do Vale Cristálgida.",
+    "oQueFazer": "Pegue com Sten Braçoforte, Vale Cristalgida (29,71). Leia o Memorando Maculado e fale com Alamar Carranca em Sidermar, no alto do Vale Cristálgida. Entregue para Alamar Carranca, Sidermar, Vale Cristalgida (28,66).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Primeira missão do Bruxo gnomo: o memorando já vem na bolsa.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=3115",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/3115",
+      "https://www.wowhead.com/classic/quest=3115",
+      "https://www.wowhead.com/classic/pt/npc=658",
+      "https://www.wowhead.com/classic/pt/npc=460"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leia o Memorando Maculado e fale com Alamar Carranca em Sidermar, no alto do Vale Cristálgida."
+  },
+  {
+    "id": "q1599",
+    "wowheadId": 1599,
+    "nomePt": "Primeiros passos",
+    "nomeEn": "Beginnings",
+    "nivel": 4,
+    "nivelMin": 1,
+    "zona": "vale-cristalgida",
+    "cadeia": "vale-cristalgida-bruxo",
+    "ordem": 2,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": "gnomo",
+    "quemDa": {
+      "nome": "Alamar Carranca",
+      "nomeEn": "Alamar Grimm",
+      "zona": "Dun Morogh",
+      "local": "Sidermar, Vale Cristalgida",
+      "coords": [
+        28.6,
+        66.2
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Alamar Carranca",
+      "nomeEn": "Alamar Grimm",
+      "zona": "Dun Morogh",
+      "local": "Sidermar, Vale Cristalgida",
+      "coords": [
+        28.6,
+        66.2
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Leve 3 Patuás de Penas para Alamar Carranca em Sidermar.",
+    "oQueFazer": "Pegue e entregue com Alamar Carranca, Sidermar, Vale Cristalgida (28,66). Leve 3 Patuás de Penas para Alamar Carranca em Sidermar.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Recompensa: aprende Evocar Diabrete (seu primeiro demônio).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1599",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1599",
+      "https://www.wowhead.com/classic/quest=1599",
+      "https://www.wowhead.com/classic/pt/npc=460",
+      "https://www.wowhead.com/classic/pt/spell=688"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Leve 3 Patuás de Penas para Alamar Carranca em Sidermar."
   }
 ]

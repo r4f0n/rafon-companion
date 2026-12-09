@@ -81,5 +81,6 @@ function carregarDadosCoach(pastaMeta: string): DadosCoach | null {
     magias: lerJson<DadosMagias>(arquivos.magias),
     talentos: lerJson<DadosTalentos>(arquivos.talentos),
     guia: lerJson<GuiaRegiao>(arquivos.guia),
+    magiasBruxo: fs.existsSync(path.join(pastaMeta, 'bruxo-magias.json')) ? lerJson<DadosMagias>(path.join(pastaMeta, 'bruxo-magias.json')) : null,
   };
 }

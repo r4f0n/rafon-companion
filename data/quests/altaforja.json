@@ -357,5 +357,250 @@
     "dica": "Rende muito XP para o nível. Só para anões e gnomos.",
     "cuidado": "O grifo só leva você a cidades onde você já falou com o mestre de grifos. Fale com o Thorgrum em Thelsamar antes.",
     "objetivoOficial": "Compre um voo de grifo para Thelsamar do mestre de grifos Grif Trovino. Chegando lá, entregue as Picaretas Honorárias para Brock Buscapedra."
+  },
+  {
+    "id": "q1715",
+    "wowheadId": 1715,
+    "nomePt": "O Cordeiro Imolado",
+    "nomeEn": "The Slaughtered Lamb",
+    "nivel": 10,
+    "nivelMin": 10,
+    "zona": "altaforja",
+    "cadeia": "altaforja-bruxo",
+    "ordem": 1,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Iago Chavenegra",
+      "nomeEn": "Lago Blackwrench",
+      "zona": "Altaforja",
+      "coords": [
+        46.8,
+        10.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1688"
+    ],
+    "xp": null,
+    "objetivo": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo.",
+    "oQueFazer": "Pegue com Iago Chavenegra, Altaforja (46,10). Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo. Entregue para Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Começo do Emissário do Caos (Voidwalker) para quem está em Altaforja. É a mesma conversa de Convocação de Gakin: basta uma das duas.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1715",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1715",
+      "https://www.wowhead.com/classic/quest=1715",
+      "https://www.wowhead.com/classic/pt/npc=6120",
+      "https://www.wowhead.com/forever/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "qual das duas o jogo oferece para cada raça"
+    ],
+    "objetivoOficial": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo."
+  },
+  {
+    "id": "q1717",
+    "wowheadId": 1717,
+    "nomePt": "Convocação de Gakin",
+    "nomeEn": "Gakin's Summons",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "altaforja",
+    "cadeia": "altaforja-bruxo",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Iago Chavenegra",
+      "nomeEn": "Lago Blackwrench",
+      "zona": "Altaforja",
+      "coords": [
+        46.8,
+        10.6
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [],
+    "proximas": [
+      "q1716"
+    ],
+    "xp": null,
+    "objetivo": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo.",
+    "oQueFazer": "Pegue com Iago Chavenegra, Altaforja (46,10). Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo. Entregue para Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Começo da Súcubo, no nível 20.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1717",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1717",
+      "https://www.wowhead.com/classic/quest=1717",
+      "https://www.wowhead.com/classic/pt/npc=6120",
+      "https://www.wowhead.com/forever/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Apresente-se a Gakin, o Neromante, no Distrito dos Magos de Ventobravo."
+  },
+  {
+    "id": "q1802",
+    "wowheadId": 1802,
+    "nomePt": "Tomo do Conluio",
+    "nomeEn": "Tome of the Cabal",
+    "nivel": 30,
+    "nivelMin": 30,
+    "zona": "altaforja",
+    "cadeia": "altaforja-bruxo",
+    "ordem": 3,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Krom Braçoforte",
+      "nomeEn": "Krom Stoutarm",
+      "zona": "Altaforja",
+      "coords": [
+        74.2,
+        9.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Krom Braçoforte",
+      "nomeEn": "Krom Stoutarm",
+      "zona": "Altaforja",
+      "coords": [
+        74.2,
+        9.8
+      ]
+    },
+    "preRequisitos": [
+      "q1758"
+    ],
+    "proximas": [
+      "q1804"
+    ],
+    "xp": null,
+    "objetivo": "Recupere o Tomo Mofado e o Manuscrito Rasgado para Krom Braçoforte em Altaforja.",
+    "oQueFazer": "Pegue e entregue com Krom Braçoforte, Altaforja (74,9). Recupere o Tomo Mofado e o Manuscrito Rasgado para Krom Braçoforte em Altaforja.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 3 de 5.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1802",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1802",
+      "https://www.wowhead.com/classic/quest=1802",
+      "https://www.wowhead.com/classic/pt/npc=6294"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "onde ficam o Tomo Mofado e o Manuscrito Rasgado (coordenadas)"
+    ],
+    "objetivoOficial": "Recupere o Tomo Mofado e o Manuscrito Rasgado para Krom Braçoforte em Altaforja."
+  },
+  {
+    "id": "q1804",
+    "wowheadId": 1804,
+    "nomePt": "Tomo do Conluio",
+    "nomeEn": "Tome of the Cabal",
+    "nivel": 30,
+    "nivelMin": 30,
+    "zona": "altaforja",
+    "cadeia": "altaforja-bruxo",
+    "ordem": 4,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Krom Braçoforte",
+      "nomeEn": "Krom Stoutarm",
+      "zona": "Altaforja",
+      "coords": [
+        74.2,
+        9.8
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Strahad Farsan",
+      "nomeEn": "Strahad Farsan",
+      "zona": "Sertões",
+      "local": "Vila Catraca",
+      "coords": [
+        62.6,
+        35.4
+      ]
+    },
+    "preRequisitos": [
+      "q1802"
+    ],
+    "proximas": [
+      "q1795"
+    ],
+    "xp": null,
+    "objetivo": "Leve o Tomo Reformado e 3 Bastões de Canalização para Strahad Farsan na Vila Catraca.",
+    "oQueFazer": "Pegue com Krom Braçoforte, Altaforja (74,9). Leve o Tomo Reformado e 3 Bastões de Canalização para Strahad Farsan na Vila Catraca. Entregue para Strahad Farsan, Vila Catraca (62,35).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 4 de 5.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1804",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1804",
+      "https://www.wowhead.com/classic/quest=1804",
+      "https://www.wowhead.com/classic/pt/npc=6294",
+      "https://www.wowhead.com/classic/pt/npc=6251"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "onde conseguir os Bastões de Canalização (coordenadas)"
+    ],
+    "objetivoOficial": "Leve o Tomo Reformado e 3 Bastões de Canalização para Strahad Farsan na Vila Catraca."
   }
 ]

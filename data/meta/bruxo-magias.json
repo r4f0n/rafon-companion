@@ -1,0 +1,2380 @@
+{
+  "versaoJogo": "Classic Era",
+  "treinadores": [
+    {
+      "nome": "Cardossangue, Cravespinho e Alexander Caldeira",
+      "zona": "Altaforja",
+      "coords": [
+        50.4,
+        6.6
+      ]
+    },
+    {
+      "nome": "Joyce Lopes, Úrsula Deline e Sandahl",
+      "zona": "Ventobravo",
+      "coords": [
+        39.6,
+        84.9
+      ]
+    },
+    {
+      "nome": "Alamar Carranca",
+      "zona": "Dun Morogh",
+      "coords": [
+        28.6,
+        66.2
+      ]
+    },
+    {
+      "nome": "Gimrizz Umbrenagem",
+      "zona": "Dun Morogh",
+      "coords": [
+        47.2,
+        53.6
+      ]
+    },
+    {
+      "nome": "Drusilla La Salle",
+      "zona": "Floresta de Elwynn",
+      "coords": [
+        49.8,
+        42.6
+      ]
+    },
+    {
+      "nome": "Wagner Nascimento",
+      "zona": "Floresta de Elwynn",
+      "coords": [
+        44.4,
+        66
+      ]
+    }
+  ],
+  "magias": [
+    {
+      "nivel": 1,
+      "nomePt": "Evocar Diabrete",
+      "nomeEn": "Summon Imp",
+      "grau": null,
+      "custo": "missão",
+      "custoCobre": null,
+      "spellId": 688,
+      "descricao": "Seu primeiro demônio: o Diabrete ataca de longe com fogo.",
+      "essencial": true,
+      "naoTreinador": true,
+      "comoAprende": "missão de classe (Primeiros passos ou Ladrão que rouba ladrão...)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=688"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 1,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 10,
+      "spellId": 348,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=348"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 1,
+      "nomePt": "Pele de Demônio",
+      "nomeEn": "Demon Skin",
+      "grau": 1,
+      "custo": "grátis",
+      "custoCobre": null,
+      "spellId": 687,
+      "descricao": "Armadura e vida ao longo do tempo. Mantenha sempre ligada.",
+      "essencial": true,
+      "naoTreinador": true,
+      "comoAprende": "já começa sabendo",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=687"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 1,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 1,
+      "custo": "grátis",
+      "custoCobre": null,
+      "spellId": 686,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "naoTreinador": true,
+      "comoAprende": "já começa sabendo",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=686"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 4,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 100,
+      "spellId": 172,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=172"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 4,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 100,
+      "spellId": 702,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=702"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 6,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 100,
+      "spellId": 1454,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1454"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 6,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 100,
+      "spellId": 695,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=695"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 8,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 200,
+      "spellId": 980,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=980"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 8,
+      "nomePt": "Medo",
+      "nomeEn": "Fear",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 200,
+      "spellId": 5782,
+      "descricao": "O alvo foge com medo por alguns segundos. Dano pode quebrar.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5782"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Criar Pedra de Vida (Menor)",
+      "nomeEn": "Create Healthstone (Minor)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 300,
+      "spellId": 6201,
+      "descricao": "Cria uma Pedra de Vida: cura na hora quando você usar. Gasta 1 Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6201"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Drenar Alma",
+      "nomeEn": "Drain Soul",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 300,
+      "spellId": 1120,
+      "descricao": "Use no fim da luta: se o alvo morrer, você ganha um Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1120"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Evocar Emissário do Caos",
+      "nomeEn": "Summon Voidwalker",
+      "grau": null,
+      "custo": "missão",
+      "custoCobre": null,
+      "spellId": 697,
+      "descricao": "O Emissário do Caos segura os inimigos para você (o \"tanque\").",
+      "essencial": true,
+      "naoTreinador": true,
+      "comoAprende": "missão de classe (A vinculação, com Gakin)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=697"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 300,
+      "spellId": 707,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=707"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 10,
+      "nomePt": "Pele de Demônio",
+      "nomeEn": "Demon Skin",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 300,
+      "spellId": 696,
+      "descricao": "Armadura e vida ao longo do tempo. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=696"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 600,
+      "spellId": 755,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=755"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 600,
+      "spellId": 1108,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1108"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 12,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 600,
+      "spellId": 705,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=705"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 900,
+      "spellId": 6222,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6222"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 900,
+      "spellId": 689,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=689"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 14,
+      "nomePt": "Maldição da Temeridade",
+      "nomeEn": "Curse of Recklessness",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 900,
+      "spellId": 704,
+      "descricao": "Maldição que tira armadura do alvo (mas ele bate mais forte).",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=704"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 16,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 1200,
+      "spellId": 1455,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1455"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 16,
+      "nomePt": "Fôlego Interminável",
+      "nomeEn": "Unending Breath",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 1200,
+      "spellId": 5697,
+      "descricao": "Respirar embaixo d’água.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5697"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Criar Pedra da Alma (Menor)",
+      "nomeEn": "Create Soulstone (Minor)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 1500,
+      "spellId": 693,
+      "descricao": "Pedra da Alma: deixa alguém voltar à vida depois de morrer.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=693"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 1500,
+      "spellId": 5676,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5676"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 18,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 1500,
+      "spellId": 1014,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1014"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Armadura Demoníaca",
+      "nomeEn": "Demon Armor",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 706,
+      "descricao": "Versão melhor da Pele de Demônio. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=706"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Chuva de Fogo",
+      "nomeEn": "Rain of Fire",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 5740,
+      "descricao": "Chuva de fogo em área.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5740"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Evocar Súcubo",
+      "nomeEn": "Summon Succubus",
+      "grau": null,
+      "custo": "missão",
+      "custoCobre": null,
+      "spellId": 712,
+      "descricao": "A Súcubo bate forte e pode seduzir um inimigo.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "missão de classe (A vinculação, com Gakin)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=712"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 3698,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=3698"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 1094,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1094"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Ritual de Evocação",
+      "nomeEn": "Ritual of Summoning",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 698,
+      "descricao": "Traz um amigo do grupo até você (precisa de mais 2 pessoas).",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=698"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 20,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 2000,
+      "spellId": 1088,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1088"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Criar Pedra de Vida (Inferior)",
+      "nomeEn": "Create Healthstone (Lesser)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 2500,
+      "spellId": 6202,
+      "descricao": "Pedra de Vida maior. Gasta 1 Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6202"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 2500,
+      "spellId": 699,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=699"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 2500,
+      "spellId": 6205,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6205"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 22,
+      "nomePt": "Olho de Kilrogg",
+      "nomeEn": "Eye of Kilrogg",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 2500,
+      "spellId": 126,
+      "descricao": "Evoca um olho para espiar de longe.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=126"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 3000,
+      "spellId": 6223,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6223"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Detectar Demônios",
+      "nomeEn": "Sense Demons",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 3000,
+      "spellId": 5500,
+      "descricao": "Mostra demônios próximos no minimapa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5500"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Drenar Alma",
+      "nomeEn": "Drain Soul",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 3000,
+      "spellId": 8288,
+      "descricao": "Use no fim da luta: se o alvo morrer, você ganha um Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8288"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Drenar Mana",
+      "nomeEn": "Drain Mana",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 3000,
+      "spellId": 5138,
+      "descricao": "Rouba mana do alvo para você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5138"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 24,
+      "nomePt": "Sombra Ardente",
+      "nomeEn": "Shadowburn",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 150,
+      "spellId": 18867,
+      "descricao": "Golpe de sombra instantâneo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18867"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 4000,
+      "spellId": 1456,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1456"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Detectar Invisibilidade Inferior",
+      "nomeEn": "Detect Lesser Invisibility",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 4000,
+      "spellId": 132,
+      "descricao": "Deixa um aliado ver inimigos invisíveis.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=132"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 4000,
+      "spellId": 17919,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17919"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 26,
+      "nomePt": "Maldição de Línguas",
+      "nomeEn": "Curse of Tongues",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 4000,
+      "spellId": 1714,
+      "descricao": "Maldição que deixa os feitiços do alvo mais lentos.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1714"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Banir",
+      "nomeEn": "Banish",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 710,
+      "descricao": "Prende um demônio ou elemental, que fica sem agir e sem levar dano.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=710"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Criar Pedra de Fogo (Inferior)",
+      "nomeEn": "Create Firestone (Lesser)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 6366,
+      "descricao": "Pedra de Fogo para a mão secundária: soma dano de fogo à arma.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6366"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 3699,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=3699"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 6217,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6217"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Maldição da Temeridade",
+      "nomeEn": "Curse of Recklessness",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 7658,
+      "descricao": "Maldição que tira armadura do alvo (mas ele bate mais forte).",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7658"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 28,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 5000,
+      "spellId": 1106,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1106"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Armadura Demoníaca",
+      "nomeEn": "Demon Armor",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 1086,
+      "descricao": "Versão melhor da Pele de Demônio. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1086"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Criar Pedra da Alma (Inferior)",
+      "nomeEn": "Create Soulstone (Lesser)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 20752,
+      "descricao": "Pedra da Alma melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=20752"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 709,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=709"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Evocar Caçador Vil",
+      "nomeEn": "Summon Felhunter",
+      "grau": null,
+      "custo": "missão",
+      "custoCobre": null,
+      "spellId": 691,
+      "descricao": "O Caçador Vil corta magias do inimigo. Ótimo contra lançadores.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "missão de classe (A vinculação, com Strahad Farsan)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=691"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Fogo do Inferno",
+      "nomeEn": "Hellfire",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 1949,
+      "descricao": "Fogo em volta de você: queima os inimigos e você também.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1949"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 2941,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2941"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 30,
+      "nomePt": "Subjugar Demônio",
+      "nomeEn": "Subjugate Demon",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 6000,
+      "spellId": 1098,
+      "descricao": "Controla um demônio inimigo por um tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1098"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 32,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 7000,
+      "spellId": 7646,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7646"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 32,
+      "nomePt": "Maldição dos Elementos",
+      "nomeEn": "Curse of the Elements",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 7000,
+      "spellId": 1490,
+      "descricao": "Maldição que aumenta o dano de fogo, gelo, arcano e sombra no alvo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=1490"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 32,
+      "nomePt": "Medo",
+      "nomeEn": "Fear",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 7000,
+      "spellId": 6213,
+      "descricao": "O alvo foge com medo por alguns segundos. Dano pode quebrar.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6213"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 32,
+      "nomePt": "Proteção contra Sombra",
+      "nomeEn": "Shadow Ward",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 7000,
+      "spellId": 6229,
+      "descricao": "Escudo que absorve dano de sombra.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6229"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 32,
+      "nomePt": "Sombra Ardente",
+      "nomeEn": "Shadowburn",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 350,
+      "spellId": 18868,
+      "descricao": "Golpe de sombra instantâneo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18868"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 34,
+      "nomePt": "Chuva de Fogo",
+      "nomeEn": "Rain of Fire",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 8000,
+      "spellId": 6219,
+      "descricao": "Chuva de fogo em área.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6219"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 34,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 8000,
+      "spellId": 7648,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7648"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 34,
+      "nomePt": "Criar Pedra de Vida",
+      "nomeEn": "Create Healthstone",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 8000,
+      "spellId": 5699,
+      "descricao": "Pedra de Vida maior. Gasta 1 Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5699"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 34,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 8000,
+      "spellId": 17920,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17920"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 34,
+      "nomePt": "Drenar Mana",
+      "nomeEn": "Drain Mana",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 8000,
+      "spellId": 6226,
+      "descricao": "Rouba mana do alvo para você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6226"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 36,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 9000,
+      "spellId": 11687,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11687"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 36,
+      "nomePt": "Criar Pedra de Fogo",
+      "nomeEn": "Create Firestone",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 9000,
+      "spellId": 17951,
+      "descricao": "Pedra de Fogo melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17951"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 36,
+      "nomePt": "Criar Pedra Mágica",
+      "nomeEn": "Create Spellstone",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 9000,
+      "spellId": 2362,
+      "descricao": "Pedra Mágica para a mão secundária: absorve dano mágico.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2362"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 36,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 9000,
+      "spellId": 3700,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=3700"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 36,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 9000,
+      "spellId": 7641,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7641"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 38,
+      "nomePt": "Detectar Invisibilidade",
+      "nomeEn": "Detect Invisibility",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 10000,
+      "spellId": 2970,
+      "descricao": "Deixa um aliado ver inimigos invisíveis.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=2970"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 38,
+      "nomePt": "Drenar Alma",
+      "nomeEn": "Drain Soul",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 10000,
+      "spellId": 8289,
+      "descricao": "Use no fim da luta: se o alvo morrer, você ganha um Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=8289"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 38,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 10000,
+      "spellId": 7651,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7651"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 38,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 10000,
+      "spellId": 11711,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11711"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 38,
+      "nomePt": "Sifão de Vida",
+      "nomeEn": "Siphon Life",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 500,
+      "spellId": 18879,
+      "descricao": "Rouba vida ao longo do tempo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18879"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 40,
+      "nomePt": "Armadura Demoníaca",
+      "nomeEn": "Demon Armor",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 11733,
+      "descricao": "Versão melhor da Pele de Demônio. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11733"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 40,
+      "nomePt": "Criar Pedra da Alma",
+      "nomeEn": "Create Soulstone",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 20755,
+      "descricao": "Pedra da Alma melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=20755"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 40,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 11665,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11665"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 40,
+      "nomePt": "Sombra Ardente",
+      "nomeEn": "Shadowburn",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 550,
+      "spellId": 18869,
+      "descricao": "Golpe de sombra instantâneo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18869"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 40,
+      "nomePt": "Uivo do Terror",
+      "nomeEn": "Howl of Terror",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 5484,
+      "descricao": "Faz inimigos perto de você fugirem com medo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=5484"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 17921,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17921"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Espiral da Morte",
+      "nomeEn": "Death Coil",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 6789,
+      "descricao": "Assusta o alvo e cura você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6789"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Fogo do Inferno",
+      "nomeEn": "Hellfire",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 11683,
+      "descricao": "Fogo em volta de você: queima os inimigos e você também.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11683"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 11707,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11707"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Maldição da Temeridade",
+      "nomeEn": "Curse of Recklessness",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 7659,
+      "descricao": "Maldição que tira armadura do alvo (mas ele bate mais forte).",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=7659"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 42,
+      "nomePt": "Proteção contra Sombra",
+      "nomeEn": "Shadow Ward",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 11000,
+      "spellId": 11739,
+      "descricao": "Escudo que absorve dano de sombra.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11739"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 11671,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11671"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Drenar Mana",
+      "nomeEn": "Drain Mana",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 11703,
+      "descricao": "Rouba mana do alvo para você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11703"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 11693,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11693"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Maldição da Sombra",
+      "nomeEn": "Curse of Shadow",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 17862,
+      "descricao": "Maldição que aumenta o dano de sombra e arcano no alvo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17862"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 7,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 11659,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11659"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 44,
+      "nomePt": "Subjugar Demônio",
+      "nomeEn": "Subjugate Demon",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 12000,
+      "spellId": 11725,
+      "descricao": "Controla um demônio inimigo por um tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11725"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Chuva de Fogo",
+      "nomeEn": "Rain of Fire",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 11677,
+      "descricao": "Chuva de fogo em área.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11677"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 11688,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11688"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Criar Pedra de Fogo (Maior)",
+      "nomeEn": "Create Firestone (Greater)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 17952,
+      "descricao": "Pedra de Fogo melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17952"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Criar Pedra de Vida (Maior)",
+      "nomeEn": "Create Healthstone (Greater)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 11729,
+      "descricao": "Pedra de Vida maior. Gasta 1 Fragmento de Alma.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11729"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 11699,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11699"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 46,
+      "nomePt": "Maldição dos Elementos",
+      "nomeEn": "Curse of the Elements",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 13000,
+      "spellId": 11721,
+      "descricao": "Maldição que aumenta o dano de fogo, gelo, arcano e sombra no alvo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11721"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Banir",
+      "nomeEn": "Banish",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 14000,
+      "spellId": 18647,
+      "descricao": "Prende um demônio ou elemental, que fica sem agir e sem levar dano.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18647"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Conflagrar",
+      "nomeEn": "Conflagrate",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 700,
+      "spellId": 18930,
+      "descricao": "Explode a Imolação no alvo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18930"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Criar Pedra Mágica (Maior)",
+      "nomeEn": "Create Spellstone (Greater)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 14000,
+      "spellId": 17727,
+      "descricao": "Pedra Mágica melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17727"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Fogo d'Alma",
+      "nomeEn": "Soul Fire",
+      "grau": 1,
+      "custo": null,
+      "custoCobre": 14000,
+      "spellId": 6353,
+      "descricao": "Golpe de fogo muito forte, mas demora para lançar.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6353"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 14000,
+      "spellId": 11712,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11712"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Sifão de Vida",
+      "nomeEn": "Siphon Life",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 700,
+      "spellId": 18880,
+      "descricao": "Rouba vida ao longo do tempo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18880"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 48,
+      "nomePt": "Sombra Ardente",
+      "nomeEn": "Shadowburn",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 700,
+      "spellId": 18870,
+      "descricao": "Golpe de sombra instantâneo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18870"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Armadura Demoníaca",
+      "nomeEn": "Demon Armor",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 11734,
+      "descricao": "Versão melhor da Pele de Demônio. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11734"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Criar Pedra da Alma (Maior)",
+      "nomeEn": "Create Soulstone (Greater)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 20756,
+      "descricao": "Pedra da Alma melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=20756"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Detectar Invisibilidade Maior",
+      "nomeEn": "Detect Greater Invisibility",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 11743,
+      "descricao": "Deixa um aliado ver inimigos invisíveis.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11743"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 17922,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17922"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Espiral da Morte",
+      "nomeEn": "Death Coil",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 17925,
+      "descricao": "Assusta o alvo e cura você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17925"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 11667,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11667"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Maldição de Línguas",
+      "nomeEn": "Curse of Tongues",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 15000,
+      "spellId": 11719,
+      "descricao": "Maldição que deixa os feitiços do alvo mais lentos.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11719"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 50,
+      "nomePt": "Pacto Sombrio",
+      "nomeEn": "Dark Pact",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 750,
+      "spellId": 18937,
+      "descricao": "Tira mana do seu demônio para você. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18937"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 52,
+      "nomePt": "Drenar Alma",
+      "nomeEn": "Drain Soul",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 18000,
+      "spellId": 11675,
+      "descricao": "Use no fim da luta: se o alvo morrer, você ganha um Fragmento de Alma.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11675"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 52,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 18000,
+      "spellId": 11694,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11694"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 52,
+      "nomePt": "Maldição da Fraqueza",
+      "nomeEn": "Curse of Weakness",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 18000,
+      "spellId": 11708,
+      "descricao": "Maldição que reduz o dano que o alvo causa.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11708"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 52,
+      "nomePt": "Proteção contra Sombra",
+      "nomeEn": "Shadow Ward",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 18000,
+      "spellId": 11740,
+      "descricao": "Escudo que absorve dano de sombra.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11740"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 52,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 8,
+      "custo": null,
+      "custoCobre": 18000,
+      "spellId": 11660,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11660"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Conflagrar",
+      "nomeEn": "Conflagrate",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 1000,
+      "spellId": 18931,
+      "descricao": "Explode a Imolação no alvo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18931"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Corrupção",
+      "nomeEn": "Corruption",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 20000,
+      "spellId": 11672,
+      "descricao": "Dano de sombra ao longo do tempo. Lance e passe para o próximo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11672"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Drenar Mana",
+      "nomeEn": "Drain Mana",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 20000,
+      "spellId": 11704,
+      "descricao": "Rouba mana do alvo para você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11704"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Drenar Vida",
+      "nomeEn": "Drain Life",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 20000,
+      "spellId": 11700,
+      "descricao": "Rouba vida do alvo para você enquanto canaliza.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11700"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Fogo do Inferno",
+      "nomeEn": "Hellfire",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 20000,
+      "spellId": 11684,
+      "descricao": "Fogo em volta de você: queima os inimigos e você também.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11684"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 54,
+      "nomePt": "Uivo do Terror",
+      "nomeEn": "Howl of Terror",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 20000,
+      "spellId": 17928,
+      "descricao": "Faz inimigos perto de você fugirem com medo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17928"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Conversão de Vida",
+      "nomeEn": "Life Tap",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 11689,
+      "descricao": "Troca vida por mana. Recupere a vida com Drenar Vida ou comendo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11689"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Criar Pedra de Fogo (Elevada)",
+      "nomeEn": "Create Firestone (Major)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 17953,
+      "descricao": "Pedra de Fogo melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17953"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Fogo d'Alma",
+      "nomeEn": "Soul Fire",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 17924,
+      "descricao": "Golpe de fogo muito forte, mas demora para lançar.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17924"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Maldição da Sombra",
+      "nomeEn": "Curse of Shadow",
+      "grau": 2,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 17937,
+      "descricao": "Maldição que aumenta o dano de sombra e arcano no alvo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17937"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Maldição da Temeridade",
+      "nomeEn": "Curse of Recklessness",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 11717,
+      "descricao": "Maldição que tira armadura do alvo (mas ele bate mais forte).",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11717"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Medo",
+      "nomeEn": "Fear",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 22000,
+      "spellId": 6215,
+      "descricao": "O alvo foge com medo por alguns segundos. Dano pode quebrar.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=6215"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 56,
+      "nomePt": "Sombra Ardente",
+      "nomeEn": "Shadowburn",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 1100,
+      "spellId": 18871,
+      "descricao": "Golpe de sombra instantâneo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18871"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Chuva de Fogo",
+      "nomeEn": "Rain of Fire",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 11678,
+      "descricao": "Chuva de fogo em área.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11678"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Criar Pedra de Vida (Elevada)",
+      "nomeEn": "Create Healthstone (Major)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 11730,
+      "descricao": "Pedra de Vida maior. Gasta 1 Fragmento de Alma.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11730"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Dor Lancinante",
+      "nomeEn": "Searing Pain",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 17923,
+      "descricao": "Dano de fogo rápido. Chama muito a atenção do inimigo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17923"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Espiral da Morte",
+      "nomeEn": "Death Coil",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 17926,
+      "descricao": "Assusta o alvo e cura você.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17926"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Maldição da Agonia",
+      "nomeEn": "Curse of Agony",
+      "grau": 6,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 11713,
+      "descricao": "Maldição que causa muito dano de sombra ao longo de 24 s.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11713"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Sifão de Vida",
+      "nomeEn": "Siphon Life",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 1200,
+      "spellId": 18881,
+      "descricao": "Rouba vida ao longo do tempo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18881"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 58,
+      "nomePt": "Subjugar Demônio",
+      "nomeEn": "Subjugate Demon",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 24000,
+      "spellId": 11726,
+      "descricao": "Controla um demônio inimigo por um tempo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11726"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Armadura Demoníaca",
+      "nomeEn": "Demon Armor",
+      "grau": 5,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 11735,
+      "descricao": "Versão melhor da Pele de Demônio. Mantenha sempre ligada.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11735"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Conflagrar",
+      "nomeEn": "Conflagrate",
+      "grau": 4,
+      "custo": null,
+      "custoCobre": 1300,
+      "spellId": 18932,
+      "descricao": "Explode a Imolação no alvo. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18932"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Criar Pedra da Alma (Elevada)",
+      "nomeEn": "Create Soulstone (Major)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 20757,
+      "descricao": "Pedra da Alma melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=20757"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Criar Pedra Mágica (Elevada)",
+      "nomeEn": "Create Spellstone (Major)",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 17728,
+      "descricao": "Pedra Mágica melhor.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=17728"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Funil de Vida",
+      "nomeEn": "Health Funnel",
+      "grau": 7,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 11695,
+      "descricao": "Passa sua vida para o seu demônio.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11695"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Imolação",
+      "nomeEn": "Immolate",
+      "grau": 7,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 11668,
+      "descricao": "Queima o alvo na hora e mais um pouco ao longo do tempo.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11668"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Maldição da Ruína",
+      "nomeEn": "Curse of Doom",
+      "grau": null,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 603,
+      "descricao": "Maldição que causa um dano enorme depois de 1 minuto.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=603"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Maldição dos Elementos",
+      "nomeEn": "Curse of the Elements",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 11722,
+      "descricao": "Maldição que aumenta o dano de fogo, gelo, arcano e sombra no alvo.",
+      "essencial": false,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11722"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Pacto Sombrio",
+      "nomeEn": "Dark Pact",
+      "grau": 3,
+      "custo": null,
+      "custoCobre": 1300,
+      "spellId": 18938,
+      "descricao": "Tira mana do seu demônio para você. Só se você tiver o talento.",
+      "essencial": false,
+      "naoTreinador": true,
+      "comoAprende": "só com o talento (o grau novo é no treinador)",
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=18938"
+      ],
+      "verificado": true
+    },
+    {
+      "nivel": 60,
+      "nomePt": "Seta Sombria",
+      "nomeEn": "Shadow Bolt",
+      "grau": 9,
+      "custo": null,
+      "custoCobre": 26000,
+      "spellId": 11661,
+      "descricao": "Seu ataque principal: seta de sombra de longe.",
+      "essencial": true,
+      "fonte": [
+        "https://www.wowhead.com/classic/pt/spell=11661"
+      ],
+      "verificado": true
+    }
+  ],
+  "fonte": [
+    "https://www.wowhead.com/classic/npc=461#teaches-ability",
+    "https://nether.wowhead.com/classic/pt/tooltip/spell/",
+    "data/meta/servicos-cidades.json (treinadores de Bruxo)"
+  ],
+  "verificado": false,
+  "observacoes": "Lista, nível e custo vêm do treinador de Bruxo de Ventobravo no Wowhead Classic (Demisette Cloyce, npc 461); nomes e textos PT-BR do tooltip oficial do Wowhead PT. No WoW Forever os custos podem ser diferentes. Seta Sombria e Pele de Demônio grau 1 já vêm com o personagem. Os demônios (Diabrete, Emissário do Caos, Súcubo e Caçador Vil) vêm das missões de classe, não do treinador. As magias dos demônios (ex.: Bola de Fogo do Diabrete) são do Treinador de Demônios e não estão aqui. Sombra Ardente, Sifão de Vida, Conflagrar e Pacto Sombrio só aparecem com o talento."
+}

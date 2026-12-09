@@ -165,6 +165,8 @@ export interface MagiaSacerdote {
   essencial: boolean;
   /** true = aprendida por talento ou quest, não no treinador */
   naoTreinador?: boolean;
+  /** Como aprende quando não é no treinador (ex.: "missão de classe"). Sem isso, a tela diz "talento" */
+  comoAprende?: string;
   fonte: string[];
   verificado: boolean;
 }
@@ -295,7 +297,10 @@ export interface ServicosCidades {
 }
 
 export interface DadosCoach {
+  /** Magias do treinador de Sacerdote */
   magias: DadosMagias;
+  /** Magias do treinador de Bruxo (data/meta/bruxo-magias.json), ou null se o arquivo não existir */
+  magiasBruxo: DadosMagias | null;
   talentos: DadosTalentos;
   guia: GuiaRegiao;
 }

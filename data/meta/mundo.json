@@ -66,6 +66,33 @@
       "niveis": [20, 30],
       "ordem": 7,
       "descricao": "Pântano ao sul de Loch Modan, com o Porto de Menethil e o barco para Auberdine."
+    },
+    {
+      "id": "floresta-de-elwynn",
+      "nomePt": "Floresta de Elwynn",
+      "nomeEn": "Elwynn Forest",
+      "regiao": "reinos-do-leste",
+      "niveis": [1, 10],
+      "ordem": 8,
+      "descricao": "Zona inicial dos humanos, com Vila Norte e Vila d'Ouro, ao lado de Ventobravo."
+    },
+    {
+      "id": "ventobravo",
+      "nomePt": "Ventobravo",
+      "nomeEn": "Stormwind City",
+      "regiao": "reinos-do-leste",
+      "niveis": [1, 60],
+      "ordem": 9,
+      "descricao": "Capital dos humanos. O Bruxo treina os demônios com Gakin, no Cordeiro Imolado (Distrito dos Magos)."
+    },
+    {
+      "id": "sertoes",
+      "nomePt": "Sertões",
+      "nomeEn": "The Barrens",
+      "regiao": "kalimdor",
+      "niveis": [10, 25],
+      "ordem": 10,
+      "descricao": "Savana da Horda em Kalimdor, com o porto neutro de Vila Catraca."
     }
   ],
   "cadeias": []

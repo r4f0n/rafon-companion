@@ -36,16 +36,22 @@ const racaDoPersonagem = (p: Personagem) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
 
-/** O Coach (magias, talentos, build, "serve para mim?") ainda só existe para Sacerdote */
-export const ehSacerdote = (p: Personagem) =>
+/** Nome da classe para mostrar, a partir do campo `classe` da quest */
+export const NOME_CLASSE: Record<string, string> = { sacerdote: 'Sacerdote', bruxo: 'Bruxo' };
+
+/** Classe do personagem sem acento e em minúsculas (ex.: "bruxo") */
+export const classeDe = (p: Personagem) =>
   p.classe
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '') === 'sacerdote';
+    .replace(/[̀-ͯ]/g, '');
+
+/** Talentos, build e "serve para mim?" ainda só existem para Sacerdote */
+export const ehSacerdote = (p: Personagem) => classeDe(p) === 'sacerdote';
 
 /** A quest serve para este personagem? (classe e raça) */
 export function questServe(q: Quest, p: Personagem): boolean {
-  if (q.classe && q.classe !== p.classe.toLowerCase()) return false;
+  if (q.classe && q.classe !== classeDe(p)) return false;
   if (q.raca && q.raca !== racaDoPersonagem(p)) return false;
   return true;
 }

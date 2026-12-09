@@ -33,5 +33,11 @@
     "zona": "vale-cristalgida",
     "nomePt": "Quests avulsas do vale",
     "principal": false
+  },
+  {
+    "id": "vale-cristalgida-bruxo",
+    "zona": "vale-cristalgida",
+    "nomePt": "Bruxo: Diabrete (missão de classe)",
+    "principal": false
   }
 ]

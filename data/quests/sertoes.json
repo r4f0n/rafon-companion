@@ -1,0 +1,190 @@
+[
+  {
+    "id": "q1738",
+    "wowheadId": 1738,
+    "nomePt": "Palocórdio",
+    "nomeEn": "Heartswood",
+    "nivel": 20,
+    "nivelMin": 20,
+    "zona": "sertoes",
+    "cadeia": "sertoes-bruxo",
+    "ordem": 1,
+    "tipo": "coletar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Takar, o Vidente",
+      "nomeEn": "Takar the Seer",
+      "zona": "Sertões",
+      "coords": [
+        49.2,
+        57
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Gakin, o Neromante",
+      "nomeEn": "Gakin the Darkbinder",
+      "zona": "Ventobravo",
+      "local": "Distrito dos Magos, no Cordeiro Imolado",
+      "coords": [
+        39,
+        85.8
+      ]
+    },
+    "preRequisitos": [
+      "q1716"
+    ],
+    "proximas": [
+      "q1739"
+    ],
+    "xp": null,
+    "objetivo": "Obtenha o Palocórdio no Vale Gris e leve-o a Gakin, o Neromante, no Distrito dos Magos de Ventobravo.",
+    "oQueFazer": "Pegue com Takar, o Vidente, Sertões (49,57). Obtenha o Palocórdio no Vale Gris e leve-o a Gakin, o Neromante, no Distrito dos Magos de Ventobravo. Entregue para Gakin, o Neromante, Distrito dos Magos, no Cordeiro Imolado (39,85).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "O Palocórdio fica no Vale Gris (Ashenvale).",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1738",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1738",
+      "https://www.wowhead.com/classic/quest=1738",
+      "https://www.wowhead.com/classic/pt/npc=6244",
+      "https://www.wowhead.com/forever/pt/npc=6122",
+      "https://www.wowhead.com/classic/pt/npc=6122"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)",
+      "ligação Devoradora de almas → Palocórdio (o Wowhead mostra em séries separadas)",
+      "onde pegar o Palocórdio (coordenadas)"
+    ],
+    "objetivoOficial": "Obtenha o Palocórdio no Vale Gris e leve-o a Gakin, o Neromante, no Distrito dos Magos de Ventobravo. Requirements: - Palocórdio"
+  },
+  {
+    "id": "q1758",
+    "wowheadId": 1758,
+    "nomePt": "Tomo do Conluio",
+    "nomeEn": "Tome of the Cabal",
+    "nivel": 30,
+    "nivelMin": 30,
+    "zona": "sertoes",
+    "cadeia": "sertoes-bruxo",
+    "ordem": 2,
+    "tipo": "falar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Strahad Farsan",
+      "nomeEn": "Strahad Farsan",
+      "zona": "Sertões",
+      "local": "Vila Catraca",
+      "coords": [
+        62.6,
+        35.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Krom Braçoforte",
+      "nomeEn": "Krom Stoutarm",
+      "zona": "Altaforja",
+      "coords": [
+        74.2,
+        9.8
+      ]
+    },
+    "preRequisitos": [
+      "q1798"
+    ],
+    "proximas": [
+      "q1802"
+    ],
+    "xp": null,
+    "objetivo": "Fale com Krom Braçoforte em Altaforja.",
+    "oQueFazer": "Pegue com Strahad Farsan, Vila Catraca (62,35). Fale com Krom Braçoforte em Altaforja. Entregue para Krom Braçoforte, Altaforja (74,9).",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 2 de 5.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1758",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1758",
+      "https://www.wowhead.com/classic/quest=1758",
+      "https://www.wowhead.com/classic/pt/npc=6251",
+      "https://www.wowhead.com/classic/pt/npc=6294"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Fale com Krom Braçoforte em Altaforja."
+  },
+  {
+    "id": "q1795",
+    "wowheadId": 1795,
+    "nomePt": "A vinculação",
+    "nomeEn": "The Binding",
+    "nivel": 30,
+    "nivelMin": 30,
+    "zona": "sertoes",
+    "cadeia": "sertoes-bruxo",
+    "ordem": 3,
+    "tipo": "usar",
+    "principal": false,
+    "classe": "bruxo",
+    "raca": null,
+    "quemDa": {
+      "nome": "Strahad Farsan",
+      "nomeEn": "Strahad Farsan",
+      "zona": "Sertões",
+      "local": "Vila Catraca",
+      "coords": [
+        62.6,
+        35.4
+      ]
+    },
+    "quemRecebe": {
+      "nome": "Strahad Farsan",
+      "nomeEn": "Strahad Farsan",
+      "zona": "Sertões",
+      "local": "Vila Catraca",
+      "coords": [
+        62.6,
+        35.4
+      ]
+    },
+    "preRequisitos": [
+      "q1804"
+    ],
+    "proximas": [],
+    "xp": null,
+    "objetivo": "Usando the Tomo do Conluio, evoque e subjugue um caçador vil, depois devolva o Tomo do Conluio a Strahad Farsan na Vila Catraca.",
+    "oQueFazer": "Pegue e entregue com Strahad Farsan, Vila Catraca (62,35). Usando the Tomo do Conluio, evoque e subjugue um caçador vil, depois devolva o Tomo do Conluio a Strahad Farsan na Vila Catraca.",
+    "recompensas": {
+      "escolha": false,
+      "itens": []
+    },
+    "dica": "Parte 5 de 5. Recompensa: aprende Evocar Caçador Vil.",
+    "equipamentoUtil": false,
+    "fonte": [
+      "https://www.wowhead.com/classic/pt/quest=1795",
+      "https://nether.wowhead.com/classic/pt/tooltip/quest/1795",
+      "https://www.wowhead.com/classic/quest=1795",
+      "https://www.wowhead.com/classic/pt/npc=6251",
+      "https://www.wowhead.com/classic/pt/spell=691"
+    ],
+    "verificado": true,
+    "naoVerificado": [
+      "XP",
+      "texto dos passos (resumido do objetivo oficial)"
+    ],
+    "objetivoOficial": "Usando the Tomo do Conluio, evoque e subjugue um caçador vil, depois devolva o Tomo do Conluio a Strahad Farsan na Vila Catraca. Requirements: - Caçador Vil Evocado"
+  }
+]

@@ -8,6 +8,7 @@
 | `data/quests/<zona>.json` | Lista de quests da zona (tipo `Quest`) |
 | `data/meta/xp-cata.json` | XP necessário para passar de cada nível ao próximo (1 a 59 iguais ao Classic) |
 | `data/meta/sacerdote-magias.json` | Magias do treinador por nível (`DadosMagias`). Os custos ainda estão `null` (⚠️ não confirmados) |
+| `data/meta/bruxo-magias.json` | Magias do treinador de **Bruxo** (mesmo formato), para o app do amigo. Lista, nível e custo do treinador de Ventobravo no Wowhead Classic (`npc=461`, aba *Teaches*); nome e texto PT-BR do tooltip. Treinadores = pinos "Treinador de Bruxo" do `servicos-cidades.json`. As magias iniciais e os demônios das missões têm `naoTreinador: true` e `comoAprende` ("já começa sabendo", "missão de classe"); as de talento (Sombra Ardente, Sifão de Vida, Conflagrar, Pacto Sombrio) também, para não virarem alerta. Custos do WoW Forever podem ser outros |
 | `data/meta/sacerdote-talentos.json` | Talentos **do WoW Forever** (lidos do jogo pelo addon 1.30: nó `no`, linha, coluna, máximo, o que libera e a descrição que o jogo mostrou), build solo de Sombra ponto a ponto (sugestão, ⚠️ sem guia oficial), build de cura e custo de reset (`DadosTalentos`). Os talentos do Forever **não são os do Classic** (ex.: Especialização em Varinha vai até 2) |
 | `data/meta/guia-regiao.json` | Pontos de voo, estalagens (Pedra de Regresso), profissões e dicas de ouro (`GuiaRegiao`) |
 | `data/meta/servicos-cidades.json` | **Serviços das cidades** (`ServicosCidades`): leilão, banco, correio, conserto, reagentes, varinhas, roupas de tecido, comida, vendedores, treinadores de classe e de profissão, mestre de armas, montaria, voo, estalagem, estábulo, guilda e mestre de batalha. Um item por pino: `categoria`, `grupo` (filtro do addon), `titulo` (o que é), `descricao` (o que faz), `npcs` (nomes PT-BR juntos no mesmo lugar), `uiMapId`, `coords` e `fonte`. **Gerado por `npm run servicos:buscar`** (veja abaixo). Itens com `manual: true` (posição de guia ou que o Rafa confirmou no jogo) a busca não apaga, a não ser que o Wowhead passe a trazer o mesmo serviço na mesma cidade (foi o que aconteceu com o Transmogrificador) |
@@ -24,7 +25,7 @@
 | `zona` / `cadeia` / `ordem` | Onde aparece no mapa e a ordem sugerida |
 | `tipo` | `matar`, `coletar`, `falar`, `explorar`, `masmorra`, `usar` (define o ícone) |
 | `principal` | `true` só para as cadeias que contam a história da zona e levam adiante (ex.: cervejaria de Dun Morogh, escavação de Loch Modan). Quest avulsa, sem cadeia, é `false` (ex.: q267 foi corrigida). A **rota principal** (`shared/rota.ts`) = principais + os pré-requisitos delas, numerada por nível → zona → `ordem` |
-| `classe` / `raca` | `null` = todos; `"sacerdote"` = só Sacerdote |
+| `classe` / `raca` | `null` = todos; `"sacerdote"` = só Sacerdote; `"bruxo"` = só Bruxo (o app do amigo). `raca`: `"gnomo"`, `"humano"`... Zona que não tem nenhuma quest para o personagem não aparece no mapa (as de Bruxo não aparecem para o Rafon) |
 | `quemDa` / `quemRecebe` | NPC, zona, local e `coords` (`null` se não confirmadas) |
 | `preRequisitos` / `proximas` | Ids que ligam as quests (podem apontar para outras zonas) |
 | `xp` | XP no nível certo (`null` se não confirmado) |
@@ -42,7 +43,7 @@
 3. Rode `npm run conferir:wowhead -- <zona>` e depois `npm run validar:dados`.
 
 ## Como adicionar o próximo trecho (ex.: Pantanal)
-Zonas no mapa hoje: Vale Cristalgida, Dun Morogh, Altaforja, Loch Modan (Reinos do Leste), Costa Negra e Darnassus (Kalimdor) e Pantanal (Reinos do Leste). Uma corrente que passa por várias zonas usa uma cadeia por zona (ex.: `costa-negra-prospector`, `darnassus-prospector`, `pantanal-prospector`), ligadas por `preRequisitos`/`proximas`.
+Zonas no mapa hoje: Vale Cristalgida, Dun Morogh, Altaforja, Loch Modan (Reinos do Leste), Costa Negra e Darnassus (Kalimdor) e Pantanal (Reinos do Leste). Só para o Bruxo: Floresta de Elwynn, Ventobravo e Sertões, com as missões de classe dos demônios (cadeias `<zona>-bruxo`: Diabrete, Emissário do Caos, Súcubo e Caçador Vil). Uma corrente que passa por várias zonas usa uma cadeia por zona (ex.: `costa-negra-prospector`, `darnassus-prospector`, `pantanal-prospector`), ligadas por `preRequisitos`/`proximas`.
 
 1. Crie `data/quests/loch-modan.json` (lista de `Quest`) e `data/meta/cadeias-loch-modan.json`.
 2. A zona já existe em `mundo.json`. Para uma zona nova, adicione-a lá com `ordem`.

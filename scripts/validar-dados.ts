@@ -30,7 +30,7 @@ for (const q of dados.quests) {
   if (!Array.isArray(q.fonte) || q.fonte.length === 0) erros.push(`${ref}: sem fonte`);
   if (typeof q.verificado !== 'boolean') erros.push(`${ref}: falta "verificado"`);
   if (!q.recompensas || !Array.isArray(q.recompensas.itens)) erros.push(`${ref}: recompensas inválidas`);
-  if (q.classe && q.classe !== 'sacerdote') avisos.push(`${ref}: quest de outra classe (${q.classe})`);
+  if (q.classe && !['sacerdote', 'bruxo'].includes(q.classe)) avisos.push(`${ref}: quest de outra classe (${q.classe})`);
 }
 
 for (const q of dados.quests) {
@@ -44,9 +44,11 @@ if (!dados.coach) {
   avisos.push('Dados do Coach ausentes (sacerdote-magias.json, sacerdote-talentos.json ou guia-regiao.json)');
 } else {
   const { magias, talentos, guia } = dados.coach;
-  for (const m of magias.magias) {
+  for (const m of [...magias.magias, ...(dados.coach.magiasBruxo?.magias ?? [])]) {
     if (!m.nomePt || !Number.isInteger(m.nivel)) erros.push(`Magia inválida: ${JSON.stringify(m).slice(0, 80)}`);
+    if (!m.fonte?.length) erros.push(`Magia sem fonte: ${m.nomePt}`);
   }
+  if (!dados.coach.magiasBruxo) avisos.push('Magias de Bruxo ausentes (data/meta/bruxo-magias.json)');
   const idsTalento = new Set(talentos.talentos.map((t) => t.id));
   talentos.buildSolo.forEach((ps, i) => {
     if (!idsTalento.has(ps.talentoId)) erros.push(`Build solo, passo ${i + 1}: talento "${ps.talentoId}" não existe`);
@@ -66,7 +68,7 @@ if (!dados.coach) {
       if (x.zonaId && !zonas.has(x.zonaId)) erros.push(`Guia: ${x.id} aponta para zona "${x.zonaId}" que não existe`);
     }
   }
-  console.log(`Coach: ${magias.magias.length} magias, ${talentos.talentos.length} talentos, build de ${talentos.buildSolo.length} pontos, ${guia.pontosDeVoo.length} voos, ${guia.estalagens.length} estalagens.`);
+  console.log(`Coach: ${magias.magias.length} magias de Sacerdote, ${dados.coach.magiasBruxo?.magias.length ?? 0} de Bruxo, ${talentos.talentos.length} talentos, build de ${talentos.buildSolo.length} pontos, ${guia.pontosDeVoo.length} voos, ${guia.estalagens.length} estalagens.`);
 }
 
 // ---------- Serviços das cidades (pinos do mapa no addon) ----------
