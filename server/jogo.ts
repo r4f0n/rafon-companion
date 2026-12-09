@@ -11,6 +11,16 @@ import { fotoDoPersonagem, guardarFoto, juntarEventos, juntarSessoes, lerFicha }
 
 const NOME_ADDON = 'RafonCompanion';
 
+/** Número finito ou undefined (campos novos do addon que podem não vir) */
+const numeroOuNada = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+
+/** Só as chaves com valor numérico (atributos do item) */
+function soNumeros(v: object): Record<string, number> {
+  const r: Record<string, number> = {};
+  for (const [k, x] of Object.entries(v)) if (typeof x === 'number' && Number.isFinite(x)) r[k] = x;
+  return r;
+}
+
 /** Lugares comuns da instalação do WoW Forever (e variações) */
 const CANDIDATAS = [
   'C:\\Program Files (x86)\\World of Warcraft\\_forever_',
@@ -359,6 +369,16 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
       esp: Number(e.esp ?? 0),
       vig: Number(e.vig ?? 0),
       armadura: Number(e.armadura ?? 0),
+      // Addon 1.44+: só entra quando veio
+      ...(numeroOuNada(e.id) !== undefined ? { id: numeroOuNada(e.id) } : {}),
+      ...(numeroOuNada(e.nivelReq) !== undefined ? { nivelReq: numeroOuNada(e.nivelReq) } : {}),
+      ...(typeof e.equip === 'string' ? { equip: e.equip } : {}),
+      ...(numeroOuNada(e.classe) !== undefined ? { classe: numeroOuNada(e.classe) } : {}),
+      ...(numeroOuNada(e.subclasse) !== undefined ? { subclasse: numeroOuNada(e.subclasse) } : {}),
+      ...(e.atributos && typeof e.atributos === 'object' ? { atributos: soNumeros(e.atributos) } : {}),
+      ...(numeroOuNada(e.durAtual) !== undefined ? { durAtual: numeroOuNada(e.durAtual) } : {}),
+      ...(numeroOuNada(e.durMax) !== undefined ? { durMax: numeroOuNada(e.durMax) } : {}),
+      ...(numeroOuNada(e.nota) !== undefined ? { nota: numeroOuNada(e.nota) } : {}),
     })),
     bolsas: foto.bolsas
       ? {

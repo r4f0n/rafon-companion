@@ -92,22 +92,41 @@ local NOMES_SLOT = {
 local function nomeDoItem(link)
   local f = (C_Item and C_Item.GetItemInfo) or GetItemInfo
   if not f or not link then return nil end
-  local nome, _, qualidade, nivelItem, nivelReq = f(link)
-  return nome, qualidade, nivelItem, nivelReq
+  local nome, _, qualidade, nivelItem, nivelReq, _, _, _, equip, _, _, classe, subclasse = f(link)
+  return nome, qualidade, nivelItem, nivelReq, equip, classe, subclasse
+end
+
+--- Todos os atributos que o jogo dá para o item (só números), para o app analisar (1.44.0)
+local function todosAtributos(link)
+  local f = (C_Item and C_Item.GetItemStats) or GetItemStats
+  local r = {}
+  if not f or not link then return r end
+  for chave, valor in pairs(f(link) or {}) do
+    if type(chave) == "string" and type(valor) == "number" then r[chave] = valor end
+  end
+  return r
 end
 
 RC.extras.equipamento = function()
   local lista = {}
   if not GetInventoryItemLink then return lista end
+  local nivel = UnitLevel and UnitLevel("player") or 1
   for slot = 1, 19 do
     local link = GetInventoryItemLink("player", slot)
     if link then
-      local nome, qualidade, nivelItem = nomeDoItem(link)
+      local nome, qualidade, nivelItem, nivelReq, equip, classe, subclasse = nomeDoItem(link)
       local at = RC.atributosItem and RC.atributosItem(link) or {}
+      local dur = RC.durabilidade and RC.durabilidade(slot) or nil
       lista[#lista + 1] = {
         slot = slot, local_ = NOMES_SLOT[slot], nome = nome or "?", qualidade = qualidade or 0, nivelItem = nivelItem or 0,
         int = at.ITEM_MOD_INTELLECT_SHORT or 0, esp = at.ITEM_MOD_SPIRIT_SHORT or 0,
         vig = at.ITEM_MOD_STAMINA_SHORT or 0, armadura = at.RESISTANCE0_NAME or 0,
+        -- 1.44.0: para a tela Equipamento do app
+        id = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil,
+        nivelReq = nivelReq, equip = equip, classe = classe, subclasse = subclasse,
+        atributos = todosAtributos(link),
+        durAtual = dur and dur.atual or nil, durMax = dur and dur.max or nil,
+        nota = RC.notaItem and RC.notaItem(link, nivel) or nil,
       }
     end
   end

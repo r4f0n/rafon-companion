@@ -7,6 +7,8 @@ import { calcularAlertas, magiasDaClasse, magiasPendentes, proximosPassosBuild }
 import { ehSacerdote, questServe, resumoRecompensa } from '../src/logica/quests';
 import { questVisivel } from '../src/logica/layoutMapa';
 import { lerLancamento, versaoMaior } from '../electron/atualizacao';
+import { analisarEquipamento, notaPeca } from '../src/logica/equipamento';
+import type { PecaEquipada } from '../shared/types';
 
 const falhas: string[] = [];
 const ok = (cond: unknown, msg: string) => {
@@ -105,6 +107,43 @@ console.log('\nVersão nova no GitHub:');
   ok(!lerLancamento({ assets: [{ ...asset, browser_download_url: 'https://exemplo.com/x.exe' }] }), 'endereço fora do nosso GitHub: não atualiza');
   ok(!lerLancamento({ assets: [{ ...asset, name: 'virus.exe' }] }), 'nome de arquivo estranho: não atualiza');
   ok(!lerLancamento({ prerelease: true, assets: [asset] }), 'versão de teste (pre-release): não atualiza');
+}
+
+console.log('\nTela Equipamento (notas e análise):');
+{
+  const peca = (x: Partial<PecaEquipada>): PecaEquipada => ({ slot: 5, local: 'Peito', nome: 'Peça', qualidade: 1, nivelItem: 10, int: 0, esp: 0, vig: 0, armadura: 0, ...x });
+  // mesma conta do RC.notaItem: nível 20 no nível 27 = 20/30*50 = 33,3; verde +20; Int 4 + Esp 2 = 6 * 1,5 = 9 → 62
+  ok(notaPeca(peca({ nivelItem: 20, qualidade: 2, int: 4, esp: 2 }), 27, true) === 62, 'nota sem o addon novo segue a régua do bonequinho');
+  ok(notaPeca(peca({ nivelItem: 20, qualidade: 2, int: 4, esp: 2 }), 27, false) === 53, 'outra classe: atributos não somam (igual ao addon)');
+  ok(notaPeca(peca({ nota: 71 }), 27, true) === 71, 'nota pronta do addon vale mais que a conta do app');
+
+  const p = Object.values(estadoInicial().personagens)[0]!;
+  p.nivel = 27;
+  p.jogo = {
+    equipamento: [
+      peca({ slot: 5, nome: 'Toga Boa', nivelItem: 28, qualidade: 3, int: 8, esp: 6, nota: 90, equip: 'INVTYPE_ROBE', classe: 4, subclasse: 1, durAtual: 10, durMax: 80 }),
+      peca({ slot: 7, nome: 'Calça Velha', nivelItem: 8, qualidade: 1, nota: 15, equip: 'INVTYPE_LEGS', classe: 4, subclasse: 1 }),
+      peca({ slot: 10, nome: 'Luvas de Couro', nivelItem: 25, qualidade: 2, nota: 60, equip: 'INVTYPE_HAND', classe: 4, subclasse: 2, atributos: { ITEM_MOD_AGILITY_SHORT: 3 } }),
+      peca({ slot: 16, nome: 'Cajado', nivelItem: 26, qualidade: 2, nota: 70, equip: 'INVTYPE_2HWEAPON', classe: 2, subclasse: 10 }),
+      peca({ slot: 11, nome: 'Anel', nivelItem: 24, qualidade: 2, nota: 66, equip: 'INVTYPE_FINGER', classe: 4, subclasse: 0 }),
+    ],
+  } as never;
+  const a = analisarEquipamento(p)!;
+  const s = (n: number) => a.slots.find((x) => x.slot === n)!;
+  ok(!s(17).conta && !s(2).conta && !s(12).conta && s(11).conta && s(1).conta, 'mão secundária não conta com arma de 2 mãos; colar e anel vazio não contam; anel vestido conta');
+  // contam: 1,3,5,6,7,8,9,10,15,16,18 (11 lugares, 17 fora) + anel 11 = 12 → (90+15+60+70+66)/12 = 25,08
+  ok(a.geral === 25, `nota geral com os vazios valendo 0 (${a.geral})`);
+  ok(a.trocarPrimeiro.length === 3 && a.trocarPrimeiro.every((x) => x.nota === 0), 'troque primeiro: os lugares vazios vêm antes');
+  ok(a.dicas.some((d) => d.texto.startsWith('Lugares vazios') && d.texto.includes('Cabeça')), 'avisa os lugares vazios');
+  ok(a.dicas.some((d) => d.texto.includes('Calça Velha') && d.texto.includes('nível 8')), 'avisa peça muito abaixo do nível');
+  ok(a.dicas.some((d) => d.texto.includes('Luvas de Couro') && d.texto.includes('Agilidade')), 'avisa atributo que não ajuda quem usa magia');
+  ok(a.dicas.some((d) => d.texto.includes('Luvas de Couro') && d.texto.includes('não é de tecido')), 'avisa armadura que não é tecido');
+  ok(a.dicas.some((d) => d.nivel === 'ruim' && d.texto.includes('Toga Boa') && d.texto.includes('13%')), 'avisa durabilidade quase no fim');
+  ok(a.totais.int === 8 && a.totais.pecas === 5 && !a.addonAntigo, 'soma os atributos e reconhece o addon novo');
+  p.jogo = { equipamento: [peca({ nome: 'Toga Antiga' })] } as never;
+  ok(analisarEquipamento(p)!.addonAntigo, 'addon antigo (sem tipo e nota) mostra o aviso');
+  p.jogo = { equipamento: [peca({ slot: 16, nome: 'Cajado Medicinal da Cura' })] } as never;
+  ok(!analisarEquipamento(p)!.slots.find((x) => x.slot === 17)!.conta, 'addon antigo: cajado conta como arma de 2 mãos');
 }
 
 if (falhas.length) {

@@ -64,6 +64,12 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Tela Equipamento ✅ (app 0.8.15, addon 1.44.0)
+- 09/12/2026, a pedido do Rafa: botão **🧥 Equipamento** no menu. Boneco desenhado (gnomo de túnica na cor da classe; não é o modelo 3D do jogo) com as peças em volta como a janela "C", borda na cor da qualidade e ícone do Wowhead (baixado uma vez e guardado no PC; sem internet vira emoji)
+- Nota de 0 a 100 por peça e nota geral, a mesma régua do bonequinho do addon (o addon 1.44 manda a nota pronta). Análise: "Troque primeiro", lugares vazios, peça 10+ níveis abaixo, Força/Agilidade em quem usa magia, armadura que não é tecido e durabilidade gasta
+- Também: detalhes da peça (atributos, nível, tipo, durabilidade, link do Wowhead), "Onde melhorar" (recompensas das próximas quests, ainda só para Sacerdote), ficha do jogo com os totais das peças e as últimas trocas
+- Vale para Sacerdote e Bruxo (app do amigo)
+
 ## Rota do dia no jogo ✅ (addon 1.29.1, app 0.5.6)
 - Aba **Rota** no painel do addon: paradas na ordem (pegar → fazer → entregar), XP da rota, seta que segue a rota, números no mapa e avisos de parada feita / fim da rota
 - 1.27: plano completo em cada parada (objetivo, onde entregar, XP), "vale pouco XP" separado, tempo estimado, linha no mapa-múndi e cartões

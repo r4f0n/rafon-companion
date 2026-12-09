@@ -3,7 +3,7 @@ import type { Config, DadosJogo, EstadoSalvo, NotaDiario, Personagem, StatusQues
 import { api, type CorpoCoach } from './api';
 import { comemorar, tocarSom } from './efeitos';
 
-export type Tela = 'mapa' | 'hoje' | 'coach' | 'personagem' | 'linha' | 'diario' | 'addons' | 'config';
+export type Tela = 'mapa' | 'hoje' | 'coach' | 'personagem' | 'equipamento' | 'linha' | 'diario' | 'addons' | 'config';
 
 export interface Filtros {
   meuNivel: boolean;

@@ -13,6 +13,7 @@
 | `Avisos` | `src/componentes/Avisos.tsx` | Toasts (sucesso, erro, info). Use `useLoja.getState().avisar(tipo, texto)` | — |
 | `ModalMotivo` | `src/componentes/ModalMotivo.tsx` | Pede o motivo ao pular uma quest. Abre com `setPedirMotivo(questId)` | — |
 | `TelaPersonagem` | `src/telas/TelaPersonagem.tsx` | Cartões de resumo, progresso por zona, linha do tempo, mochila e leilão | — |
+| `TelaEquipamento` | `src/telas/TelaEquipamento.tsx` | Aba 🧥 Equipamento: boneco desenhado (`Boneco`, SVG do gnomo com a túnica na cor da classe) e as peças em volta como a janela "C" (`Slot` com ícone do Wowhead via `/api/icone-item/:id` ou emoji de reserva, borda na cor da qualidade, nota colorida). Clique abre `DetalhePeca` (atributos, nível, tipo, durabilidade, link do Wowhead). Cartões: Análise, Onde melhorar, Ficha e totais, Últimas trocas. Aviso de addon antigo | — |
 | `MochilaLeilao` | `src/componentes/MochilaLeilao.tsx` | Card "Mochila e leilão" (Personagem): última varredura do Auctionator (aviso se tiver mais de 3 dias), cada item com preço no leilão x vendedor e a dica "💰 Vale leiloar" / "🏪 Vende no vendedor", depósito com ⚠️ (estimado). Regra em `shared/leilao.ts` | — |
 | `NovaVersao` | `src/componentes/NovaVersao.tsx` | Cartão "🚀 Nova versão" no menu lateral (só no app desktop): pergunta ao GitHub ao abrir e mostra o botão **Atualizar** (baixa, confere o SHA-256 e abre o instalador). Some se não houver versão nova | — |
 | `ContadorXp` | `src/componentes/ContadorXp.tsx` | Card "🧮 Contador de XP" (Personagem): última leitura do `/rafon xp` do jogo (addon 1.42+): XP/h caçando, XP por bicho e ritmo, bichos e tempo para subir, saque por bicho, lixo na bolsa e descanso. Some quando não há leitura | — |
@@ -49,6 +50,10 @@
 - `magiasPendentes`, `pontosDeTalento`, `proximosPassosBuild`, `checklistGrupo`, `formatarCobre`.
 - `metaDoDia`: simula o "próximo passo" até subir 1 nível (de 3 a 8 quests).
 - `calcularConquistas`, `avaliarItem`, `TIPOS_ITEM`, `ATRIBUTOS`.
+
+## Equipamento (`src/logica/equipamento.ts`)
+- `analisarEquipamento(personagem)`: lugares (`SLOTS_EQUIP`), nota geral, `trocarPrimeiro`, `dicas`, totais e qualidades; `null` sem addon.
+- `notaPeca(peca, nivel, sacerdote)`: a nota do addon ou a mesma conta do `RC.notaItem`. `corDaNota` (verde ≥ 65, amarelo ≥ 35), `COR_QUALIDADE`, `NOME_QUALIDADE`, `ultimasTrocas`, `nomeDoSlot`.
 
 ## Funções úteis (`src/logica/quests.ts`)
 - `proximoPasso(dados, personagem)`: devolve a quest que o usuário deve fazer agora.

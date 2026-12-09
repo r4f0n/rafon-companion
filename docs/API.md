@@ -23,6 +23,7 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `POST /api/addons/acao` | `{ nome, acao: 'desativar' \| 'reativar' \| 'remover' }` | `{ mensagem, status }`. Desativar move para `AddOns\_desativados`; remover move para `AddOns\_backup` (nunca apaga). Recusa o RafonCompanion e nomes com `..`, barra ou `_` no começo | Addons |
 | `GET /api/leilao` | — | `StatusLeilao`: `situacao` (`ok`, `sem-arquivo`, `sem-mochila`, `sem-wow`, `erro`), reino, `varreduraEm`, `velha` (mais de 3 dias), `itensConhecidos`, `analises` (item, leilão, taxa 5%, depósito estimado, líquido, vendedor, `dica`) e `semPreco`. Só lê o `Auctionator.lua` e a mochila do último /reload | Personagem |
 | `POST /api/addons/abrir-pasta` | `{ nome?, onde?: 'ativos' \| 'desativados' \| 'backup' }` | `{ ok, pasta }`. Abre no Explorer (só pastas dentro de AddOns) | Addons |
+| `GET /api/icone-item/:id` | — | Imagem JPG do ícone do item (tela Equipamento). Na 1ª vez busca o nome do ícone no tooltip do Wowhead Classic e a imagem no CDN do Wowhead, e guarda em `%APPDATA%\RafonCompanion\icones\<id>.jpg`. Sem internet ou item desconhecido: 404 (a tela mostra um emoji) | Equipamento |
 | `GET /api/jogo/fora-do-mapa` | — | `{ lista, pedido }`: quests do jogo fora do mapa + pedido pronto para o Claude | Personagem |
 | `POST /api/jogo/fora-do-mapa/nomes` | `{}` | busca até 40 nomes no Wowhead (internet só nesse clique) e devolve a lista | Personagem |
 | `GET /api/nuvem` | — | `StatusNuvem`: projeto ligado, logado, email, último envio, erro | Config (Nuvem e dupla) |

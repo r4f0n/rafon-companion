@@ -375,6 +375,21 @@ export interface PecaEquipada {
   esp: number;
   vig: number;
   armadura: number;
+  // ---- Addon 1.44+ (tela Equipamento). Ausentes em addon antigo ----
+  /** id do item no Wowhead (tirado do link do jogo) */
+  id?: number;
+  nivelReq?: number;
+  /** INVTYPE_* do jogo (ex.: INVTYPE_ROBE) */
+  equip?: string;
+  /** classe e subclasse do item no jogo (4 = armadura: 1 tecido, 2 couro, 3 malha, 4 placas, 6 escudo; 2 = arma) */
+  classe?: number;
+  subclasse?: number;
+  /** todos os atributos que o jogo deu (chave do GetItemStats → valor) */
+  atributos?: Record<string, number>;
+  durAtual?: number;
+  durMax?: number;
+  /** nota de 0 a 100 calculada pelo addon (a mesma do bonequinho do jogo) */
+  nota?: number;
 }
 
 export interface SessaoJogo {

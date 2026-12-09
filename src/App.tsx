@@ -6,6 +6,7 @@ import { BarraPersonagem } from './componentes/BarraPersonagem';
 import { Avisos } from './componentes/Avisos';
 import { ModalMotivo } from './componentes/ModalMotivo';
 import { TelaPersonagem } from './telas/TelaPersonagem';
+import { TelaEquipamento } from './telas/TelaEquipamento';
 import { TelaConfig } from './telas/TelaConfig';
 import { EmBreve } from './telas/EmBreve';
 import { TelaHoje } from './telas/TelaHoje';
@@ -23,6 +24,7 @@ const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'hoje', icone: '📅', nome: 'Hoje' },
   { tela: 'coach', icone: '🦉', nome: 'Coach' },
   { tela: 'personagem', icone: '🧙', nome: 'Personagem' },
+  { tela: 'equipamento', icone: '🧥', nome: 'Equipamento' },
   { tela: 'linha', icone: '⏳', nome: 'Linha do Tempo' },
   { tela: 'diario', icone: '📜', nome: 'Diário' },
   { tela: 'addons', icone: '🧩', nome: 'Addons' },
@@ -141,6 +143,7 @@ export function App() {
               {tela === 'coach' && <TelaCoach />}
               {tela === 'diario' && <TelaDiario />}
               {tela === 'personagem' && <TelaPersonagem />}
+              {tela === 'equipamento' && <TelaEquipamento />}
               {tela === 'linha' && <TelaLinhaDoTempo />}
               {tela === 'addons' && <TelaAddons />}
               {tela === 'config' && <TelaConfig />}

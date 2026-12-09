@@ -195,6 +195,26 @@ rodar(`_disparar("QUEST_TURNED_IN", 416, 875, 400) _disparar("PLAYER_DEAD") _LIV
 const pf = json<Qualquer>('RafonCompanion.ultimaFoto');
 const toga = (pf.equipamento ?? []).find((e: Qualquer) => e.slot === 5);
 ok(toga?.nome === 'Toga Gasta' && toga.int === 2 && toga.local_ === 'Peito', 'anota o equipamento vestido com atributos');
+{
+  // 1.44.0: tela Equipamento do app (id do link, tipo, atributos, durabilidade e a nota do bonequinho)
+  const LINK = '|cff1eff00|Hitem:6098::::::::27:::::|h[Calça do Teste]|h|r';
+  rodar(
+    `_ITENS["${LINK}"] = { "Calça do Teste", 2, 25, 20, "INVTYPE_LEGS", 4, 1, { ITEM_MOD_INTELLECT_SHORT = 4, ITEM_MOD_STRENGTH_SHORT = 1 } }
+     _VESTIDO[7] = "${LINK}"
+     _DUR_ANTES = GetInventoryItemDurability
+     GetInventoryItemDurability = function(s) if s == 7 then return 30, 60 end return nil end`,
+    'equip 1.44',
+  );
+  const eq = json<Qualquer[]>('RafonCompanion.extras.equipamento()');
+  const calca = eq.find((e) => e.slot === 7);
+  ok(calca?.id === 6098 && calca.equip === 'INVTYPE_LEGS' && calca.classe === 4 && calca.subclasse === 1 && calca.nivelReq === 20, '1.44.0: anota id, tipo e nível exigido da peça');
+  ok(calca?.atributos?.ITEM_MOD_STRENGTH_SHORT === 1 && calca.atributos.ITEM_MOD_INTELLECT_SHORT === 4, '1.44.0: anota todos os atributos do item');
+  ok(calca?.durAtual === 30 && calca.durMax === 60, '1.44.0: anota a durabilidade');
+  ok(typeof calca?.nota === 'number' && calca.nota === json<number>(`(RafonCompanion.notaItem("${LINK}"))`), '1.44.0: nota igual à do bonequinho');
+  const toga2 = eq.find((e) => e.slot === 5);
+  ok(toga2?.id === undefined && toga2?.durAtual === undefined, '1.44.0: link sem id e peça sem durabilidade ficam vazios');
+  rodar(`_VESTIDO[7] = nil GetInventoryItemDurability = _DUR_ANTES`, 'limpa equip 1.44');
+}
 ok(pf.bolsas?.livres === 10 && pf.bolsas?.missao?.[0]?.nome === 'Orelha de Ratatúnel' && pf.bolsas.missao[0].qtd === 7, 'anota bolsas e itens de missão');
 {
   // 1.34.0: todos os itens da mochila, com preço de vendedor (para o app comparar com o leilão)
@@ -233,6 +253,10 @@ console.log('\nDo jogo ao app (ponta a ponta):');
     ok(r.ok, `app sincroniza o arquivo gerado pelo addon (${r.mensagem})`);
     ok(pj.nivel === 11 && pj.quests.q413?.status === 'concluida' && pj.quests.q416?.status === 'andamento', 'quests (feitas e do diário) e nível chegam no app');
     ok(pj.jogo?.equipamento?.some((e) => e.nome === 'Toga Gasta' && e.local === 'Peito') === true, 'equipamento chega no app');
+    {
+      const t = pj.jogo?.equipamento?.find((e) => e.slot === 5);
+      ok(t?.equip === 'INVTYPE_ROBE' && t.classe === 4 && t.subclasse === 1 && typeof t.nota === 'number' && t.id === undefined, '1.44.0: tipo e nota da peça chegam no app');
+    }
     ok(pj.jogo?.bolsas?.missao[0]?.qtd === 7 && pj.jogo?.reputacoes?.[0]?.nome === 'Altaforja', 'bolsas e reputações chegam no app');
     ok((pj.jogo?.sessoes?.length ?? 0) === 1 && pj.jogo?.mortesTotal === 1, 'sessões e mortes chegam no app');
     ok(typeof pj.jogo?.sessoes?.[0]?.ouro === 'number', '1.41.0: moedas da sessão chegam no app');

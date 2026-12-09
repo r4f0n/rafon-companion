@@ -22,6 +22,7 @@ import { iniciarObservador, instalarAddon, pastaWow, sincronizarComJogo, statusJ
 import { statusLeilao } from './auctionator';
 import { abrirPasta, acaoNoAddon, garantirAddOns, instalarZip, LIMITE_ZIP, mensagemDeErro, statusAddons } from './addons';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
+import { iconeDoItem } from './icones';
 
 const HOST = '127.0.0.1';
 // Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
@@ -174,6 +175,13 @@ app.post('/api/jogo/fora-do-mapa/nomes', async () => {
   const nova = listarForaDoMapa(estado, idsNoMapa());
   const p = estado.personagens[estado.personagemAtivo];
   return { buscados, lista: nova, pedido: pedidoProximoTrecho(nova, p?.nivel ?? 1) };
+});
+
+// Tela Equipamento: ícone do item (baixado uma vez do Wowhead e guardado no PC)
+app.get<{ Params: { id: string } }>('/api/icone-item/:id', async (req, reply) => {
+  const arquivo = await iconeDoItem(Number(req.params.id));
+  if (!arquivo) return reply.code(404).send({ erro: 'Ícone indisponível.' });
+  return reply.type('image/jpeg').header('Cache-Control', 'max-age=604800').send(fs.readFileSync(arquivo));
 });
 
 app.post('/api/jogo/instalar-addon', async () => {
