@@ -94,7 +94,7 @@
 
 ## Talentos do WoW Forever ✅ (addon 1.30.0, app 0.6.0)
 - Árvore real lida do jogo; build de Sombra nova (51 pontos) no app (tela Coach) e no addon
-- ✅ 08/12/2026, a pedido do Rafa: build **Varinha + Defesa** sem reset. Até o nível 26 ficam os pontos já gastos (6 em Disciplina, 11 em Sombra); do 27 ao 60 tudo vai para Disciplina (Disciplinas Gêmeas, Força Mental, Escudo Aprimorado, Fogo Interior Aprimorado, Meditação, Penitência, Égide Divina, Infusão de Poder, Esperança Renovada...) (addon 1.43.0, app 0.8.11)
+- ✅ 08/12/2026, a pedido do Rafa: build **Varinha + Defesa** sem reset. Até o nível 26 ficam os pontos já gastos (6 em Disciplina, 11 em Sombra); do 27 ao 60 tudo vai para Disciplina (Disciplinas Gêmeas, Força Mental, Escudo Aprimorado, Fogo Interior Aprimorado, Meditação, Penitência, Égide Divina, Infusão de Poder, Esperança Renovada...) (addon 1.43.0, app 0.8.11; título do quadro corrigido no addon 1.43.1)
 - Na janela de Talentos: quadro com o próximo ponto e brilho no ícone
 - ⚠️ A ordem é sugestão do app (sem guia oficial do Forever). 34 talentos vieram sem texto do jogo: os motivos deles vêm do Classic
 - ⚠️ A confirmar no jogo: se o brilho acha o botão (depende do nome da janela e do `nodeID` dos botões)

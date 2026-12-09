@@ -944,7 +944,7 @@ function RC.textoGuiaTalentos()
   local d = RafonCompanionDados
   local passo, i, ranks = RC.passoDaBuild()
   if not ranks then return nil end
-  local b = { RC.COR .. "BUILD DE SOMBRA (para upar sozinho)|r" }
+  local b = { RC.COR .. "BUILD VARINHA + DEFESA (para upar sozinho)|r" }
   local livres = (RC.talentos and RC.talentos() or {}).livres or 0
   if not passo then
     b[#b + 1] = RC.VERDE .. "Build completa!|r"

@@ -49,7 +49,7 @@ O app pode marcar tudo sozinho com o addon **Rafon Companion**: quests, nível, 
   - **"Já fiz todas as anteriores"** marca de uma vez tudo que vem antes.
   - O painel **🦉 Coach** fica ao lado.
 - **📅 Hoje:** a meta do dia, com as quests até subir de nível.
-- **🦉 Coach:** treinador, talentos (build de Sombra), Pedra de Regresso, voos, "esse item serve?", profissões, ouro e checklist de guild.
+- **🦉 Coach:** treinador, talentos (build Varinha + Defesa), Pedra de Regresso, voos, "esse item serve?", profissões, ouro e checklist de guild.
 - **🧙 Personagem:** progresso por zona, tempo jogado, 🏆 conquistas e linha do tempo.
 - **📜 Diário:** anote o que aprendeu ou o que deu errado.
 - **Barra de XP** (topo): clique para acertar nível e XP de acordo com o jogo.
