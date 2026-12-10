@@ -4,6 +4,7 @@ import path from 'node:path';
 import type {
   Cadeia,
   DadosCoach,
+  DadosConsumiveis,
   DadosJogo,
   DadosMagias,
   DadosTalentos,
@@ -67,6 +68,7 @@ export function carregarDadosJogo(): DadosJogo {
     servicos: fs.existsSync(path.join(pastaMeta, 'servicos-cidades.json'))
       ? lerJson<ServicosCidades>(path.join(pastaMeta, 'servicos-cidades.json'))
       : null,
+    consumiveis: fs.existsSync(path.join(pastaMeta, 'consumiveis.json')) ? lerJson<DadosConsumiveis>(path.join(pastaMeta, 'consumiveis.json')) : null,
   };
 }
 

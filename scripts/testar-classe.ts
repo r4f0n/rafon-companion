@@ -8,6 +8,7 @@ import { ehSacerdote, questServe, resumoRecompensa } from '../src/logica/quests'
 import { questVisivel } from '../src/logica/layoutMapa';
 import { lerLancamento, versaoMaior } from '../electron/atualizacao';
 import { analisarEquipamento, notaPeca } from '../src/logica/equipamento';
+import { listaDeCompras } from '../src/logica/compras';
 import type { PecaEquipada } from '../shared/types';
 
 const falhas: string[] = [];
@@ -144,6 +145,44 @@ console.log('\nTela Equipamento (notas e análise):');
   ok(analisarEquipamento(p)!.addonAntigo, 'addon antigo (sem tipo e nota) mostra o aviso');
   p.jogo = { equipamento: [peca({ slot: 16, nome: 'Cajado Medicinal da Cura' })] } as never;
   ok(!analisarEquipamento(p)!.slots.find((x) => x.slot === 17)!.conta, 'addon antigo: cajado conta como arma de 2 mãos');
+}
+
+console.log('\nTela Compras (consumíveis por menu do leilão):');
+{
+  ok(dados.consumiveis !== null && dados.consumiveis !== undefined, 'data/meta/consumiveis.json carregado');
+  const c = dados.consumiveis!;
+  const ids = c.abas.flatMap((a) => a.linhas.flatMap((l) => l.itens.map((i) => i.id)));
+  ok(new Set(ids).size === ids.length, 'nenhum item repetido na lista');
+  ok(
+    c.abas.every((a) => a.linhas.every((l) => l.itens.every((i, n) => n === 0 || (i.primeirosSocorros ?? i.nivel) >= (l.itens[n - 1].primeirosSocorros ?? l.itens[n - 1].nivel)))),
+    'versões em ordem, da mais fraca para a mais forte',
+  );
+  const p = Object.values(estadoInicial().personagens)[0]!;
+  p.nivel = 29;
+  p.classe = 'Sacerdote';
+  p.jogo = {
+    profissoes: [{ nome: 'Primeiros Socorros', nivel: 1, maximo: 75 }],
+    bolsas: { itens: [{ id: 1708, nome: 'Néctar Doce', qtd: 17, venda: 50, qualidade: 1 }, { id: 1179, nome: 'Leite Gelado', qtd: 28, venda: 1, qualidade: 1 }] },
+  } as never;
+  const l = listaDeCompras(c, p);
+  const linha = (id: string) => l.abas.flatMap((a) => a.linhas).find((x) => x.linha.id === id);
+  const bebida = linha('bebida')!;
+  ok(bebida.recomendado?.nome === 'Néctar Doce' && bebida.tenho === 17 && bebida.faltam === 3, 'nível 29: Néctar Doce, tem 17 e faltam 3');
+  ok(bebida.antigos.some((a) => a.item.id === 1179 && a.qtd === 28), 'avisa a bebida mais fraca que ainda está na bolsa');
+  ok(bebida.proximo?.nivel === 35, 'avisa a troca no nível 35');
+  ok(linha('elixir-defesa')?.recomendado?.nome === 'Elixir de Defesa', 'Elixir de Defesa (nível 29) já liberado');
+  ok(linha('bandagem')?.recomendado?.nome === 'Bandagem de Linho', 'Primeiros Socorros 1: Bandagem de Linho');
+  ok(linha('elixir-clerigo') !== undefined && linha('elixir-espirito') !== undefined, 'Sacerdote vê Espírito e Clérigo');
+
+  p.classe = 'Bruxo';
+  const b = listaDeCompras(c, p);
+  const linhasBruxo = b.abas.flatMap((a) => a.linhas.map((x) => x.linha.id));
+  ok(!linhasBruxo.includes('elixir-clerigo') && !linhasBruxo.includes('elixir-espirito') && linhasBruxo.includes('pocao-mana'), 'Bruxo: sem Clérigo e Espírito, com poção de mana');
+  p.classe = 'Guerreiro';
+  const g = listaDeCompras(c, p).abas.flatMap((a) => a.linhas.map((x) => x.linha.id));
+  ok(!g.includes('bebida') && !g.includes('pocao-mana') && g.includes('pocao-cura'), 'Guerreiro: sem bebida e poção de mana');
+  p.jogo = {} as never;
+  ok(!listaDeCompras(c, p).temBolsa, 'sem a bolsa do addon: avisa em vez de dizer que tem 0');
 }
 
 if (falhas.length) {

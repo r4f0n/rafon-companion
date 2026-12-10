@@ -1,0 +1,676 @@
+{
+  "fonte": "Tooltips do Wowhead Forever (PT), conferidos em 10/12/2026. Quantidade para levar é sugestão do app.",
+  "abas": [
+    {
+      "id": "comida-bebida",
+      "nome": "Comida e Bebida",
+      "caminho": "Consumíveis → Comida e Bebida",
+      "icone": "🍞",
+      "dica": "Também vende no estalajadeiro e no vendedor de comida, geralmente mais barato que no leilão.",
+      "linhas": [
+        {
+          "id": "bebida",
+          "nome": "Bebida",
+          "paraQue": "Recupera a mana entre as lutas. É o que mais gasta.",
+          "levar": 20,
+          "quando": "sempre",
+          "classes": [
+            "sacerdote",
+            "bruxo",
+            "mago",
+            "druida",
+            "paladino",
+            "xama",
+            "cacador"
+          ],
+          "itens": [
+            {
+              "id": 159,
+              "nome": "Água Refrescante da Fonte",
+              "nivel": 1,
+              "efeito": "Recupera 191 pontos de mana ao longo de 18 s. É preciso ficar sentado enquanto bebe"
+            },
+            {
+              "id": 1179,
+              "nome": "Leite Gelado",
+              "nivel": 5,
+              "efeito": "Recupera 546 pontos de mana ao longo de 21 s. É preciso ficar sentado enquanto bebe"
+            },
+            {
+              "id": 1205,
+              "nome": "Suco de Melão",
+              "nivel": 15,
+              "efeito": "Recupera 1046 pontos de mana ao longo de 24 s. É preciso ficar sentado enquanto bebe"
+            },
+            {
+              "id": 1708,
+              "nome": "Néctar Doce",
+              "nivel": 25,
+              "efeito": "Recupera 1679 pontos de mana ao longo de 27 s. É preciso ficar sentado enquanto bebe"
+            },
+            {
+              "id": 1645,
+              "nome": "Suco de Lunamora",
+              "nivel": 35,
+              "efeito": "Recupera 2394 de mana ao longo de 30 s. É preciso ficar sentado enquanto bebe"
+            },
+            {
+              "id": 8766,
+              "nome": "Orvalho da Glória Matinal",
+              "nivel": 45,
+              "efeito": "Restaura 3525 pontos de mana ao longo de 30 s. É preciso ficar sentado enquanto bebe"
+            }
+          ]
+        },
+        {
+          "id": "comida",
+          "nome": "Comida",
+          "paraQue": "Recupera a vida entre as lutas.",
+          "levar": 10,
+          "quando": "sempre",
+          "itens": [
+            {
+              "id": 4540,
+              "nome": "Naco de Pão Duro",
+              "nivel": 1,
+              "efeito": "Restaura 73 de vida ao longo de 18 s. É preciso ficar sentado enquanto come"
+            },
+            {
+              "id": 4541,
+              "nome": "Pão Fresquinho",
+              "nivel": 5,
+              "efeito": "Restaura 295 de vida ao longo de 21 s. É preciso ficar sentado enquanto come"
+            },
+            {
+              "id": 4542,
+              "nome": "Broa de Milho Molhadinha",
+              "nivel": 15,
+              "efeito": "Restaura 665 de vida ao longo de 24 s. É preciso ficar sentado enquanto come"
+            },
+            {
+              "id": 4544,
+              "nome": "Pão Condimentado de Mulgore",
+              "nivel": 25,
+              "efeito": "Restaura 1054 pontos de vida ao longo de 27 s. É preciso ficar sentado enquanto come"
+            },
+            {
+              "id": 4601,
+              "nome": "Pão de Banana Macio",
+              "nivel": 35,
+              "efeito": "Restaura 1673 pontos de vida ao longo de 30 s. É preciso ficar sentado enquanto come"
+            },
+            {
+              "id": 8950,
+              "nome": "Torta de Cereja Caseira",
+              "nivel": 45,
+              "efeito": "Restaura 2585 pontos de vida ao longo de 30 s. É preciso ficar sentado enquanto come"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pocoes",
+      "nome": "Poções",
+      "caminho": "Consumíveis → Poções",
+      "icone": "🧪",
+      "dica": "Para emergência no meio da luta. Cura e mana dividem a mesma recarga de 2 minutos.",
+      "linhas": [
+        {
+          "id": "pocao-cura",
+          "nome": "Poção de cura",
+          "paraQue": "Vida acabando no meio da luta.",
+          "levar": 5,
+          "quando": "sempre",
+          "itens": [
+            {
+              "id": 118,
+              "nome": "Poção Menor de Cura",
+              "nivel": 1,
+              "efeito": "Restaura 88 para 113 pontos de vida"
+            },
+            {
+              "id": 858,
+              "nome": "Poção Inferior de Cura",
+              "nivel": 3,
+              "efeito": "Restaura 175 para 225 pontos de vida"
+            },
+            {
+              "id": 929,
+              "nome": "Poção de Cura",
+              "nivel": 12,
+              "efeito": "Restaura 350 para 450 pontos de vida"
+            },
+            {
+              "id": 1710,
+              "nome": "Poção Maior de Cura",
+              "nivel": 21,
+              "efeito": "Restaura 569 para 731 pontos de vida"
+            },
+            {
+              "id": 3928,
+              "nome": "Poção Superior de Cura",
+              "nivel": 35,
+              "efeito": "Restaura 875 para 1125 pontos de vida"
+            },
+            {
+              "id": 13446,
+              "nome": "Poção Elevada de Cura",
+              "nivel": 45,
+              "efeito": "Restaura 1313 para 2188 pontos de vida"
+            }
+          ]
+        },
+        {
+          "id": "pocao-mana",
+          "nome": "Poção de mana",
+          "paraQue": "Mana acabando no meio da luta.",
+          "levar": 5,
+          "quando": "sempre",
+          "classes": [
+            "sacerdote",
+            "bruxo",
+            "mago",
+            "druida",
+            "paladino",
+            "xama",
+            "cacador"
+          ],
+          "itens": [
+            {
+              "id": 2455,
+              "nome": "Poção Menor de Mana",
+              "nivel": 5,
+              "efeito": "Restaura 140 para 180 pontos de mana"
+            },
+            {
+              "id": 3385,
+              "nome": "Poção Inferior de Mana",
+              "nivel": 14,
+              "efeito": "Restaura 280 para 360 pontos de mana"
+            },
+            {
+              "id": 3827,
+              "nome": "Poção de Mana",
+              "nivel": 22,
+              "efeito": "Restaura 455 para 585 pontos de mana"
+            },
+            {
+              "id": 6149,
+              "nome": "Poção Maior de Mana",
+              "nivel": 31,
+              "efeito": "Restaura 700 para 900 pontos de mana"
+            },
+            {
+              "id": 13443,
+              "nome": "Poção Superior de Mana",
+              "nivel": 41,
+              "efeito": "Restaura 900 para 1500 pontos de mana"
+            },
+            {
+              "id": 13444,
+              "nome": "Poção Elevada de Mana",
+              "nivel": 49,
+              "efeito": "Restaura 1350 para 2250 pontos de mana"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elixires",
+      "nome": "Elixires",
+      "caminho": "Consumíveis → Elixires",
+      "icone": "⚗️",
+      "dica": "Tome antes de elite, chefe ou grupo de monstros. Tipos diferentes somam; dois do mesmo tipo, não.",
+      "linhas": [
+        {
+          "id": "elixir-fortitude",
+          "nome": "Fortitude",
+          "paraQue": "Mais vida máxima.",
+          "levar": 2,
+          "quando": "chefe",
+          "itens": [
+            {
+              "id": 2458,
+              "nome": "Elixir de Fortitude Menor",
+              "nivel": 2,
+              "efeito": "Aumenta em 27 o máximo de pontos de vida do jogador por 1 hora"
+            },
+            {
+              "id": 3825,
+              "nome": "Elixir de Fortitude Inferior",
+              "nivel": 25,
+              "efeito": "Aumenta em 120 o máximo de pontos de vida do jogador por 1 hora"
+            },
+            {
+              "id": 250334,
+              "nome": "Elixir de Fortitude",
+              "nivel": 45,
+              "efeito": "Aumenta em 200 o máximo de pontos de vida. Dura 30 min"
+            },
+            {
+              "id": 250335,
+              "nome": "Elixir de Fortitude Maior",
+              "nivel": 55,
+              "efeito": "Aumenta em 400 o máximo de pontos de vida. Dura 30 min"
+            }
+          ]
+        },
+        {
+          "id": "elixir-defesa",
+          "nome": "Defesa",
+          "paraQue": "Mais armadura: apanha menos.",
+          "levar": 2,
+          "quando": "chefe",
+          "itens": [
+            {
+              "id": 5997,
+              "nome": "Elixir de Defesa Menor",
+              "nivel": 1,
+              "efeito": "Aumenta em 50 a Armadura por 1 hora"
+            },
+            {
+              "id": 3389,
+              "nome": "Elixir de Defesa Inferior",
+              "nivel": 16,
+              "efeito": "Aumenta em 150 a Armadura por 1 hora"
+            },
+            {
+              "id": 8951,
+              "nome": "Elixir de Defesa",
+              "nivel": 29,
+              "efeito": "Aumenta em 250 a Armadura por 1 hora"
+            },
+            {
+              "id": 13445,
+              "nome": "Elixir de Defesa Maior",
+              "nivel": 43,
+              "efeito": "Aumenta em 450 a Armadura por 1 hora"
+            }
+          ]
+        },
+        {
+          "id": "elixir-espirito",
+          "nome": "Espírito",
+          "paraQue": "Recupera mana mais rápido.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote"
+          ],
+          "itens": [
+            {
+              "id": 250344,
+              "nome": "Elixir Menor de Espírito",
+              "nivel": 5,
+              "efeito": "Aumenta em 3 o seu Espírito por 30 min"
+            },
+            {
+              "id": 250345,
+              "nome": "Elixir de Espírito Inferior",
+              "nivel": 25,
+              "efeito": "Aumenta em 6 o seu Espírito por 30 min"
+            },
+            {
+              "id": 250346,
+              "nome": "Elixir de Espírito",
+              "nivel": 45,
+              "efeito": "Aumenta em 10 o seu Espírito por 30 min"
+            },
+            {
+              "id": 250347,
+              "nome": "Elixir de Espírito Maior",
+              "nivel": 55,
+              "efeito": "Aumenta em 18 o seu Espírito por 30 min"
+            }
+          ]
+        },
+        {
+          "id": "elixir-sangue-mago",
+          "nome": "Sangue de Mago",
+          "paraQue": "Recupera mana até durante a luta.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote",
+            "bruxo",
+            "mago",
+            "druida",
+            "paladino",
+            "xama",
+            "cacador"
+          ],
+          "itens": [
+            {
+              "id": 250339,
+              "nome": "Elixir Menor de Sangue de Mago",
+              "nivel": 5,
+              "efeito": "Restaura 3 de mana a cada 5 s. Dura 30 min"
+            },
+            {
+              "id": 250340,
+              "nome": "Elixir Inferior de Sangue de Mago",
+              "nivel": 25,
+              "efeito": "Restaura 6 de mana a cada 5 s. Dura 30 min"
+            },
+            {
+              "id": 20007,
+              "nome": "Elixir de Sangue de Mago",
+              "nivel": 40,
+              "efeito": "Restaura 12 de mana a cada 5 s por 1 hora"
+            },
+            {
+              "id": 250341,
+              "nome": "Elixir Maior de Sangue de Mago",
+              "nivel": 55,
+              "efeito": "Restaura 20 de mana a cada 5 s. Dura 30 min"
+            }
+          ]
+        },
+        {
+          "id": "elixir-sangue-troll",
+          "nome": "Sangue de Troll",
+          "paraQue": "Recupera vida até durante a luta.",
+          "levar": 2,
+          "quando": "chefe",
+          "itens": [
+            {
+              "id": 3826,
+              "nome": "Elixir de Sangue de Troll",
+              "nivel": 26,
+              "efeito": "Regenera 12 pontos de vida a cada 5 s por 1 hora"
+            }
+          ]
+        },
+        {
+          "id": "elixir-intelecto",
+          "nome": "Intelecto",
+          "paraQue": "Mais mana máxima.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote",
+            "bruxo",
+            "mago",
+            "druida",
+            "paladino",
+            "xama",
+            "cacador"
+          ],
+          "itens": [
+            {
+              "id": 9179,
+              "nome": "Elixir de Intelecto Maior",
+              "nivel": 37,
+              "efeito": "Aumenta em 25 o Intelecto por 1 hora"
+            }
+          ]
+        },
+        {
+          "id": "elixir-poder-sombrio",
+          "nome": "Poder Sombrio",
+          "paraQue": "Mais dano das magias de Sombra.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote",
+            "bruxo"
+          ],
+          "itens": [
+            {
+              "id": 9264,
+              "nome": "Elixir de Poder Sombrio",
+              "nivel": 40,
+              "efeito": "Aumenta em até 40 o dano mágico de Sombra por 30 min"
+            }
+          ]
+        },
+        {
+          "id": "elixir-clerigo",
+          "nome": "Clérigo",
+          "paraQue": "Cura mais forte. Bom para curar o grupo em masmorra.",
+          "levar": 2,
+          "quando": "grupo",
+          "classes": [
+            "sacerdote"
+          ],
+          "itens": [
+            {
+              "id": 250330,
+              "nome": "Elixir Menor do Clérigo",
+              "nivel": 5,
+              "efeito": "Aumenta em até 10 a cura realizada por feitiços e efeitos. Dura 30 min"
+            },
+            {
+              "id": 250331,
+              "nome": "Elixir Inferior do Clérigo",
+              "nivel": 25,
+              "efeito": "Aumenta em até 20 a cura realizada por feitiços e efeitos. Dura 30 min"
+            },
+            {
+              "id": 250332,
+              "nome": "Elixir do Clérigo",
+              "nivel": 45,
+              "efeito": "Aumenta em até 30 a cura realizada por feitiços e efeitos. Dura 30 min"
+            },
+            {
+              "id": 250333,
+              "nome": "Elixir Maior do Clérigo",
+              "nivel": 55,
+              "efeito": "Aumenta em até 40 a cura realizada por feitiços e efeitos. Dura 30 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pergaminhos",
+      "nome": "Pergaminhos",
+      "caminho": "Consumíveis → Pergaminhos",
+      "icone": "📜",
+      "dica": "Somam com os elixires e duram 30 minutos. Dá para usar no amigo também.",
+      "linhas": [
+        {
+          "id": "pergaminho-intelecto",
+          "nome": "Intelecto",
+          "paraQue": "Mais mana máxima.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote",
+            "bruxo",
+            "mago",
+            "druida",
+            "paladino",
+            "xama",
+            "cacador"
+          ],
+          "itens": [
+            {
+              "id": 955,
+              "nome": "Pergaminho do Intelecto",
+              "nivel": 5,
+              "efeito": "Aumenta em 4 o Intelecto do alvo por 30 min"
+            },
+            {
+              "id": 2290,
+              "nome": "Pergaminho do Intelecto II",
+              "nivel": 20,
+              "efeito": "Aumenta em 8 o Intelecto do alvo por 30 min"
+            },
+            {
+              "id": 4419,
+              "nome": "Pergaminho do Intelecto III",
+              "nivel": 35,
+              "efeito": "Aumenta em 12 o Intelecto do alvo por 30 min"
+            },
+            {
+              "id": 10308,
+              "nome": "Pergaminho do Intelecto IV",
+              "nivel": 50,
+              "efeito": "Aumenta em 16 o Intelecto do alvo por 30 min"
+            }
+          ]
+        },
+        {
+          "id": "pergaminho-espirito",
+          "nome": "Espírito",
+          "paraQue": "Recupera mana mais rápido.",
+          "levar": 2,
+          "quando": "chefe",
+          "classes": [
+            "sacerdote"
+          ],
+          "itens": [
+            {
+              "id": 1181,
+              "nome": "Pergaminho do Espírito",
+              "nivel": 1,
+              "efeito": "Aumenta em 3 o Espírito do alvo por 30 min"
+            },
+            {
+              "id": 1712,
+              "nome": "Pergaminho do Espírito II",
+              "nivel": 15,
+              "efeito": "Aumenta em 7 o Espírito do alvo por 30 min"
+            },
+            {
+              "id": 4424,
+              "nome": "Pergaminho do Espírito III",
+              "nivel": 30,
+              "efeito": "Aumenta em 11 o Espírito do alvo por 30 min"
+            },
+            {
+              "id": 10306,
+              "nome": "Pergaminho do Espírito IV",
+              "nivel": 45,
+              "efeito": "Aumenta em 15 o Espírito do alvo por 30 min"
+            }
+          ]
+        },
+        {
+          "id": "pergaminho-protecao",
+          "nome": "Proteção",
+          "paraQue": "Mais armadura.",
+          "levar": 2,
+          "quando": "chefe",
+          "itens": [
+            {
+              "id": 3013,
+              "nome": "Pergaminho de Proteção",
+              "nivel": 1,
+              "efeito": "Aumenta em 60 a Armadura do alvo por 30 min"
+            },
+            {
+              "id": 1478,
+              "nome": "Pergaminho de Proteção II",
+              "nivel": 15,
+              "efeito": "Aumenta em 120 a Armadura do alvo por 30 min"
+            },
+            {
+              "id": 4421,
+              "nome": "Pergaminho de Proteção III",
+              "nivel": 30,
+              "efeito": "Aumenta em 180 a Armadura do alvo por 30 min"
+            },
+            {
+              "id": 10305,
+              "nome": "Pergaminho de Proteção IV",
+              "nivel": 45,
+              "efeito": "Aumenta em 240 a Armadura do alvo por 30 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bandagens",
+      "nome": "Bandagens",
+      "caminho": "Consumíveis → Bandagens",
+      "icone": "🩹",
+      "dica": "Curam sem gastar mana. Dependem dos pontos em Primeiros Socorros, não do nível. Fazer as bandagens com o pano que cai dos monstros sobe a profissão.",
+      "linhas": [
+        {
+          "id": "bandagem",
+          "nome": "Bandagem",
+          "paraQue": "Cura sem gastar mana (não use apanhando: ela é interrompida).",
+          "levar": 10,
+          "quando": "sempre",
+          "itens": [
+            {
+              "id": 1251,
+              "nome": "Bandagem de Linho",
+              "nivel": 1,
+              "efeito": "Cura 84 pontos de vida ao longo de 6 s",
+              "primeirosSocorros": 1
+            },
+            {
+              "id": 2581,
+              "nome": "Bandagem de Linho Grossa",
+              "nivel": 1,
+              "efeito": "Cura 144 pontos de vida ao longo de 6 s",
+              "primeirosSocorros": 20
+            },
+            {
+              "id": 3530,
+              "nome": "Bandagem de Lã",
+              "nivel": 1,
+              "efeito": "Cura 203 pontos de vida ao longo de 7 s",
+              "primeirosSocorros": 50
+            },
+            {
+              "id": 3531,
+              "nome": "Bandagem Grossa de Lã",
+              "nivel": 1,
+              "efeito": "Cura 378 pontos de vida ao longo de 7 s",
+              "primeirosSocorros": 75
+            },
+            {
+              "id": 6450,
+              "nome": "Bandagem de Seda",
+              "nivel": 1,
+              "efeito": "Cura 504 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 100
+            },
+            {
+              "id": 6451,
+              "nome": "Bandagem Grossa de Seda",
+              "nivel": 1,
+              "efeito": "Cura 800 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 125
+            },
+            {
+              "id": 8544,
+              "nome": "Bandagem de Magitrama",
+              "nivel": 1,
+              "efeito": "Cura 1000 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 150
+            },
+            {
+              "id": 8545,
+              "nome": "Bandagem Grossa de Magitrama",
+              "nivel": 1,
+              "efeito": "Cura 1384 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 175
+            },
+            {
+              "id": 14529,
+              "nome": "Bandagem de Runatrama",
+              "nivel": 1,
+              "efeito": "Cura 1704 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 200
+            },
+            {
+              "id": 14530,
+              "nome": "Bandagem Grossa de Runatrama",
+              "nivel": 1,
+              "efeito": "Cura 2504 pontos de vida ao longo de 8 s",
+              "primeirosSocorros": 225
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

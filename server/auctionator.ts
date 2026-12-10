@@ -10,7 +10,7 @@
 //   AUCTIONATOR_SAVEDVARS.TimeOfLastReplicateScan / TimeOfLastGetAllScan / TimeOfLastBrowseScan = hora (segundos)
 import fs from 'node:fs';
 import path from 'node:path';
-import type { AnaliseLeilao, ItemMochila, StatusLeilao } from '../shared/types';
+import type { AnaliseLeilao, ItemMochila, PrecosCompras, StatusLeilao } from '../shared/types';
 import { analisarItem, varreduraVelha } from '../shared/leilao';
 import { lerSavedVariables } from './luaSavedVariables';
 
@@ -295,4 +295,25 @@ export function statusLeilao(wow: string | null, itens: ItemMochila[] | undefine
   }
   analises.sort((a, b) => (a.dica === b.dica ? b.diferenca - a.diferenca : a.dica === 'leiloar' ? -1 : 1));
   return { ...vazio('ok', null, base), analises, semPreco };
+}
+
+// ---------- Lista de compras (aba Compras) ----------
+/** Menor preço visto no leilão de cada item da lista de compras */
+export function precosDeCompras(wow: string | null, ids: number[], agora = Date.now()): PrecosCompras {
+  const vazio = (situacao: PrecosCompras['situacao'], mensagem: string): PrecosCompras => ({ situacao, mensagem, varreduraEm: null, velha: false, precos: {} });
+  if (!wow) return vazio('sem-wow', 'Não achei a pasta do WoW. Escolha a pasta em Config.');
+  let lidos: PrecosAuctionator | null;
+  try {
+    lidos = lerPrecosAuctionator(wow);
+  } catch (e) {
+    return vazio('erro', `Não consegui ler o arquivo do Auctionator: ${(e as Error).message}`);
+  }
+  if (!lidos || lidos.precos.size === 0)
+    return vazio('sem-arquivo', 'Sem preços do Auctionator ainda. No leilão, faça a varredura do Auctionator e digite /reload.');
+  const precos: Record<number, number> = {};
+  for (const id of ids) {
+    const p = lidos.precos.get(id);
+    if (p && p.m > 0) precos[id] = p.m;
+  }
+  return { situacao: 'ok', mensagem: null, varreduraEm: lidos.varreduraEm, velha: varreduraVelha(lidos.varreduraEm, agora), precos };
 }

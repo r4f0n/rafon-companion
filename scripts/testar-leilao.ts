@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { ItemMochila } from '../shared/types';
 import { analisarItem, depositoEstimado, varreduraVelha } from '../shared/leilao';
-import { diaParaIso, lerConteudoAuctionator, lerCbor, statusLeilao } from '../server/auctionator';
+import { diaParaIso, lerConteudoAuctionator, lerCbor, precosDeCompras, statusLeilao } from '../server/auctionator';
 
 const falhas: string[] = [];
 const ok = (cond: unknown, msg: string) => {
@@ -133,6 +133,9 @@ try {
   fs.writeFileSync(path.join(sv, 'Auctionator.lua'), Buffer.from(arquivoLua, 'latin1'));
   ok(statusLeilao(wow, undefined).situacao === 'sem-mochila', 'addon antigo (sem a mochila inteira): pede para atualizar');
   ok(statusLeilao(null, mochila).situacao === 'sem-wow', 'sem pasta do WoW: mensagem clara');
+  const compras = precosDeCompras(wow, [2589, 4242]);
+  ok(compras.situacao === 'ok' && compras.precos[2589] > 0 && compras.precos[4242] === undefined, 'aba Compras: preço só dos itens que o Auctionator viu');
+  ok(precosDeCompras(null, [2589]).situacao === 'sem-wow', 'aba Compras sem pasta do WoW: mensagem clara');
 } finally {
   fs.rmSync(raiz, { recursive: true, force: true });
 }

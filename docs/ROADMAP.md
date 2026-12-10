@@ -64,6 +64,13 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Aba Compras ✅ (app 0.8.18)
+- 10/12/2026, a pedido do Rafa: botão **🛒 Compras** no menu, com uma aba para cada menu do leilão (Comida e Bebida, Poções, Elixires, Pergaminhos, Bandagens), o que comprar para o nível, quantas levar e **quantas já tem na bolsa**, e o preço do Auctionator
+- 69 itens conferidos no Wowhead Forever (nome, nível e efeito), do nível 1 ao 60. Bandagens seguem os pontos de Primeiros Socorros
+- Vale para o Bruxo do amigo: some o que é só de Sacerdote (Espírito, Clérigo); guerreiro e ladino não veem bebida e mana
+- Ícones de itens próprios do Forever agora vêm da seção Forever do Wowhead (antes ficava o emoji)
+- ⚠️ Pendências: a quantidade para levar é sugestão do app; comida e bebida do Forever podem ter versões novas que ainda não estão na lista; o preço só aparece depois de uma varredura completa do Auctionator com `/reload`
+
 ## Pantanal e Costa Negra completos ✅ (app 0.8.16)
 - 09/12/2026, a pedido do Rafa ("era pra aparecer todas as quests"): **Pantanal** foi de 1 para 64 quests e **Costa Negra** de 2 para 78. Entram todas as da Aliança do Wowhead Classic, menos as de outras classes, da Horda, de eventos, as do Season of Discovery e "Os Poderes de Baixo" (sem quem dá no Wowhead). Cadeias pela série do Wowhead; as soltas ficam em "Missões avulsas"
 - **Missões do WoW Forever** (que não existem no Classic e o jogo do Rafa já mostrou) entram com ⚠️ na cadeia "Missões do WoW Forever" de cada zona: 12 no Pantanal, 2 na Costa Negra, 6 em Dun Morogh, 1 no Vale Cristalgida, 1 em Altaforja e 1 em Ventobravo. Fonte: API de tooltip do Wowhead Forever (as páginas bloqueiam acesso automático)

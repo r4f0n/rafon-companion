@@ -19,7 +19,7 @@ import {
 import * as nuvem from './nuvem';
 import { carregarDadosJogo, pastaRaiz } from './dados';
 import { iniciarObservador, instalarAddon, pastaWow, sincronizarComJogo, statusJogo } from './jogo';
-import { statusLeilao } from './auctionator';
+import { precosDeCompras, statusLeilao } from './auctionator';
 import { abrirPasta, acaoNoAddon, garantirAddOns, instalarZip, LIMITE_ZIP, mensagemDeErro, statusAddons } from './addons';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
 import { iconeDoItem } from './icones';
@@ -218,6 +218,11 @@ app.post<{ Body: { nome?: unknown; acao?: unknown } }>('/api/addons/acao', async
 
 // Fase 2: preços do Auctionator x mochila (só leitura do Auctionator.lua)
 app.get('/api/leilao', async () => statusLeilao(pastaWow(estado), estado.personagens[estado.personagemAtivo]?.jogo?.bolsas?.itens));
+
+// Aba Compras: menor preço do Auctionator de cada consumível da lista (data/meta/consumiveis.json)
+app.get('/api/compras/precos', async () =>
+  precosDeCompras(pastaWow(estado), dados.consumiveis?.abas.flatMap((a) => a.linhas.flatMap((l) => l.itens.map((i) => i.id))) ?? []),
+);
 
 app.post<{ Body: { nome?: unknown; onde?: unknown } }>('/api/addons/abrir-pasta', async (req) => {
   const { nome, onde } = req.body ?? {};

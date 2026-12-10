@@ -1,5 +1,5 @@
 // Ícones dos itens (tela Equipamento). O nome do ícone vem da API pública de tooltip do
-// Wowhead Classic e a imagem do CDN do Wowhead. Cada ícone é baixado UMA vez e fica em
+// Wowhead Classic (ou do Forever, para item próprio do servidor) e a imagem do CDN do Wowhead. Cada ícone é baixado UMA vez e fica em
 // %APPDATA%\RafonCompanion\icones\<id>.jpg; sem internet a tela mostra um ícone de reserva.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,14 +16,16 @@ export async function iconeDoItem(id: number): Promise<string | null> {
   if (fs.existsSync(arquivo)) return arquivo;
   if (semIcone.has(id)) return null;
   try {
-    const r = await fetch(`https://nether.wowhead.com/classic/tooltip/item/${id}`);
-    if (r.status === 404) {
-      semIcone.add(id);
-      return null;
+    // Primeiro o Classic; item próprio do WoW Forever (ex.: elixires novos) só existe na seção Forever
+    let nome = '';
+    for (const versao of ['classic', 'forever']) {
+      const r = await fetch(`https://nether.wowhead.com/${versao}/tooltip/item/${id}`);
+      if (r.status === 404) continue;
+      if (!r.ok) return null;
+      const json = (await r.json()) as { icon?: unknown };
+      nome = typeof json.icon === 'string' ? json.icon.toLowerCase() : '';
+      if (/^[a-z0-9_-]+$/.test(nome)) break;
     }
-    if (!r.ok) return null;
-    const json = (await r.json()) as { icon?: unknown };
-    const nome = typeof json.icon === 'string' ? json.icon.toLowerCase() : '';
     if (!/^[a-z0-9_-]+$/.test(nome)) {
       semIcone.add(id);
       return null;

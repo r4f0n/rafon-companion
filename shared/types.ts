@@ -141,6 +141,64 @@ export interface DadosJogo {
   coach: DadosCoach | null;
   /** NPCs de serviço das cidades (data/meta/servicos-cidades.json), null se o arquivo não existir */
   servicos?: ServicosCidades | null;
+  /** Lista de compras do leilão (data/meta/consumiveis.json), null se o arquivo não existir */
+  consumiveis?: DadosConsumiveis | null;
+}
+
+// ---------- Compras: consumíveis por menu do leilão (data/meta/consumiveis.json) ----------
+
+/** Um item de uma faixa de nível (nome e efeito copiados do tooltip do Wowhead Forever) */
+export interface ItemConsumivel {
+  /** id do item no Wowhead */
+  id: number;
+  nome: string;
+  /** Nível exigido para usar */
+  nivel: number;
+  efeito: string;
+  /** Pontos de Primeiros Socorros exigidos (só bandagens) */
+  primeirosSocorros?: number;
+}
+
+/** Um tipo de consumível (ex.: "Poção de mana"), com as versões do mais fraco ao mais forte */
+export interface LinhaConsumivel {
+  id: string;
+  nome: string;
+  paraQue: string;
+  /** Quantas levar na bolsa (sugestão do app) */
+  levar: number;
+  /** sempre = ter na bolsa; chefe = para elite e chefe; grupo = para masmorra */
+  quando: 'sempre' | 'chefe' | 'grupo';
+  /** Só para estas classes (sem acento, minúsculas). Sem o campo = todas */
+  classes?: string[];
+  itens: ItemConsumivel[];
+}
+
+/** Uma aba = um menu do leilão (Consumíveis → ...) */
+export interface AbaConsumiveis {
+  id: string;
+  /** Nome do menu no leilão */
+  nome: string;
+  /** Caminho no leilão, ex.: "Consumíveis → Poções" */
+  caminho: string;
+  icone: string;
+  dica: string;
+  linhas: LinhaConsumivel[];
+}
+
+export interface DadosConsumiveis {
+  fonte: string;
+  abas: AbaConsumiveis[];
+}
+
+/** GET /api/compras/precos: menor preço do Auctionator dos itens da lista */
+export interface PrecosCompras {
+  /** ok = tem preços; senão a mensagem explica o que fazer */
+  situacao: 'ok' | 'sem-wow' | 'sem-arquivo' | 'erro';
+  mensagem: string | null;
+  varreduraEm: string | null;
+  velha: boolean;
+  /** id do item → menor preço de 1 unidade, em cobre */
+  precos: Record<number, number>;
 }
 
 // ---------- Dados do Coach (data/meta/*.json) ----------
