@@ -134,6 +134,13 @@ export function montarDadosAddon(dados: DadosJogo) {
       y: s.coords[1],
       v: s.verificado,
     })),
+    // 1.45: consumíveis da aba Compras (id do item → linha) para o /rafon consumiveis e o nome no botão.
+    // r = nome curto, c = cor, o = ordem na barra 6, nv = nível, ps = Primeiros Socorros, b = vai para a barra
+    consumiveis: Object.fromEntries(
+      (dados.consumiveis?.abas.flatMap((a) => a.linhas) ?? []).flatMap((l, ordem) =>
+        l.itens.map((i) => [String(i.id), { l: l.id, r: l.rotulo, c: l.cor, o: ordem + 1, nv: i.nivel, ps: i.primeirosSocorros ?? null, b: l.naBarra !== false }]),
+      ),
+    ),
   };
 }
 

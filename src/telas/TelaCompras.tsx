@@ -9,6 +9,7 @@ const QUANDO = {
   sempre: { texto: 'Sempre na bolsa', cor: 'bg-st-concluida/15 text-st-concluida' },
   chefe: { texto: 'Para elite e chefe', cor: 'bg-st-andamento/15 text-st-andamento' },
   grupo: { texto: 'Para masmorra em grupo', cor: 'bg-alianca-500/15 text-alianca-300' },
+  fuga: { texto: 'Para fugir', cor: 'bg-noite-700 text-texto' },
 } as const;
 
 function Icone({ id }: { id: number }) {

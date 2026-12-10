@@ -1,6 +1,7 @@
 -- Rafon Companion: /rafon macros (1.37.0; 1.38.0 com ícones, nomes e barras 4, 5 e 7)
--- Pedido do Rafa em 06/12/2026. Cria macros e põe nas barras de ação 6 (dia a dia),
--- 4 (conversa), 5 (utilidades) e 7 (engraçadas).
+-- Pedido do Rafa em 06/12/2026. Cria macros e põe nas barras de ação 4 (conversa),
+-- 5 (utilidades) e 7 (engraçadas). 1.45.0: as de grupo (antiga barra 6) só ficam no /macro,
+-- porque a barra 6 agora é dos consumíveis (/rafon consumiveis).
 -- Só roda quando o Rafa digita, só fora de combate e guarda uma cópia das barras antes.
 -- Macro do Rafa com o mesmo nome não é apagada nem trocada: só vai para a barra.
 -- Só as macros criadas por nós (mesmo texto) ganham ícone novo.
@@ -12,9 +13,12 @@ local ICONE = 134400 -- ponto de interrogação: com #showtooltip o jogo mostra 
 -- magia = ícone tirado da própria magia (o jogo informa). icone = nome do ícone do jogo:
 -- conferido com GetFileIDFromPath; se o jogo não reconhecer, fica o "?".
 -- rotulo (até 7 letras) e cat = nome colorido em cima do botão, igual ao das magias.
+-- 1.45.0 (pedido do Rafa, 10/12/2026): conversa em inglês e português (com animação, que todo
+-- mundo entende), utilidades sem o que o teclado já faz e animações úteis no lugar das bobas.
+-- antes = textos de versões antigas: macro nossa com texto velho ganha o texto novo.
 local BARRAS = {
   {
-    nome = "barra 6", botao = "MultiBar5Button", inicio = 145,
+    nome = "grupo", soCriar = true, -- 1.45.0: só cria (fica no /macro); a barra 6 é dos consumíveis
     macros = {
       { nome = "Seguir", corpo = "/follow party1", rotulo = "Seguir", cat = "util", icone = "Ability_Rogue_Sprint" },
       { nome = "Ajudar", corpo = "/assist party1", rotulo = "Ajudar", cat = "dano", icone = "Ability_DualWield" },
@@ -24,40 +28,36 @@ local BARRAS = {
       { nome = "FortAmigo", corpo = "#showtooltip Palavra de Poder: Fortitude\n/cast [@party1,help,nodead] Palavra de Poder: Fortitude", rotulo = "Vid>Am", cat = "buff", magia = "Palavra de Poder: Fortitude" },
       { nome = "DissiparAmigo", corpo = "#showtooltip Dissipar Magia\n/cast [@party1,help,nodead] Dissipar Magia", rotulo = "Dis>Am", cat = "cura", magia = "Dissipar Magia" },
       { nome = "CuraMouse", corpo = "#showtooltip Cura Inferior\n/cast [@mouseover,help,nodead][help,nodead][@player] Cura Inferior", rotulo = "Mouse", cat = "cura", magia = "Cura Inferior" },
-      { nome = "Caveira", corpo = '/run SetRaidTarget("target", 8)', rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
-      { nome = "SemMana", corpo = "/oom\n/p Estou sem mana, vou beber!", rotulo = "SemMana", cat = "fala", icone = "Spell_Shadow_ManaBurn" },
-      { nome = "Espera", corpo = "/wait\n/p Espera um pouco, vou beber.", rotulo = "Espera", cat = "fala", icone = "INV_Drink_07" },
-      { nome = "Socorro", corpo = "/helpme\n/p Socorro! Me ajuda!", rotulo = "Socorro", cat = "fala", icone = "Spell_Holy_Heal02" },
     },
   },
   {
     nome = "barra 4", botao = "MultiBarRightButton", inicio = 25, dentro = true,
     macros = {
-      { nome = "Vamos", corpo = "/followme\n/p Vamos! Me segue.", rotulo = "Vamos", cat = "fala", icone = "Spell_Nature_Swiftness" },
-      { nome = "Pronto", corpo = "/ready\n/p Pronto!", rotulo = "Pronto", cat = "fala", icone = "Ability_Warrior_BattleShout" },
-      { nome = "Cuidado", corpo = "/incoming\n/p Cuidado, vem mais monstro!", rotulo = "Cuidado", cat = "fala", icone = "Ability_Warrior_Challange" },
-      { nome = "Paz", corpo = "/wave\n/s Hi! We are new here and we come in peace :)", rotulo = "Paz", cat = "fala", icone = "INV_Misc_Gift_01" },
-      { nome = "Valeu", corpo = "/thank\n/s Thanks!", rotulo = "Valeu", cat = "fala", icone = "Spell_Holy_HolyBolt" },
-      { nome = "Oi", corpo = "/hello\n/s Hello!", rotulo = "Oi", cat = "fala", icone = "INV_Misc_Head_Human_01" },
-      { nome = "Tchau", corpo = "/bye\n/s Bye, good luck!", rotulo = "Tchau", cat = "fala", icone = "INV_Misc_Rune_01" },
-      { nome = "Desculpa", corpo = "/sorry\n/s Sorry!", rotulo = "Descul", cat = "fala", icone = "Spell_Holy_Restoration" },
-      { nome = "Puxa", corpo = "/p Pode puxar o próximo!", rotulo = "Puxa", cat = "fala", icone = "Ability_Warrior_Charge" },
-      { nome = "Loot", corpo = "/p Pode pegar o item, é seu!", rotulo = "Loot", cat = "fala", icone = "INV_Misc_Bag_08" },
-      { nome = "Buff", corpo = "/p Espera, vou passar buff!", rotulo = "Buff", cat = "fala", magia = "Palavra de Poder: Fortitude" },
-      { nome = "Dado", corpo = "/roll", rotulo = "Dado", cat = "util", icone = "INV_Misc_Dice_01" },
+      { nome = "Oi", corpo = "/wave\n/s Hi! / Oi! / Hola!", antes = { "/hello\n/s Hello!" }, rotulo = "Oi", cat = "fala", icone = "INV_Misc_Head_Human_01" },
+      { nome = "Valeu", corpo = "/thank\n/s Thanks! / Valeu! / Gracias!", antes = { "/thank\n/s Thanks!" }, rotulo = "Valeu", cat = "fala", icone = "Spell_Holy_HolyBolt" },
+      { nome = "Tchau", corpo = "/bye\n/s Bye, good luck! / Tchau, boa sorte!", antes = { "/bye\n/s Bye, good luck!" }, rotulo = "Tchau", cat = "fala", icone = "INV_Misc_Rune_01" },
+      { nome = "Desculpa", corpo = "/sorry\n/s Sorry! / Foi mal!", antes = { "/sorry\n/s Sorry!" }, rotulo = "Descul", cat = "fala", icone = "Spell_Holy_Restoration" },
+      { nome = "Grupo", corpo = "/s Want to group? / Bora fazer junto? :)", rotulo = "Grupo?", cat = "fala", icone = "Spell_Holy_PrayerOfHealing02" },
+      { nome = "MeAjuda", corpo = "/beckon\n/s Can you help me? / Me ajuda? :)", rotulo = "MeAjuda", cat = "fala", icone = "INV_Misc_Bandage_15" },
+      { nome = "Vamos", corpo = "/followme\n/p Follow me! / Me segue!", antes = { "/followme\n/p Vamos! Me segue." }, rotulo = "Vamos", cat = "fala", icone = "Spell_Nature_Swiftness" },
+      { nome = "Pronto", corpo = "/ready\n/p Ready! / Pronto!", antes = { "/ready\n/p Pronto!" }, rotulo = "Pronto", cat = "fala", icone = "Ability_Warrior_BattleShout" },
+      { nome = "Espera", corpo = "/wait\n/p Wait, drinking. / Espera, vou beber.", antes = { "/wait\n/p Espera um pouco, vou beber." }, rotulo = "Espera", cat = "fala", icone = "INV_Drink_07" },
+      { nome = "SemMana", corpo = "/oom\n/p No mana! / Sem mana!", antes = { "/oom\n/p Estou sem mana, vou beber!" }, rotulo = "SemMana", cat = "fala", icone = "Spell_Shadow_ManaBurn" },
+      { nome = "Socorro", corpo = "/helpme\n/p Help! / Socorro!", antes = { "/helpme\n/p Socorro! Me ajuda!" }, rotulo = "Socorro", cat = "fala", icone = "Spell_Holy_Heal02" },
+      { nome = "GG", corpo = "/congratulate\n/s GG! Congrats! / Parabéns!", rotulo = "GG", cat = "fala", icone = "INV_Misc_Gift_01" },
     },
   },
   {
     nome = "barra 5", botao = "MultiBarLeftButton", inicio = 37, dentro = true,
     macros = {
       { nome = "Recarregar", corpo = "/reload", rotulo = "Recarr", cat = "util", icone = "Trade_Engineering" },
-      { nome = "Inimigo", corpo = "/targetenemy", rotulo = "Inimigo", cat = "dano", icone = "Ability_Hunter_SniperShot" },
-      { nome = "LimparAlvo", corpo = "/cleartarget", rotulo = "Limpar", cat = "util", icone = "Ability_Vanish" },
       { nome = "Convidar", corpo = "/invite", rotulo = "Convida", cat = "util", icone = "INV_Scroll_03" },
-      { nome = "Inspecionar", corpo = "/inspect", rotulo = "Inspec", cat = "util", icone = "Spell_Holy_MindVision" },
+      { nome = "SairGrupo", corpo = "/run if C_PartyInfo and C_PartyInfo.LeaveParty then C_PartyInfo.LeaveParty() elseif LeaveParty then LeaveParty() end", rotulo = "SairGr", cat = "util", icone = "Ability_Vanish" },
       { nome = "Trocar", corpo = "/trade", rotulo = "Trocar", cat = "util", icone = "INV_Misc_Coin_01" },
       { nome = "SeguirAlvo", corpo = "/follow", rotulo = "SegAlvo", cat = "util", icone = "Ability_Tracking" },
-      { nome = "TempoJogado", corpo = "/played", rotulo = "Tempo", cat = "util", icone = "INV_Misc_PocketWatch_01" },
+      { nome = "Caveira", corpo = '/run SetRaidTarget("target", 8)', rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
+      { nome = "Dado", corpo = "/roll", rotulo = "Dado", cat = "util", icone = "INV_Misc_Dice_01" },
+      { nome = "Consumiveis", corpo = "/rafon consumiveis", rotulo = "Consum", cat = "util", icone = "INV_Potion_51" },
       { nome = "AFK", corpo = "/afk", rotulo = "AFK", cat = "util", icone = "Spell_Nature_Sleep" },
       { nome = "Questie", corpo = "/questie", rotulo = "Questie", cat = "util", icone = "INV_Misc_Book_09" },
       { nome = "PainelRafon", corpo = "/rafon", rotulo = "Painel", cat = "util", icone = "INV_Misc_Map_01" },
@@ -67,18 +67,18 @@ local BARRAS = {
   {
     nome = "barra 7", botao = "MultiBar6Button", inicio = 157,
     macros = {
+      { nome = "Acenar", corpo = "/wave", rotulo = "Acenar", cat = "fun", icone = "INV_Misc_Head_Human_01" },
+      { nome = "Saudar", corpo = "/salute", rotulo = "Saudar", cat = "fun", icone = "Ability_Warrior_BattleShout" },
+      { nome = "Curvar", corpo = "/bow", rotulo = "Curvar", cat = "fun", icone = "Spell_Holy_Restoration" },
+      { nome = "Aplaudir", corpo = "/cheer", rotulo = "Aplaus", cat = "fun", icone = "Spell_Holy_SealOfMight" },
       { nome = "Dancar", corpo = "/dance", rotulo = "Dançar", cat = "fun", icone = "Spell_Holy_PowerInfusion" },
       { nome = "Rir", corpo = "/lol", rotulo = "Rir", cat = "fun", icone = "Spell_Nature_Polymorph" },
-      { nome = "Aplaudir", corpo = "/cheer", rotulo = "Aplaus", cat = "fun", icone = "Spell_Holy_SealOfMight" },
-      { nome = "Dedo", corpo = "/rude", rotulo = "Dedo", cat = "fun", icone = "Ability_Warrior_Disarm" },
-      { nome = "Galinha", corpo = "/chicken", rotulo = "Galinha", cat = "fun", icone = "Spell_Magic_PolymorphChicken" },
-      { nome = "Beijo", corpo = "/kiss", rotulo = "Beijo", cat = "fun", icone = "INV_Misc_Gift_02" },
-      { nome = "Musculo", corpo = "/flex", rotulo = "Músculo", cat = "fun", icone = "Ability_Warrior_Revenge" },
-      { nome = "Pum", corpo = "/fart", rotulo = "Pum", cat = "fun", icone = "Spell_Nature_Cyclone" },
-      { nome = "Chorar", corpo = "/cry", rotulo = "Chorar", cat = "fun", icone = "Spell_Frost_FrostBolt02" },
-      { nome = "Amor", corpo = "/love\n/s <3 {rt1} <3", rotulo = "Amor", cat = "fun", icone = "Spell_Holy_Heal" },
-      { nome = "Emojis", corpo = "/s {rt1} {rt2} {rt3} {rt4} {rt5} {rt6} {rt7} {rt8}", rotulo = "Emojis", cat = "fun", icone = "INV_Misc_Gem_Variety_01" },
-      { nome = "Piada", corpo = "/silly", rotulo = "Piada", cat = "fun", icone = "INV_Misc_Note_01" },
+      { nome = "Sim", corpo = "/nod", rotulo = "Sim", cat = "fun", icone = "Spell_ChargePositive" },
+      { nome = "Nao", corpo = "/no", rotulo = "Não", cat = "fun", icone = "Spell_ChargeNegative" },
+      { nome = "SeiLa", corpo = "/shrug", rotulo = "SeiLá", cat = "fun", icone = "INV_Misc_QuestionMark" },
+      { nome = "VemCa", corpo = "/beckon", rotulo = "VemCá", cat = "fun", icone = "Ability_Warrior_Charge" },
+      { nome = "Apontar", corpo = "/point", rotulo = "Apontar", cat = "fun", icone = "Ability_Hunter_SniperShot" },
+      { nome = "Vitoria", corpo = "/victory", rotulo = "Vitória", cat = "fun", icone = "INV_BannerPVP_02" },
     },
   },
 }
@@ -123,7 +123,7 @@ local function iconeDe(m)
 end
 RC.iconeDaMacro = iconeDe
 
---- Cria as macros que faltam, dá ícone às nossas e põe tudo nas barras 6, 4, 5 e 7.
+--- Cria as macros que faltam, dá ícone às nossas e põe nas barras 4, 5 e 7 (as de grupo só no /macro).
 --- Devolve um resumo ou nil + motivo.
 function RC.criarMacros()
   if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
@@ -136,10 +136,11 @@ function RC.criarMacros()
   -- cópia das 3 barras antes de mexer
   local copia, inicios, semBarra = {}, {}, {}
   for i, b in ipairs(BARRAS) do
-    local inicio, tem = inicioDaBarra(b)
+    local inicio, tem = 0, true
+    if not b.soCriar then inicio, tem = inicioDaBarra(b) end
     inicios[i] = inicio
     if not tem then semBarra[#semBarra + 1] = b.nome end
-    for k = 0, #b.macros - 1 do
+    for k = 0, (b.soCriar and -1 or #b.macros - 1) do
       local tipo, id = GetActionInfo(inicio + k)
       copia[inicio + k] = { tipo = tipo or "vazio", id = id }
     end
@@ -163,7 +164,11 @@ function RC.criarMacros()
       if idx then
         local corpo
         if GetMacroInfo then corpo = select(3, GetMacroInfo(idx)) end
-        if corpo and EditMacro and semEspacoNoFim(corpo) == semEspacoNoFim(m.corpo) then
+        local nossa = corpo and semEspacoNoFim(corpo) == semEspacoNoFim(m.corpo)
+        for _, velho in ipairs(m.antes or {}) do
+          if corpo and semEspacoNoFim(corpo) == semEspacoNoFim(velho) then nossa = true end
+        end
+        if nossa and EditMacro then
           if pcall(EditMacro, idx, m.nome, icone, m.corpo) then r.atualizadas = r.atualizadas + 1 end
           idx = indiceDaMacro(m.nome) or idx -- editar pode reordenar a lista
         else
@@ -181,7 +186,9 @@ function RC.criarMacros()
           end
         end
       end
-      if idx then
+      if idx and b.soCriar then
+        r.soNoMacro = (r.soNoMacro or 0) + 1
+      elseif idx then
         PickupMacro(idx)
         PlaceAction(inicios[i] + k - 1)
         if ClearCursor then ClearCursor() end -- o que estava no lugar volta para o cursor: descarta
@@ -200,13 +207,13 @@ RC.comandos.macros = function(resto)
   if resto == "desfazer" then
     local n, erro = RC.desfazerBarra("macrosCopia")
     if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
-    print(RC.COR .. "Rafon Companion|r: barras 6, 4, 5 e 7 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
+    print(RC.COR .. "Rafon Companion|r: barras 4, 5 e 7 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
     return
   end
   local r, erro = RC.criarMacros()
   if not r then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
   print(RC.COR .. "Rafon Companion|r: " .. r.postas .. " macros nas barras (" .. r.criadas .. " novas, " .. r.atualizadas .. " com ícone novo"
-    .. (r.suas > 0 and (", " .. r.suas .. " suas mantidas") or "") .. "). Barra 6: dia a dia. Barra 4: conversa. Barra 5: utilidades. Barra 7: engraçadas.")
+    .. (r.suas > 0 and (", " .. r.suas .. " suas mantidas") or "") .. "). Barra 4: conversa. Barra 5: utilidades. Barra 7: animações.")
   if r.daConta > 0 then
     print(RC.CINZA .. r.daConta .. " foram como macros da conta (as do personagem já estavam no limite).|r")
   end
@@ -216,6 +223,6 @@ RC.comandos.macros = function(resto)
   if #r.semBarra > 0 then
     print(RC.CINZA .. "Não achei na tela: " .. table.concat(r.semBarra, ", ") .. ". Ligue em Esc > Opções > Barras de ação.|r")
   end
-  print(RC.CINZA .. "As do amigo (Seguir, Ajudar, Esc>Am...) usam quem está no grupo com você. Não gostou? /rafon macros desfazer|r")
+  print(RC.CINZA .. "As de grupo (Seguir, Ajudar, Esc>Am...) ficam no /macro: arraste para onde quiser. A barra 6 é dos consumíveis (/rafon consumiveis). Não gostou? /rafon macros desfazer|r")
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon macros (barras 6, 4 e 5), /rafon macros desfazer"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon macros (barras 4, 5 e 7), /rafon macros desfazer"

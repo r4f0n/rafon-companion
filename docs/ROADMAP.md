@@ -64,6 +64,11 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Consumíveis na barra 6 e macros novos ✅ (app 0.8.19, addon 1.45.0)
+- 10/12/2026, a pedido do Rafa: `/rafon consumiveis` põe na barra 6 as poções, fugas, elixires, pergaminhos e bandagem da bolsa (a melhor versão de cada um), com o nome do que faz em cima do botão (+Espír, Defesa, RegMana...). A aba Compras ganhou a linha Fuga (Rapidez e Invisibilidade)
+- Barras de macro refeitas: 4 = conversa com animação e texto em inglês e português; 5 = utilidades úteis (com Consumíveis e Sair do grupo); 7 = animações que todo mundo entende. Os macros de grupo saíram da barra 6 e ficam no `/macro` (escolha do Rafa)
+- ⚠️ Pendências: conferir no jogo os emotes novos e os ícones (se aparecer "?", trocar pelo print)
+
 ## Aba Compras ✅ (app 0.8.18)
 - 10/12/2026, a pedido do Rafa: botão **🛒 Compras** no menu, com uma aba para cada menu do leilão (Comida e Bebida, Poções, Elixires, Pergaminhos, Bandagens), o que comprar para o nível, quantas levar e **quantas já tem na bolsa**, e o preço do Auctionator
 - 69 itens conferidos no Wowhead Forever (nome, nível e efeito), do nível 1 ao 60. Bandagens seguem os pontos de Primeiros Socorros

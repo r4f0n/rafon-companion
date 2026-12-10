@@ -23,6 +23,9 @@
             "xama",
             "cacador"
           ],
+          "rotulo": "Beber",
+          "cor": "util",
+          "naBarra": false,
           "itens": [
             {
               "id": 159,
@@ -68,6 +71,9 @@
           "paraQue": "Recupera a vida entre as lutas.",
           "levar": 10,
           "quando": "sempre",
+          "rotulo": "Comer",
+          "cor": "util",
+          "naBarra": false,
           "itens": [
             {
               "id": 4540,
@@ -114,7 +120,7 @@
       "nome": "Poções",
       "caminho": "Consumíveis → Poções",
       "icone": "🧪",
-      "dica": "Para emergência no meio da luta. Cura e mana dividem a mesma recarga de 2 minutos.",
+      "dica": "Para emergência no meio da luta. As poções dividem a mesma recarga de 2 minutos (a de invisibilidade tem 10).",
       "linhas": [
         {
           "id": "pocao-cura",
@@ -122,6 +128,8 @@
           "paraQue": "Vida acabando no meio da luta.",
           "levar": 5,
           "quando": "sempre",
+          "rotulo": "Vida",
+          "cor": "cura",
           "itens": [
             {
               "id": 118,
@@ -176,6 +184,8 @@
             "xama",
             "cacador"
           ],
+          "rotulo": "Mana",
+          "cor": "def",
           "itens": [
             {
               "id": 2455,
@@ -214,6 +224,46 @@
               "efeito": "Restaura 1350 para 2250 pontos de mana"
             }
           ]
+        },
+        {
+          "id": "rapidez",
+          "nome": "Fuga: correr",
+          "paraQue": "Corre muito mais rápido para fugir quando a luta dá errado.",
+          "levar": 1,
+          "quando": "fuga",
+          "rotulo": "Correr",
+          "cor": "util",
+          "itens": [
+            {
+              "id": 2459,
+              "nome": "Poção de Rapidez",
+              "nivel": 5,
+              "efeito": "Aumenta em 50% a velocidade de corrida por 15 s"
+            }
+          ]
+        },
+        {
+          "id": "invisibilidade",
+          "nome": "Fuga: invisível",
+          "paraQue": "Fica invisível para fugir ou passar por monstros sem lutar.",
+          "levar": 1,
+          "quando": "fuga",
+          "rotulo": "Invis",
+          "cor": "ctrl",
+          "itens": [
+            {
+              "id": 3823,
+              "nome": "Poção Inferior de Invisibilidade",
+              "nivel": 23,
+              "efeito": "Concede Invisibilidade Inferior a quem beber por 15 s"
+            },
+            {
+              "id": 9172,
+              "nome": "Poção de Invisibilidade",
+              "nivel": 37,
+              "efeito": "Concede invisibilidade a quem beber por 18 s"
+            }
+          ]
         }
       ]
     },
@@ -230,6 +280,8 @@
           "paraQue": "Mais vida máxima.",
           "levar": 2,
           "quando": "chefe",
+          "rotulo": "VidaMáx",
+          "cor": "buff",
           "itens": [
             {
               "id": 2458,
@@ -263,6 +315,8 @@
           "paraQue": "Mais armadura: apanha menos.",
           "levar": 2,
           "quando": "chefe",
+          "rotulo": "Defesa",
+          "cor": "def",
           "itens": [
             {
               "id": 5997,
@@ -299,6 +353,8 @@
           "classes": [
             "sacerdote"
           ],
+          "rotulo": "+Espír",
+          "cor": "buff",
           "itens": [
             {
               "id": 250344,
@@ -341,6 +397,8 @@
             "xama",
             "cacador"
           ],
+          "rotulo": "RegMana",
+          "cor": "def",
           "itens": [
             {
               "id": 250339,
@@ -374,6 +432,8 @@
           "paraQue": "Recupera vida até durante a luta.",
           "levar": 2,
           "quando": "chefe",
+          "rotulo": "RegVida",
+          "cor": "cura",
           "itens": [
             {
               "id": 3826,
@@ -398,6 +458,8 @@
             "xama",
             "cacador"
           ],
+          "rotulo": "+Int",
+          "cor": "buff",
           "itens": [
             {
               "id": 9179,
@@ -417,6 +479,8 @@
             "sacerdote",
             "bruxo"
           ],
+          "rotulo": "Sombra",
+          "cor": "dano",
           "itens": [
             {
               "id": 9264,
@@ -435,6 +499,8 @@
           "classes": [
             "sacerdote"
           ],
+          "rotulo": "Clérigo",
+          "cor": "cura",
           "itens": [
             {
               "id": 250330,
@@ -486,6 +552,8 @@
             "xama",
             "cacador"
           ],
+          "rotulo": "+Int",
+          "cor": "buff",
           "itens": [
             {
               "id": 955,
@@ -522,6 +590,8 @@
           "classes": [
             "sacerdote"
           ],
+          "rotulo": "+Espír",
+          "cor": "buff",
           "itens": [
             {
               "id": 1181,
@@ -555,6 +625,8 @@
           "paraQue": "Mais armadura.",
           "levar": 2,
           "quando": "chefe",
+          "rotulo": "Prot",
+          "cor": "def",
           "itens": [
             {
               "id": 3013,
@@ -597,6 +669,8 @@
           "paraQue": "Cura sem gastar mana (não use apanhando: ela é interrompida).",
           "levar": 10,
           "quando": "sempre",
+          "rotulo": "Bandag",
+          "cor": "cura",
           "itens": [
             {
               "id": 1251,

@@ -818,6 +818,9 @@ local function rotuloDoLugar(slot)
     generico = RC.nomeCurto(nome)
   elseif tipo == "item" and id then
     if id == 6948 then return COR_CAT.util .. "Casa|r" end
+    -- 1.45.0: poção, elixir e pergaminho da aba Compras do app: nome do que faz (+Espír, Defesa...)
+    local c = RafonCompanionDados and RafonCompanionDados.consumiveis and RafonCompanionDados.consumiveis[id]
+    if c and c.r then return (COR_CAT[c.c] or COR_CAT.util) .. c.r .. "|r" end
     local r = ROTULO_CONSUMIVEL[tipoConsumivel(id) or ""]
     if r then return COR_CAT[r[2]] .. r[1] .. "|r" end
     generico = RC.nomeCurto(nomeDoItem(id))
@@ -902,6 +905,99 @@ RC.comandos.nomes = function()
   print(RC.COR .. "Rafon Companion|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon nomes (liga/desliga os nomes da barra)"
+
+-- ---------- 1.45.0: /rafon consumiveis (pedido do Rafa, 10/12/2026) ----------
+-- Põe na barra 6 as poções, fugas, elixires, pergaminhos e bandagens que estão na bolsa, na
+-- ordem da aba Compras do app: a melhor versão de cada tipo que você já consegue usar.
+-- A barra 6 inteira passa a ser dos consumíveis (os macros de grupo ficam só no /macro).
+-- Só quando o Rafa digita, fora de combate, com cópia e /rafon consumiveis desfazer.
+local function inicioBarra6()
+  local b = _G.MultiBar5Button1
+  local slot = b and (tonumber(b.action) or (b.GetAttribute and tonumber(b:GetAttribute("action"))))
+  return slot or 145, b ~= nil
+end
+
+local function pontosSocorros()
+  for _, p in ipairs((RC.profissoes and RC.profissoes()) or {}) do
+    local n = tostring(p.nome or ""):lower()
+    if n:find("primeiros socorros", 1, true) or n:find("first aid", 1, true) then return tonumber(p.nivel) or 0 end
+  end
+  return 0
+end
+
+--- Devolve quantos lugares preencheu e a lista do que não coube (ou nil + motivo)
+function RC.organizarConsumiveis()
+  if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
+  if not (PlaceAction and GetActionInfo and PickupAction) then return nil, "Este cliente não permite arrumar a barra por addon." end
+  local lista = RafonCompanionDados and RafonCompanionDados.consumiveis
+  if not lista then return nil, "faltam os dados do app. Atualize o addon pelo app (Config) e digite /reload." end
+  local nivel = UnitLevel("player") or 1
+  local socorros = pontosSocorros()
+  -- melhor versão de cada tipo que está na bolsa e você já consegue usar
+  local melhor = {}
+  for bolsa = 0, 4 do
+    for slot = 1, (RC.slotsDaBolsa and RC.slotsDaBolsa(bolsa) or 0) do
+      local id = RC.itemDaBolsa(bolsa, slot)
+      local c = id and lista[id]
+      local usa = c and c.b and ((c.ps and socorros >= c.ps) or (not c.ps and (c.nv or 1) <= nivel))
+      if usa then
+        local forca = c.ps or c.nv or 0
+        local atual = melhor[c.l]
+        if not atual or forca > atual.forca then melhor[c.l] = { id = id, o = c.o or 99, forca = forca, bolsa = bolsa, slot = slot } end
+      end
+    end
+  end
+  local escolhidos = {}
+  for _, m in pairs(melhor) do escolhidos[#escolhidos + 1] = m end
+  table.sort(escolhidos, function(a, b) return a.o < b.o end)
+
+  local inicio = inicioBarra6()
+  local copia = {}
+  for k = 0, 11 do
+    local tipo, id = GetActionInfo(inicio + k)
+    copia[inicio + k] = { tipo = tipo or "vazio", id = id }
+  end
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  RafonCompanionDB.ui.consumiveisCopia = { quando = time(), acoes = copia }
+
+  local feitos, sobrou = 0, {}
+  for i = 13, #escolhidos do sobrou[#sobrou + 1] = nomeDoItem(escolhidos[i].id) or ("item " .. escolhidos[i].id) end
+  if ClearCursor then ClearCursor() end
+  for k = 0, 11 do
+    local e = escolhidos[k + 1]
+    if e and pegarItemDaBolsa(e.bolsa, e.slot) then
+      colocar(inicio + k)
+      feitos = feitos + 1
+    else
+      PickupAction(inicio + k) -- lugar sem consumível: esvazia
+      if ClearCursor then ClearCursor() end
+    end
+  end
+  if ClearCursor then ClearCursor() end
+  if RC.atualizarNomesBarra then RC.seguro("nomes da barra", RC.atualizarNomesBarra) end
+  return feitos, sobrou
+end
+
+RC.comandos.consumiveis = function(resto)
+  if resto == "desfazer" then
+    local n, erro = RC.desfazerBarra("consumiveisCopia")
+    if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
+    print(RC.COR .. "Rafon Companion|r: barra 6 voltou como estava (" .. n .. " lugares).")
+    return
+  end
+  local n, sobrou = RC.organizarConsumiveis()
+  if not n then print(RC.COR .. "Rafon Companion|r: " .. sobrou) return end
+  if n == 0 then
+    print(RC.COR .. "Rafon Companion|r: não achei poção, elixir, pergaminho nem bandagem que você já use na bolsa. Veja o que comprar na aba Compras do app.")
+  else
+    print(RC.COR .. "Rafon Companion|r: barra 6 com " .. n .. " consumíveis: poções, fuga, elixires, pergaminhos e bandagem (a melhor versão de cada um que está na bolsa).")
+  end
+  if #sobrou > 0 then print(RC.CINZA .. "Não couberam: " .. table.concat(sobrou, ", ") .. ".|r") end
+  if not select(2, inicioBarra6()) then print(RC.CINZA .. "Não achei a barra 6 na tela: ligue em Esc > Opções > Barras de ação.|r") end
+  print(RC.CINZA .. "Comprou mais? Rode /rafon consumiveis de novo. Não gostou? /rafon consumiveis desfazer|r")
+end
+RC.comandos["consumíveis"] = RC.comandos.consumiveis
+RC.ajudaExtra = RC.ajudaExtra .. ", /rafon consumiveis (poções e elixires na barra 6)"
 
 
 -- ---------- 1.30.0: GUIA DE TALENTOS na janela de Talentos ----------

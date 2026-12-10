@@ -166,8 +166,14 @@ export interface LinhaConsumivel {
   paraQue: string;
   /** Quantas levar na bolsa (sugestão do app) */
   levar: number;
-  /** sempre = ter na bolsa; chefe = para elite e chefe; grupo = para masmorra */
-  quando: 'sempre' | 'chefe' | 'grupo';
+  /** sempre = ter na bolsa; chefe = para elite e chefe; grupo = para masmorra; fuga = para fugir */
+  quando: 'sempre' | 'chefe' | 'grupo' | 'fuga';
+  /** Nome curto (até 7 letras) que o addon escreve em cima do botão da barra */
+  rotulo: string;
+  /** Cor do nome no botão (mesmas categorias das magias: cura, def, buff, dano, ctrl, util) */
+  cor: 'cura' | 'def' | 'buff' | 'dano' | 'ctrl' | 'util';
+  /** false = não vai para a barra 6 no /rafon consumiveis (comida e bebida já têm lugar na barra de baixo) */
+  naBarra?: false;
   /** Só para estas classes (sem acento, minúsculas). Sem o campo = todas */
   classes?: string[];
   itens: ItemConsumivel[];
