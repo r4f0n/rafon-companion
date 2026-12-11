@@ -1470,6 +1470,33 @@ rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("consumiveis desfazer")`, 'desfaz
 ok(json<number>('_BARRA[145][2]') === 585 && json<string>('_BARRA[150][1]') === 'macro' && json<number>('_BARRA[156][2]') === 2672, '/rafon consumiveis desfazer volta a barra 6 como estava');
 rodar(`_NIVEL = _NIVEL_ANTES _BOLSA[0] = { 4536, nil, 2672 } for s = 145, 156 do _BARRA[s] = nil end`, 'limpa consumiveis');
 
+console.log('\n1.46.0 (painel no estilo das janelas do jogo e botão no minimapa):');
+rodar(`_SAIDA = {} SlashCmdList.RAFONCOMPANION("opcoes")`, 'abre opções 1.46');
+ok(json<number>('#RafonCompanion.painel.quadro.opcoes.grupos') === 6, 'aba Opções separada em 6 assuntos');
+ok(
+  json<boolean>('(function() for i, c in ipairs(RafonCompanion.painel.quadro.opcoes.caixas) do if (c.dica._texto or "") == "" or c.chave ~= RafonCompanion.OPCOES[i].chave then return false end end return true end)()') === true,
+  'cada caixinha tem a linha explicando o que faz (e continua na ordem das opções)',
+);
+ok(json<boolean>('(function() for _, o in ipairs(RafonCompanion.OPCOES) do if (o.dica or "") == "" or not o.grupo or #o.rotulo > 28 then return false end end return true end)()') === true, 'toda opção tem grupo e nome curto');
+ok(json<number>('#RafonCompanion.painel.quadro.opcoes.atalhos.botoes') === 4, '4 atalhos: Arrumar barra, Criar macros, Consumíveis e Visual pro');
+rodar(`_SAIDA = {} local b = RafonCompanion.painel.quadro.opcoes.atalhos.botoes[3] b._scripts.OnClick(b, "RightButton")`, 'atalho desfazer');
+ok(json<string[]>('_SAIDA').some((l) => /barra 6 voltou|nada para desfazer|não tem c[óo]pia|sem c[óo]pia/i.test(l)), `atalho Consumíveis com botão direito roda o desfazer (${json<string[]>('_SAIDA').join(' | ')})`);
+ok(limpa(json<string>('RafonCompanion.painel.quadro.titulo._texto')) === 'Rafon Companion', 'título no topo do painel');
+ok(json<boolean>('RafonCompanion.painel.quadro.opcoes._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'aba aberta: só o conteúdo dela aparece');
+rodar(`RafonCompanion.rolarOpcoes(10000)`, 'rola até o fim');
+ok(json<boolean>('RafonCompanion.painel.quadro.opcoes.trilho.tem') === true, 'lista maior que o painel: aparece a barrinha de rolagem');
+ok(json<boolean>('RafonBotaoMinimapa ~= nil and RafonBotaoMinimapa._shown') === true, 'botão redondo no minimapa');
+rodar(`RafonCompanion.alternarPainel(false) RafonBotaoMinimapa._scripts.OnClick(RafonBotaoMinimapa, "LeftButton")`, 'clique minimapa');
+ok(json<boolean>('RafonPainel._shown') === true, 'clique no botão do minimapa abre o painel');
+rodar(`RafonCompanion.trocarAba("quest") RafonBotaoMinimapa._scripts.OnClick(RafonBotaoMinimapa, "RightButton")`, 'direito minimapa');
+ok(json<boolean>('RafonCompanion.painel.quadro.opcoes._shown') === true, 'botão direito no minimapa abre a aba Opções');
+rodar(`GetCursorPosition = function() return 100, 200 end RafonBotaoMinimapa._scripts.OnDragStart(RafonBotaoMinimapa) RafonBotaoMinimapa._scripts.OnUpdate(RafonBotaoMinimapa) RafonBotaoMinimapa._scripts.OnDragStop(RafonBotaoMinimapa)`, 'arrasta');
+ok(Math.round(json<number>('RafonCompanionDB.ui.botaoMinimapaAngulo')) === 90, 'arrastar o botão guarda o lugar na borda do minimapa');
+rodar(`RafonCompanion.definirOpcao("botaoMinimapa", false)`, 'desliga botão');
+ok(json<boolean>('RafonBotaoMinimapa._shown') === false, 'opção "Botão no minimapa" desligada: o botão some');
+rodar(`RafonCompanion.definirOpcao("botaoMinimapa", true) RafonCompanion.trocarAba("quest")`, 'religa botão');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `painel novo sem erro ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 console.log('\n1.39.0 (contador de XP: média por bicho, ritmo e quanto falta):');
 rodar(
   `

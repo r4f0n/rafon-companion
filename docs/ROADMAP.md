@@ -64,6 +64,10 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Painel novo e botão no minimapa ✅ (app 0.8.20, addon 1.46.0)
+- 10/12/2026, a pedido do Rafa ("igual o painel do Questie"): moldura dourada com título e ícone, abas com destaque, aba Opções por assunto com uma linha explicando cada ajuda, rolagem e atalhos (barra, macros, consumíveis, visual). Botão redondo no minimapa (clique abre o painel, direito abre Opções, arraste muda de lugar)
+- ⚠️ Pendência: conferir a aparência no jogo pelo print do Rafa
+
 ## Consumíveis na barra 6 e macros novos ✅ (app 0.8.19, addon 1.45.0)
 - 10/12/2026, a pedido do Rafa: `/rafon consumiveis` põe na barra 6 as poções, fugas, elixires, pergaminhos e bandagem da bolsa (a melhor versão de cada um), com o nome do que faz em cima do botão (+Espír, Defesa, RegMana...). A aba Compras ganhou a linha Fuga (Rapidez e Invisibilidade)
 - Barras de macro refeitas: 4 = conversa com animação e texto em inglês e português; 5 = utilidades úteis (com Consumíveis e Sair do grupo); 7 = animações que todo mundo entende. Os macros de grupo saíram da barra 6 e ficam no `/macro` (escolha do Rafa)

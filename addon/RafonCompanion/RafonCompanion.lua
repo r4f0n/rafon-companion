@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.45.0"
+RC.VERSAO = "1.46.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -589,35 +589,45 @@ RC.comandos = {} -- outras partes registram subcomandos: RC.comandos.nome = func
 
 -- ---------- Opções (caixinhas da aba Opções do painel) ----------
 -- Cada ajuda liga/desliga aqui. Guardado em RafonCompanionDB.ui.opcoes.
+-- 1.46.0: cada opção tem grupo (caixa com título na aba Opções) e uma linha explicando o que faz.
+RC.GRUPOS_OPCOES = {
+  { id = "barra", titulo = "Barra de ações" },
+  { id = "alertas", titulo = "Alertas e lembretes" },
+  { id = "quests", titulo = "Quests e rota" },
+  { id = "mapa", titulo = "Mapa e minimapa" },
+  { id = "dupla", titulo = "Dupla" },
+  { id = "contadores", titulo = "Contadores e visual" },
+}
 RC.OPCOES = {
-  { chave = "nomes", rotulo = "Nomes na barra", padrao = true },
-  { chave = "nomesDentro", rotulo = "Nomes dentro do botão", padrao = false },
-  { chave = "nomesGrandes", rotulo = "Nomes maiores", padrao = false },
-  { chave = "dicas", rotulo = "Dicas nas magias", padrao = true },
-  { chave = "vida", rotulo = "Alerta de vida baixa", padrao = true },
-  { chave = "mana", rotulo = "Alerta de mana baixa", padrao = true },
-  { chave = "buffs", rotulo = "Lembrete de buffs", padrao = true },
-  { chave = "botaoCerto", rotulo = "Botão certo acende", padrao = true },
-  { chave = "morte", rotulo = "Por que eu morri?", padrao = true },
-  { chave = "mobQuest", rotulo = "Mob da quest no balão", padrao = true },
-  { chave = "juntas", rotulo = "Quests juntas na área", padrao = true },
-  { chave = "lixo", rotulo = "Lixo na bolsa", padrao = true },
-  { chave = "nivel", rotulo = "Checklist ao subir nível", padrao = true },
-  { chave = "sessao", rotulo = "Resumo da sessão", padrao = true },
-  { chave = "ouro", rotulo = "Ouro por hora", padrao = true },
-  { chave = "dupla", rotulo = "Dupla no jogo", padrao = true },
-  { chave = "parceiro", rotulo = "Avisos do parceiro", padrao = true },
-  { chave = "boneco", rotulo = "Bonequinho do equip.", padrao = true },
-  { chave = "minimapa", rotulo = "Minimapa quadrado", padrao = true },
-  { chave = "bicho", rotulo = "Bicho do amigo", padrao = true },
-  { chave = "rota", rotulo = "Rota do dia", padrao = true },
-  { chave = "rotaSeta", rotulo = "Seta segue a rota", padrao = true },
-  { chave = "valeAPena", rotulo = "Vale a pena?", padrao = true },
-  { chave = "servicos", rotulo = "Serviços no mapa", padrao = true },
-  { chave = "servComercio", rotulo = "Mapa: comércio", padrao = true },
-  { chave = "servTreino", rotulo = "Mapa: treinadores", padrao = true },
-  { chave = "servViagem", rotulo = "Mapa: viagem e outros", padrao = true },
-  { chave = "contadorXp", rotulo = "Contador de XP", padrao = true },
+  { chave = "nomes", rotulo = "Nomes na barra", padrao = true, grupo = "barra", dica = "Nome curto do que faz em cima de cada botão" },
+  { chave = "nomesDentro", rotulo = "Nomes dentro do botão", padrao = false, grupo = "barra", dica = "O nome fica dentro do botão, não em cima" },
+  { chave = "nomesGrandes", rotulo = "Nomes maiores", padrao = false, grupo = "barra", dica = "Letra maior nos nomes dos botões" },
+  { chave = "dicas", rotulo = "Dicas nas magias", padrao = true, grupo = "barra", dica = "Dica de uso quando passa o mouse na magia" },
+  { chave = "vida", rotulo = "Alerta de vida baixa", padrao = true, grupo = "alertas", dica = "Aviso grande na tela: SE CURA! ou CURE AMIGO!" },
+  { chave = "mana", rotulo = "Alerta de mana baixa", padrao = true, grupo = "alertas", dica = "Avisa a hora de parar e beber" },
+  { chave = "buffs", rotulo = "Lembrete de buffs", padrao = true, grupo = "alertas", dica = "Avisa quando um buff seu acabou" },
+  { chave = "botaoCerto", rotulo = "Botão certo acende", padrao = true, grupo = "barra", dica = "Acende o botão da magia certa para a hora" },
+  { chave = "morte", rotulo = "Por que eu morri?", padrao = true, grupo = "alertas", dica = "Depois de morrer, explica o que aconteceu" },
+  { chave = "mobQuest", rotulo = "Mob da quest no balão", padrao = true, grupo = "quests", dica = "No balão do bicho, de qual quest ele é" },
+  { chave = "juntas", rotulo = "Quests juntas na área", padrao = true, grupo = "quests", dica = "Quests pertinho para fazer na mesma viagem" },
+  { chave = "lixo", rotulo = "Lixo na bolsa", padrao = true, grupo = "alertas", dica = "No vendedor, lembra de vender os itens cinza" },
+  { chave = "nivel", rotulo = "Checklist ao subir nível", padrao = true, grupo = "alertas", dica = "Magias novas, talento e barra ao subir" },
+  { chave = "sessao", rotulo = "Resumo da sessão", padrao = true, grupo = "contadores", dica = "Ao entrar, mostra como foi a última sessão" },
+  { chave = "ouro", rotulo = "Ouro por hora", padrao = true, grupo = "contadores", dica = "Ganho de ouro no rodapé do painel" },
+  { chave = "dupla", rotulo = "Dupla no jogo", padrao = true, grupo = "dupla", dica = "Troca a quest e o alvo com o amigo no grupo" },
+  { chave = "parceiro", rotulo = "Avisos do parceiro", padrao = true, grupo = "dupla", dica = "Avisa quando o amigo precisa de cura ou buff" },
+  { chave = "boneco", rotulo = "Bonequinho do equip.", padrao = true, grupo = "contadores", dica = "Boneco com o estado das peças equipadas" },
+  { chave = "minimapa", rotulo = "Minimapa quadrado", padrao = true, grupo = "mapa", dica = "Minimapa quadrado e maior (/rafon minimapa)" },
+  { chave = "bicho", rotulo = "Bicho do amigo", padrao = true, grupo = "dupla", dica = "Quadrinho com a vida do bicho do amigo" },
+  { chave = "rota", rotulo = "Rota do dia", padrao = true, grupo = "quests", dica = "Paradas na ordem certa para andar menos" },
+  { chave = "rotaSeta", rotulo = "Seta segue a rota", padrao = true, grupo = "quests", dica = "A seta aponta a próxima parada da rota" },
+  { chave = "valeAPena", rotulo = "Vale a pena?", padrao = true, grupo = "quests", dica = "Selo dizendo se a quest compensa" },
+  { chave = "servicos", rotulo = "Serviços no mapa", padrao = true, grupo = "mapa", dica = "Marcas dos NPCs de serviço no mapa da cidade" },
+  { chave = "servComercio", rotulo = "Mapa: comércio", padrao = true, grupo = "mapa", dica = "Vendedores, banco, leilão e correio" },
+  { chave = "servTreino", rotulo = "Mapa: treinadores", padrao = true, grupo = "mapa", dica = "Treinadores de classe, profissão e armas" },
+  { chave = "servViagem", rotulo = "Mapa: viagem e outros", padrao = true, grupo = "mapa", dica = "Voo, estalagem, guilda e estábulo" },
+  { chave = "contadorXp", rotulo = "Contador de XP", padrao = true, grupo = "contadores", dica = "XP por bicho, ritmo e quanto falta (/rafon xp)" },
+  { chave = "botaoMinimapa", rotulo = "Botão no minimapa", padrao = true, grupo = "mapa", dica = "Botão redondo: clique abre o painel" },
 }
 RC.aoMudarOpcao = {} -- chave -> função chamada quando a caixinha muda
 

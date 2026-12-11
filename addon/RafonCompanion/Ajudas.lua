@@ -803,7 +803,10 @@ end
 
 RC.ouvir("PLAYER_LOGIN", function() RC.depois(1, "minimapa", function() RC.ajustarMinimapa(true) end) end)
 RC.ouvir("PLAYER_REGEN_ENABLED", function() if minimapaPendente then seguro("minimapa", RC.ajustarMinimapa) end end)
-RC.aoMudarOpcao.minimapa = function() RC.ajustarMinimapa() end
+RC.aoMudarOpcao.minimapa = function()
+  RC.ajustarMinimapa()
+  if RC.posicionarBotaoMinimapa then RC.posicionarBotaoMinimapa() end -- o botão segue a borda (redonda ou quadrada)
+end
 if Minimap and Minimap.EnableMouseWheel and not (Minimap.GetScript and Minimap:GetScript("OnMouseWheel")) then -- só se o jogo ainda não tiver zoom na rodinha
   Minimap:EnableMouseWheel(true)
   Minimap:SetScript("OnMouseWheel", function(self, delta)

@@ -140,6 +140,120 @@ local function botaoTexto(pai, texto, largura, aoClicar, dica)
   return b
 end
 
+-- 1.46.0: ícone redondo igual aos botões de addon no minimapa (aro dourado do jogo)
+RC.ICONE_ADDON = "Interface\\Icons\\Spell_Holy_WordFortitude"
+function RC.vestirIconeRedondo(f, tamanho)
+  local k = tamanho / 31
+  f:SetSize(tamanho, tamanho)
+  local fundo = f:CreateTexture(nil, "BACKGROUND")
+  fundo:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+  fundo:SetSize(20 * k, 20 * k)
+  fundo:SetPoint("TOPLEFT", 7 * k, -5 * k)
+  local icone = f:CreateTexture(nil, "ARTWORK")
+  icone:SetTexture(RC.ICONE_ADDON)
+  icone:SetSize(17 * k, 17 * k)
+  icone:SetPoint("TOPLEFT", 7 * k, -6 * k)
+  icone:SetTexCoord(0.05, 0.95, 0.05, 0.95)
+  local aro = f:CreateTexture(nil, "OVERLAY")
+  aro:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+  aro:SetSize(53 * k, 53 * k)
+  aro:SetPoint("TOPLEFT")
+  f.icone = icone
+  return f
+end
+
+local ORDEM_ABAS = { "quest", "rota", "coach", "termos", "opcoes" }
+local TOPO_CONTEUDO = -60 -- onde começa o conteúdo das abas (abaixo do título e das abas)
+
+local function criarAba(nome, rotulo, dica)
+  local b = botaoTexto(painel, rotulo, 60, function() RC.trocarAba(nome) end, dica)
+  b:SetHeight(22)
+  b.texto:SetFontObject(GameFontNormal)
+  local fundo = b:CreateTexture(nil, "BACKGROUND")
+  fundo:SetAllPoints()
+  fundo:SetColorTexture(1, 1, 1, 0.04)
+  b.fundo = fundo
+  local luz = b:CreateTexture(nil, "HIGHLIGHT")
+  luz:SetAllPoints()
+  luz:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.10)
+  local sub = b:CreateTexture(nil, "ARTWORK")
+  sub:SetHeight(2)
+  sub:SetPoint("BOTTOMLEFT")
+  sub:SetPoint("BOTTOMRIGHT")
+  sub:SetColorTexture(OURO[1], OURO[2], OURO[3], 1)
+  b.sublinha = sub
+  b.rotulo = rotulo
+  return b
+end
+
+local rolagem = { atual = 0, altura = 0 } -- da aba Opções (fora do quadro: campo que não existe no quadro é nil)
+-- Aba Opções: rolagem (rodinha do mouse) e posição das caixas (1 coluna; 2 quando o painel é largo)
+local function rolarOpcoes(delta)
+  local o = painel and painel.opcoes
+  if not o then return end
+  local visivel = o:GetHeight() or 0
+  local max = math.max(0, rolagem.altura - visivel)
+  rolagem.atual = math.min(max, math.max(0, rolagem.atual + (delta or 0)))
+  o:SetVerticalScroll(rolagem.atual)
+  local trilho = o.trilho
+  if trilho then
+    trilho.tem = max > 0
+    if max > 0 then
+      local alto = math.max(20, visivel * visivel / math.max(1, rolagem.altura))
+      trilho.pegador:SetHeight(alto)
+      trilho.pegador:ClearAllPoints()
+      trilho.pegador:SetPoint("TOP", trilho, "TOP", 0, -((visivel - alto) * rolagem.atual / max))
+    end
+  end
+end
+RC.rolarOpcoes = rolarOpcoes
+
+local function organizarOpcoes()
+  local o = painel and painel.opcoes
+  if not o then return end
+  local largura = math.max(300, math.floor((painel:GetWidth() or 360) - 34))
+  o.lista:SetWidth(largura)
+  local colunas = largura >= 470 and 2 or 1
+  local larguraCol = math.floor((largura - 16) / colunas)
+  local y = 0
+  local function cabeca(g, linhas, alturaLinha, extra)
+    g.titulo:ClearAllPoints()
+    g.titulo:SetPoint("TOPLEFT", o.lista, "TOPLEFT", 4, -y)
+    y = y + 17
+    g.caixa:ClearAllPoints()
+    g.caixa:SetPoint("TOPLEFT", o.lista, "TOPLEFT", 0, -y)
+    g.caixa:SetSize(largura, linhas * alturaLinha + 12 + (extra or 0))
+    y = y + linhas * alturaLinha + 12 + (extra or 0) + 12
+  end
+  for _, g in ipairs(o.grupos) do
+    local y0 = y + 17
+    cabeca(g, math.ceil(#g.itens / colunas), 34)
+    for k, c in ipairs(g.itens) do
+      local col, lin = (k - 1) % colunas, math.floor((k - 1) / colunas)
+      c:ClearAllPoints()
+      c:SetPoint("TOPLEFT", o.lista, "TOPLEFT", 8 + col * larguraCol, -(y0 + 6 + lin * 34))
+      c.rotulo:SetWidth(larguraCol - 34)
+      c.dica:SetWidth(larguraCol - 34)
+      if c.SetHitRectInsets then c:SetHitRectInsets(0, -(larguraCol - 34), 0, -10) end -- clicar no nome também marca
+    end
+  end
+  local a = o.atalhos
+  local y0 = y + 17
+  cabeca(a, math.ceil(#a.botoes / 2), 28, 14)
+  local lb = math.floor((largura - 24) / 2)
+  for k, b in ipairs(a.botoes) do
+    local col, lin = (k - 1) % 2, math.floor((k - 1) / 2)
+    b:SetSize(lb, 22)
+    b:ClearAllPoints()
+    b:SetPoint("TOPLEFT", o.lista, "TOPLEFT", 8 + col * (lb + 8), -(y0 + 8 + lin * 28))
+  end
+  a.nota:ClearAllPoints()
+  a.nota:SetPoint("BOTTOMLEFT", a.caixa, "BOTTOMLEFT", 10, 7)
+  rolagem.altura = y
+  o.lista:SetHeight(math.max(y, 10))
+  rolarOpcoes(0)
+end
+
 local conteudoTermos
 local cabecaRota, rodapeRota
 local botoesRota = {}
@@ -157,6 +271,9 @@ local function aplicarLarguras()
   end
   if barra then barra:SetWidth(w) end
   for _, l in ipairs(linhasDiario) do l:SetWidth(w) end
+  local la = math.floor(((painel:GetWidth() or 360) - 16 - 2 * (#ORDEM_ABAS - 1)) / #ORDEM_ABAS)
+  for _, nome in ipairs(ORDEM_ABAS) do if abas[nome] then abas[nome]:SetWidth(la) end end
+  organizarOpcoes()
 end
 
 local function abaAtual() return (db and db.aba) or "quest" end
@@ -169,7 +286,10 @@ local function aplicarVisibilidade()
   conteudoQuest:SetShown(corpo and quest)
   conteudoCoach:SetShown(corpo and abaAtual() == "coach")
   conteudoTermos:SetShown(corpo and termos)
-  if painel.opcoes then painel.opcoes:SetShown(corpo and abaAtual() == "opcoes") end
+  if painel.opcoes then
+    painel.opcoes:SetShown(corpo and abaAtual() == "opcoes")
+    painel.opcoes.trilho:SetShown(corpo and abaAtual() == "opcoes" and painel.opcoes.trilho.tem and true or false)
+  end
   local rota = abaAtual() == "rota"
   cabecaRota:SetShown(corpo and rota)
   rodapeRota:SetShown(corpo and rota)
@@ -180,10 +300,15 @@ local function aplicarVisibilidade()
   for _, fs in ipairs({ xpTexto, rodape }) do fs:SetShown(corpo) end
   barra:SetShown(corpo)
   for nomeAba, b in pairs(abas) do
-    b.texto:SetText((nomeAba == abaAtual() and RC.COR or RC.CINZA) .. b.rotulo .. "|r")
+    local aberta = nomeAba == abaAtual()
+    b.texto:SetText((aberta and RC.COR or RC.CINZA) .. b.rotulo .. "|r")
+    b.fundo:SetColorTexture(aberta and OURO[1] or 1, aberta and OURO[2] or 1, aberta and OURO[3] or 1, aberta and 0.16 or 0.04)
+    b.sublinha:SetShown(aberta)
+    b:SetShown(corpo)
   end
+  if painel.linhaAbas then painel.linhaAbas:SetShown(corpo) end
   if painel.grip then painel.grip:SetShown(corpo and not db.fixo) end
-  painel:SetHeight(corpo and (db.h or 300) or 42)
+  painel:SetHeight(corpo and (db.h or 340) or 32)
   painel.botaoMin.texto:SetText(db.minimizado and "+" or "-")
 end
 
@@ -200,7 +325,7 @@ local function criarPainel()
   db.ui = db.ui or {}
   db.ui.painel = db.ui.painel or { aberto = true }
   db = db.ui.painel
-  if (db.h or 0) < 260 then db.h = 300 end -- o painel novo precisa de um pouco mais de altura
+  if (db.h or 0) < 300 then db.h = 340 end -- 1.46.0: título + abas em cima pedem um pouco mais de altura
   if (db.w or 0) < 360 then db.w = 360 end -- 5 abas + Seta + botões cabem a partir de 360
 
   painel = CreateFrame("Frame", "RafonPainel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
@@ -209,13 +334,14 @@ local function criarPainel()
   painel:SetFrameStrata("MEDIUM")
   painel:SetClampedToScreen(true)
   if painel.SetBackdrop then
-    painel:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
-    painel:SetBackdropColor(FUNDO[1], FUNDO[2], FUNDO[3], FUNDO[4])
-    painel:SetBackdropBorderColor(OURO[1], OURO[2], OURO[3], 0.75)
+    -- 1.46.0: borda dourada no estilo das janelas do jogo
+    painel:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 14, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+    painel:SetBackdropColor(FUNDO[1], FUNDO[2], FUNDO[3], 0.94)
+    painel:SetBackdropBorderColor(OURO[1], OURO[2], OURO[3], 1)
   end
   painel:SetMovable(true)
   painel:SetResizable(true)
-  if painel.SetResizeBounds then painel:SetResizeBounds(360, 160, 600, 800)
+  if painel.SetResizeBounds then painel:SetResizeBounds(360, 160, 700, 900)
   elseif painel.SetMinResize then painel:SetMinResize(360, 160) end
   painel:EnableMouse(true)
   painel:RegisterForDrag("LeftButton")
@@ -223,30 +349,54 @@ local function criarPainel()
   painel:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() salvarPosicao() end)
   painel:SetScript("OnSizeChanged", function() aplicarLarguras() end)
 
-  -- Barra de título: abas + botões
-  abas.quest = botaoTexto(painel, "Quest", 40, function() RC.trocarAba("quest") end, "A quest do momento: o que fazer e como")
-  abas.quest.rotulo = "Quest"
-  abas.quest:SetPoint("TOPLEFT", 6, -6)
-  abas.rota = botaoTexto(painel, "Rota", 34, function() RC.trocarAba("rota") end, "Rota do dia: paradas na ordem certa (pegar, fazer, entregar) para andar menos")
-  abas.rota.rotulo = "Rota"
-  abas.rota:SetPoint("LEFT", abas.quest, "RIGHT", 2, 0)
-  abas.coach = botaoTexto(painel, "Coach", 42, function() RC.trocarAba("coach") end, "O que fazer agora para evoluir melhor")
-  abas.coach.rotulo = "Coach"
-  abas.coach:SetPoint("LEFT", abas.rota, "RIGHT", 2, 0)
-  abas.termos = botaoTexto(painel, "Termos", 46, function() RC.trocarAba("termos") end, "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
-  abas.termos.rotulo = "Termos"
-  abas.termos:SetPoint("LEFT", abas.coach, "RIGHT", 2, 0)
-  abas.opcoes = botaoTexto(painel, "Opções", 46, function() RC.trocarAba("opcoes") end, "Ligar e desligar cada ajuda do addon")
-  abas.opcoes.rotulo = "Opções"
-  abas.opcoes:SetPoint("LEFT", abas.termos, "RIGHT", 2, 0)
+  -- Cabeçalho (1.46.0): faixa com ícone redondo no canto, título e versão; botões à direita
+  local faixa = painel:CreateTexture(nil, "BORDER")
+  faixa:SetPoint("TOPLEFT", 4, -4)
+  faixa:SetPoint("TOPRIGHT", -4, -4)
+  faixa:SetHeight(24)
+  faixa:SetColorTexture(0.10, 0.14, 0.25, 0.95)
+  local icone = RC.vestirIconeRedondo(CreateFrame("Frame", nil, painel), 40)
+  icone:SetPoint("TOPLEFT", -13, 13)
+  if icone.SetFrameLevel and painel.GetFrameLevel then icone:SetFrameLevel((painel:GetFrameLevel() or 1) + 5) end
+  painel.icone = icone
+  local titulo = painel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  titulo:SetPoint("TOPLEFT", 32, -10)
+  titulo:SetText("Rafon Companion")
+  painel.titulo = titulo
+  local versao = painel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  versao:SetPoint("LEFT", titulo, "RIGHT", 6, -1)
+  versao:SetText("v" .. (RC.VERSAO or ""))
+
+  local fechar = CreateFrame("Button", nil, painel, "UIPanelCloseButton")
+  fechar:SetSize(26, 26)
+  fechar:SetPoint("TOPRIGHT", 1, 1)
+  fechar:SetScript("OnClick", function() seguro("fechar painel", RC.alternarPainel, false) end)
+  fechar:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:AddLine("Fechar (/rafon ou o botão do minimapa abre de novo)", 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  fechar:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  painel.botaoFechar = fechar
+  painel.botaoMin = botaoTexto(painel, "-", 18, function()
+    db.minimizado = not db.minimizado
+    aplicarVisibilidade()
+  end, "Minimizar / expandir")
+  painel.botaoMin:SetPoint("RIGHT", fechar, "LEFT", 0, 0)
+  painel.botaoFixar = botaoTexto(painel, db.fixo and "Fixo" or "Solto", 34, function()
+    db.fixo = not db.fixo
+    painel.botaoFixar.texto:SetText(db.fixo and "Fixo" or "Solto")
+    aplicarVisibilidade()
+  end, "Fixar no lugar (não arrasta nem muda de tamanho)")
+  painel.botaoFixar:SetPoint("RIGHT", painel.botaoMin, "LEFT", -2, 0)
 
   -- Caixinha: liga/desliga a seta que guia até o alvo
   local caixa = CreateFrame("CheckButton", nil, painel, "UICheckButtonTemplate")
   caixa:SetSize(20, 20)
-  caixa:SetPoint("LEFT", abas.opcoes, "RIGHT", 2, 0)
   local rotuloCaixa = caixa:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  rotuloCaixa:SetPoint("LEFT", caixa, "RIGHT", 0, 1)
+  rotuloCaixa:SetPoint("RIGHT", painel.botaoFixar, "LEFT", -4, 0)
   rotuloCaixa:SetText("Seta")
+  caixa:SetPoint("RIGHT", rotuloCaixa, "LEFT", 0, -1)
   caixa:SetScript("OnClick", function(self)
     if RC.mostrarSeta then seguro("caixa seta", RC.mostrarSeta, self:GetChecked() and true or false) end
   end)
@@ -258,25 +408,23 @@ local function criarPainel()
   caixa:SetScript("OnLeave", function() GameTooltip:Hide() end)
   painel.caixaSeta = caixa
 
-  painel.botaoFechar = botaoTexto(painel, "x", 16, function() RC.alternarPainel(false) end, "Fechar (/rafon abre de novo)")
-  painel.botaoFechar:SetPoint("TOPRIGHT", -4, -5)
-  painel.botaoMin = botaoTexto(painel, "-", 16, function()
-    db.minimizado = not db.minimizado
-    aplicarVisibilidade()
-  end, "Minimizar / expandir")
-  painel.botaoMin:SetPoint("RIGHT", painel.botaoFechar, "LEFT", -2, 0)
-  painel.botaoFixar = botaoTexto(painel, db.fixo and "Fixo" or "Solto", 34, function()
-    db.fixo = not db.fixo
-    painel.botaoFixar.texto:SetText(db.fixo and "Fixo" or "Solto")
-    aplicarVisibilidade()
-  end, "Fixar no lugar (não arrasta nem muda de tamanho)")
-  painel.botaoFixar:SetPoint("RIGHT", painel.botaoMin, "LEFT", -2, 0)
+  -- Abas: largura igual, a aberta fica dourada com um traço embaixo
+  abas.quest = criarAba("quest", "Quest", "A quest do momento: o que fazer e como")
+  abas.rota = criarAba("rota", "Rota", "Rota do dia: paradas na ordem certa (pegar, fazer, entregar) para andar menos")
+  abas.coach = criarAba("coach", "Coach", "O que fazer agora para evoluir melhor")
+  abas.termos = criarAba("termos", "Termos", "O que significa Vigor, Intelecto, Espírito, crítico, aggro...")
+  abas.opcoes = criarAba("opcoes", "Opções", "Ligar e desligar cada ajuda do addon, e atalhos")
+  for i, nome in ipairs(ORDEM_ABAS) do
+    if i == 1 then abas[nome]:SetPoint("TOPLEFT", 8, -31)
+    else abas[nome]:SetPoint("LEFT", abas[ORDEM_ABAS[i - 1]], "RIGHT", 2, 0) end
+  end
 
   local linha = painel:CreateTexture(nil, "ARTWORK")
   linha:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.35)
   linha:SetHeight(1)
-  linha:SetPoint("TOPLEFT", 6, -24)
-  linha:SetPoint("TOPRIGHT", -6, -24)
+  linha:SetPoint("TOPLEFT", 6, -54)
+  linha:SetPoint("TOPRIGHT", -6, -54)
+  painel.linhaAbas = linha
 
   -- Rodapé fixo (as duas abas): XP + sessão
   rodape = painel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -291,13 +439,18 @@ local function criarPainel()
   barra:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
   barra:SetStatusBarColor(0.63, 0.48, 0.88)
   barra:SetMinMaxValues(0, 1)
+  local linhaRodape = painel:CreateTexture(nil, "ARTWORK")
+  linhaRodape:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.25)
+  linhaRodape:SetHeight(1)
+  linhaRodape:SetPoint("BOTTOMLEFT", barra, "TOPLEFT", -4, 5)
+  linhaRodape:SetPoint("BOTTOMRIGHT", painel, "BOTTOMRIGHT", -6, 0)
   local fundoBarra = barra:CreateTexture(nil, "BACKGROUND")
   fundoBarra:SetAllPoints()
   fundoBarra:SetColorTexture(0.1, 0.15, 0.29, 1)
 
   -- Aba Quest: um bloco de texto com seções + lista clicável do diário
   conteudoQuest = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  conteudoQuest:SetPoint("TOPLEFT", 10, -32)
+  conteudoQuest:SetPoint("TOPLEFT", 10, TOPO_CONTEUDO)
   conteudoQuest:SetJustifyH("LEFT")
   conteudoQuest:SetJustifyV("TOP")
   if conteudoQuest.SetSpacing then conteudoQuest:SetSpacing(2) end
@@ -322,24 +475,24 @@ local function criarPainel()
 
   -- Aba Coach: lista "Agora faça"
   conteudoCoach = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  conteudoCoach:SetPoint("TOPLEFT", 10, -32)
+  conteudoCoach:SetPoint("TOPLEFT", 10, TOPO_CONTEUDO)
   conteudoCoach:SetJustifyH("LEFT")
   conteudoCoach:SetJustifyV("TOP")
   if conteudoCoach.SetSpacing then conteudoCoach:SetSpacing(2) end
 
   -- Aba Termos: glossário em páginas (< > ou rodinha do mouse)
   conteudoTermos = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlight") -- letra maior que as outras abas
-  conteudoTermos:SetPoint("TOPLEFT", 10, -32)
+  conteudoTermos:SetPoint("TOPLEFT", 10, TOPO_CONTEUDO)
   conteudoTermos:SetJustifyH("LEFT")
   conteudoTermos:SetJustifyV("TOP")
   if conteudoTermos.SetSpacing then conteudoTermos:SetSpacing(3) end
   painel.paginaProx = botaoTexto(painel, ">", 16, function() RC.paginaTermos(1) end, "Próxima página")
-  painel.paginaProx:SetPoint("TOPRIGHT", -6, -29)
+  painel.paginaProx:SetPoint("TOPRIGHT", -8, TOPO_CONTEUDO + 3)
   painel.paginaAnt = botaoTexto(painel, "<", 16, function() RC.paginaTermos(-1) end, "Página anterior")
   painel.paginaAnt:SetPoint("RIGHT", painel.paginaProx, "LEFT", -2, 0)
   -- Aba Rota: resumo + paradas clicáveis (clique = a seta vai para ela) + o que não tem marca no mapa
   cabecaRota = painel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  cabecaRota:SetPoint("TOPLEFT", 10, -32)
+  cabecaRota:SetPoint("TOPLEFT", 10, TOPO_CONTEUDO)
   cabecaRota:SetJustifyH("LEFT")
   cabecaRota:SetJustifyV("TOP")
   if cabecaRota.SetSpacing then cabecaRota:SetSpacing(2) end
@@ -391,29 +544,128 @@ local function criarPainel()
   rodapeRota:SetJustifyV("TOP")
   if rodapeRota.SetSpacing then rodapeRota:SetSpacing(2) end
 
-  -- Aba Opções: uma caixinha por ajuda, em duas colunas
-  local opcoes = CreateFrame("Frame", nil, painel)
-  opcoes:SetPoint("TOPLEFT", 8, -30)
-  opcoes:SetPoint("BOTTOMRIGHT", -8, 44)
-  opcoes.caixas = {}
-  local porColuna = math.ceil(#RC.OPCOES / 2)
-  for i, o in ipairs(RC.OPCOES) do
-    local c = CreateFrame("CheckButton", nil, opcoes, "UICheckButtonTemplate")
-    c:SetSize(18, 18)
-    local coluna, linha = math.floor((i - 1) / porColuna), (i - 1) % porColuna
-    c:SetPoint("TOPLEFT", coluna * 152, -linha * 19)
-    local rot = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    rot:SetPoint("LEFT", c, "RIGHT", 1, 0)
-    rot:SetText(o.rotulo)
-    c.chave = o.chave
-    c:SetScript("OnClick", function(self) RC.definirOpcao(self.chave, self:GetChecked() and true or false) RC.atualizarPainel() end)
-    opcoes.caixas[#opcoes.caixas + 1] = c
+  -- Aba Opções (1.46.0): caixas por assunto, cada opção com uma linha explicando; rola com a rodinha.
+  -- opcoes.caixas[i] é a caixinha de RC.OPCOES[i].
+  local opcoes = CreateFrame("ScrollFrame", nil, painel)
+  opcoes:SetPoint("TOPLEFT", 10, TOPO_CONTEUDO + 2)
+  opcoes:SetPoint("BOTTOMRIGHT", -16, 50)
+  if opcoes.SetClipsChildren then opcoes:SetClipsChildren(true) end
+  local lista = CreateFrame("Frame", nil, opcoes)
+  lista:SetSize(320, 10)
+  opcoes:SetScrollChild(lista)
+  opcoes.lista = lista
+  if opcoes.EnableMouseWheel then opcoes:EnableMouseWheel(true) end
+  opcoes:SetScript("OnMouseWheel", function(_, delta) rolarOpcoes(delta > 0 and -48 or 48) end)
+  local function caixaDeGrupo(textoTitulo)
+    local tit = lista:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    tit:SetText(textoTitulo)
+    local cx = CreateFrame("Frame", nil, lista, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    if cx.SetBackdrop then
+      cx:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+      cx:SetBackdropColor(0.08, 0.12, 0.22, 0.85)
+      cx:SetBackdropBorderColor(OURO[1], OURO[2], OURO[3], 0.45)
+    end
+    return tit, cx
   end
+  opcoes.caixas, opcoes.grupos = {}, {}
+  local porId = {}
+  for _, g in ipairs(RC.GRUPOS_OPCOES or {}) do
+    local tit, cx = caixaDeGrupo(g.titulo)
+    local grupo = { id = g.id, titulo = tit, caixa = cx, itens = {} }
+    opcoes.grupos[#opcoes.grupos + 1] = grupo
+    porId[g.id] = grupo
+  end
+  for i, o in ipairs(RC.OPCOES) do
+    local grupo = porId[o.grupo or ""]
+    if not grupo then -- opção sem grupo: vai para "Outras"
+      if not porId.outras then
+        local tit, cx = caixaDeGrupo("Outras")
+        porId.outras = { id = "outras", titulo = tit, caixa = cx, itens = {} }
+        opcoes.grupos[#opcoes.grupos + 1] = porId.outras
+      end
+      grupo = porId.outras
+    end
+    local c = CreateFrame("CheckButton", nil, lista, "UICheckButtonTemplate")
+    c:SetSize(22, 22)
+    if c.SetFrameLevel and grupo.caixa.GetFrameLevel then c:SetFrameLevel((grupo.caixa:GetFrameLevel() or 1) + 2) end
+    local rot = c:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    rot:SetPoint("TOPLEFT", c, "TOPRIGHT", 2, -2)
+    rot:SetJustifyH("LEFT")
+    if rot.SetWordWrap then rot:SetWordWrap(false) end
+    rot:SetText(o.rotulo)
+    local d = c:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    d:SetPoint("TOPLEFT", rot, "BOTTOMLEFT", 0, -2)
+    d:SetJustifyH("LEFT")
+    if d.SetWordWrap then d:SetWordWrap(false) end
+    d:SetText(o.dica or "")
+    c.rotulo, c.dica, c.chave, c.textoDica = rot, d, o.chave, o.dica
+    c:SetScript("OnClick", function(self) RC.definirOpcao(self.chave, self:GetChecked() and true or false) RC.atualizarPainel() end)
+    c:SetScript("OnEnter", function(self)
+      if not self.textoDica then return end
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:AddLine(o.rotulo, OURO[1], OURO[2], OURO[3])
+      GameTooltip:AddLine(self.textoDica, 1, 1, 1, true)
+      GameTooltip:Show()
+    end)
+    c:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    opcoes.caixas[i] = c
+    grupo.itens[#grupo.itens + 1] = c
+  end
+  -- Atalhos: o mesmo que digitar o comando (clique faz; botão direito desfaz)
+  local titA, cxA = caixaDeGrupo("Atalhos")
+  local atalhos = { titulo = titA, caixa = cxA, botoes = {} }
+  for _, a in ipairs({
+    { "Arrumar barra", "barra", "Organiza as 3 barras de baixo (/rafon barra)" },
+    { "Criar macros", "macros", "Cria os macros e põe nas barras 4, 5 e 7 (/rafon macros)" },
+    { "Consumíveis", "consumiveis", "Poções, elixires, pergaminhos e bandagem na barra 6 (/rafon consumiveis)" },
+    { "Visual pro", "visual", "Mostra o layout da tela para importar no Modo de Edição (/rafon visual)", true },
+  }) do
+    local b = CreateFrame("Button", nil, lista, "UIPanelButtonTemplate")
+    if b.SetFrameLevel and cxA.GetFrameLevel then b:SetFrameLevel((cxA:GetFrameLevel() or 1) + 2) end
+    b:SetText(a[1])
+    b.comando, b.semDesfazer = a[2], a[4] or false
+    if b.RegisterForClicks then b:RegisterForClicks("LeftButtonUp", "RightButtonUp") end
+    b:SetScript("OnClick", function(self, botao)
+      local cmd = self.comando
+      if botao == "RightButton" then
+        if self.semDesfazer then return end
+        cmd = cmd .. " desfazer"
+      end
+      SlashCmdList.RAFONCOMPANION(cmd)
+    end)
+    b:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_TOP")
+      GameTooltip:AddLine(a[1], OURO[1], OURO[2], OURO[3])
+      GameTooltip:AddLine(a[3], 1, 1, 1, true)
+      GameTooltip:AddLine(self.semDesfazer and "Clique: mostra o texto" or "Clique: faz. Botão direito: desfaz.", 0.66, 0.69, 0.78)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    atalhos.botoes[#atalhos.botoes + 1] = b
+  end
+  atalhos.nota = lista:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  atalhos.nota:SetText("Clique: faz. Botão direito: desfaz. Fora de combate.")
+  opcoes.atalhos = atalhos
+  -- trilho da rolagem (aparece quando a lista não cabe)
+  local trilho = CreateFrame("Frame", nil, painel)
+  trilho:SetPoint("TOPLEFT", opcoes, "TOPRIGHT", 4, 0)
+  trilho:SetPoint("BOTTOMLEFT", opcoes, "BOTTOMRIGHT", 4, 0)
+  trilho:SetWidth(4)
+  local fundoTrilho = trilho:CreateTexture(nil, "BACKGROUND")
+  fundoTrilho:SetAllPoints()
+  fundoTrilho:SetColorTexture(1, 1, 1, 0.06)
+  local pegador = trilho:CreateTexture(nil, "ARTWORK")
+  pegador:SetWidth(4)
+  pegador:SetColorTexture(OURO[1], OURO[2], OURO[3], 0.7)
+  pegador:SetPoint("TOP")
+  trilho.pegador = pegador
+  opcoes.trilho = trilho
   painel.opcoes = opcoes
 
   if painel.EnableMouseWheel then painel:EnableMouseWheel(true) end
   painel:SetScript("OnMouseWheel", function(_, delta)
     if abaAtual() == "termos" then seguro("rodinha termos", RC.paginaTermos, delta > 0 and -1 or 1) end
+    if abaAtual() == "opcoes" then rolarOpcoes(delta > 0 and -48 or 48) end
   end)
 
   -- Alça de tamanho
@@ -933,6 +1185,70 @@ for _, ev in ipairs({ "QUEST_LOG_UPDATE", "PLAYER_XP_UPDATE", "QUEST_TURNED_IN",
   RC.ouvir(ev, function() RC.atualizarPainel() end)
 end
 
+-- ---------- Botão no minimapa (1.46.0) ----------
+-- Clique: abre/fecha o painel. Botão direito: aba Opções. Arrastar: anda pela borda do minimapa.
+local botaoMini
+function RC.posicionarBotaoMinimapa()
+  if not botaoMini or not Minimap then return end
+  local ui = RafonCompanionDB.ui or {}
+  local ang = math.rad(ui.botaoMinimapaAngulo or 225)
+  local x, y = math.cos(ang), math.sin(ang)
+  if GetMinimapShape and GetMinimapShape() == "SQUARE" then
+    local m = math.max(math.abs(x), math.abs(y)) -- vai até a borda do quadrado
+    x, y = x / m, y / m
+  end
+  local raio = ((Minimap:GetWidth() or 140) / 2) + 5
+  botaoMini:ClearAllPoints()
+  botaoMini:SetPoint("CENTER", Minimap, "CENTER", x * raio, y * raio)
+end
+
+local function criarBotaoMinimapa()
+  if botaoMini or not Minimap then return end
+  RafonCompanionDB.ui = RafonCompanionDB.ui or {}
+  botaoMini = RC.vestirIconeRedondo(CreateFrame("Button", "RafonBotaoMinimapa", Minimap), 31)
+  botaoMini:SetFrameStrata("MEDIUM")
+  if botaoMini.SetFrameLevel then botaoMini:SetFrameLevel(8) end
+  botaoMini:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+  botaoMini:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+  botaoMini:RegisterForDrag("LeftButton")
+  botaoMini:SetScript("OnClick", function(_, botao)
+    if botao == "RightButton" then
+      seguro("minimapa opções", function() RC.alternarPainel(true) RC.trocarAba("opcoes") end)
+    else
+      seguro("minimapa painel", RC.alternarPainel)
+    end
+  end)
+  botaoMini:SetScript("OnDragStart", function(self)
+    GameTooltip:Hide()
+    self:SetScript("OnUpdate", function()
+      local mx, my = Minimap:GetCenter()
+      local px, py = GetCursorPosition()
+      local s = Minimap:GetEffectiveScale() or 1
+      if not (mx and px) then return end
+      local ang = math.deg((math.atan2 or math.atan)(py / s - my, px / s - mx))
+      RafonCompanionDB.ui.botaoMinimapaAngulo = ang % 360
+      RC.posicionarBotaoMinimapa()
+    end)
+  end)
+  botaoMini:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+  botaoMini:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine("Rafon Companion", OURO[1], OURO[2], OURO[3])
+    GameTooltip:AddLine("Clique: abre e fecha o painel", 1, 1, 1)
+    GameTooltip:AddLine("Botão direito: Opções", 1, 1, 1)
+    GameTooltip:AddLine("Arraste: muda de lugar", 0.66, 0.69, 0.78)
+    GameTooltip:Show()
+  end)
+  botaoMini:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  RC.posicionarBotaoMinimapa()
+  botaoMini:SetShown(RC.opcao("botaoMinimapa"))
+end
+RC.aoMudarOpcao.botaoMinimapa = function(v) if botaoMini then botaoMini:SetShown(v) end end
+RC.ouvir("PLAYER_LOGIN", function()
+  seguro("botão minimapa", criarBotaoMinimapa)
+  RC.depois(2, "botão minimapa", RC.posicionarBotaoMinimapa) -- depois do minimapa quadrado
+end)
+
 RC.comandos.painel = function() RC.alternarPainel() end
 RC.comandos.coach = function() RC.alternarPainel(true) RC.trocarAba("coach") end
 RC.comandos.quest = function() RC.alternarPainel(true) RC.trocarAba("quest") end
@@ -948,8 +1264,8 @@ RC.comandos.reset = function()
   if not painel then return end
   painel:ClearAllPoints()
   painel:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -220, -200)
-  painel:SetSize(360, 300)
-  db.minimizado, db.fixo, db.h = false, false, 300
+  painel:SetSize(380, 360)
+  db.minimizado, db.fixo, db.h = false, false, 360
   aplicarVisibilidade()
   salvarPosicao()
   print(RC.COR .. "Rafon Companion|r: painel voltou para a posição inicial.")
