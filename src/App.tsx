@@ -4,6 +4,7 @@ import { useLoja, type Tela } from './store';
 import { TelaMapa } from './mapa/TelaMapa';
 import { BarraPersonagem } from './componentes/BarraPersonagem';
 import { Avisos } from './componentes/Avisos';
+import { AvisoAddon } from './componentes/AvisoAddon';
 import { ModalMotivo } from './componentes/ModalMotivo';
 import { TelaPersonagem } from './telas/TelaPersonagem';
 import { TelaEquipamento } from './telas/TelaEquipamento';
@@ -123,6 +124,7 @@ export function App() {
         <header className="relative z-30 border-b border-ouro-500/20 bg-noite-900/60 px-5 py-3 backdrop-blur">
           <BarraPersonagem />
         </header>
+        <AvisoAddon />
         <main className="relative min-h-0 flex-1">
           <AnimatePresence mode="wait">
             <motion.div
