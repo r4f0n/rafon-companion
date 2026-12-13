@@ -687,6 +687,13 @@ export interface ClienteWow {
   familia: string | null;
 }
 
+/** Tradutor de Call (programa separado): o app só liga e desliga */
+export interface StatusTradutor {
+  instalado: boolean;
+  ligado: boolean;
+  pasta: string;
+}
+
 export interface StatusAddons {
   pastaWow: string | null;
   pastaAddons: string | null;

@@ -1,4 +1,4 @@
--- Rafon Companion: SERVIÇOS DAS CIDADES (versão 1.32)
+-- Bússola de Azeroth: SERVIÇOS DAS CIDADES (versão 1.32)
 -- Pinos no mapa (M) para leilão, banco, correio, conserto, treinadores, voo, estalagem...
 -- Passe o mouse para ver o nome do NPC e o que ele faz. Clique no pino (ou use /rafon ir leilao)
 -- e a seta aponta para lá. Dados do Wowhead Classic (data/meta/servicos-cidades.json).
@@ -157,9 +157,9 @@ RC.comandos.ir = function(resto)
   if p == "" then
     if RC.alvoServico and RC.alvoServico() then
       RC.definirAlvoServico(nil)
-      print(RC.COR .. "Rafon Companion|r: a seta voltou para a rota.")
+      print(RC.COR .. "Bússola de Azeroth|r: a seta voltou para a rota.")
     else
-      print(RC.COR .. "Rafon Companion|r: /rafon ir <serviço> aponta a seta para o mais perto. Ex.: /rafon ir leilao")
+      print(RC.COR .. "Bússola de Azeroth|r: /rafon ir <serviço> aponta a seta para o mais perto. Ex.: /rafon ir leilao")
       print(RC.CINZA .. "Serviços: " .. listaDePalavras() .. ".|r")
     end
     return
@@ -167,10 +167,10 @@ RC.comandos.ir = function(resto)
   local lista, cat = RC.servicosQueCombinam(p)
   if #lista == 0 then
     if cat == "transmog" then
-      print(RC.COR .. "Rafon Companion|r: o Transmogrificador é do WoW Forever e ainda não está no mapa do app. " ..
+      print(RC.COR .. "Bússola de Azeroth|r: o Transmogrificador é do WoW Forever e ainda não está no mapa do app. " ..
         "Abra o mapa (M), passe o mouse no ícone dele e mande o nome e as coordenadas (\"Cursor\") para o Claude.")
     else
-      print(RC.COR .. "Rafon Companion|r: não achei \"" .. (resto or "") .. "\" nas cidades do app. Serviços: " .. listaDePalavras() .. ".")
+      print(RC.COR .. "Bússola de Azeroth|r: não achei \"" .. (resto or "") .. "\" nas cidades do app. Serviços: " .. listaDePalavras() .. ".")
     end
     return
   end
@@ -178,7 +178,7 @@ RC.comandos.ir = function(resto)
   local cat2 = CATEGORIAS[s.c] or {}
   if RC.alvoServico and RC.alvoServico() == s then RC.definirAlvoServico(nil) end -- não desliga ao repetir o comando
   RC.definirAlvoServico(s, cat2.icone)
-  print(RC.COR .. "Rafon Companion|r: seta apontando para " .. s.t .. " (" .. (s.n or "?") .. "), em " .. (s.zn or "?") ..
+  print(RC.COR .. "Bússola de Azeroth|r: seta apontando para " .. s.t .. " (" .. (s.n or "?") .. "), em " .. (s.zn or "?") ..
     (dist and (", a " .. math.floor(dist) .. " jardas") or "") .. ". /rafon ir sozinho volta para a rota.")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon ir <leilao|banco|correio|...>"

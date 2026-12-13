@@ -1,4 +1,4 @@
--- Rafon Companion (addon) - NÚCLEO
+-- Bússola de Azeroth (addon) - NÚCLEO
 -- Só OBSERVA, MOSTRA e ANOTA. Não anda, não ataca, não clica, não automatiza nada.
 -- O WoW salva as anotações em WTF\Account\<conta>\SavedVariables\RafonCompanion.lua
 -- quando você dá /reload, desloga ou fecha o jogo.
@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.46.0"
+RC.VERSAO = "1.47.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -26,7 +26,7 @@ function RC.erro(onde, msg)
   while #db.erros > 15 do table.remove(db.erros) end
   if not avisouErro then
     avisouErro = true
-    print(RC.COR .. "Rafon Companion|r: algo falhou em '" .. tostring(onde) .. "'. O app vai ler o detalhe no /reload.")
+    print(RC.COR .. "Bússola de Azeroth|r: algo falhou em '" .. tostring(onde) .. "'. O app vai ler o detalhe no /reload.")
   end
 end
 
@@ -650,8 +650,8 @@ function RC.definirOpcao(chave, valor)
   if fn then seguro("opção " .. chave, fn, valor and true or false) end
 end
 
--- Atalhos de teclado (Bindings.xml): Esc > Opções > Teclas de atalho > Rafon Companion
-BINDING_HEADER_RAFON = "Rafon Companion"
+-- Atalhos de teclado (Bindings.xml): Esc > Opções > Teclas de atalho > Bússola de Azeroth
+BINDING_HEADER_RAFON = "Bússola de Azeroth"
 BINDING_NAME_RAFON_PAINEL = "Abrir/fechar o painel do Rafon"
 BINDING_NAME_RAFON_SETA = "Mostrar/esconder a seta"
 function RafonCompanion_AlternarPainel()
@@ -672,18 +672,18 @@ SlashCmdList["RAFONCOMPANION"] = function(msg)
   if cmd == "dados" then
     local d = RafonCompanionDados
     if not d then
-      print(RC.COR .. "Rafon Companion|r: dados do app não carregados. Use \"Instalar addon\" no app e reabra o jogo.")
+      print(RC.COR .. "Bússola de Azeroth|r: dados do app não carregados. Use \"Instalar addon\" no app e reabra o jogo.")
       return
     end
     local nq = 0
     for _ in pairs(d.quests or {}) do nq = nq + 1 end
-    print(RC.COR .. "Rafon Companion|r - dados do app (" .. (d.versao or "?") .. ")")
+    print(RC.COR .. "Bússola de Azeroth|r - dados do app (" .. (d.versao or "?") .. ")")
     print(string.format("%d quests, %d magias do treinador, %d passos de talento, %d estalagens, %d voos", nq, #(d.magias or {}), #(d.build or {}), #(d.estalagens or {}), #(d.voos or {})))
     return
   end
   if cmd == "resumo" or (cmd == "" and not RC.alternarPainel) then
     local p = RC.registrar("/rafon")
-    print(RC.COR .. "Rafon Companion|r v" .. RC.VERSAO)
+    print(RC.COR .. "Bússola de Azeroth|r v" .. RC.VERSAO)
     print(string.format("Nível %d - %d/%d XP - descansado: %d", p.nivel, p.xp, p.xpMax, p.descansado))
     print(string.format("Quests concluídas: %d - no diário: %d - magias: %d", #p.concluidas, #p.diario, #p.magias))
     print("Pedra de Regresso: " .. (p.pedra or "?") .. " - Dinheiro: " .. dinheiroTexto(p.dinheiro or 0))
@@ -694,5 +694,5 @@ SlashCmdList["RAFONCOMPANION"] = function(msg)
     RC.alternarPainel()
     return
   end
-  print(RC.COR .. "Rafon Companion|r comandos: /rafon (painel), /rafon resumo, /rafon dados" .. (RC.ajudaExtra or ""))
+  print(RC.COR .. "Bússola de Azeroth|r comandos: /rafon (painel), /rafon resumo, /rafon dados" .. (RC.ajudaExtra or ""))
 end

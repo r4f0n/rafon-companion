@@ -1,4 +1,4 @@
--- Rafon Companion: /rafon macros (1.37.0; 1.38.0 com ícones, nomes e barras 4, 5 e 7)
+-- Bússola de Azeroth: /rafon macros (1.37.0; 1.38.0 com ícones, nomes e barras 4, 5 e 7)
 -- Pedido do Rafa em 06/12/2026. Cria macros e põe nas barras de ação 4 (conversa),
 -- 5 (utilidades) e 7 (engraçadas). 1.45.0: as de grupo (antiga barra 6) só ficam no /macro,
 -- porque a barra 6 agora é dos consumíveis (/rafon consumiveis).
@@ -206,13 +206,13 @@ end
 RC.comandos.macros = function(resto)
   if resto == "desfazer" then
     local n, erro = RC.desfazerBarra("macrosCopia")
-    if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
-    print(RC.COR .. "Rafon Companion|r: barras 4, 5 e 7 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
+    if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
+    print(RC.COR .. "Bússola de Azeroth|r: barras 4, 5 e 7 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
     return
   end
   local r, erro = RC.criarMacros()
-  if not r then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
-  print(RC.COR .. "Rafon Companion|r: " .. r.postas .. " macros nas barras (" .. r.criadas .. " novas, " .. r.atualizadas .. " com ícone novo"
+  if not r then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
+  print(RC.COR .. "Bússola de Azeroth|r: " .. r.postas .. " macros nas barras (" .. r.criadas .. " novas, " .. r.atualizadas .. " com ícone novo"
     .. (r.suas > 0 and (", " .. r.suas .. " suas mantidas") or "") .. "). Barra 4: conversa. Barra 5: utilidades. Barra 7: animações.")
   if r.daConta > 0 then
     print(RC.CINZA .. r.daConta .. " foram como macros da conta (as do personagem já estavam no limite).|r")

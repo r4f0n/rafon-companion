@@ -281,7 +281,7 @@ export function statusLeilao(wow: string | null, itens: ItemMochila[] | undefine
       base,
     );
   if (!itens)
-    return vazio('sem-mochila', 'O addon Rafon Companion ainda não anotou a mochila inteira. Atualize o addon (Config) e digite /reload no jogo.', base);
+    return vazio('sem-mochila', 'O addon Bússola de Azeroth ainda não anotou a mochila inteira. Atualize o addon (Config) e digite /reload no jogo.', base);
   const analises: AnaliseLeilao[] = [];
   let semPreco = 0;
   for (const item of itens) {

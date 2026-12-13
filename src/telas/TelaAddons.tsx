@@ -6,8 +6,8 @@ import { useLoja } from '../store';
 const LINK_AUCTIONATOR = 'https://www.curseforge.com/wow/addons/auctionator';
 
 const FONTE: Record<string, string> = {
-  addon: 'pelo que o addon Rafon Companion anotou dentro do jogo',
-  toc: 'pelo .toc do Rafon Companion instalado',
+  addon: 'pelo que o addon Bússola de Azeroth anotou dentro do jogo',
+  toc: 'pelo .toc da Bússola de Azeroth instalada',
   exe: 'pela versão do Wow.exe',
 };
 
@@ -217,7 +217,7 @@ export function TelaAddons() {
                       {cliente.fonte && <span className="block text-xs text-texto-suave">Descoberto {FONTE[cliente.fonte]}.</span>}
                     </>
                   ) : (
-                    '⚠️ Não consegui descobrir a versão do jogo. Instale o addon Rafon Companion (Config) e entre no jogo uma vez.'
+                    '⚠️ Não consegui descobrir a versão do jogo. Instale o addon Bússola de Azeroth (Config) e entre no jogo uma vez.'
                   )}
                 </li>
                 <li>{status.jogoAberto ? '🟢 O WoW está aberto agora' : '⚪ O WoW está fechado'}</li>
@@ -309,7 +309,7 @@ export function TelaAddons() {
         <section className="moldura rounded-2xl p-5 text-sm">
           <h2 className="text-base font-semibold">💰 Onde baixar o Auctionator</h2>
           <p className="mt-1 text-texto-suave">
-            Addon de leilão: mostra o preço dos itens e facilita vender e comprar. Na próxima fase, o Companion vai ler esses preços e dizer o que vale leiloar.
+            Addon de leilão: mostra o preço dos itens e facilita vender e comprar. Na próxima fase, a Bússola vai ler esses preços e dizer o que vale leiloar.
           </p>
           <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-texto-suave">
             <li>
@@ -327,7 +327,7 @@ export function TelaAddons() {
               No jogo: tela de personagens → <strong className="text-texto">AddOns</strong> → confira se o Auctionator está ligado.
             </li>
           </ol>
-          <p className="mt-3 text-xs text-texto-suave">🔒 O Companion só mexe na pasta Interface\AddOns quando você clica. Nunca apaga: tudo vai para AddOns\_backup.</p>
+          <p className="mt-3 text-xs text-texto-suave">🔒 A Bússola só mexe na pasta Interface\AddOns quando você clica. Nunca apaga: tudo vai para AddOns\_backup.</p>
         </section>
       </div>
     </div>

@@ -1,4 +1,4 @@
--- Rafon Companion: /rafon visual (versão 1.33)
+-- Bússola de Azeroth: /rafon visual (versão 1.33)
 -- Pedido do Rafa (03/12/2026): "organiza e redimensiona tudo como pro player".
 -- O addon NÃO move nada da tela sozinho. Ele LÊ o layout atual do Modo de Edição do jogo,
 -- monta uma cópia arrumada chamada "Rafon Pro" e mostra o texto dela numa caixinha.
@@ -189,7 +189,7 @@ end
 
 RC.comandos.visual = function()
   if InCombatLockdown and InCombatLockdown() then
-    print(RC.COR .. "Rafon Companion|r: saia do combate primeiro.")
+    print(RC.COR .. "Bússola de Azeroth|r: saia do combate primeiro.")
     return
   end
   local l, mudou, nomeAntigo = RC.montarLayoutPro()
@@ -201,7 +201,7 @@ RC.comandos.visual = function()
   end
   if not texto then
     local motivo = (not l and mudou) or "o jogo não deixou gerar o texto do layout."
-    print(RC.COR .. "Rafon Companion|r: " .. motivo)
+    print(RC.COR .. "Bússola de Azeroth|r: " .. motivo)
     print(RC.CINZA .. "Dá para fazer na mão: Esc > Modo de Edição. Centralize as 3 barras de baixo uma em cima da outra, "
       .. "deixe as 3 do mesmo tamanho, marque \"Esconder arte da barra\" e ponha o seu retrato do lado esquerdo das barras, "
       .. "espelhado com o do alvo.|r")

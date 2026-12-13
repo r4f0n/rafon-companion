@@ -13,12 +13,12 @@ function abrirNoNavegador() {
 iniciarServidor()
   .then(({ jaAberto }) => {
     if (jaAberto) {
-      console.log(`\n  O Rafon Companion já está aberto em ${URL_APP}. Abrindo no navegador...\n`);
+      console.log(`\n  A Bússola de Azeroth já está aberta em ${URL_APP}. Abrindo no navegador...\n`);
       abrirNoNavegador();
       process.exit(0);
     }
     const r = resumoDados();
-    console.log(`\n  Rafon Companion rodando em ${URL_APP}`);
+    console.log(`\n  Bússola de Azeroth rodando em ${URL_APP}`);
     console.log(`  Progresso salvo em ${r.pasta}`);
     console.log(`  ${r.quests} quests carregadas. Para fechar: Ctrl+C\n`);
     abrirNoNavegador();

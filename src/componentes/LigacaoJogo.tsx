@@ -73,7 +73,7 @@ export function LigacaoJogo() {
     <section className="moldura rounded-2xl p-5 text-sm">
       <h2 className="text-base font-semibold">🎮 Ligação com o jogo (addon)</h2>
       <p className="mt-1 text-texto-suave">
-        O addon <strong className="text-texto">RafonCompanion</strong> só anota seus dados dentro do jogo (quests, nível, XP, talentos, magias, Pedra de Regresso). O app lê esse arquivo e marca tudo
+        O addon <strong className="text-texto">Bússola de Azeroth</strong> só anota seus dados dentro do jogo (quests, nível, XP, talentos, magias, Pedra de Regresso). O app lê esse arquivo e marca tudo
         sozinho. Não automatiza nada e não lê a memória do jogo.
       </p>
 
@@ -149,7 +149,7 @@ export function LigacaoJogo() {
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-texto-suave">
           <li>Clique em "Instalar addon no WoW" (com o jogo fechado ou aberto).</li>
           <li>
-            No jogo, na tela de personagens, abra <strong className="text-texto">AddOns</strong> e confira se "Rafon Companion" está ligado. Se aparecer "desatualizado", marque{' '}
+            No jogo, na tela de personagens, abra <strong className="text-texto">AddOns</strong> e confira se "Bússola de Azeroth" está ligado. Se aparecer "desatualizado", marque{' '}
             <em>Carregar addons desatualizados</em>.
           </li>
           <li>

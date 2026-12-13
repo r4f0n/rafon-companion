@@ -1,4 +1,4 @@
-# Rafon Companion 🧙✨
+# Bússola de Azeroth 🧭✨
 
 Seu guia de evolução no WoW: um mapa mental das quests, um coach que avisa o que fazer e o progresso guardado no seu computador. Roda só no seu PC e **não mexe no jogo**.
 
@@ -27,15 +27,16 @@ Para atualizar, gere o instalador de novo e instale por cima. **Seu progresso n�
 - **Fechar (X):** o app continua rodando no ícone 🛡️ perto do relógio. Clique nele para abrir de novo.
 - **Botão direito no ícone perto do relógio:** abre o menu com Abrir, 🧭 Próximo passo, Modo HUD, ⏸️ Pausar lembretes, Iniciar com o Windows e Sair.
 - **Ctrl+Alt+R** (em qualquer lugar, até dentro do jogo): mostra ou esconde o app. Com o HUD aberto, mostra ou esconde o HUD.
+- **🗣️ Tradutor:** no menu da esquerda, liga e desliga o Tradutor de Call (bolinha verde = ligado). Ele abre numa janela própria por cima do jogo e fecha junto quando você fecha o app. Só aparece no PC que tem o tradutor instalado.
 - **🗔 Modo HUD:** uma janelinha sempre por cima do jogo, com a próxima quest, o XP e o aviso mais importante. Dá para arrastar pela barra de cima.
   - Para o HUD aparecer por cima do jogo, deixe o WoW em **Modo de exibição: Janela (tela cheia)**. Em "Tela cheia" exclusiva o Windows esconde tudo.
 - **Notificações:** quando aparece um alerta 🔴 novo, como magias novas ao subir de nível, o Windows mostra um aviso discreto.
 - **Iniciar com o Windows:** ligue em ⚙️ Config ou no menu do ícone perto do relógio. O app abre escondido perto do relógio.
 
 ## 🎮 Ligação com o jogo (addon)
-O app pode marcar tudo sozinho com o addon **Rafon Companion**: quests, nível, XP, talentos, magias, Pedra de Regresso e pontos de voo. O addon só anota informações. Ele não joga por você nem lê a memória do jogo.
+O app pode marcar tudo sozinho com o addon **Bússola de Azeroth**: quests, nível, XP, talentos, magias, Pedra de Regresso e pontos de voo. O addon só anota informações. Ele não joga por você nem lê a memória do jogo.
 1. No app, vá em ⚙️ **Config → Ligação com o jogo** e clique em **Instalar addon no WoW**.
-2. No WoW, na tela de personagens, clique em **AddOns** e confira se "Rafon Companion" está ligado.
+2. No WoW, na tela de personagens, clique em **AddOns** e confira se "Bússola de Azeroth" está ligado.
    - Se aparecer "desatualizado", marque **Carregar addons desatualizados**.
 3. Jogando, digite **/reload** sempre que quiser atualizar o app. Sair do jogo também atualiza.
    - **/rafon** mostra um resumo no chat.

@@ -20,6 +20,7 @@ import { PainelCoach } from './componentes/PainelCoach';
 import { useNotificacoesCoach, useProximoPassoDaBandeja, useSincronizacao } from './ganchos';
 import { desktop } from './desktop';
 import { NovaVersao } from './componentes/NovaVersao';
+import { BotaoTradutor } from './componentes/BotaoTradutor';
 
 const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
   { tela: 'mapa', icone: '🗺️', nome: 'Mapa' },
@@ -77,8 +78,8 @@ export function App() {
         <div className="mb-5 flex items-center justify-center gap-2 lg:justify-start lg:px-2">
           <img src="/icone.svg" alt="" className="h-9 w-9" />
           <div className="hidden lg:block">
-            <div className="font-titulo text-sm leading-tight font-bold text-ouro-200">Rafon</div>
-            <div className="font-titulo text-xs leading-tight text-ouro-400">Companion</div>
+            <div className="font-titulo text-sm leading-tight font-bold text-ouro-200">Bússola</div>
+            <div className="font-titulo text-xs leading-tight text-ouro-400">de Azeroth</div>
           </div>
         </div>
         {MENU.map((m) => {
@@ -100,8 +101,9 @@ export function App() {
             </button>
           );
         })}
-        {desktop && <div className="mt-auto" />}
+        <div className="mt-auto" />
         {desktop && <NovaVersao />}
+        <BotaoTradutor />
         {desktop && (
           <button
             onClick={() => void desktop?.alternarHud()}
@@ -113,7 +115,7 @@ export function App() {
             <span>Modo HUD</span>
           </button>
         )}
-        <div className={`${desktop ? 'mt-2' : 'mt-auto'} hidden px-2 text-[0.7rem] leading-snug text-texto-suave lg:block`}>
+        <div className={`mt-2 hidden px-2 text-[0.7rem] leading-snug text-texto-suave lg:block`}>
           WoW Forever · conteúdo Classic
           <br />
           Não mexe no jogo 🔒

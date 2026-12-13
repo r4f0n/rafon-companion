@@ -15,6 +15,7 @@ import type {
   StatusJogo,
   StatusNuvem,
   StatusQuest,
+  StatusTradutor,
 } from '../shared/types';
 
 export interface CorpoCoach {
@@ -82,6 +83,10 @@ export const api = {
   instalarAddon: () => pedir<{ ok: boolean; destino: string; status: StatusJogo }>('/api/jogo/instalar-addon', { method: 'POST', body: '{}' }),
   // Gerenciador de addons (aba Addons)
   addons: () => pedir<StatusAddons>('/api/addons'),
+  // Tradutor de Call (programa separado): liga e desliga
+  tradutor: () => pedir<StatusTradutor>('/api/tradutor'),
+  ligarTradutor: () => pedir<StatusTradutor>('/api/tradutor/ligar', { method: 'POST', body: '{}' }),
+  desligarTradutor: () => pedir<StatusTradutor>('/api/tradutor/desligar', { method: 'POST', body: '{}' }),
   leilao: () => pedir<StatusLeilao>('/api/leilao'),
   precosCompras: () => pedir<PrecosCompras>('/api/compras/precos'),
   instalarAddonZip: enviarZip,

@@ -1,4 +1,4 @@
--- Rafon Companion: COACH NO JOGO (Fase E)
+-- Bússola de Azeroth: COACH NO JOGO (Fase E)
 -- Avisos discretos na tela: magias no treinador, ponto de talento (com o talento da build),
 -- bolsa quase cheia, Pedra de Regresso longe, voo novo por perto, comida/água acabando.
 -- Só MOSTRA. Nada de automatizar.
@@ -100,7 +100,7 @@ function RC.silenciarCoach(horas)
   cfg.silencioAte = time() + math.floor(horas * 3600)
   if aviso then aviso:Hide() end
   fila = {}
-  print(RC.COR .. "Rafon Companion|r: avisos silenciados por " .. horas .. "h. /rafon avisos para voltar.")
+  print(RC.COR .. "Bússola de Azeroth|r: avisos silenciados por " .. horas .. "h. /rafon avisos para voltar.")
 end
 
 -- ---------- Verificações ----------
@@ -484,11 +484,11 @@ end)
 RC.comandos.silenciar = function() RC.silenciarCoach(2) end
 RC.comandos.avisos = function()
   cfg.silencioAte = nil
-  print(RC.COR .. "Rafon Companion|r: avisos ligados.")
+  print(RC.COR .. "Bússola de Azeroth|r: avisos ligados.")
 end
 RC.comandos.som = function()
   cfg.som = cfg.som == false
-  print(RC.COR .. "Rafon Companion|r: som dos avisos " .. (cfg.som and "ligado" or "desligado") .. ".")
+  print(RC.COR .. "Bússola de Azeroth|r: som dos avisos " .. (cfg.som and "ligado" or "desligado") .. ".")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon silenciar, /rafon avisos, /rafon som"
 
@@ -710,13 +710,13 @@ end
 RC.comandos.barra = function(resto)
   if resto == "desfazer" then
     local n, erro = RC.desfazerBarra()
-    if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
-    print(RC.COR .. "Rafon Companion|r: barra voltou como estava (" .. n .. " lugares).")
+    if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
+    print(RC.COR .. "Bússola de Azeroth|r: barra voltou como estava (" .. n .. " lugares).")
     return
   end
   local n, faltando = RC.organizarBarra()
-  if not n then print(RC.COR .. "Rafon Companion|r: " .. faltando) return end
-  print(RC.COR .. "Rafon Companion|r: barra organizada (" .. n .. " lugares). Embaixo (1 a =): cura, defesa e buffs. No meio: dano e controle. Em cima: poções e bandagem.")
+  if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. faltando) return end
+  print(RC.COR .. "Bússola de Azeroth|r: barra organizada (" .. n .. " lugares). Embaixo (1 a =): cura, defesa e buffs. No meio: dano e controle. Em cima: poções e bandagem.")
   if type(faltando) == "table" and #faltando > 0 then
     print(RC.CINZA .. "Ainda não aprendidas (já pode no treinador): " .. table.concat(faltando, ", ") .. ". Rode /rafon barra de novo depois do treinador.|r")
   end
@@ -902,7 +902,7 @@ for _, chave in ipairs({ "nomes", "nomesDentro", "nomesGrandes" }) do RC.aoMudar
 
 RC.comandos.nomes = function()
   RC.definirOpcao("nomes", not nomesLigados())
-  print(RC.COR .. "Rafon Companion|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
+  print(RC.COR .. "Bússola de Azeroth|r: nomes na barra " .. (nomesLigados() and "ligados." or "desligados. /rafon nomes liga de novo."))
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon nomes (liga/desliga os nomes da barra)"
 
@@ -981,16 +981,16 @@ end
 RC.comandos.consumiveis = function(resto)
   if resto == "desfazer" then
     local n, erro = RC.desfazerBarra("consumiveisCopia")
-    if not n then print(RC.COR .. "Rafon Companion|r: " .. erro) return end
-    print(RC.COR .. "Rafon Companion|r: barra 6 voltou como estava (" .. n .. " lugares).")
+    if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
+    print(RC.COR .. "Bússola de Azeroth|r: barra 6 voltou como estava (" .. n .. " lugares).")
     return
   end
   local n, sobrou = RC.organizarConsumiveis()
-  if not n then print(RC.COR .. "Rafon Companion|r: " .. sobrou) return end
+  if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. sobrou) return end
   if n == 0 then
-    print(RC.COR .. "Rafon Companion|r: não achei poção, elixir, pergaminho nem bandagem que você já use na bolsa. Veja o que comprar na aba Compras do app.")
+    print(RC.COR .. "Bússola de Azeroth|r: não achei poção, elixir, pergaminho nem bandagem que você já use na bolsa. Veja o que comprar na aba Compras do app.")
   else
-    print(RC.COR .. "Rafon Companion|r: barra 6 com " .. n .. " consumíveis: poções, fuga, elixires, pergaminhos e bandagem (a melhor versão de cada um que está na bolsa).")
+    print(RC.COR .. "Bússola de Azeroth|r: barra 6 com " .. n .. " consumíveis: poções, fuga, elixires, pergaminhos e bandagem (a melhor versão de cada um que está na bolsa).")
   end
   if #sobrou > 0 then print(RC.CINZA .. "Não couberam: " .. table.concat(sobrou, ", ") .. ".|r") end
   if not select(2, inicioBarra6()) then print(RC.CINZA .. "Não achei a barra 6 na tela: ligue em Esc > Opções > Barras de ação.|r") end

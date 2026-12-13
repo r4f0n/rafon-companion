@@ -1,4 +1,4 @@
--- Rafon Companion: DICAS NOS TOOLTIPS (Fase D)
+-- Bússola de Azeroth: DICAS NOS TOOLTIPS (Fase D)
 -- Item: serve ou não para Sacerdote, comparado ao que você veste. Item de missão: não venda.
 -- NPC: quais quests do roteiro ele dá ou recebe. Só MOSTRA.
 local _, RC = ...

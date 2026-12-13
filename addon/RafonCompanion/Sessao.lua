@@ -1,4 +1,4 @@
--- Rafon Companion: SESSÃO (XP/hora, quests e mortes da sessão; histórico de sessões)
+-- Bússola de Azeroth: SESSÃO (XP/hora, quests e mortes da sessão; histórico de sessões)
 -- Só ANOTA. Nada de automatizar.
 local _, RC = ...
 if not RC then return end

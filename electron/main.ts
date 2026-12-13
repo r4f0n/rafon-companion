@@ -1,4 +1,4 @@
-// App desktop do Rafon Companion (Electron).
+// App desktop da Bússola de Azeroth (Electron).
 // - Liga o servidor local (ou reaproveita um que já esteja aberto)
 // - Janela própria sem barra de navegador, fecha para a bandeja
 // - Bandeja: Abrir, Próximo passo, Modo HUD, Pausar lembretes, Iniciar com o Windows, Sair
@@ -76,7 +76,7 @@ function criarJanela() {
     minHeight: 600,
     show: false,
     backgroundColor: '#060a14',
-    title: 'Rafon Companion',
+    title: 'Bússola de Azeroth',
     icon: iconeApp(),
     autoHideMenuBar: true,
     webPreferences: webPreferences(),
@@ -190,7 +190,7 @@ async function pausarLembretes() {
     avisarJanelas();
     notificar('Lembretes pausados ⏸️', 'Volto a avisar daqui a 2 horas.');
   } catch {
-    notificar('Rafon Companion', 'Não consegui pausar os lembretes agora.');
+    notificar('Bússola de Azeroth', 'Não consegui pausar os lembretes agora.');
   }
 }
 
@@ -212,7 +212,7 @@ function atualizarMenu() {
   if (!tray) return;
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: 'Abrir Rafon Companion', click: () => mostrarJanela() },
+      { label: 'Abrir Bússola de Azeroth', click: () => mostrarJanela() },
       {
         label: '🧭 Próximo passo',
         click: () => {
@@ -250,7 +250,7 @@ function criarBandeja() {
   const img2x = path.join(PASTA_ICONES, 'tray@2x.png');
   img.addRepresentation({ scaleFactor: 2, buffer: nativeImage.createFromPath(img2x).toPNG() });
   tray = new Tray(img);
-  tray.setToolTip('Rafon Companion (Ctrl+Alt+R)');
+  tray.setToolTip('Bússola de Azeroth (Ctrl+Alt+R)');
   tray.on('click', () => mostrarJanela());
   atualizarMenu();
 }
@@ -329,8 +329,8 @@ app.whenReady().then(async () => {
     // Caixa de mensagem (mais visível que notificação) e encerra
     dialog.showMessageBoxSync({
       type: 'warning',
-      title: 'Rafon Companion',
-      message: 'O Rafon Companion não conseguiu abrir',
+      title: 'Bússola de Azeroth',
+      message: 'A Bússola de Azeroth não conseguiu abrir',
       detail: (erro as Error).message,
       buttons: ['OK'],
     });

@@ -24,7 +24,7 @@ const erro = (mensagem: string, statusCode = 400) => Object.assign(new Error(men
 export function mensagemDeErro(e: unknown): string {
   const codigo = (e as NodeJS.ErrnoException)?.code;
   if (codigo === 'EPERM' || codigo === 'EACCES')
-    return 'O Windows não deixou mexer na pasta (permissão). Feche o WoW e tente de novo. Se continuar, abra o Rafon Companion como administrador.';
+    return 'O Windows não deixou mexer na pasta (permissão). Feche o WoW e tente de novo. Se continuar, abra a Bússola de Azeroth como administrador.';
   if (codigo === 'EBUSY') return 'Algum arquivo está em uso. Feche o WoW e tente de novo.';
   if (codigo === 'ENOSPC') return 'O disco está cheio.';
   if (codigo === 'ENOENT') return 'A pasta não existe mais. Atualize a lista.';

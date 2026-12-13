@@ -1,4 +1,4 @@
--- Rafon Companion: PAINEL (Fase B)
+-- Bússola de Azeroth: PAINEL (Fase B)
 -- Janela arrastável e redimensionável com o próximo passo, XP e o alerta do Coach.
 -- Só MOSTRA. Nada de automatizar.
 local _, RC = ...
@@ -361,7 +361,7 @@ local function criarPainel()
   painel.icone = icone
   local titulo = painel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   titulo:SetPoint("TOPLEFT", 32, -10)
-  titulo:SetText("Rafon Companion")
+  titulo:SetText("Bússola de Azeroth")
   painel.titulo = titulo
   local versao = painel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
   versao:SetPoint("LEFT", titulo, "RIGHT", 6, -1)
@@ -1233,7 +1233,7 @@ local function criarBotaoMinimapa()
   botaoMini:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
   botaoMini:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("Rafon Companion", OURO[1], OURO[2], OURO[3])
+    GameTooltip:AddLine("Bússola de Azeroth", OURO[1], OURO[2], OURO[3])
     GameTooltip:AddLine("Clique: abre e fecha o painel", 1, 1, 1)
     GameTooltip:AddLine("Botão direito: Opções", 1, 1, 1)
     GameTooltip:AddLine("Arraste: muda de lugar", 0.66, 0.69, 0.78)
@@ -1268,6 +1268,6 @@ RC.comandos.reset = function()
   db.minimizado, db.fixo, db.h = false, false, 360
   aplicarVisibilidade()
   salvarPosicao()
-  print(RC.COR .. "Rafon Companion|r: painel voltou para a posição inicial.")
+  print(RC.COR .. "Bússola de Azeroth|r: painel voltou para a posição inicial.")
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon coach, /rafon quest, /rafon termos, /rafon opcoes, /rafon reset"

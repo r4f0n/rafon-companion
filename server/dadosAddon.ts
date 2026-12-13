@@ -152,7 +152,7 @@ export function paraLua(nome: string, valor: unknown): string {
 /** Texto completo do arquivo RafonCompanion_Dados.lua, já conferido. */
 export function gerarLuaDadosAddon(dados: DadosJogo): string {
   const conteudo = montarDadosAddon(dados) as unknown as ValorLua;
-  const lua = `-- Gerado pelo app Rafon Companion. NÃO edite: é refeito a cada "Instalar addon".\n-- Fonte: data/quests e data/meta do projeto (conferidos no Wowhead Classic).\nRafonCompanionDados = ${luaValor(conteudo)}\n`;
+  const lua = `-- Gerado pelo app Bússola de Azeroth. NÃO edite: é refeito a cada "Instalar addon".\n-- Fonte: data/quests e data/meta do projeto (conferidos no Wowhead Classic).\nRafonCompanionDados = ${luaValor(conteudo)}\n`;
   // Autoconferência: se não der para ler de volta, não instala.
   const lido = lerSavedVariables(lua).RafonCompanionDados as Record<string, unknown> | undefined;
   if (!lido || typeof lido.quests !== 'object') throw new Error('Falha ao gerar os dados do addon (conferência).');

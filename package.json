@@ -1,8 +1,8 @@
 {
   "name": "rafon-companion",
-  "version": "0.8.21",
+  "version": "0.8.22",
   "private": true,
-  "description": "Rafon Companion: guia de quests e coach local para World of Warcraft (conteúdo Classic)",
+  "description": "Bússola de Azeroth: guia de quests e coach local para World of Warcraft (conteúdo Classic)",
   "author": "Rafa",
   "type": "module",
   "main": "dist-electron/main.cjs",
@@ -38,7 +38,7 @@
   },
   "build": {
     "appId": "com.rafon.companion",
-    "productName": "Rafon Companion",
+    "productName": "Bússola de Azeroth",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -79,7 +79,7 @@
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Rafon Companion",
+      "shortcutName": "Bússola de Azeroth",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
       "artifactName": "Rafon-Companion-Instalador-${version}.${ext}"

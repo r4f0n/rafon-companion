@@ -1,4 +1,4 @@
--- Rafon Companion: CONTADOR DE XP ("computador de bordo" da caçada)
+-- Bússola de Azeroth: CONTADOR DE XP ("computador de bordo" da caçada)
 -- Média de XP por bicho, ritmo (1 bicho a cada X s), quantos faltam e quanto tempo para subir.
 -- 1.40: moedas da sessão, moedas por hora, saque médio por bicho e lixo na bolsa.
 -- Só LÊ o XP e o dinheiro com as funções do jogo. Nada de automatizar.
@@ -303,10 +303,10 @@ RC.comandos.xp = function(resto)
   if resto == "zerar" then
     dados().bichos = {}
     RC.atualizarContador()
-    print(RC.COR .. "Rafon Companion|r: contador de XP zerado. A média recomeça no próximo bicho.")
+    print(RC.COR .. "Bússola de Azeroth|r: contador de XP zerado. A média recomeça no próximo bicho.")
     return
   end
   RC.definirOpcao("contadorXp", not RC.opcao("contadorXp"))
-  print(RC.COR .. "Rafon Companion|r: contador de XP " .. (RC.opcao("contadorXp") and "ligado (arraste para mudar de lugar; /rafon xp zerar recomeça a média)." or "desligado. /rafon xp liga de novo."))
+  print(RC.COR .. "Bússola de Azeroth|r: contador de XP " .. (RC.opcao("contadorXp") and "ligado (arraste para mudar de lugar; /rafon xp zerar recomeça a média)." or "desligado. /rafon xp liga de novo."))
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon xp"

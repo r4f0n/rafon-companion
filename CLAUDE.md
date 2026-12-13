@@ -1,4 +1,6 @@
-# Rafon Companion
+# Bússola de Azeroth (antigo Rafon Companion)
+
+**Nome:** desde 13/12/2026 o app se chama **Bússola de Azeroth** em tudo que aparece. Os nomes internos continuam `RafonCompanion` / `rafon-companion` (pasta e SavedVariables do addon, `%APPDATA%\RafonCompanion`, `appId`, nome do instalador). Não troque esses: perderia dados e a atualização automática do amigo.
 
 Guia de evolução no World of Warcraft para o personagem **Rafon Bruxo** (Gnomo Sacerdote, Aliança), no servidor **WoW Forever**. Tem um mapa mental interativo das quests e um coach que evita erros de iniciante. Roda no PC do Rafa (Windows), em `http://127.0.0.1:4747`, e funciona offline. Opcional: **Nuvem e dupla** (Supabase) manda uma cópia do progresso para jogar com o amigo.
 

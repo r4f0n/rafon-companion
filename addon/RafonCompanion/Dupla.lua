@@ -1,4 +1,4 @@
--- Rafon Companion: DUPLA NO JOGO (versão 1.20)
+-- Bússola de Azeroth: DUPLA NO JOGO (versão 1.20)
 -- Quando você está em grupo com alguém que também usa o addon, os dois trocam (pela
 -- API oficial de mensagens de addon, canal do grupo) só isto: nível e as quests do diário
 -- com o progresso. O painel mostra as quests em comum e avisa quando o parceiro termina uma.
@@ -274,6 +274,6 @@ RC.aoMudarOpcao.bicho = function() RC.aplicarBicho() end
 RC.comandos = RC.comandos or {}
 RC.comandos.bicho = function()
   RC.definirOpcao("bicho", not RC.opcao("bicho"))
-  print(RC.COR .. "Rafon Companion|r: bicho do amigo " .. (RC.opcao("bicho") and "ligado (aparece quando ele invocar o bicho)." or "desligado. /rafon bicho liga de novo."))
+  print(RC.COR .. "Bússola de Azeroth|r: bicho do amigo " .. (RC.opcao("bicho") and "ligado (aparece quando ele invocar o bicho)." or "desligado. /rafon bicho liga de novo."))
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon bicho"

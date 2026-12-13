@@ -36,6 +36,7 @@
 
 | `NuvemDupla` | `src/componentes/NuvemDupla.tsx` | Config: liga o projeto Supabase, login, envio, criar/entrar em dupla por código e lista dos personagens da dupla | — |
 | `LigacaoJogo` | `src/componentes/LigacaoJogo.tsx` | Seção da Config: status da pasta, do addon e do arquivo; instalar ou atualizar o addon; sincronizar; ligar a sincronização automática; pasta do WoW com Procurar (app desktop) e Salvar | — |
+| `BotaoTradutor` | `src/componentes/BotaoTradutor.tsx` | Botão 🗣️ **Tradutor** no menu lateral, com bolinha verde (ligado) ou cinza (desligado). Liga e desliga o Tradutor de Call (programa separado em `C:\dev\tradutor-call`, janela própria por cima do jogo) pelas rotas `/api/tradutor*`. Confere o estado a cada 5 s. Some quando o tradutor não está instalado no PC (ex.: no PC do amigo) | — |
 | `AvisoAddon` | `src/componentes/AvisoAddon.tsx` | Faixa amarela embaixo do topo, em todas as telas, quando o addon que está no WoW é mais velho que o do app (`statusJogo`: `versaoAddonInstalada` ≠ `versaoAddonApp`). Botão **⬆️ Atualizar addon agora** (o mesmo `instalarAddon` da Config; só escreve quando o Rafa clica) e lembrete do `/reload`. Confere ao abrir, a cada sincronização e a cada 1 min; some sozinha depois de atualizar | — |
 | `IndicadorJogo` | `src/componentes/LigacaoJogo.tsx` | Botão no topo com "🎮 há X min" e o dinheiro. Clique sincroniza (ou leva à Config se ainda não ligou) | — |
 

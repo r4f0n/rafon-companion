@@ -1,4 +1,4 @@
-// Servidor local do Rafon Companion. Só escuta em 127.0.0.1 (nunca exposto na rede).
+// Servidor local da Bússola de Azeroth. Só escuta em 127.0.0.1 (nunca exposto na rede).
 // Não lê nem mexe no jogo: só guarda o que o usuário marca.
 // Este módulo monta o servidor; quem liga é server/cli.ts (navegador) ou electron/main.ts (desktop).
 import fs from 'node:fs';
@@ -23,6 +23,7 @@ import { precosDeCompras, statusLeilao } from './auctionator';
 import { abrirPasta, acaoNoAddon, garantirAddOns, instalarZip, LIMITE_ZIP, mensagemDeErro, statusAddons } from './addons';
 import { buscarNomes, listarForaDoMapa, pedidoProximoTrecho } from './foraDoMapa';
 import { iconeDoItem } from './icones';
+import { desligarTradutor, ligarTradutor, statusTradutor } from './tradutor';
 
 const HOST = '127.0.0.1';
 // Porta: --porta=NNNN (testes) > RAFON_PORTA > padrão 4747
@@ -229,6 +230,11 @@ app.post<{ Body: { nome?: unknown; onde?: unknown } }>('/api/addons/abrir-pasta'
   return { ok: true, pasta: abrirPasta(precisaWow(), nome, onde) };
 });
 
+// Tradutor de Call (programa separado em C:\dev\tradutor-call): só liga e desliga, não mexe no jogo
+app.get('/api/tradutor', async () => statusTradutor());
+app.post('/api/tradutor/ligar', async () => ligarTradutor());
+app.post('/api/tradutor/desligar', async () => desligarTradutor());
+
 app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number } }>(
   '/api/personagens/:id',
   async (req, reply) => {
@@ -425,7 +431,7 @@ export const temTelas = () => fs.existsSync(pastaTelas);
 export const resumoDados = () => ({ quests: dados.quests.length, pasta: pastaDoUsuario() });
 
 /**
- * Liga o servidor. Se a porta já estiver em uso por outro Rafon Companion
+ * Liga o servidor. Se a porta já estiver em uso por outra Bússola de Azeroth
  * (ex.: aberto pelo navegador), devolve jaAberto: true e o endereço dele.
  */
 export async function iniciarServidor(): Promise<{ url: string; jaAberto: boolean }> {
@@ -452,7 +458,7 @@ export async function iniciarServidor(): Promise<{ url: string; jaAberto: boolea
     if (saude?.ok && saude.versaoEstado === VERSAO_ESTADO) return { url: URL_APP, jaAberto: true };
     if (saude?.ok) {
       throw new Error(
-        'Uma versão ANTIGA do Rafon Companion está aberta (pelo navegador/PowerShell). Feche aquela janela do PowerShell (Ctrl+C) e abra o app de novo.',
+        'Uma versão ANTIGA da Bússola de Azeroth está aberta (pelo navegador/PowerShell). Feche aquela janela do PowerShell (Ctrl+C) e abra o app de novo.',
         { cause: erro },
       );
     }

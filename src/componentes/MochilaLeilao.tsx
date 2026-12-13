@@ -62,7 +62,7 @@ export function MochilaLeilao() {
   return (
     <section className="moldura rounded-2xl p-5 md:col-span-3">
       <h2 className="font-titulo text-lg font-bold text-ouro-200">💰 Mochila e leilão</h2>
-      <p className="mt-1 text-sm text-texto-suave">Preços que o Auctionator viu no leilão comparados com o que o vendedor paga. O Companion só lê o arquivo do Auctionator.</p>
+      <p className="mt-1 text-sm text-texto-suave">Preços que o Auctionator viu no leilão comparados com o que o vendedor paga. A Bússola só lê o arquivo do Auctionator.</p>
 
       {erro && <p className="mt-3 text-sm text-st-perigo">❌ {erro}</p>}
       {!status && !erro && <p className="mt-3 text-sm text-texto-suave">Lendo os preços…</p>}

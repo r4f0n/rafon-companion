@@ -53,7 +53,7 @@ function personagemInicial(): Personagem {
     nivel: 10,
     xpAtual: 0,
     quests,
-    historico: [{ quando: agora, tipo: 'nota', texto: 'Rafon Companion começou a acompanhar o Rafon Bruxo no nível 10.' }],
+    historico: [{ quando: agora, tipo: 'nota', texto: 'Bússola de Azeroth começou a acompanhar o Rafon Bruxo no nível 10.' }],
     criadoEm: agora,
     coach: coachInicial(),
     diario: [],

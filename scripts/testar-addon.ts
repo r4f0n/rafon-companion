@@ -1481,7 +1481,7 @@ ok(json<boolean>('(function() for _, o in ipairs(RafonCompanion.OPCOES) do if (o
 ok(json<number>('#RafonCompanion.painel.quadro.opcoes.atalhos.botoes') === 4, '4 atalhos: Arrumar barra, Criar macros, Consumíveis e Visual pro');
 rodar(`_SAIDA = {} local b = RafonCompanion.painel.quadro.opcoes.atalhos.botoes[3] b._scripts.OnClick(b, "RightButton")`, 'atalho desfazer');
 ok(json<string[]>('_SAIDA').some((l) => /barra 6 voltou|nada para desfazer|não tem c[óo]pia|sem c[óo]pia/i.test(l)), `atalho Consumíveis com botão direito roda o desfazer (${json<string[]>('_SAIDA').join(' | ')})`);
-ok(limpa(json<string>('RafonCompanion.painel.quadro.titulo._texto')) === 'Rafon Companion', 'título no topo do painel');
+ok(limpa(json<string>('RafonCompanion.painel.quadro.titulo._texto')) === 'Bússola de Azeroth', 'título no topo do painel');
 ok(json<boolean>('RafonCompanion.painel.quadro.opcoes._shown') === true && json<boolean>('RafonCompanion.painel.quest._shown') === false, 'aba aberta: só o conteúdo dela aparece');
 rodar(`RafonCompanion.rolarOpcoes(10000)`, 'rola até o fim');
 ok(json<boolean>('RafonCompanion.painel.quadro.opcoes.trilho.tem') === true, 'lista maior que o painel: aparece a barrinha de rolagem');

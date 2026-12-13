@@ -64,6 +64,11 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Nome novo e botão do Tradutor ✅ (app 0.8.22, addon 1.47.0)
+- **Nome novo: Bússola de Azeroth** (pedido do Rafa em 13/12/2026). Mudou tudo que aparece: título da janela, menu, bandeja, avisos, atalho, instalador (`productName`, `shortcutName`), título e mensagens do addon no jogo e a lista de AddOns (`## Title`).
+- **Nomes internos continuam `RafonCompanion`**, de propósito, para não perder nada: pasta do addon e `RafonCompanionDB` (dados salvos do jogo), `%APPDATA%\RafonCompanion` (progresso), `appId` e o nome do arquivo do instalador (`Rafon-Companion-Instalador-*.exe`, que a atualização automática do app do amigo procura).
+- **Botão 🗣️ Tradutor** no menu lateral: liga e desliga o Tradutor de Call (`BotaoTradutor`, rotas `/api/tradutor*`). ⚠️ A conferir no PC: ligar, desligar e fechar junto com o app.
+
 ## Aviso de addon desatualizado ✅ (app 0.8.21)
 - 10/12/2026, a pedido do Rafa: instalar o app novo não troca o addon do jogo (só o clique em Atualizar addon). Agora uma faixa em todas as telas avisa quando o addon do WoW está velho, com o botão para atualizar ali mesmo
 

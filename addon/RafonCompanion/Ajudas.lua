@@ -1,4 +1,4 @@
--- Rafon Companion: AJUDAS NA TELA (versão 1.20)
+-- Bússola de Azeroth: AJUDAS NA TELA (versão 1.20)
 -- Vida baixa, mana baixa, lembrete de buffs, botão certo acende, "por que eu morri?",
 -- lixo na bolsa, checklist ao subir de nível, resumo da sessão, ouro por hora,
 -- avisos do parceiro e dicas nas magias.
@@ -355,7 +355,7 @@ RC.ouvir("PLAYER_DEAD", function()
   if not RC.opcao("morte") then return end
   local texto = RC.explicarMorte()
   RC.ultimaMorte = texto
-  print(RC.COR .. "Rafon Companion|r: " .. texto)
+  print(RC.COR .. "Bússola de Azeroth|r: " .. texto)
   RC.avisar("morte" .. math.floor(agora()), texto, "Interface\\Icons\\Ability_Rogue_FeignDeath", 1)
 end)
 
@@ -421,7 +421,7 @@ RC.ouvir("PLAYER_LEVEL_UP", function(_, nivel)
   if not RC.opcao("nivel") then return end
   nivel = tonumber(nivel) or UnitLevel("player")
   local texto = RC.checklistNivel(nivel)
-  print(RC.COR .. "Rafon Companion|r: " .. texto)
+  print(RC.COR .. "Bússola de Azeroth|r: " .. texto)
   RC.avisar("checklist" .. nivel, texto, "Interface\\Icons\\Spell_Holy_SurgeOfLight", 60)
 end)
 
@@ -466,7 +466,7 @@ RC.ouvir("PLAYER_LOGOUT", function()
 end)
 
 RC.comandos.sessao = function()
-  print(RC.COR .. "Rafon Companion|r: " .. RC.textoSessao(RC.sessaoAtual(), "Esta sessão"))
+  print(RC.COR .. "Bússola de Azeroth|r: " .. RC.textoSessao(RC.sessaoAtual(), "Esta sessão"))
 end
 
 -- ---------- 15. Dicas nas magias (balão do mouse) ----------
@@ -628,7 +628,7 @@ local function criarBoneco()
   -- Nome discreto + carinha (retrato redondo do personagem)
   boneco.nome = boneco:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   boneco.nome:SetPoint("TOP", 12, -8)
-  boneco.nome:SetTextColor(0.89, 0.74, 0.36) -- dourado do Rafon Companion (#E3BD5C)
+  boneco.nome:SetTextColor(0.89, 0.74, 0.36) -- dourado da Bússola de Azeroth (#E3BD5C)
   if boneco.nome.SetShadowOffset then -- sombra preta para ler no fundo escuro
     boneco.nome:SetShadowColor(0, 0, 0, 1)
     boneco.nome:SetShadowOffset(1, -1)
@@ -740,7 +740,7 @@ RC.ouvir("PLAYER_REGEN_ENABLED", function() if boneco then boneco:SetAlpha(1) en
 RC.aoMudarOpcao.boneco = function() RC.atualizarBoneco() end
 RC.comandos.boneco = function()
   RC.definirOpcao("boneco", not RC.opcao("boneco"))
-  print(RC.COR .. "Rafon Companion|r: bonequinho " .. (RC.opcao("boneco") and "ligado (arraste para mudar de lugar)." or "desligado. /rafon boneco liga de novo."))
+  print(RC.COR .. "Bússola de Azeroth|r: bonequinho " .. (RC.opcao("boneco") and "ligado (arraste para mudar de lugar)." or "desligado. /rafon boneco liga de novo."))
 end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon boneco, /rafon apelido <nome>"
 
@@ -756,7 +756,7 @@ RC.comandos.apelido = function(resto)
   RafonCompanionDB.ui = RafonCompanionDB.ui or {}
   RafonCompanionDB.ui.apelido = (resto and resto ~= "") and (resto:gsub("(%S)(%S*)", function(a, b) return a:upper() .. b end)) or nil
   RC.atualizarBoneco()
-  print(RC.COR .. "Rafon Companion|r: nome no boneco: " .. RC.apelido())
+  print(RC.COR .. "Bússola de Azeroth|r: nome no boneco: " .. RC.apelido())
 end
 
 -- ---------- Minimapa quadrado e maior ----------
@@ -824,12 +824,12 @@ RC.comandos.minimapa = function(resto)
   elseif resto == "menor" then e = math.max(0.8, e - 0.1)
   else
     RC.definirOpcao("minimapa", not RC.opcao("minimapa"))
-    print(RC.COR .. "Rafon Companion|r: minimapa " .. (RC.opcao("minimapa") and "quadrado e maior." or "redondo de novo."))
+    print(RC.COR .. "Bússola de Azeroth|r: minimapa " .. (RC.opcao("minimapa") and "quadrado e maior." or "redondo de novo."))
     return
   end
   ui.minimapaEscala = math.floor(e * 10 + 0.5) / 10
   RC.ajustarMinimapa()
-  print(RC.COR .. "Rafon Companion|r: tamanho do minimapa " .. math.floor(ui.minimapaEscala * 100) .. "%. (/rafon minimapa maior | menor)")
+  print(RC.COR .. "Bússola de Azeroth|r: tamanho do minimapa " .. math.floor(ui.minimapaEscala * 100) .. "%. (/rafon minimapa maior | menor)")
 end
 RC.ajudaExtra = RC.ajudaExtra .. ", /rafon minimapa [maior|menor]"
 

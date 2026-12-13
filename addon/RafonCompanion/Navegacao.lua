@@ -1,4 +1,4 @@
--- Rafon Companion: NAVEGAÇÃO (Fase C)
+-- Bússola de Azeroth: NAVEGAÇÃO (Fase C)
 -- Seta na tela apontando para o próximo alvo (com distância), marcadores no mapa-múndi
 -- e no minimapa. Só MOSTRA: não anda nem vira o personagem.
 -- Coordenadas vêm de RafonCompanionDados (conferidas no app). Sem coordenada = sem seta.
@@ -653,7 +653,7 @@ end
 function RC.alternarSeta()
   if not dbSeta then return end
   RC.mostrarSeta(not dbSeta.ativa)
-  print(RC.COR .. "Rafon Companion|r: seta " .. (dbSeta.ativa and "ligada" or "desligada") .. ".")
+  print(RC.COR .. "Bússola de Azeroth|r: seta " .. (dbSeta.ativa and "ligada" or "desligada") .. ".")
 end
 RC.comandos.seta = function(resto)
   if resto == "maior" or resto == "menor" then
@@ -661,7 +661,7 @@ RC.comandos.seta = function(resto)
     local e = (dbSeta.escala or 1.4) + (resto == "maior" and 0.2 or -0.2)
     dbSeta.escala = math.floor(math.max(0.8, math.min(2.6, e)) * 10 + 0.5) / 10
     aplicarEscalaSeta()
-    print(RC.COR .. "Rafon Companion|r: tamanho da seta " .. math.floor(dbSeta.escala * 100) .. "%. (/rafon seta maior | menor)")
+    print(RC.COR .. "Bússola de Azeroth|r: tamanho da seta " .. math.floor(dbSeta.escala * 100) .. "%. (/rafon seta maior | menor)")
     return
   end
   RC.alternarSeta()
@@ -778,7 +778,7 @@ local function novoPino(pai, tamanho)
   b:SetScript("OnMouseUp", function(self)
     if self.dados and self.dados.servico and RC.definirAlvoServico then
       local ligou = RC.definirAlvoServico(self.dados.servico, self.dados.icone)
-      print(RC.COR .. "Rafon Companion|r: " .. (ligou and ("seta apontando para " .. self.dados.titulo .. " (" .. (self.dados.servico.n or "") .. ").") or "seta voltou para a rota."))
+      print(RC.COR .. "Bússola de Azeroth|r: " .. (ligou and ("seta apontando para " .. self.dados.titulo .. " (" .. (self.dados.servico.n or "") .. ").") or "seta voltou para a rota."))
     end
   end)
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
