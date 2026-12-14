@@ -3,11 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { xpParaProximo } from '../../shared/xp';
 import { useLoja, usePersonagem } from '../store';
 import { IndicadorJogo } from './LigacaoJogo';
+import { SeletorPersonagem, iconeDaClasse } from './SeletorPersonagem';
 
 export function BarraPersonagem() {
   const p = usePersonagem();
   const dados = useLoja((s) => s.dados);
   const [editando, setEditando] = useState(false);
+  const [escolhendo, setEscolhendo] = useState(false);
+  const quantos = useLoja((s) => (s.estado ? Object.keys(s.estado.personagens).length : 0));
   if (!p || !dados) return null;
 
   const total = xpParaProximo(dados.xp, p.nivel);
@@ -15,15 +18,27 @@ export function BarraPersonagem() {
 
   return (
     <div className="relative flex items-center gap-4">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ouro-400 bg-noite-700 text-2xl shadow-[0_0_16px_rgb(227_189_92/0.3)]">
-        🧙
-      </div>
-      <div className="min-w-0">
-        <div className="font-titulo text-lg leading-tight font-bold text-ouro-200">{p.nome}</div>
-        <div className="text-xs text-texto-suave">
-          {p.raca} {p.classe} · {p.faccao} · {p.base}
-        </div>
-      </div>
+      <button
+        onClick={() => setEscolhendo((v) => !v)}
+        className="group flex min-w-0 items-center gap-4 rounded-xl py-1 pr-3 pl-1 text-left hover:bg-noite-800"
+        title="Trocar de personagem"
+        aria-label={`${p.nome}. Clique para trocar de personagem.`}
+        aria-expanded={escolhendo}
+      >
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ouro-400 bg-noite-700 text-2xl shadow-[0_0_16px_rgb(227_189_92/0.3)]">
+          {iconeDaClasse(p.classe)}
+        </span>
+        <span className="min-w-0">
+          <span className="block font-titulo text-lg leading-tight font-bold text-ouro-200">
+            {p.nome} <span className="text-sm text-texto-suave group-hover:text-ouro-300">▾</span>
+          </span>
+          <span className="block text-xs text-texto-suave">
+            {p.raca} {p.classe} · {p.faccao}
+            {p.base ? ` · ${p.base}` : ''}
+            {quantos > 1 ? ` · 🔄 ${quantos} personagens` : ''}
+          </span>
+        </span>
+      </button>
       <button
         onClick={() => setEditando((v) => !v)}
         className="group min-w-0 flex-1 rounded-xl px-3 py-1.5 text-left hover:bg-noite-800"
@@ -54,6 +69,7 @@ export function BarraPersonagem() {
       </button>
       <IndicadorJogo />
       <AnimatePresence>{editando && <EditarNivel onFechar={() => setEditando(false)} />}</AnimatePresence>
+      <AnimatePresence>{escolhendo && <SeletorPersonagem onFechar={() => setEscolhendo(false)} />}</AnimatePresence>
     </div>
   );
 }

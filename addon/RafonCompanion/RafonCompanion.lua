@@ -8,7 +8,7 @@ local NOME_ADDON, RC = ...
 RC = RC or {}
 _G.RafonCompanion = RC
 
-RC.VERSAO = "1.47.0"
+RC.VERSAO = "1.48.0"
 RC.COR = "|cffe3bd5c"       -- dourado
 RC.AZUL = "|cff8fb3ff"
 RC.VERDE = "|cff4fbf86"
@@ -445,9 +445,35 @@ local function lerVoos(anteriores)
 end
 
 -- ---------- Foto completa do personagem ----------
--- A chave usa só o nome: neste cliente o nome do reino pode vir vazio
+-- A chave é o código único do personagem (GUID). Até a 1.47 era só o nome, e dois personagens
+-- com o mesmo nome (ex.: "Rafon" Sacerdote e "Rafon" Caçador) gravavam um por cima do outro.
+-- A anotação antiga com o nome passa para a chave nova só se for da mesma classe e raça.
+local chaveCerta
+local function migrarChaveAntiga(nome, guid)
+  local db = RafonCompanionDB
+  if not db or not db.personagens or db.personagens[guid] then return end
+  local velho = db.personagens[nome]
+  local _, classe = UnitClass("player")
+  local _, raca = UnitRace("player")
+  if velho and velho.classe == classe and velho.raca == raca then
+    velho.guid = guid
+    db.personagens[guid] = velho
+    db.personagens[nome] = nil
+    if db.zonasVisitadas and db.zonasVisitadas[nome] then
+      db.zonasVisitadas[guid] = db.zonasVisitadas[nome]
+      db.zonasVisitadas[nome] = nil
+    end
+  end
+end
+
 function RC.chave()
-  return UnitName("player") or "?"
+  if chaveCerta then return chaveCerta end
+  local nome = UnitName("player") or "?"
+  local guid = UnitGUID and UnitGUID("player")
+  if not guid or guid == "" or not RafonCompanionDB then return nome end
+  chaveCerta = guid
+  migrarChaveAntiga(nome, guid)
+  return guid
 end
 
 local tempoJogado
@@ -475,6 +501,7 @@ function RC.registrar(motivo)
   local p = {
     voos = voos,
     nome = UnitName("player"),
+    guid = (UnitGUID and UnitGUID("player")) or nil,
     reino = (GetRealmName and seguro("GetRealmName", GetRealmName)) or "",
     classe = classe,
     raca = raca,

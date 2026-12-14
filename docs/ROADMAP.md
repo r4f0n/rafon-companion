@@ -64,6 +64,11 @@
   - vida e mana podem vir como "valor secreto" do jogo (ficam com ⚠️);
   - o teste do desktop (`npx electron . --porta=4750 --pasta-dados=.teste-dados`) fecha sozinho se o app instalado estiver aberto (trava de uma instância só).
 
+## Vários personagens ✅ (app 0.8.23, addon 1.48.0)
+- 13/12/2026: o Rafa criou o **Rafon Bugslayer** (Caçador Celonato Moldavento). Os dois se chamam "Rafon" no jogo, e o addon 1.47 gravou o Caçador por cima do Bruxo. O Bruxo foi recuperado da cópia de segurança do dia.
+- Agora cada personagem tem o próprio perfil (progresso, mapa, Coach, Linha do Tempo). Seletor no topo (clique no nome) e troca automática quando você entra no jogo com outro.
+- ⚠️ Falta: quests da área inicial do Celonato (raça nova do Forever, sem dados) e Coach de Caçador (magias e dicas só existem para Sacerdote e Bruxo).
+
 ## Nome novo e botão do Tradutor ✅ (app 0.8.22, addon 1.47.0)
 - **Nome novo: Bússola de Azeroth** (pedido do Rafa em 13/12/2026). Mudou tudo que aparece: título da janela, menu, bandeja, avisos, atalho, instalador (`productName`, `shortcutName`), título e mensagens do addon no jogo e a lista de AddOns (`## Title`).
 - **Nomes internos continuam `RafonCompanion`**, de propósito, para não perder nada: pasta do addon e `RafonCompanionDB` (dados salvos do jogo), `%APPDATA%\RafonCompanion` (progresso), `appId` e o nome do arquivo do instalador (`Rafon-Companion-Instalador-*.exe`, que a atualização automática do app do amigo procura).

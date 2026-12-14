@@ -235,11 +235,25 @@ app.get('/api/tradutor', async () => statusTradutor());
 app.post('/api/tradutor/ligar', async () => ligarTradutor());
 app.post('/api/tradutor/desligar', async () => desligarTradutor());
 
-app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number } }>(
+// Vários personagens: escolher qual a tela mostra (o jogo também troca sozinho ao logar com outro)
+app.post<{ Body: { id?: unknown } }>('/api/personagem-ativo', async (req) => {
+  const p = buscarPersonagem(typeof req.body?.id === 'string' ? req.body.id : '');
+  estado.personagemAtivo = p.id;
+  await salvarEstado();
+  return { personagemAtivo: p.id };
+});
+
+app.patch<{ Params: { id: string }; Body: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number; nome?: unknown } }>(
   '/api/personagens/:id',
   async (req, reply) => {
     const p = buscarPersonagem(req.params.id);
-    const { nivel, xpAtual, tempoJogadoMin } = req.body ?? {};
+    const { nivel, xpAtual, tempoJogadoMin, nome } = req.body ?? {};
+    if (nome !== undefined) {
+      const limpo = typeof nome === 'string' ? nome.trim().replace(/\s+/g, ' ') : '';
+      if (limpo.length < 2 || limpo.length > 40) return reply.code(400).send({ erro: 'O nome precisa ter de 2 a 40 letras.' });
+      if (limpo !== p.nome) p.historico.push({ quando: new Date().toISOString(), tipo: 'nota', texto: `Nome no app trocado de "${p.nome}" para "${limpo}".` });
+      p.nome = limpo;
+    }
     if (tempoJogadoMin !== undefined) {
       if (!Number.isInteger(tempoJogadoMin) || tempoJogadoMin < 0 || tempoJogadoMin > 1_000_000) {
         return reply.code(400).send({ erro: 'Tempo jogado inválido.' });

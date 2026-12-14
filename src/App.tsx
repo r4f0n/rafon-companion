@@ -37,6 +37,7 @@ const MENU: { tela: Tela; icone: string; nome: string; fase?: number }[] = [
 
 export function App() {
   const { dados, estado, erroCarga, tela } = useLoja();
+  const personagemAtivo = estado?.personagemAtivo ?? '';
   const { carregar, irPara } = useLoja.getState();
 
   useEffect(() => {
@@ -130,7 +131,7 @@ export function App() {
         <main className="relative min-h-0 flex-1">
           <AnimatePresence mode="wait">
             <motion.div
-              key={tela}
+              key={`${tela}:${personagemAtivo}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

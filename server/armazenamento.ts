@@ -8,7 +8,7 @@ import path from 'node:path';
 import type { Config, EstadoCoach, EstadoSalvo, Personagem } from '../shared/types';
 import { fotoDoPersonagem, guardarFoto, importarCopiasAntigas, juntarSessoes, linhaVazia } from './linhaDoTempo';
 
-export const VERSAO_ESTADO = 3;
+export const VERSAO_ESTADO = 4;
 const MAX_BACKUPS = 14;
 
 export function pastaDoUsuario(): string {
@@ -99,6 +99,9 @@ const MIGRACOES: Record<number, (e: Record<string, unknown>) => Record<string, u
     }
     return { ...e, versao: 3, personagens };
   },
+  // v3 → v4: vários personagens do jogo. Campo novo opcional "idJogo" (GUID do addon 1.48+),
+  // preenchido na próxima sincronização. Nada muda nos dados que já existem.
+  3: (e) => ({ ...e, versao: 4 }),
 };
 
 export function migrar(bruto: Record<string, unknown>): EstadoSalvo {

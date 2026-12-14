@@ -2,7 +2,7 @@
 // o Coach de Sacerdote some em outra classe e a leitura da versão nova do GitHub.
 import { carregarDadosJogo } from '../server/dados';
 import { definirQuestAtualInicial, estadoInicial } from '../server/armazenamento';
-import { adotarPersonagemDoJogo } from '../server/jogo';
+import { adotarPersonagemDoJogo, perfilDoJogo } from '../server/jogo';
 import { calcularAlertas, magiasDaClasse, magiasPendentes, proximosPassosBuild } from '../src/logica/coach';
 import { ehSacerdote, questServe, resumoRecompensa } from '../src/logica/quests';
 import { questVisivel } from '../src/logica/layoutMapa';
@@ -48,6 +48,43 @@ console.log('\nPersonagem do jogo (app recém-instalado):');
   ok(!adotarPersonagemDoJogo(p, { nome: 'Rafon Bruxo', classe: 'PRIEST', raca: 'Gnome' }, agora), 'mesmo nome: nada muda');
   ok(!adotarPersonagemDoJogo(p, {}, agora), 'sem nome no jogo: nada muda');
   ok(!adotarPersonagemDoJogo(p, { nome: 'Rafon', classe: 'PRIEST', raca: 'Gnome' }, agora) && p.nome === 'Rafon Bruxo', 'nome do jogo "Rafon" é o mesmo "Rafon Bruxo": nada muda');
+}
+
+console.log('\nVários personagens (app 0.8.23):');
+{
+  // O caso real: o Rafon Bruxo (Sacerdote Gnomo) e o Rafon Bugslayer (Caçador Celonato) se chamam "Rafon" no jogo
+  const estado = estadoInicial();
+  const bruxo = estado.personagens['rafon-bruxo']!;
+  bruxo.nivel = 34;
+  bruxo.jogo = { nomeNoJogo: 'Rafon' } as never;
+  const cacador = { nome: 'Rafon', guid: 'Player-1-B', classe: 'HUNTER', raca: 'Skyborne', faccao: 'Alliance', nivel: 1 };
+  const r1 = perfilDoJogo(estado, cacador, agora);
+  ok(r1.novo && r1.p.id !== 'rafon-bruxo', 'outro personagem com o mesmo nome ganha perfil novo');
+  ok(r1.p.classe === 'Caçador' && r1.p.raca === 'Celonato Moldavento' && r1.p.nome === 'Rafon (Caçador)' && r1.p.idJogo === 'Player-1-B', 'perfil novo com classe e raça em PT-BR e o código do jogo');
+  ok(bruxo.nivel === 34 && bruxo.classe === 'Sacerdote' && bruxo.nome === 'Rafon Bruxo', 'o Rafon Bruxo não é tocado');
+  const r2 = perfilDoJogo(estado, { nome: 'Rafon', guid: 'Player-1-A', classe: 'PRIEST', raca: 'Gnome' }, agora);
+  ok(r2.p === bruxo && !r2.novo, 'o Sacerdote "Rafon" continua indo para o Rafon Bruxo');
+  bruxo.idJogo = 'Player-1-A';
+  ok(perfilDoJogo(estado, cacador, agora).p === r1.p && Object.keys(estado.personagens).length === 2, 'o Caçador volta sempre para o próprio perfil');
+  r1.p.jogo = { nomeNoJogo: 'Rafon' } as never; // a sincronização que criou o perfil já grava o que leu
+  ok(perfilDoJogo(estado, { nome: 'Rafon', classe: 'HUNTER', raca: 'Skyborne' }, agora).p === r1.p, 'addon antigo (sem código): acha pelo nome, classe e raça');
+  r1.p.nome = 'Rafon Bugslayer';
+  ok(perfilDoJogo(estado, { nome: 'Rafon', guid: 'Player-1-B', classe: 'HUNTER', raca: 'Skyborne' }, agora).p === r1.p, 'renomear o perfil no app não perde a ligação');
+}
+{
+  const estado = estadoInicial();
+  const unico = estado.personagens['rafon-bruxo']!;
+  unico.nome = 'Meu Bruxo';
+  unico.classe = 'Bruxo';
+  unico.jogo = { nomeNoJogo: 'Maanta' } as never;
+  unico.idJogo = 'Player-2-A';
+  const r = perfilDoJogo(estado, { nome: 'Zeca', guid: 'Player-2-B', classe: 'MAGE', raca: 'Human' }, agora);
+  ok(r.novo && unico.nome === 'Meu Bruxo' && unico.classe === 'Bruxo', 'perfil que já leu o jogo nunca é trocado por outro personagem');
+}
+{
+  const estado = estadoInicial();
+  const r = perfilDoJogo(estado, { nome: 'Maanta', guid: 'Player-3-A', classe: 'WARLOCK', raca: 'Human' }, agora);
+  ok(!r.novo && r.adotou && r.p.nome === 'Maanta' && Object.keys(estado.personagens).length === 1, 'app recém-instalado: o perfil padrão vira o personagem do jogo');
 }
 
 console.log('\nCoach por classe:');

@@ -41,7 +41,9 @@ interface Loja {
   focar: (questId: string) => void;
   mudarStatus: (questId: string, status: StatusQuest, motivo?: string) => Promise<void>;
   concluirAnteriores: (questId: string) => Promise<void>;
-  atualizarPersonagem: (d: { nivel?: number; xpAtual?: number }) => Promise<boolean>;
+  atualizarPersonagem: (d: { nivel?: number; xpAtual?: number; nome?: string }) => Promise<boolean>;
+  /** Vários personagens: troca quem a tela mostra */
+  escolherPersonagem: (id: string) => Promise<void>;
   atualizarConfig: (d: Partial<Config>) => Promise<void>;
   coach: (d: CorpoCoach, aviso?: string) => Promise<void>;
   anotar: (texto: string, tipo: NotaDiario['tipo']) => Promise<boolean>;
@@ -150,6 +152,18 @@ export const useLoja = create<Loja>((set, get) => ({
     }
   },
 
+  escolherPersonagem: async (id) => {
+    const { estado, avisar } = get();
+    if (!estado || estado.personagemAtivo === id) return;
+    try {
+      await api.trocarPersonagem(id);
+      set({ estado: { ...estado, personagemAtivo: id }, questAberta: null, foco: null });
+      avisar('info', `Mostrando ${estado.personagens[id]?.nome ?? 'outro personagem'}.`);
+    } catch (e) {
+      avisar('erro', (e as Error).message);
+    }
+  },
+
   atualizarConfig: async (d) => {
     const { estado, avisar } = get();
     if (!estado) return;
@@ -215,7 +229,9 @@ export const useLoja = create<Loja>((set, get) => ({
     if (!estado) return;
     try {
       const r = await api.sincronizarJogo();
-      set({ estado: trocarPersonagem(estado, r.personagem) });
+      // A sincronização pode trocar o personagem ativo ou criar um perfil novo: busca tudo de novo
+      const novo = await api.estado().catch(() => trocarPersonagem(estado, r.personagem));
+      set({ estado: novo });
       avisar(r.ok ? 'sucesso' : 'info', r.ok ? `🎮 ${r.mensagem}` : `🎮 ${r.mensagem}`);
     } catch (e) {
       avisar('erro', (e as Error).message);

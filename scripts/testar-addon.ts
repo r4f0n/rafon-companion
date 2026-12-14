@@ -1682,6 +1682,24 @@ rodar(
 );
 ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
 
+console.log('\n1.48.0 (um registro por personagem, mesmo com o mesmo nome):');
+// O caso real: o Caçador "Rafon" gravou por cima do Sacerdote "Rafon" na chave do nome
+rodar(
+  `RafonCompanionDB.personagens["Rafon"] = { nome = "Rafon", classe = "HUNTER", raca = "Skyborne", nivel = 1, xpMax = 400 }
+  UnitGUID = function(u) if u == "player" then return "Player-1-0000AAAA" end end
+  RafonCompanion.registrar("teste 1.48")`,
+  'chave nova',
+);
+ok(json<string>('RafonCompanion.chave()') === 'Player-1-0000AAAA', 'a chave passa a ser o código único (GUID) do personagem');
+ok(json<string>('RafonCompanionDB.personagens["Player-1-0000AAAA"].classe') === 'PRIEST', 'o Sacerdote ganha o registro próprio');
+ok(json<string>('RafonCompanionDB.personagens["Player-1-0000AAAA"].guid') === 'Player-1-0000AAAA', 'o registro leva o código para o app');
+ok(json<string>('RafonCompanionDB.personagens["Rafon"].classe') === 'HUNTER', 'o registro de outra classe com o mesmo nome não é tocado');
+ok(json<string>('RafonCompanion.apelido()') === 'Rafon Bruxo', 'o Sacerdote "Rafon" continua "Rafon Bruxo" no boneco');
+rodar(`SlashCmdList.RAFONCOMPANION("apelido rafon teste")`, 'apelido por personagem');
+ok(json<string>('RafonCompanionDB.ui.apelidos["Player-1-0000AAAA"]') === 'Rafon Teste', 'o apelido fica guardado só neste personagem');
+rodar(`SlashCmdList.RAFONCOMPANION("apelido")`, 'limpa apelido');
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0, `nenhum erro anotado ${JSON.stringify(json('RafonCompanionDB.erros'))}`);
+
 // ---- (testes das fases seguintes entram aqui) ----
 
 if (falhas.length) {

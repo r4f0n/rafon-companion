@@ -745,16 +745,26 @@ end
 RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon boneco, /rafon apelido <nome>"
 
 --- Nome mostrado em cima do boneco: o apelido salvo ou o nome do personagem
+-- Cada personagem tem o seu (ui.apelidos[chave]). O ui.apelido antigo (1.47 ou antes) era um só para a conta.
 function RC.apelido()
   local ui = RafonCompanionDB.ui or {}
-  if ui.apelido and ui.apelido ~= "" then return ui.apelido end
+  local proprio = ui.apelidos and ui.apelidos[RC.chave()]
+  if proprio and proprio ~= "" then return proprio end
   local nome = UnitName("player") or "?"
-  if nome == "Rafon" then return "Rafon Bruxo" end -- como o Rafa chama o personagem
+  local _, classe = UnitClass("player")
+  if nome == "Rafon" then
+    -- O Rafa tem dois "Rafon": o Sacerdote é o "Rafon Bruxo"; o outro usa o nome do jogo
+    if classe ~= "PRIEST" then return nome end
+    return (ui.apelido and ui.apelido ~= "") and ui.apelido or "Rafon Bruxo"
+  end
+  if ui.apelido and ui.apelido ~= "" then return ui.apelido end
   return nome
 end
 RC.comandos.apelido = function(resto)
   RafonCompanionDB.ui = RafonCompanionDB.ui or {}
-  RafonCompanionDB.ui.apelido = (resto and resto ~= "") and (resto:gsub("(%S)(%S*)", function(a, b) return a:upper() .. b end)) or nil
+  local ui = RafonCompanionDB.ui
+  ui.apelidos = ui.apelidos or {}
+  ui.apelidos[RC.chave()] = (resto and resto ~= "") and (resto:gsub("(%S)(%S*)", function(a, b) return a:upper() .. b end)) or nil
   RC.atualizarBoneco()
   print(RC.COR .. "Bússola de Azeroth|r: nome no boneco: " .. RC.apelido())
 end

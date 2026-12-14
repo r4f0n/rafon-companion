@@ -40,7 +40,7 @@ const v2 = {
 };
 const e3 = migrar(JSON.parse(JSON.stringify(v2)));
 const p3 = e3.personagens['rafon-bruxo'];
-ok(e3.versao === 3, 'arquivo vai para a versão 3');
+ok(e3.versao === 4, 'arquivo vai para a versão mais nova (4: vários personagens)');
 ok(p3.nivel === 14 && p3.xpAtual === 50 && p3.quests.q413?.status === 'concluida' && p3.diario.length === 1 && p3.historico.length === 1, 'nível, XP, quests, diário e histórico intactos');
 ok(Object.keys(p3.linhaDoTempo.fotos).length === 1 && p3.linhaDoTempo.sessoes.length === 1, 'linha do tempo começa com a foto de agora e as sessões já lidas');
 

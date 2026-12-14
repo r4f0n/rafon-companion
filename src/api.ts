@@ -70,7 +70,8 @@ export const api = {
       `/api/personagens/${personagemId}/quests/${questId}/concluir-anteriores`,
       { method: 'POST' },
     ),
-  atualizarPersonagem: (personagemId: string, dados: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number }) =>
+  trocarPersonagem: (id: string) => pedir<{ personagemAtivo: string }>('/api/personagem-ativo', { method: 'POST', body: JSON.stringify({ id }) }),
+  atualizarPersonagem: (personagemId: string, dados: { nivel?: number; xpAtual?: number; tempoJogadoMin?: number; nome?: string }) =>
     pedir<Personagem>(`/api/personagens/${personagemId}`, { method: 'PATCH', body: JSON.stringify(dados) }),
   coach: (personagemId: string, dados: CorpoCoach) =>
     pedir<Personagem>(`/api/personagens/${personagemId}/coach`, { method: 'PATCH', body: JSON.stringify(dados) }),

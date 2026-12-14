@@ -7,7 +7,8 @@ import type { ContadorJogo, DadosJogo, EstadoSalvo, InfoJogo, Personagem, Result
 import { comoLista, lerSavedVariables } from './luaSavedVariables';
 import { pastaRaiz } from './dados';
 import { gerarLuaDadosAddon } from './dadosAddon';
-import { fotoDoPersonagem, guardarFoto, juntarEventos, juntarSessoes, lerFicha } from './linhaDoTempo';
+import { fotoDoPersonagem, guardarFoto, juntarEventos, juntarSessoes, lerFicha, linhaVazia } from './linhaDoTempo';
+import { coachInicial } from './armazenamento';
 
 const NOME_ADDON = 'RafonCompanion';
 
@@ -137,8 +138,10 @@ export function instalarAddon(estado: EstadoSalvo, dados: DadosJogo): string {
 const ARQUIVO_DADOS = 'RafonCompanion_Dados.lua';
 
 // ---------- Leitura e aplicação ----------
-interface FotoAddon {
+export interface FotoAddon {
   nome?: string;
+  /** Código único do personagem (addon 1.48+) */
+  guid?: string;
   reino?: string;
   /** Tokens do jogo em inglês: "PRIEST", "Gnome", "Alliance" */
   classe?: string;
@@ -198,6 +201,8 @@ const RACAS: Record<string, { nome: string; base: string }> = {
   Troll: { nome: 'Troll', base: 'Orgrimmar' },
   Tauren: { nome: 'Tauren', base: 'Penhasco do Trovão' },
   Scourge: { nome: 'Morto-vivo', base: 'Cidade Baixa' },
+  // Raça nova do WoW Forever (Aliança e Horda). A cidade inicial ainda não foi confirmada.
+  Skyborne: { nome: 'Celonato Moldavento', base: '' },
 };
 
 /**
@@ -235,13 +240,81 @@ export function adotarPersonagemDoJogo(p: Personagem, foto: FotoAddon, agora: st
   return true;
 }
 
-function escolherFoto(fotos: FotoAddon[], p: Personagem): FotoAddon | null {
-  if (!fotos.length) return null;
-  const alvo = normalizar(p.nome);
-  const mesmoNome = fotos.filter((f) => f.nome && (normalizar(f.nome) === alvo || alvo.startsWith(normalizar(f.nome))));
-  const lista = mesmoNome.length ? mesmoNome : fotos;
-  return [...lista].sort((a, b) => (b.atualizado ?? 0) - (a.atualizado ?? 0))[0];
+const classeDaFoto = (f: FotoAddon) => CLASSES[String(f.classe ?? '').toUpperCase()];
+const racaDaFoto = (f: FotoAddon) => RACAS[String(f.raca ?? '')]?.nome ?? (f.raca ? String(f.raca) : undefined);
+
+/**
+ * Este perfil do app é deste personagem do jogo?
+ * Com o código único (addon 1.48+) a resposta é exata. Sem ele (addon antigo), precisa bater
+ * nome, classe e raça: dois "Rafon" de classes diferentes nunca se misturam.
+ */
+function perfilCombina(p: Personagem, foto: FotoAddon): boolean {
+  if (p.idJogo && foto.guid) return p.idJogo === foto.guid;
+  if (!p.jogo) return false; // perfil que nunca leu o jogo: tratado à parte (adoção)
+  const classe = classeDaFoto(foto);
+  const raca = racaDaFoto(foto);
+  if (classe && p.classe !== classe) return false;
+  if (raca && p.raca !== raca) return false;
+  const n = normalizar(String(foto.nome ?? ''));
+  if (!n) return false;
+  return normalizar(p.jogo.nomeNoJogo || p.nome) === n || normalizar(p.nome).startsWith(n);
 }
+
+function idLivre(estado: EstadoSalvo, base: string): string {
+  const raiz = normalizar(base) ? base.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : 'personagem';
+  let id = raiz;
+  for (let i = 2; estado.personagens[id]; i++) id = `${raiz}-${i}`;
+  return id;
+}
+
+/** Perfil novo para um personagem do jogo que o app ainda não conhecia */
+function novoPerfilDoJogo(estado: EstadoSalvo, foto: FotoAddon, agora: string): Personagem {
+  const classe = classeDaFoto(foto) ?? 'Classe ?';
+  const raca = RACAS[String(foto.raca ?? '')];
+  const nomeJogo = String(foto.nome ?? 'Personagem');
+  const nome = `${nomeJogo} (${classe})`;
+  const p: Personagem = {
+    id: idLivre(estado, `${nomeJogo}-${classe}`),
+    nome,
+    raca: raca?.nome ?? String(foto.raca ?? '?'),
+    classe,
+    faccao: foto.faccao === 'Horde' ? 'Horda' : 'Aliança',
+    base: raca?.base ?? '',
+    nivel: Number.isInteger(foto.nivel) && foto.nivel! >= 1 ? foto.nivel! : 1,
+    xpAtual: 0,
+    quests: {},
+    historico: [{ quando: agora, tipo: 'nota', texto: `A Bússola de Azeroth começou a acompanhar ${nome}, lido do jogo.` }],
+    criadoEm: agora,
+    coach: coachInicial(),
+    diario: [],
+    tempoJogadoMin: 0,
+    linhaDoTempo: linhaVazia(),
+    ...(foto.guid ? { idJogo: foto.guid } : {}),
+  };
+  estado.personagens[p.id] = p;
+  return p;
+}
+
+/** Acha (ou cria) o perfil do personagem que está no jogo */
+export function perfilDoJogo(estado: EstadoSalvo, foto: FotoAddon, agora: string): { p: Personagem; adotou: boolean; novo: boolean } {
+  const perfis = Object.values(estado.personagens);
+  const achado = perfis.find((x) => perfilCombina(x, foto));
+  if (achado) return { p: achado, adotou: false, novo: false };
+  // App que nunca leu o jogo (ex.: recém-instalado no PC do amigo): o perfil padrão vira o personagem dele.
+  // Perfil que já leu o jogo nunca é "adotado" por outro personagem: o outro ganha perfil próprio.
+  if (perfis.length === 1 && !perfis[0].jogo) {
+    const unico = perfis[0];
+    return { p: unico, adotou: adotarPersonagemDoJogo(unico, foto, agora), novo: false };
+  }
+  // App 0.8.12 do amigo: leu o personagem dele, mas o perfil ficou com o nome padrão "Rafon Bruxo"
+  const n = normalizar(String(foto.nome ?? ''));
+  const travado = perfis.find((x) => x.jogo && n && normalizar(x.jogo.nomeNoJogo) === n && !normalizar(x.nome).startsWith(n));
+  if (perfis.length === 1 && travado && adotarPersonagemDoJogo(travado, foto, agora)) return { p: travado, adotou: true, novo: false };
+  return { p: novoPerfilDoJogo(estado, foto, agora), adotou: false, novo: true };
+}
+
+/** Personagem que estava no jogo na última leitura (para trocar o ativo só quando ele muda) */
+let ultimoNoJogo: string | null = null;
 
 export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): ResultadoSincronia {
   const vazio = (mensagem: string): ResultadoSincronia => ({ ok: false, mensagem, questsNovas: 0, emAndamento: 0, mudouNivel: false });
@@ -257,14 +330,25 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
     return vazio(`Não consegui ler o arquivo do addon: ${(erro as Error).message}`);
   }
   const db = (bruto.RafonCompanionDB ?? {}) as { personagens?: Record<string, FotoAddon> };
-  const p = estado.personagens[estado.personagemAtivo];
-  // Ignora anotações vazias (feitas quando o jogo já tinha "esvaziado" os dados ao sair)
+  // Ignora anotações vazias (feitas quando o jogo já tinha "esvaziado" os dados ao sair).
+  // A foto mais nova é a do personagem que você está jogando agora.
   const fotosBoas = Object.values(db.personagens ?? {}).filter((f) => Number(f.xpMax ?? 0) > 0);
-  const foto = escolherFoto(fotosBoas, p);
+  const foto = [...fotosBoas].sort((a, b) => (b.atualizado ?? 0) - (a.atualizado ?? 0))[0];
   if (!foto) return vazio('O arquivo do addon ainda não tem dados bons do personagem. Entre no jogo, espere uns segundos e digite /reload.');
 
   const agora = new Date().toISOString();
-  const adotou = adotarPersonagemDoJogo(p, foto, agora);
+  const { p, adotou, novo } = perfilDoJogo(estado, foto, agora);
+  if (foto.guid && !p.idJogo) p.idJogo = foto.guid;
+  // Trocou de personagem no jogo (ou o app acabou de abrir): a tela passa a mostrar quem está jogando
+  const quemJoga = foto.guid || `${foto.nome}|${foto.classe}|${foto.raca}`;
+  let trocouPara: string | undefined;
+  if (quemJoga !== ultimoNoJogo || novo) {
+    ultimoNoJogo = quemJoga;
+    if (estado.personagemAtivo !== p.id) {
+      estado.personagemAtivo = p.id;
+      trocouPara = p.nome;
+    }
+  }
   const concluidas = new Set(comoLista<number>(foto.concluidas).map(Number));
   const diario = comoLista<Record<string, unknown>>(foto.diario).map((q) => ({
     id: Number(q.id ?? 0),
@@ -437,9 +521,11 @@ export function sincronizarComJogo(estado: EstadoSalvo, dados: DadosJogo): Resul
   if (emAndamento) partes.push(`${emAndamento} em andamento`);
   if (mudouNivel) partes.push(`nível ${p.nivel}`);
   if (adotou) partes.unshift(`agora acompanhando ${p.nome} (${p.classe})`);
+  else if (novo) partes.unshift(`perfil novo para ${p.nome}`);
+  else if (trocouPara) partes.unshift(`mostrando ${p.nome}`);
   const mensagem = partes.length ? `Sincronizado com o jogo: ${partes.join(', ')}.` : 'Sincronizado com o jogo. Tudo já estava em dia.';
   if (questsNovas || emAndamento || mudouNivel) p.historico.push({ quando: agora, tipo: 'quest', texto: mensagem });
-  return { ok: true, mensagem, questsNovas, emAndamento, mudouNivel };
+  return { ok: true, mensagem, questsNovas, emAndamento, mudouNivel, ...(trocouPara ? { trocouPara } : {}), ...(novo ? { perfilNovo: true } : {}) };
 }
 
 /** Contador de XP do addon 1.42+ (números opcionais ficam de fora quando o jogo ainda não tinha) */
@@ -471,8 +557,9 @@ export function iniciarObservador(obterEstado: () => EstadoSalvo, aoMudar: () =>
       const arq = wow ? arquivoDoAddon(wow) : null;
       if (!arq) return;
       const em = arq.em.getTime();
-      const jaVisto = estado.personagens[estado.personagemAtivo]?.jogo?.arquivoEm;
-      if (em <= ultimoProcessado || (jaVisto && new Date(jaVisto).getTime() >= em)) {
+      // O arquivo é um só para todos os personagens: vale a leitura mais nova de qualquer perfil
+      const jaVisto = Math.max(0, ...Object.values(estado.personagens).map((x) => (x.jogo?.arquivoEm ? new Date(x.jogo.arquivoEm).getTime() : 0)));
+      if (em <= ultimoProcessado || jaVisto >= em) {
         ultimoProcessado = Math.max(ultimoProcessado, em);
         return;
       }

@@ -407,6 +407,8 @@ export interface Personagem {
   tempoJogadoMin: number;
   /** Última leitura do addon RafonCompanion (opcional) */
   jogo?: InfoJogo;
+  /** Código único do personagem no jogo (GUID, addon 1.48+). Separa personagens com o mesmo nome. */
+  idJogo?: string;
   /** Histórico dia a dia (desde a versão 3 do arquivo) */
   linhaDoTempo: LinhaDoTempo;
 }
@@ -594,6 +596,10 @@ export interface ResultadoSincronia {
   questsNovas: number;
   emAndamento: number;
   mudouNivel: boolean;
+  /** O app trocou o personagem ativo para quem está no jogo (nome do perfil) */
+  trocouPara?: string;
+  /** Criou um perfil novo para um personagem que o app ainda não conhecia */
+  perfilNovo?: boolean;
 }
 
 export interface StatusJogo {

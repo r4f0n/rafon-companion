@@ -9,7 +9,8 @@ Base: `http://127.0.0.1:4747`. Só aceita o cabeçalho Host `127.0.0.1`/`localho
 | `POST /api/dados/recarregar` | — | `{ ok, quests }`: relê `data/` sem reiniciar | desenvolvimento |
 | `GET /api/estado` | — | `EstadoSalvo` (inclui `linhaDoTempo` de cada personagem, desde a versão 3) | `store.carregar`, tela Linha do Tempo |
 | `PATCH /api/config` | `{ tamanhoFonte?, sons?, iniciarComWindows? }` | `Config` | Tela Config |
-| `PATCH /api/personagens/:id` | `{ nivel?, xpAtual?, tempoJogadoMin? }` | `Personagem`. 400 se fora dos limites | Barra do personagem, tela Personagem |
+| `POST /api/personagem-ativo` | `{ id }` | `{ personagemAtivo }`. 404 se não existe | Seletor de personagem (topo) |
+| `PATCH /api/personagens/:id` | `{ nivel?, xpAtual?, tempoJogadoMin?, nome? }` (`nome`: 2 a 40 letras, só no app) | `Personagem`. 400 se fora dos limites | Barra do personagem, seletor, tela Personagem |
 | `PATCH /api/personagens/:id/coach` | `{ nivelTreinado?, talentosGastos?, pedraRegresso?, pontoDeVoo?: {id, tem}, marcarFeito?, desmarcarFeito?, pausarHoras? }` | `Personagem` | Alertas do Coach, tela Coach |
 | `POST /api/personagens/:id/diario` | `{ texto, tipo: 'aprendi' \| 'errei' \| 'nota' }` | `Personagem` | Tela Diário |
 | `DELETE /api/personagens/:id/diario/:notaId` | — | `Personagem` | Tela Diário |
