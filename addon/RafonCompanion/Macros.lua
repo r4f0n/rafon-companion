@@ -6,6 +6,7 @@
 -- Macro do Rafa com o mesmo nome não é apagada nem trocada: só vai para a barra.
 -- Só as macros criadas por nós (mesmo texto) ganham ícone novo.
 -- /rafon macros desfazer volta as barras como estavam (as macros ficam no /macro).
+-- 1.49.0: barra 5 em duas metades (grupo | sistema) e masmorra no fim da barra 8 (lugares 8 a 12).
 local _, RC = ...
 
 local ICONE = 134400 -- ponto de interrogação: com #showtooltip o jogo mostra o ícone da magia
@@ -48,19 +49,22 @@ local BARRAS = {
     },
   },
   {
+    -- 1.49.0 (pedido do Rafa, 19/12/2026): metade da esquerda = grupo, metade da direita = sistema.
+    -- A barra em pé mostra 3 por coluna: lugares 1 a 6 nas 2 colunas da esquerda.
+    -- A Caveira foi para a barra 8 (masmorra); no lugar dela entra o Todos? (checagem de pronto).
     nome = "barra 5", botao = "MultiBarLeftButton", inicio = 37, dentro = true,
     macros = {
-      { nome = "Recarregar", corpo = "/reload", rotulo = "Recarr", cat = "util", icone = "Trade_Engineering" },
       { nome = "Convidar", corpo = "/invite", rotulo = "Convida", cat = "util", icone = "INV_Scroll_03" },
       { nome = "SairGrupo", corpo = "/run if C_PartyInfo and C_PartyInfo.LeaveParty then C_PartyInfo.LeaveParty() elseif LeaveParty then LeaveParty() end", rotulo = "SairGr", cat = "util", icone = "Ability_Vanish" },
       { nome = "Trocar", corpo = "/trade", rotulo = "Trocar", cat = "util", icone = "INV_Misc_Coin_01" },
       { nome = "SeguirAlvo", corpo = "/follow", rotulo = "SegAlvo", cat = "util", icone = "Ability_Tracking" },
-      { nome = "Caveira", corpo = '/run SetRaidTarget("target", 8)', rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
       { nome = "Dado", corpo = "/roll", rotulo = "Dado", cat = "util", icone = "INV_Misc_Dice_01" },
-      { nome = "Consumiveis", corpo = "/rafon consumiveis", rotulo = "Consum", cat = "util", icone = "INV_Potion_51" },
+      { nome = "Todos", corpo = "/readycheck", rotulo = "Todos?", cat = "util", icone = "INV_Misc_PocketWatch_01" },
+      { nome = "Recarregar", corpo = "/reload", rotulo = "Recarr", cat = "util", icone = "Trade_Engineering" },
       { nome = "AFK", corpo = "/afk", rotulo = "AFK", cat = "util", icone = "Spell_Nature_Sleep" },
       { nome = "Questie", corpo = "/questie", rotulo = "Questie", cat = "util", icone = "INV_Misc_Book_09" },
       { nome = "PainelRafon", corpo = "/rafon", rotulo = "Painel", cat = "util", icone = "INV_Misc_Map_01" },
+      { nome = "Consumiveis", corpo = "/rafon consumiveis", rotulo = "Consum", cat = "util", icone = "INV_Potion_51" },
       { nome = "ArrumarBarra", corpo = "/rafon barra", rotulo = "Barra", cat = "util", icone = "Trade_BlackSmithing" },
     },
   },
@@ -79,6 +83,19 @@ local BARRAS = {
       { nome = "VemCa", corpo = "/beckon", rotulo = "VemCá", cat = "fun", icone = "Ability_Warrior_Charge" },
       { nome = "Apontar", corpo = "/point", rotulo = "Apontar", cat = "fun", icone = "Ability_Hunter_SniperShot" },
       { nome = "Vitoria", corpo = "/victory", rotulo = "Vitória", cat = "fun", icone = "INV_BannerPVP_02" },
+    },
+  },
+  {
+    -- 1.49.0 (pedido do Rafa, 19/12/2026): masmorra no fim da barra 8. Os lugares 1 a 7 são
+    -- magias que o Rafa pôs: não mexe (desde = 8). Marca de novo no mesmo alvo = tira a marca.
+    -- Escudo e Cura vão no foco (o tanque); sem foco, no mouse, no alvo amigo ou em você.
+    nome = "barra 8", botao = "MultiBar7Button", inicio = 169, desde = 8,
+    macros = {
+      { nome = "MarcaTanque", corpo = '/focus\n/run local u="target" if GetRaidTargetIndex(u)==4 then SetRaidTarget(u,0) else SetRaidTarget(u,4) end', rotulo = "Tanque", cat = "def", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_4", icone = "Ability_Warrior_DefensiveStance" },
+      { nome = "Caveira", corpo = '/run local u="target" if GetRaidTargetIndex(u)==8 then SetRaidTarget(u,0) else SetRaidTarget(u,8) end', antes = { '/run SetRaidTarget("target", 8)' }, rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
+      { nome = "MarcaX", corpo = '/run local u="target" if GetRaidTargetIndex(u)==7 then SetRaidTarget(u,0) else SetRaidTarget(u,7) end', rotulo = "X", cat = "ctrl", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_7" },
+      { nome = "EscudoTanque", corpo = "#showtooltip Palavra de Poder: Escudo\n/cast [@focus,help,nodead][@mouseover,help,nodead][help,nodead][@player] Palavra de Poder: Escudo", rotulo = "Esc>Tnq", cat = "def", magia = "Palavra de Poder: Escudo", sacerdote = true },
+      { nome = "CuraTanque", corpo = "#showtooltip Cura\n/cast [@focus,help,nodead][@mouseover,help,nodead][help,nodead][@player] Cura", rotulo = "Cur>Tnq", cat = "cura", magia = "Cura", sacerdote = true },
     },
   },
 }
@@ -115,6 +132,10 @@ local function iconeDe(m)
     local t = (C_Spell and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(m.magia)) or (GetSpellTexture and GetSpellTexture(m.magia))
     if t then return t end
   end
+  if m.arquivo and GetFileIDFromPath then
+    local id = GetFileIDFromPath(m.arquivo)
+    if id then return id end
+  end
   if m.icone then
     if GetFileIDFromPath then return GetFileIDFromPath("Interface\\Icons\\" .. m.icone) or ICONE end
     return m.icone
@@ -123,7 +144,13 @@ local function iconeDe(m)
 end
 RC.iconeDaMacro = iconeDe
 
---- Cria as macros que faltam, dá ícone às nossas e põe nas barras 4, 5 e 7 (as de grupo só no /macro).
+--- Macro com magia de Sacerdote não é criada para o amigo de outra classe
+local function serve(m) return not (m.sacerdote and RC.outraClasse) end
+
+--- Primeiro lugar onde a barra recebe as macros (barra 8 começa no 8º botão)
+local function primeiroLugar(inicio, b) return inicio + (b.desde or 1) - 1 end
+
+--- Cria as macros que faltam, dá ícone às nossas e põe nas barras 4, 5, 7 e 8 (as de grupo só no /macro).
 --- Devolve um resumo ou nil + motivo.
 function RC.criarMacros()
   if InCombatLockdown and InCombatLockdown() then return nil, "Saia do combate primeiro." end
@@ -133,11 +160,12 @@ function RC.criarMacros()
   local db = RafonCompanionDB
   db.ui = db.ui or {}
 
-  -- cópia das 3 barras antes de mexer
+  -- cópia das barras antes de mexer (só os lugares que recebem macro)
   local copia, inicios, semBarra = {}, {}, {}
   for i, b in ipairs(BARRAS) do
     local inicio, tem = 0, true
     if not b.soCriar then inicio, tem = inicioDaBarra(b) end
+    if not b.soCriar then inicio = primeiroLugar(inicio, b) end
     inicios[i] = inicio
     if not tem then semBarra[#semBarra + 1] = b.nome end
     for k = 0, (b.soCriar and -1 or #b.macros - 1) do
@@ -159,42 +187,44 @@ function RC.criarMacros()
   if ClearCursor then ClearCursor() end
   for i, b in ipairs(BARRAS) do
     for k, m in ipairs(b.macros) do
-      local icone = iconeDe(m)
-      local idx = indiceDaMacro(m.nome)
-      if idx then
-        local corpo
-        if GetMacroInfo then corpo = select(3, GetMacroInfo(idx)) end
-        local nossa = corpo and semEspacoNoFim(corpo) == semEspacoNoFim(m.corpo)
-        for _, velho in ipairs(m.antes or {}) do
-          if corpo and semEspacoNoFim(corpo) == semEspacoNoFim(velho) then nossa = true end
-        end
-        if nossa and EditMacro then
-          if pcall(EditMacro, idx, m.nome, icone, m.corpo) then r.atualizadas = r.atualizadas + 1 end
-          idx = indiceDaMacro(m.nome) or idx -- editar pode reordenar a lista
+      if serve(m) then
+        local icone = iconeDe(m)
+        local idx = indiceDaMacro(m.nome)
+        if idx then
+          local corpo
+          if GetMacroInfo then corpo = select(3, GetMacroInfo(idx)) end
+          local nossa = corpo and semEspacoNoFim(corpo) == semEspacoNoFim(m.corpo)
+          for _, velho in ipairs(m.antes or {}) do
+            if corpo and semEspacoNoFim(corpo) == semEspacoNoFim(velho) then nossa = true end
+          end
+          if nossa and EditMacro then
+            if pcall(EditMacro, idx, m.nome, icone, m.corpo) then r.atualizadas = r.atualizadas + 1 end
+            idx = indiceDaMacro(m.nome) or idx -- editar pode reordenar a lista
+          else
+            r.suas = r.suas + 1 -- macro do Rafa com esse nome: não mexe
+          end
         else
-          r.suas = r.suas + 1 -- macro do Rafa com esse nome: não mexe
-        end
-      else
-        -- do personagem enquanto couber; depois, da conta
-        local doPers = doPersonagem < limitePersonagem
-        if doPers or daConta < limiteConta then
-          local ok, novo = pcall(CreateMacro, m.nome, icone, m.corpo, doPers)
-          if ok and novo and novo > 0 then
-            idx = novo
-            r.criadas = r.criadas + 1
-            if doPers then doPersonagem = doPersonagem + 1 else daConta = daConta + 1 r.daConta = r.daConta + 1 end
+          -- do personagem enquanto couber; depois, da conta
+          local doPers = doPersonagem < limitePersonagem
+          if doPers or daConta < limiteConta then
+            local ok, novo = pcall(CreateMacro, m.nome, icone, m.corpo, doPers)
+            if ok and novo and novo > 0 then
+              idx = novo
+              r.criadas = r.criadas + 1
+              if doPers then doPersonagem = doPersonagem + 1 else daConta = daConta + 1 r.daConta = r.daConta + 1 end
+            end
           end
         end
-      end
-      if idx and b.soCriar then
-        r.soNoMacro = (r.soNoMacro or 0) + 1
-      elseif idx then
-        PickupMacro(idx)
-        PlaceAction(inicios[i] + k - 1)
-        if ClearCursor then ClearCursor() end -- o que estava no lugar volta para o cursor: descarta
-        r.postas = r.postas + 1
-      else
-        r.semEspaco[#r.semEspaco + 1] = m.nome
+        if idx and b.soCriar then
+          r.soNoMacro = (r.soNoMacro or 0) + 1
+        elseif idx then
+          PickupMacro(idx)
+          PlaceAction(inicios[i] + k - 1)
+          if ClearCursor then ClearCursor() end -- o que estava no lugar volta para o cursor: descarta
+          r.postas = r.postas + 1
+        else
+          r.semEspaco[#r.semEspaco + 1] = m.nome
+        end
       end
     end
   end
@@ -207,13 +237,13 @@ RC.comandos.macros = function(resto)
   if resto == "desfazer" then
     local n, erro = RC.desfazerBarra("macrosCopia")
     if not n then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
-    print(RC.COR .. "Bússola de Azeroth|r: barras 4, 5 e 7 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
+    print(RC.COR .. "Bússola de Azeroth|r: barras 4, 5, 7 e 8 voltaram como estavam (" .. n .. " lugares). As macros continuam no /macro.")
     return
   end
   local r, erro = RC.criarMacros()
   if not r then print(RC.COR .. "Bússola de Azeroth|r: " .. erro) return end
   print(RC.COR .. "Bússola de Azeroth|r: " .. r.postas .. " macros nas barras (" .. r.criadas .. " novas, " .. r.atualizadas .. " com ícone novo"
-    .. (r.suas > 0 and (", " .. r.suas .. " suas mantidas") or "") .. "). Barra 4: conversa. Barra 5: utilidades. Barra 7: animações.")
+    .. (r.suas > 0 and (", " .. r.suas .. " suas mantidas") or "") .. "). Barra 4: conversa. Barra 5: grupo e sistema. Barra 7: animações. Barra 8: masmorra (do 8º botão em diante).")
   if r.daConta > 0 then
     print(RC.CINZA .. r.daConta .. " foram como macros da conta (as do personagem já estavam no limite).|r")
   end
@@ -225,4 +255,4 @@ RC.comandos.macros = function(resto)
   end
   print(RC.CINZA .. "As de grupo (Seguir, Ajudar, Esc>Am...) ficam no /macro: arraste para onde quiser. A barra 6 é dos consumíveis (/rafon consumiveis). Não gostou? /rafon macros desfazer|r")
 end
-RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon macros (barras 4, 5 e 7), /rafon macros desfazer"
+RC.ajudaExtra = (RC.ajudaExtra or "") .. ", /rafon macros (barras 4, 5, 7 e 8), /rafon macros desfazer"

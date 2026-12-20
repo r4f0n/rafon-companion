@@ -616,7 +616,7 @@ local function criarPainel()
   local atalhos = { titulo = titA, caixa = cxA, botoes = {} }
   for _, a in ipairs({
     { "Arrumar barra", "barra", "Organiza as 3 barras de baixo (/rafon barra)" },
-    { "Criar macros", "macros", "Cria os macros e põe nas barras 4, 5 e 7 (/rafon macros)" },
+    { "Criar macros", "macros", "Cria os macros e põe nas barras 4, 5, 7 e 8 (/rafon macros)" },
     { "Consumíveis", "consumiveis", "Poções, elixires, pergaminhos e bandagem na barra 6 (/rafon consumiveis)" },
     { "Visual pro", "visual", "Mostra o layout da tela para importar no Modo de Edição (/rafon visual)", true },
   }) do
