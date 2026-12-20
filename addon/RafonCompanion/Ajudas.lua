@@ -314,6 +314,8 @@ local function anotarInimigo()
   if not (UnitExists and UnitExists("target")) then return end
   if not (UnitCanAttack and UnitCanAttack("player", "target")) then return end
   local nome = UnitName("target")
+  -- 1.49.1: em masmorra o jogo pode esconder o nome (valor secreto): não dá para usar como chave
+  if issecretvalue and issecretvalue(nome) then nome = nil end
   if nome and not inimigosDaLuta[nome] then
     inimigosDaLuta[nome] = true
     ordemInimigos[#ordemInimigos + 1] = nome

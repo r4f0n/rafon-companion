@@ -604,6 +604,15 @@ rodar(
   'morte',
 );
 ok(limpa(json<string>('RafonCompanion.ultimaMorte')).startsWith('Você morreu lutando contra Trogg A, Trogg B, Trogg C. Você lutou com 3 inimigos'), 'morreu: diz contra quem lutou e a dica (3 inimigos)');
+rodar(
+  `local real = issecretvalue issecretvalue = function(v) return v == "Entalhador" end
+  _disparar("PLAYER_REGEN_DISABLED")
+  for _, nome in ipairs({ "Entalhador", "Trogg D" }) do _ALVO, _ALVO_NOME = nome, nome _disparar("PLAYER_TARGET_CHANGED") end
+  _ALVO, _ALVO_NOME = nil, nil issecretvalue = real
+  _disparar("PLAYER_DEAD")`,
+  'nome secreto',
+);
+ok(json<number>('#(RafonCompanionDB.erros or {})') === 0 && limpa(json<string>('RafonCompanion.ultimaMorte')).includes('Trogg D') && !limpa(json<string>('RafonCompanion.ultimaMorte')).includes('Entalhador'), '1.49.1: em masmorra (nome do alvo escondido) o "Por que eu morri?" pula esse inimigo sem dar erro');
 ok(!(json<string[]>('RafonCompanion.eventosIgnorados') ?? []).includes('COMBAT_LOG_EVENT_UNFILTERED') && !fs.readFileSync(path.join(pastaAddon, 'Ajudas.lua'), 'utf8').includes('"COMBAT_LOG_EVENT_UNFILTERED"'), 'não usa o registro de combate (proibido para addons)');
 rodar(`_disparar("ADDON_ACTION_FORBIDDEN", "RafonCompanion", "AlgumaFuncao()")`, 'bloqueio');
 ok(json<string>('RafonCompanionDB.erros[1].msg') === 'AlgumaFuncao()', 'se o jogo bloquear algo, anota qual função foi');
@@ -1421,7 +1430,8 @@ ok(macroNoLugar(25) === 'Oi' && macroNoLugar(29) === 'Grupo' && macroNoLugar(36)
 ok(macroNoLugar(37) === 'Convidar' && macroNoLugar(42) === 'Todos' && macroNoLugar(43) === 'Recarregar' && macroNoLugar(47) === 'Consumiveis' && macroNoLugar(48) === 'ArrumarBarra', '1.49: barra 5 (37 a 48) em duas metades: grupo (Convidar a Todos?) e sistema (Recarregar a Barra)');
 ok(json<string>('_BARRA[169][1]') === 'spell' && json<number>('_BARRA[169][2]') === 528 && json<number>('_BARRA[175][2]') === 8122, '1.49: os 7 primeiros botões da barra 8 (magias do Rafa) não são mexidos');
 ok(macroNoLugar(176) === 'MarcaTanque' && macroNoLugar(177) === 'Caveira' && macroNoLugar(178) === 'MarcaX' && macroNoLugar(179) === 'EscudoTanque' && macroNoLugar(180) === 'CuraTanque', '1.49: masmorra no fim da barra 8 (176 a 180): Tanque, Caveira, X, Esc>Tnq e Cur>Tnq');
-ok(json<string>('_MACROS[2].corpo').includes('GetRaidTargetIndex(u)==8'), '1.49: a Caveira da 1.38 ganha o texto novo (clicar de novo tira a marca)');
+ok(json<string>('_MACROS[2].corpo') === '/tm [mod:ctrl] 0; 8', '1.49.1: a Caveira da 1.38 ganha o texto novo: /tm do jogo (Ctrl+clique tira a marca)');
+ok(json<boolean>('(function() for _, m in pairs(_MACROS) do if m.nome == "MarcaX" and m.corpo:find("GetRaidTargetIndex", 1, true) then return true end end return false end)()') === false, '1.49.1: nenhuma marca usa GetRaidTargetIndex (o jogo esconde em masmorra)');
 ok(json<string>('(function() for _, m in pairs(_MACROS) do if m.nome == "MarcaTanque" then return m.corpo end end end)()').startsWith('/focus'), '1.49: Tanque também deixa o alvo como foco');
 ok(json<string>('(function() for _, m in pairs(_MACROS) do if m.nome == "EscudoTanque" then return m.corpo end end end)()').includes('[@focus,help,nodead][@mouseover,help,nodead][help,nodead][@player]'), '1.49: Escudo no tanque vai no foco, depois mouse, alvo amigo e você');
 ok(macroNoLugar(157) === 'Acenar' && macroNoLugar(164) === 'Nao' && macroNoLugar(168) === 'Vitoria', 'barra 7 (157 a 168): animações, de Acenar a Vitória');

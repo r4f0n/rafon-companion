@@ -87,13 +87,15 @@ local BARRAS = {
   },
   {
     -- 1.49.0 (pedido do Rafa, 19/12/2026): masmorra no fim da barra 8. Os lugares 1 a 7 são
-    -- magias que o Rafa pôs: não mexe (desde = 8). Marca de novo no mesmo alvo = tira a marca.
+    -- magias que o Rafa pôs: não mexe (desde = 8).
+    -- 1.49.1: marcas com o comando do jogo /tm (Ctrl+clique = /tm 0 tira). O /run com
+    -- GetRaidTargetIndex dava erro em masmorra: lá o jogo esconde a marca do alvo (valor secreto).
     -- Escudo e Cura vão no foco (o tanque); sem foco, no mouse, no alvo amigo ou em você.
     nome = "barra 8", botao = "MultiBar7Button", inicio = 169, desde = 8,
     macros = {
-      { nome = "MarcaTanque", corpo = '/focus\n/run local u="target" if GetRaidTargetIndex(u)==4 then SetRaidTarget(u,0) else SetRaidTarget(u,4) end', rotulo = "Tanque", cat = "def", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_4", icone = "Ability_Warrior_DefensiveStance" },
-      { nome = "Caveira", corpo = '/run local u="target" if GetRaidTargetIndex(u)==8 then SetRaidTarget(u,0) else SetRaidTarget(u,8) end', antes = { '/run SetRaidTarget("target", 8)' }, rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
-      { nome = "MarcaX", corpo = '/run local u="target" if GetRaidTargetIndex(u)==7 then SetRaidTarget(u,0) else SetRaidTarget(u,7) end', rotulo = "X", cat = "ctrl", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_7" },
+      { nome = "MarcaTanque", corpo = "/focus\n/tm [mod:ctrl] 0; 4", antes = { '/focus\n/run local u="target" if GetRaidTargetIndex(u)==4 then SetRaidTarget(u,0) else SetRaidTarget(u,4) end' }, rotulo = "Tanque", cat = "def", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_4", icone = "Ability_Warrior_DefensiveStance" },
+      { nome = "Caveira", corpo = "/tm [mod:ctrl] 0; 8", antes = { '/run SetRaidTarget("target", 8)', '/run local u="target" if GetRaidTargetIndex(u)==8 then SetRaidTarget(u,0) else SetRaidTarget(u,8) end' }, rotulo = "Caveira", cat = "ctrl", icone = "INV_Misc_Bone_HumanSkull_01" },
+      { nome = "MarcaX", corpo = "/tm [mod:ctrl] 0; 7", antes = { '/run local u="target" if GetRaidTargetIndex(u)==7 then SetRaidTarget(u,0) else SetRaidTarget(u,7) end' }, rotulo = "X", cat = "ctrl", arquivo = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_7" },
       { nome = "EscudoTanque", corpo = "#showtooltip Palavra de Poder: Escudo\n/cast [@focus,help,nodead][@mouseover,help,nodead][help,nodead][@player] Palavra de Poder: Escudo", rotulo = "Esc>Tnq", cat = "def", magia = "Palavra de Poder: Escudo", sacerdote = true },
       { nome = "CuraTanque", corpo = "#showtooltip Cura\n/cast [@focus,help,nodead][@mouseover,help,nodead][help,nodead][@player] Cura", rotulo = "Cur>Tnq", cat = "cura", magia = "Cura", sacerdote = true },
     },
