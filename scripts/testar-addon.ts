@@ -166,6 +166,33 @@ const tAnel = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:anel"
 ok(tAnel.includes('Lugar vazio') && tAnel.includes('precisa do nível 12'), `anel com lugar vazio e nível: "${tAnel}"`);
 const tVestido = linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "item:robeVelha")`);
 ok(tVestido.includes('está usando'), `item vestido: "${tVestido}"`);
+{
+  // 1.49.2: cura, dano mágico e mana a cada 5 s contam (peças dos prints do Rafa, 25/12/2026)
+  rodar(
+    `_ITENS["item:civinada"] = { "Vestes de Civínada", 3, 35, 30, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_STAMINA_SHORT = 7, ITEM_MOD_SPIRIT_SHORT = 12, ITEM_MOD_SPELL_HEALING_DONE_SHORT = 26, ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = 9, RESISTANCE0_NAME = 54 } }
+     _ITENS["item:ceu"] = { "Veste do Céu Noturno", 2, 37, 1, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_STAMINA_SHORT = 8, ITEM_MOD_INTELLECT_SHORT = 8, ITEM_MOD_SPIRIT_SHORT = 8, RESISTANCE0_NAME = 49 } }
+     _ITENS["item:profeta"] = { "Manto em Escamas do Profeta", 2, 29, 1, "INVTYPE_CLOAK", 4, 1, { ITEM_MOD_INTELLECT_SHORT = 4, ITEM_MOD_SPIRIT_SHORT = 2, ITEM_MOD_SPELL_HEALING_DONE_SHORT = 4, ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = 1, RESISTANCE0_NAME = 21 } }
+     _ITENS["item:mortalha"] = { "Mortalha dos Mares do Sul", 2, 40, 1, "INVTYPE_CLOAK", 4, 1, { ITEM_MOD_STAMINA_SHORT = 7, ITEM_MOD_SPIRIT_SHORT = 3, RESISTANCE0_NAME = 28 } }
+     _ITENS["item:poder"] = { "Toga de Poder", 2, 35, 1, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_STAMINA_SHORT = 7, ITEM_MOD_SPIRIT_SHORT = 12, ITEM_MOD_SPELL_POWER_SHORT = 30, RESISTANCE0_NAME = 54 } }
+     for _, k in ipairs({ "ITEM_MOD_MANA_REGENERATION_SHORT", "ITEM_MOD_POWER_REGEN0_SHORT" }) do
+       _ITENS["item:afogados:" .. k] = { "Veste dos Afogados", 3, 40, 1, "INVTYPE_ROBE", 4, 1, { ITEM_MOD_STAMINA_SHORT = 15, ITEM_MOD_INTELLECT_SHORT = 11, [k] = 4, RESISTANCE0_NAME = 58 } }
+     end
+     _VESTIDO[5] = "item:civinada" _VESTIDO[15] = "item:profeta"`,
+    'peças 1.49.2',
+  );
+  const balao = (id: string) => linhasTooltip(`RafonCompanion.tooltipItem(GameTooltip, "${id}")`);
+  const capa = balao('item:mortalha');
+  ok(capa.includes('Pior que o seu') && capa.includes('-4 Cura') && capa.includes('-1 Dano mágico'), `1.49.2: capa que perde cura é pior: "${capa}"`);
+  const ceu = balao('item:ceu');
+  ok(ceu.includes('Pior que o seu') && ceu.includes('-26 Cura') && ceu.includes('-9 Dano mágico'), `1.49.2: veste sem cura é pior: "${ceu}"`);
+  for (const k of ['ITEM_MOD_MANA_REGENERATION_SHORT', 'ITEM_MOD_POWER_REGEN0_SHORT']) {
+    const af = balao(`item:afogados:${k}`);
+    ok(af.includes('Pior que o seu') && af.includes('+4 Mana/5s') && af.includes('-26 Cura'), `1.49.2: mana a cada 5 s aparece (${k}): "${af}"`);
+  }
+  const poder = balao('item:poder');
+  ok(poder.includes('Melhor que o seu') && poder.includes('+4 Cura') && poder.includes('+21 Dano mágico'), `1.49.2: poder mágico conta na cura e no dano: "${poder}"`);
+  rodar(`_VESTIDO[5] = "item:robeVelha" _VESTIDO[15] = nil`, 'limpa peças 1.49.2');
+}
 const tKadrell = linhasTooltip(`RafonCompanion.tooltipNpc(GameTooltip, "Montanhista Kadrell")`);
 ok(tKadrell.includes('Recebe: Caça ao rato'), `NPC Kadrell: "${tKadrell.slice(0, 120)}"`);
 const tLanca = linhasTooltip(`RafonCompanion.tooltipNpc(GameTooltip, "Montanhista Lançatroz")`);

@@ -24,10 +24,17 @@ local SLOTS = {
 }
 RC.SLOTS = SLOTS
 
+-- peso = quanto vale 1 ponto, comparado a 1 de Intelecto. É uma régua para comparar peças, não um número do jogo.
+-- 1.49.2: cura, dano mágico e mana a cada 5 s entram na conta (antes, perder 26 de cura não aparecia).
+--   soma = outro atributo que vale junto: "poder mágico" conta na cura E no dano
+--   ou   = outro nome que o jogo pode usar para o MESMO atributo (vale o maior, para não contar duas vezes)
 local ATRIBUTOS = {
   { chave = "ITEM_MOD_INTELLECT_SHORT", nome = "Int", peso = 1 },
   { chave = "ITEM_MOD_SPIRIT_SHORT", nome = "Esp", peso = 1 },
   { chave = "ITEM_MOD_STAMINA_SHORT", nome = "Vig", peso = 0.6 },
+  { chave = "ITEM_MOD_SPELL_HEALING_DONE_SHORT", nome = "Cura", peso = 0.5, soma = "ITEM_MOD_SPELL_POWER_SHORT" },
+  { chave = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT", nome = "Dano mágico", peso = 0.4, soma = "ITEM_MOD_SPELL_POWER_SHORT" },
+  { chave = "ITEM_MOD_MANA_REGENERATION_SHORT", nome = "Mana/5s", peso = 2.5, ou = "ITEM_MOD_POWER_REGEN0_SHORT" },
   { chave = "RESISTANCE0_NAME", nome = "Armadura", peso = 0.02 },
 }
 
@@ -44,7 +51,12 @@ local function atributos(link)
   local r = {}
   if not f or not link then return r end
   local t = f(link) or {}
-  for _, a in ipairs(ATRIBUTOS) do r[a.chave] = t[a.chave] or 0 end
+  for _, a in ipairs(ATRIBUTOS) do
+    local v = t[a.chave] or 0
+    if a.soma then v = v + (t[a.soma] or 0) end
+    if a.ou then v = math.max(v, t[a.ou] or 0) end
+    r[a.chave] = v
+  end
   return r
 end
 RC.atributosItem = atributos
